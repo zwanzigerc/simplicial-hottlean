@@ -1,0 +1,95 @@
+import Labelled.InverseChange
+
+/-! # Transport of bi-inverse data through isomorphisms over a base -/
+
+noncomputable section
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open CategoryTheory.CartesianMonoidalCategory
+open Labelled (InverseData BiInverse SliceHomotopy)
+open scoped Simplicial SSet.modelCategoryQuillen
+
+namespace SimplicialHoTT
+universe u v w
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+section Transport
+
+variable {B X Y X' Y' : SSet.{w}} {p : X ⟶ B} {q : Y ⟶ B} {f : X ⟶ Y}
+    {p' : X' ⟶ B} {q' : Y' ⟶ B} {f' : X' ⟶ Y'}
+    (α : X ≅ X') (β : Y ≅ Y') (hp : α.hom ≫ p' = p) (hq : β.hom ≫ q' = q)
+    (hf : α.hom ≫ f' = f ≫ β.hom)
+
+private theorem inv_over (hp : α.hom ≫ p' = p) : α.inv ≫ p = p' := by
+  rw [← hp, Iso.inv_hom_id_assoc]
+
+private theorem inv_square (hf : α.hom ≫ f' = f ≫ β.hom) :
+    α.inv ≫ f = f' ≫ β.inv := by
+  rw [← cancel_mono β.hom, Category.assoc, ← hf, Iso.inv_hom_id_assoc,
+    Category.assoc, Iso.inv_hom_id, Category.comp_id]
+
+private def movePath {j : X ⟶ X} {j' : X' ⟶ X'} (hp : α.hom ≫ p' = p)
+    (hj : α.hom ≫ j' = j ≫ α.hom) (H : SliceHomotopy p p j (𝟙 _)) :
+    SliceHomotopy p' p' j' (𝟙 _) where
+  homotopy := SSet.Homotopy.mk' (α.inv ▷ Δ[1] ≫ H.homotopy.h ≫ α.hom)
+    (by rw [SSet.ι₀_comp_assoc, H.homotopy.h₀_assoc, ← hj, Iso.inv_hom_id_assoc])
+    (by rw [SSet.ι₁_comp_assoc, H.homotopy.h₁_assoc, Category.id_comp, Iso.inv_hom_id])
+  over := by
+    rw [SSet.Homotopy.mk'_h, Category.assoc, Category.assoc, hp, H.over,
+      whiskerRight_fst_assoc, inv_over α hp]
+
+private def moveData (hp : α.hom ≫ p' = p) (hq : β.hom ≫ q' = q)
+    (hf : α.hom ≫ f' = f ≫ β.hom) (d : BiInverse p q f) : BiInverse p' q' f' where
+  over := by rw [← cancel_epi α.hom, ← Category.assoc, hf, Category.assoc, hq, d.over, hp]
+  leftInv := β.inv ≫ d.leftInv ≫ α.hom
+  leftInv_over := by
+    rw [Category.assoc, Category.assoc, hp, d.leftInv_over, inv_over β hq]
+  left := movePath α hp (by
+    rw [← Category.assoc, hf, Category.assoc, Iso.hom_inv_id_assoc, Category.assoc]) d.left
+  rightInv := β.inv ≫ d.rightInv ≫ α.hom
+  rightInv_over := by
+    rw [Category.assoc, Category.assoc, hp, d.rightInv_over, inv_over β hq]
+  right := movePath β hq (by
+    rw [← Category.assoc, Iso.hom_inv_id_assoc, Category.assoc, hf, Category.assoc]) d.right
+
+include hp hq hf in
+private theorem moveData_back (d : BiInverse p q f) :
+    moveData α.symm β.symm (inv_over α hp) (inv_over β hq) (inv_square α β hf)
+      (moveData α β hp hq hf d) = d := by
+  apply BiInverse.ext
+  · change β.hom ≫ (β.inv ≫ d.leftInv ≫ α.hom) ≫ α.inv = d.leftInv
+    simp
+  · change β.hom ≫ (β.inv ≫ d.rightInv ≫ α.hom) ≫ α.inv = d.rightInv
+    simp
+  · change α.hom ▷ Δ[1] ≫ (α.inv ▷ Δ[1] ≫ d.left.homotopy.h ≫ α.hom) ≫ α.inv =
+      d.left.homotopy.h
+    simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, ← comp_whiskerRight_assoc,
+      id_whiskerRight, Category.id_comp]
+  · change β.hom ▷ Δ[1] ≫ (β.inv ▷ Δ[1] ≫ d.right.homotopy.h ≫ β.hom) ≫ β.inv =
+      d.right.homotopy.h
+    simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, ← comp_whiskerRight_assoc,
+      id_whiskerRight, Category.id_comp]
+
+/-- Change of presentations by isomorphisms retains both inverse choices
+and both of the specified interval maps. -/
+def biInverseCongr (hp : α.hom ≫ p' = p) (hq : β.hom ≫ q' = q)
+    (hf : α.hom ≫ f' = f ≫ β.hom) : BiInverse p q f ≃ BiInverse p' q' f' where
+  toFun := moveData α β hp hq hf
+  invFun := moveData α.symm β.symm (inv_over α hp) (inv_over β hq) (inv_square α β hf)
+  left_inv := moveData_back α β hp hq hf
+  right_inv := moveData_back α.symm β.symm (inv_over α hp) (inv_over β hq) (inv_square α β hf)
+
+/-- The two identity maps and their constant homotopies over the base. -/
+def identityData (p : X ⟶ B) (f : X ⟶ X) (h : f = 𝟙 _) : BiInverse p p f where
+  over := by rw [h, Category.id_comp]
+  leftInv := 𝟙 X
+  leftInv_over := Category.id_comp _
+  left := ⟨.mk' (fst X Δ[1]) (by rw [h, SSet.ι₀_fst, Category.id_comp]) (SSet.ι₁_fst X), rfl⟩
+  rightInv := 𝟙 X
+  rightInv_over := Category.id_comp _
+  right := ⟨.mk' (fst X Δ[1]) (by rw [h, SSet.ι₀_fst, Category.id_comp]) (SSet.ι₁_fst X), rfl⟩
+
+end Transport
+
+end SimplicialHoTT

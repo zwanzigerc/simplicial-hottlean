@@ -1,0 +1,63 @@
+import SimplicialHoTT.PiClan.SmallPi
+import SimplicialHoTT.Hurewicz.VerticalFibration
+
+/-!
+# Smallness of the vertical path family
+
+A simplex of the endpoint fibre gives a map from a simplex times the
+interval to E over the base. The source endpoint is fixed, so that map
+already determines the original simplex.
+-/
+
+noncomputable section
+open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory HomotopicalAlgebra
+open SSet Labelled.RelativePath ClanPresentation
+open scoped Simplicial SSet.modelCategoryQuillen
+
+namespace SimplicialHoTT.Vertical
+
+universe v
+variable {E B : SSet.{v+1}} (p : E ⟶ B)
+
+/-- The size bound for the two-endpoint map does not require fibrancy. -/
+theorem bounded_endpoints (hp : Bounded p) : Bounded (endpoints p) := by
+  intro n y
+  let b := (SSet.yonedaEquiv (X := pullback p p) (n := n.unop)).symm y
+  let a := b ≫ pullback.fst p p
+  let T := Over.mk (fst (SSet.stdSimplex.obj n.unop) Δ[1] ≫ a ≫ p)
+  have ht : ∀ m, Small.{v} (T.left.obj m) := by
+    intro m
+    change Small.{v} ((SSet.stdSimplex.{v+1}.obj n.unop).obj m × (Δ[1] : SSet.{v+1}).obj m)
+    have : Small.{v} ((SSet.stdSimplex.{v+1}.obj n.unop).obj m) :=
+      small_map SSet.stdSimplex.objEquiv
+    have : Small.{v} ((Δ[1] : SSet.{v+1}).obj m) := small_map SSet.stdSimplex.objEquiv
+    infer_instance
+  have h := bounded_over (Q := Over.mk p) ht hp
+  let ev := (SSet.yonedaEquiv (X := paths p) (n := n.unop)).symm
+  have hs (x : {x // (endpoints p).app n x = y}) :
+      ev x.val ≫ source p (𝟙 E) = a := by
+    rw [← endpoints_fst, ← Category.assoc,
+      show ev x.val ≫ endpoints p = _ from SSet.yonedaEquiv_symm_comp _ _, x.property]
+  let c : {x // (endpoints p).app n x = y} → (T ⟶ Over.mk p) :=
+    fun x => Over.homMk (ev x.val ▷ Δ[1] ≫ trace p (𝟙 E)) (by
+      dsimp only [T, Over.mk_hom]
+      rw [Category.assoc _ (trace p (𝟙 E)) p, trace_over, whiskerRight_fst_assoc, Category.id_comp,
+        ← Category.assoc (ev x.val), hs x])
+  refine small_of_injective (f := c) ?_
+  intro x z e
+  apply Subtype.ext
+  apply ev.injective
+  apply Labelled.RelativePath.ext ((hs x).trans (hs z).symm)
+  exact congrArg (fun g => g.left) e
+
+/-- The ordinary family of vertical paths is again classified at the same level. -/
+theorem small_endpoints (hp : ClanPresentation.SmallKan p) : ClanPresentation.SmallKan (endpoints p) := by
+  have := hp.1
+  exact ⟨endpoints_fibration p, bounded_endpoints p hp.2⟩
+
+#print axioms endpoints_lifts
+#print axioms endpoints_fibration
+#print axioms bounded_endpoints
+#print axioms small_endpoints
+
+end SimplicialHoTT.Vertical

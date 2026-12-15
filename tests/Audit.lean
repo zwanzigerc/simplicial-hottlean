@@ -1,0 +1,23 @@
+import SimplicialHoTT
+import Lean.Util.CollectAxioms
+
+/-! Audit each declaration, including auxiliary declarations. Every local source
+module must be reachable from the single public entry point. -/
+open Lean
+
+run_cmd do
+  let some input ← IO.getEnv "CHECK_MODULES" | throwError "Run python3 scripts/check.py"
+  let modules := (input.splitOn " ").map String.toName
+  unless modules.contains `SimplicialHoTT do throwError "Missing SimplicialHoTT"
+  let allow : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let env ← getEnv
+  let mut total := 0
+  for mod in modules do
+    let some i := env.getModuleIdx? mod | throwError "{mod} is not imported by SimplicialHoTT"
+    let names := env.header.moduleData[i.toNat]!.constNames
+    for name in names do
+      for ax in ← collectAxioms name do
+        unless allow.contains ax do
+          throwError "Unexpected axiom {ax} in {name} ({mod})"
+    total := total + names.size
+  IO.println s!"Checked {total} constants in {modules.length} modules against {allow}."

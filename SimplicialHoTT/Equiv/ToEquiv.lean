@@ -1,0 +1,128 @@
+import SimplicialHoTT.Equiv.IdentityEquivalence
+import SimplicialHoTT.Equiv.EquivalenceNaturality
+
+/-!
+# Identity.toEquiv₀₀
+
+The motive of the second recursion is isEquiv₀₀ applied to the function
+obtained by the first recursion. Pair these terms only after both eliminations.
+-/
+
+noncomputable section
+open CategoryTheory Limits Opposite HomotopicalAlgebra ClanPresentation
+open scoped SSet.modelCategoryQuillen
+
+namespace SimplicialHoTT.Operations
+universe v
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+variable (M : Operations.{v})
+
+abbrev transportMotive := M.isEquivCode M.src M.tgt M.transportTerm
+
+private lemma parameters_refl :
+    M.forward.Tm.map M.diag.op ⟨(M.src, M.tgt), M.transportTerm⟩ =
+      ⟨(𝟙 M.U.Ty, 𝟙 M.U.Ty), M.identityTerm (𝟙 M.U.Ty)⟩ :=
+  M.forward.total_ext (Prod.ext M.diag_src M.diag_tgt) M.transportTerm_refl
+
+lemma transportMotive_refl :
+    M.diag ≫ M.transportMotive =
+      M.isEquivCode (𝟙 M.U.Ty) (𝟙 M.U.Ty) (M.identityTerm (𝟙 M.U.Ty)) := by
+  exact (M.isEquiv.naturality M.diag ⟨(M.src,M.tgt),M.transportTerm⟩).symm.trans
+    (congrArg M.isEquiv.code M.parameters_refl)
+
+private lemma branch_tp :
+    (M.identityProof (𝟙 M.U.Ty)).val.hom ≫ M.D.ambient.tp =
+      UniverseJ.refl M.D.ambient.Ty ≫ M.transportMotive.hom :=
+  congrArg (fun t => t.hom)
+    ((M.identityProof (𝟙 M.U.Ty)).property.trans M.transportMotive_refl.symm)
+
+
+private def start := UniverseJ.p₀ M.D.ambient.Ty ≫ (M.identityProof (𝟙 M.U.Ty)).val.hom
+
+private lemma start_tp :
+    M.start ≫ M.D.ambient.tp =
+      𝟙 _ ≫ UniverseJ.p₀ M.D.ambient.Ty ≫ UniverseJ.refl M.D.ambient.Ty ≫ M.transportMotive.hom := by
+  rw [start, Category.assoc, M.branch_tp, Category.id_comp]
+
+/-- The interpretation of isEquiv₀₀_transport₀. -/
+def transportProof : M.Tm M.transportMotive :=
+  ⟨ObjectProperty.homMk (M.recursor.run M.transportMotive.hom
+    (𝟙 _) M.start M.start_tp), ObjectProperty.hom_ext _
+      ((M.recursor.tp _ _ _ M.start_tp).trans (Category.id_comp _))⟩
+
+theorem transportProof_refl :
+    M.diag ≫ M.transportProof.val = (M.identityProof (𝟙 M.U.Ty)).val := by
+  apply ObjectProperty.hom_ext
+  refine (M.recursor.on_refl _ _ _ M.start_tp
+    (UniverseJ.refl M.D.ambient.Ty) (𝟙 _) (by simp)).trans ?_
+  rw [start, UniverseJ.refl_p₀_assoc]
+
+/-- The interpreted pair in the body of Identity.toEquiv₀₀. -/
+def toEquivTerm : M.Tm (M.equivCode M.src M.tgt) :=
+  (M.split M.src M.tgt).symm ⟨M.transportTerm, M.transportProof⟩
+
+
+private lemma pair_subst {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
+    {u : M.pairs.obj (op Γ)} {v : M.pairs.obj (op Δ)} (hu : M.pairs.map σ.op u = v)
+    (f : M.forward.Term u) (g : M.forward.Term v)
+    (t : M.isEquiv.Term ⟨u,f⟩) (t' : M.isEquiv.Term ⟨v,g⟩)
+    (hf : σ ≫ f.val = g.val) (ht : σ ≫ t.val = t'.val) :
+    σ ≫ ((M.forward.sigmaEquiv M.isEquiv M.sigma u).symm ⟨f,t⟩).val =
+      ((M.forward.sigmaEquiv M.isEquiv M.sigma v).symm ⟨g,t'⟩).val := by
+  subst v
+  let r := (M.forward.sigmaEquiv M.isEquiv M.sigma u).symm ⟨f,t⟩
+  suffices h : M.equivFamily.reindex σ (p := u) r =
+      (M.forward.sigmaEquiv M.isEquiv M.sigma _).symm ⟨g,t'⟩ from congrArg Subtype.val h
+  apply (M.forward.sigmaEquiv M.isEquiv M.sigma _).injective
+  refine (M.forward.sigmaEquiv_reindex M.isEquiv M.sigma σ u r).trans ?_
+  rw [Equiv.apply_symm_apply]
+  rw [Equiv.apply_symm_apply]
+  exact M.forward.fibre_ext M.isEquiv _ hf ht
+
+theorem toEquivTerm_refl :
+    M.diag ≫ M.toEquivTerm.val = (M.identityPair (𝟙 M.U.Ty)).val :=
+  M.pair_subst M.diag (u := (M.src,M.tgt)) (v := (𝟙 _,𝟙 _))
+    (Prod.ext M.diag_src M.diag_tgt) M.transportTerm (M.identityTerm _)
+    M.transportProof (M.identityProof _) M.transportTerm_refl M.transportProof_refl
+
+
+variable (W : WitnessSemantics M.D.ambient.tp)
+
+abbrev codePaths : PathObject M.D.ambient.Ty :=
+  letI : IsFibrant M.D.ambient.Ty := M.D.closed.types
+  UniverseJ.pathObject M.D.ambient.Ty
+
+theorem codePaths_good : M.codePaths.IsGood :=
+  letI : IsFibrant M.D.ambient.Ty := M.D.closed.types
+  (UniverseJ.pathObject_veryGood M.D.ambient.Ty).toIsGood
+
+def toEquiv : M.codePaths.P ⟶ W.W :=
+  (M.interpretation.compare W M.src M.tgt M.toEquivTerm).val
+
+theorem toEquiv_over : M.toEquiv W ≫ W.pair = M.codePaths.p :=
+  (M.interpretation.compare W M.src M.tgt M.toEquivTerm).property
+
+private lemma compare_at {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
+    (A B : M.Ty Γ) (A' B' : M.Ty Δ) (ha : σ ≫ A = A') (hb : σ ≫ B = B')
+    (t : M.Tm (M.equivCode A B)) (t' : M.Tm (M.equivCode A' B'))
+    (ht : σ ≫ t.val = t'.val) :
+    σ.hom ≫ (M.interpretation.compare W A B t).val =
+      (M.interpretation.compare W A' B' t').val := by
+  subst A' B'
+  exact (M.interpretation.compare_natural W A B σ t t' ht.symm).symm
+
+/-- Equality with the original identity witness, including both constant homotopies. -/
+theorem toEquiv_refl : M.codePaths.ι ≫ M.toEquiv W = W.refl := by
+  refine (M.compare_at W M.diag M.src M.tgt _ _ M.diag_src M.diag_tgt
+    M.toEquivTerm (M.identityPair _) M.toEquivTerm_refl).trans ?_
+  exact (M.interpretation.compare_refl W _ _ (M.read_identityPair _)).trans (Category.id_comp _)
+
+/-- Evaluation of the comparison returns precisely the two terms produced by J. -/
+theorem toEquiv_decode :
+    W.decode (M.square M.src) (M.square M.tgt) ⟨M.toEquiv W, M.toEquiv_over W⟩ =
+      ⟨(M.readMap _ _ M.transportTerm).val, M.readIsEquiv _ _ M.transportTerm M.transportProof⟩ :=
+  (M.interpretation.compare_decode W M.src M.tgt M.toEquivTerm).trans
+    (M.readEquiv_pair _ _ _ M.transportProof)
+
+end SimplicialHoTT.Operations

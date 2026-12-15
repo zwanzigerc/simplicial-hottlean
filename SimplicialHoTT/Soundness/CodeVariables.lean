@@ -1,0 +1,58 @@
+import SimplicialHoTT.Soundness.UnivalenceSyntax
+import SimplicialHoTT.Soundness.SimplicialInterpretation
+
+/-! # The bound variables in the univalence statement -/
+
+noncomputable section
+open CategoryTheory Model.UnstructuredUniverse ClanPresentation SynthLean
+open scoped SSet.modelCategoryQuillen
+namespace SimplicialHoTT.Univalence
+universe v
+
+variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
+    (I : Model.UnstructuredUniverse.Interpretation Symbol (K.seq D))
+
+local notation "S" => K.seq D
+local notation "L" => K.lowerPair D
+local notation "E" => K.embedding D
+local notation "h₃" => K.length_ok D
+local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
+local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+theorem first_code : (S).code (i := 0) (by change 0 < 3; decide) ((ρ) ≫ (D 0).first) = (S).firstCode h₃ := by
+  change ((ρ) ≫ (L).low.first) ≫ (E).asTm = _
+  rw [Levels.readPair_first, Category.assoc, Levels.codeVar_asTm]
+  rfl
+
+theorem second_code : (S).code (i := 0) (by change 0 < 3; decide) ((ρ) ≫ (D 0).second) = (S).secondCode h₃ := by
+  change ((ρ) ≫ (L).low.second) ≫ (E).asTm = _
+  rw [Levels.readPair_second, Levels.codeVar_asTm]
+  rfl
+
+theorem first_el : (ρ) ≫ (D 0).first ∈ I.ofType (Γ₂) 0 (.el (.bvar 1)) (by change 0 < 4; decide) := by
+  have ha := FamilySyntax.first_mem (S) h₃ I
+  rw [← first_code K D] at ha
+  exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, ha, (S).code_tp .., ((S).el_code ..).symm⟩
+
+theorem second_el : (ρ) ≫ (D 0).second ∈ I.ofType (Γ₂) 0 (.el (.bvar 0)) (by change 0 < 4; decide) := by
+  have hb := FamilySyntax.second_mem (S) h₃ I
+  rw [← second_code K D] at hb
+  exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, hb, (S).code_tp .., ((S).el_code ..).symm⟩
+
+theorem source_mem :
+    (ρ) ≫ (L).sourceCode (E) ∈ I.ofType (Γ₂) 1 source (by change 1 < 4; decide) := by
+  have ha := FamilySyntax.first_mem (S) h₃ I
+  have hb := FamilySyntax.second_mem (S) h₃ I
+  rw [← first_code K D] at ha
+  rw [← second_code K D] at hb
+  refine I.mem_ofType_Id.mpr ⟨_, FamilySyntax.low_mem (S) h₃ I _, _, ha, _, hb,
+    (S).code_tp .., (S).code_tp .., ?_⟩
+  unfold Levels.sourceCode
+  rw [Classifier.higherId_subst]
+  simp only [UHomSeq.code, Category.assoc]
+  rfl
+
+end SimplicialHoTT.Univalence
