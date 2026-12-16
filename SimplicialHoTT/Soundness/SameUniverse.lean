@@ -1,6 +1,10 @@
 import HoTTLean.Model.Unstructured.Interpretation
 
-/-! The original `ofCtx` equation specialized to equal object and hom levels. -/
+/-! The original `ofCtx` equation specialized to equal object and hom levels.
+
+`originalCtx` reproduces `Interpretation.ofCtx` of HoTTLean at
+31133dd5b25226ea897f8aa5e2e43b61392459eb (`HoTTLean/Model/Unstructured/Interpretation.lean`,
+Apache 2.0) as it was before this package's size patch. -/
 noncomputable section
 open CategoryTheory SynthLean Model.UnstructuredUniverse
 universe u w

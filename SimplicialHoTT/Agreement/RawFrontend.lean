@@ -6,6 +6,10 @@ import HoTTLean.Syntax.Basic
 The raw syntax trees include all application and pair annotations, with
 repeated subexpressions shared. Their values and types are checked against
 the unmodified frontend by definitional equality in ExactFrontend.lean.
+
+The trees are the elaborated value of `Identity.toEquiv₀₀` and its dependencies in HoTTLean's
+`test/hott0.lean`, lines 9–51, at 31133dd5b25226ea897f8aa5e2e43b61392459eb (Apache 2.0, see
+`LICENSES/HoTTLean.txt`).
 -/
 open SynthLean
 namespace SimplicialHoTT.Expanded

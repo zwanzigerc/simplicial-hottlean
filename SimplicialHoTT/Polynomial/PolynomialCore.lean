@@ -3,8 +3,11 @@ import SimplicialHoTT.Polynomial.Unstructured
 /-!
 # Polynomial functors from the universal pair
 
-The part of HoTTLean's TYPES2026 polynomial API needed by the Π and Σ
-adapters. Use the universal property directly so that hom universes can
+The part of the polynomial API of HoTTLean's `StructuredUniverse` (branch TYPES2026 at
+a9344e9fde264bcf375a0c5ea0f0d370080f9db7, `HoTTLean/Model/Structured/StructuredUniverse.lean`,
+Apache 2.0) needed by the Π and Σ adapters. The names `Ptp`, `PtpEquiv` and `compDom` follow
+upstream; they are defined here through `HasPolynomials`, because upstream's polynomial functors
+require `[Category.{u} C]`. Use the universal property directly so that hom universes can
 be smaller than object universes. The simplicial instance supplies its
 representatives by the simplicial dependent product, with no global LCCC
 hypothesis on Kan complexes.

@@ -1,4 +1,7 @@
--- Modified from sinhp/HoTTLean 31133dd5 for Lean 4.34.1 and this model. See THIRD_PARTY.md.
+-- Modified from sinhp/HoTTLean 31133dd5 for Lean 4.34.1 and this model. It imports this
+-- package's port of upstream `Model/Unstructured/UHom.lean` (`SimplicialHoTT.Hierarchy.Russell`)
+-- instead of the upstream module, and separates the object and morphism universes
+-- (tests/frontend/size-only.patch). See THIRD_PARTY.md and vendor/README.md.
 import HoTTLean.Syntax.Inversion
 import SimplicialHoTT.Hierarchy.Russell
 

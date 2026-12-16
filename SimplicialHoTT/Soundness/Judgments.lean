@@ -3,7 +3,9 @@ import HoTTLean.Model.Unstructured.Interpretation
 /-!
 # HoTTLean soundness for an interpreted signature
 
-This is the conjunction returned by the upstream theorem. The signature may
+This is the conjunction returned by `Interpretation.ofType_ofTerm_sound` of HoTTLean at
+31133dd5b25226ea897f8aa5e2e43b61392459eb (`HoTTLean/Model/Unstructured/Interpretation.lean`,
+Apache 2.0), stated as a definition. The signature may
 contain constants. Their interpretation must be verified in the empty context.
 -/
 

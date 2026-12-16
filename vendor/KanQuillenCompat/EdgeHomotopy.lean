@@ -3,12 +3,17 @@ Copyright (c) 2026 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
+/-
+Modified for Lean 4.34.1 and Mathlib d13f23b7: extracted from Mathlib at
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842, Mathlib/AlgebraicTopology/SimplicialSet/FundamentalGroupoid/Homotopy.lean.
+Released under the Apache 2.0 license included in LICENSES/TauCeti-Mathlib.txt.
+-/
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.CompStruct
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 
-/-! Edge homotopies extracted from Mathlib 4.36 for Lean 4.35. -/
+/-! Edge homotopies, extracted from a later revision of Mathlib (see the notice above). -/
 
 @[expose] public section
 
