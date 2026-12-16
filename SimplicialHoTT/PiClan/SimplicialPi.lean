@@ -1,6 +1,5 @@
+import PaperLib.CategoryTheory.Closed.LocallyCartesianClosed.Presheaf
 import PaperLib.CategoryTheory.HigherToposAlgebra.ModelEquivalence.KanQuillen
-import Mathlib.CategoryTheory.Limits.Types.Pullbacks
-import Mathlib.CategoryTheory.Comma.Over.Pullback
 import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 import Mathlib.CategoryTheory.LiftingProperties.Over
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
@@ -9,7 +8,7 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 /-!
 # Dependent products of simplicial sets
 
-Construct the slice adjunction by taking compatible sections over simplices.
+Specialize PaperLib’s slice adjunction to simplicial sets.
 Pullback along a Kan fibration takes a horn to an anodyne extension, hence
 the right adjoint preserves fibrations of objects and maps in the slice.
 -/
@@ -23,214 +22,13 @@ variable {X Y : SSet.{v}} (p : X ⟶ Y)
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace SimplicialPi
-variable (A : Over Y) (U : Over X) {n m k : SimplexCategoryᵒᵖ}
-
-/-- A simplex of the dependent product is a section over the pullback of a
-simplex of the base. Writing out a section keeps it in the ambient universe. -/
-structure Section (n : SimplexCategoryᵒᵖ) where
-  base : Y.obj n
-  val : ∀ {m} (i : n ⟶ m) (x : X.obj m), Y.map i base = p.app m x → U.left.obj m
-  over : ∀ {m} (i : n ⟶ m) (x : X.obj m) h, U.hom.app m (val i x h) = x
-  naturality : ∀ {m k} (i : n ⟶ m) (j : m ⟶ k) (x : X.obj m) h h',
-    U.left.map j (val i x h) = val (i ≫ j) (X.map j x) h'
-
-variable {p U A}
-
-theorem Section.ext {s t : Section p U n} (e : s.base = t.base)
-    (w : ∀ {m} (i : n ⟶ m) (x : X.obj m) h h', s.val i x h = t.val i x h') : s = t := by
-  cases s
-  cases t
-  cases e
-  congr 1
-  funext m i x h
-  exact w i x h h
-
-def Section.restrict (s : Section p U n) (i : n ⟶ m) : Section p U m where
-  base := Y.map i s.base
-  val j x h := s.val (i ≫ j) x (by rw [Functor.map_comp_apply]; exact h)
-  over j x h := s.over _ _ _
-  naturality j l x h h' := by
-    dsimp
-    apply s.naturality (i ≫ j) l x _ (by rw [Category.assoc, Functor.map_comp_apply]; exact h')
-
-variable (p U A)
-
-def total : SSet.{v} where
-  obj n := Section p U n
-  map i := ↾fun s => s.restrict i
-  map_id n := by
-    apply ConcreteCategory.hom_ext
-    intro s
-    apply Section.ext (by change Y.map (𝟙 n) _ = _; simp)
-    intro m i x h h'
-    dsimp [Section.restrict]
-    congr 1
-    exact Category.id_comp _
-  map_comp i j := by
-    apply ConcreteCategory.hom_ext
-    intro s
-    apply Section.ext (Y.map_comp_apply i j _)
-    intro m l x h h'
-    dsimp [Section.restrict]
-    congr 1
-
-def obj : Over Y := Over.mk (Y := total p U) (X := Y)
-  { app := fun _ => ↾fun s => s.base
-    naturality := fun _ _ _ => rfl }
-
-def pair {n : SimplexCategoryᵒᵖ} (a : A.left.obj n) (x : X.obj n)
-    (h : A.hom.app n a = p.app n x) : (pullback A.hom p).obj n :=
-  (Types.exists_of_isPullback ((IsPullback.of_hasPullback A.hom p).app n) a x h).choose
-
-@[simp] theorem pair_fst {n : SimplexCategoryᵒᵖ} (a : A.left.obj n) (x : X.obj n)
-    (h : A.hom.app n a = p.app n x) : (pullback.fst A.hom p).app n (pair p A a x h) = a :=
-  (Types.exists_of_isPullback ((IsPullback.of_hasPullback A.hom p).app n) a x h).choose_spec.1
-
-@[simp] theorem pair_snd {n : SimplexCategoryᵒᵖ} (a : A.left.obj n) (x : X.obj n)
-    (h : A.hom.app n a = p.app n x) : (pullback.snd A.hom p).app n (pair p A a x h) = x :=
-  (Types.exists_of_isPullback ((IsPullback.of_hasPullback A.hom p).app n) a x h).choose_spec.2
-
-variable {p U A}
-
-def transpose (g : (Over.pullback p).obj A ⟶ U) : A ⟶ obj p U :=
-  Over.homMk (show A.left ⟶ total p U from
-    { app := fun n => ↾fun a =>
-        { base := A.hom.app n a
-          val := fun i x h => g.left.app _ (pair p A (A.left.map i a) x
-            (by rw [NatTrans.naturality_apply]; exact h))
-          over := fun i x h => by
-            rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, Over.w]
-            exact pair_snd _ _ _ _ _
-          naturality := fun {m k} i j x h h' => by
-            rw [← NatTrans.naturality_apply]
-            congr 1
-            dsimp only [Over.pullback_obj_left]
-            apply Types.ext_of_isPullback ((IsPullback.of_hasPullback A.hom p).app k)
-            · rw [(pullback.fst A.hom p).naturality_apply j, pair_fst, pair_fst, Functor.map_comp_apply]
-            · rw [(pullback.snd A.hom p).naturality_apply j, pair_snd, pair_snd] }
-      naturality := by
-        intro n m i
-        apply ConcreteCategory.hom_ext
-        intro a
-        apply Section.ext (A.hom.naturality_apply i a)
-        intro k j x h h'
-        dsimp [Section.restrict]
-        congr 1
-        apply Types.ext_of_isPullback ((IsPullback.of_hasPullback A.hom p).app k)
-        · rw [pair_fst, pair_fst, Functor.map_comp_apply]
-        · rw [pair_snd, pair_snd] }) rfl
-
-theorem val_eq {s t : Section p U n} {i j : n ⟶ m} {x y : X.obj m}
-    {h h'} (e : s = t) (f : i = j) (g : x = y) : s.val i x h = t.val j y h' := by
-  subst s i x
-  rfl
-
-theorem val_of_restrict {s : Section p U n} {t : Section p U m} {i j : n ⟶ m}
-    {x y : X.obj m} {h h'} (e : t = s.restrict i) (f : i = j) (g : x = y) :
-    t.val (𝟙 m) x h = s.val j y h' := by
-  subst t
-  exact val_eq (s := s) rfl ((Category.comp_id i).trans f) g
-
-theorem pair_condition (p : X ⟶ Y) (A : Over Y) (z : (pullback A.hom p).obj n) :
-    A.hom.app n ((pullback.fst A.hom p).app n z) =
-      p.app n ((pullback.snd A.hom p).app n z) :=
-  ConcreteCategory.congr_hom (NatTrans.congr_app
-    (IsPullback.of_hasPullback A.hom p).w n) z
-
-def untranspose (g : A ⟶ obj p U) : (Over.pullback p).obj A ⟶ U :=
-  Over.homMk (show pullback A.hom p ⟶ U.left from
-    { app := fun n => ↾fun z => Section.val
-        (g.left.app n ((pullback.fst A.hom p).app n z)) (𝟙 n)
-        ((pullback.snd A.hom p).app n z) (by
-          rw [Y.map_id]
-          change (obj p U).hom.app n (g.left.app n _) = _
-          rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, Over.w]
-          exact pair_condition p A z)
-      naturality := by
-        intro n m i
-        apply ConcreteCategory.hom_ext
-        intro z
-        dsimp
-        symm
-        let s : Section p U n := g.left.app n ((pullback.fst A.hom p).app n z)
-        refine (s.naturality (𝟙 n) i _ _ (by
-          rw [Category.id_comp]
-          change Y.map i ((obj p U).hom.app n (g.left.app n _)) = _
-          rw [← ConcreteCategory.comp_apply (g.left.app n), ← NatTrans.comp_app, Over.w,
-            p.naturality_apply, pair_condition p A])).trans ?_
-        suffices e : (g.left.app m ((pullback.fst A.hom p).app m
-            ((pullback A.hom p).map i z)) : Section p U m) = s.restrict i by
-          symm
-          exact val_of_restrict e (Category.id_comp i).symm ((pullback.snd A.hom p).naturality_apply i z)
-        rw [NatTrans.naturality_apply, NatTrans.naturality_apply]
-        rfl }) (by
-          apply SSet.hom_ext
-          intro n
-          apply ConcreteCategory.hom_ext
-          intro z
-          exact Section.over _ _ _ _)
-
-variable (p A U)
-
-def equiv : ((Over.pullback p).obj A ⟶ U) ≃ (A ⟶ obj p U) where
-  toFun := transpose
-  invFun := untranspose
-  left_inv g := by
-    apply Over.OverMorphism.ext
-    apply SSet.hom_ext
-    intro n
-    apply ConcreteCategory.hom_ext
-    intro z
-    dsimp [transpose, untranspose, Over.homMk_left]
-    apply congrArg (g.left.app n)
-    apply Types.ext_of_isPullback ((IsPullback.of_hasPullback A.hom p).app n)
-    · rw [pair_fst]; simp
-    · rw [pair_snd]
-  right_inv g := by
-    apply Over.OverMorphism.ext
-    apply SSet.hom_ext
-    intro n
-    apply ConcreteCategory.hom_ext
-    intro a
-    apply Section.ext (ConcreteCategory.congr_hom (NatTrans.congr_app (Over.w g).symm n) a)
-    intro m i x h h'
-    dsimp [transpose, untranspose, Over.homMk_left]
-    apply val_of_restrict (i := i) _ rfl (pair_snd _ _ _ _ _)
-    rw [pair_fst, g.left.naturality_apply]
-    rfl
-
-theorem equiv_naturality (A' A : Over Y) (U : Over X) (f : A' ⟶ A)
-    (g : (Over.pullback p).obj A ⟶ U) :
-    equiv p A' U ((Over.pullback p).map f ≫ g) = f ≫ equiv p A U g := by
-  apply Over.OverMorphism.ext
-  apply SSet.hom_ext
-  intro n
-  apply ConcreteCategory.hom_ext
-  intro a
-  apply Section.ext (ConcreteCategory.congr_hom (NatTrans.congr_app (Over.w f).symm n) a)
-  intro m i x h h'
-  dsimp [equiv, transpose, Over.homMk_left, Over.pullback_map_left]
-  apply congrArg (g.left.app m)
-  have hf : ((Over.pullback p).map f).left ≫ pullback.fst A.hom p = pullback.fst A'.hom p ≫ f.left :=
-    pullback.lift_fst _ _ _
-  have hs : ((Over.pullback p).map f).left ≫ pullback.snd A.hom p = pullback.snd A'.hom p :=
-    pullback.lift_snd _ _ _
-  apply Types.ext_of_isPullback ((IsPullback.of_hasPullback A.hom p).app m)
-  · rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, hf,
-      NatTrans.comp_app, ConcreteCategory.comp_apply, pair_fst, pair_fst,
-      NatTrans.naturality_apply]
-  · rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, hs,
-      pair_snd, pair_snd]
-end SimplicialPi
-
-/-- Dependent product of simplicial sets, computed using compatible sections. -/
+/-- PaperLib's dependent product for presheaves on the simplex category. -/
 def ssetPi : Over X ⥤ Over Y :=
-  Adjunction.rightAdjointOfEquiv (SimplicialPi.equiv p) (SimplicialPi.equiv_naturality p)
+  PaperLib.CategoryTheory.FunctorToTypes.overPushforward p
 
 /-- The dependent product is right adjoint to ordinary pullback. -/
 def ssetPiAdjunction : Over.pullback p ⊣ ssetPi p :=
-  Adjunction.adjunctionOfEquivRight (SimplicialPi.equiv p) (SimplicialPi.equiv_naturality p)
+  PaperLib.CategoryTheory.FunctorToTypes.overPullbackPushforwardAdj p
 
 /-! ## Pulling back horns along Kan fibrations
 

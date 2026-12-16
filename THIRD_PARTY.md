@@ -8,6 +8,10 @@
 
 The selected [PaperLib](vendor/PaperLib) and [Tau Ceti](vendor/TauCeti) modules include compatibility changes for Lean 4.35.0-rc4 and then 4.34.1. The affected files carry modification notices. The links above identify the upstream revisions before these changes.
 
+## Dependent products
+
+[SimplicialPi](SimplicialHoTT/PiClan/SimplicialPi.lean) specializes PaperLib’s adjunction between pullback and dependent product to presheaves on the simplex category. The [vendored module](vendor/PaperLib/CategoryTheory/Closed/LocallyCartesianClosed/Presheaf.lean) uses the construction and proofs from [Presheaf.lean, lines 139–572](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/CategoryTheory/Closed/LocallyCartesianClosed/Presheaf.lean#L139-L572) with narrower imports for Lean 4.34.1. [Apache 2.0](LICENSES/PaperLib.txt).
+
 ## HoTTLean
 
 The [HoTTLean contributors](https://github.com/sinhp/HoTTLean) supply the type-theoretic interfaces, syntax and interpretation. Both source revisions use the [Apache 2.0 license](LICENSES/HoTTLean.txt).

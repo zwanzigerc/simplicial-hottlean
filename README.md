@@ -50,4 +50,4 @@ import SimplicialHoTT
 
 ## Sources and license
 
-The model uses the Kan–Quillen formalization in Google DeepMind’s PaperLib, Tau Ceti, Mathlib and the syntax and semantics of HoTTLean. The [source acknowledgements](THIRD_PARTY.md) give the revisions, modifications and license texts. This project is distributed under the [Apache License 2.0](LICENSE).
+The model uses Google DeepMind’s PaperLib for the Kan–Quillen model structure and dependent products of presheaves. It also uses Tau Ceti, Mathlib and the syntax and semantics of HoTTLean. The [source acknowledgements](THIRD_PARTY.md) give the revisions, modifications and license texts. This project is distributed under the [Apache License 2.0](LICENSE).
