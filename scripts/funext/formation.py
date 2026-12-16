@@ -26,7 +26,7 @@ def helpers(project):
                 selected.append(node)
     code = ast.Module(body=selected, type_ignores=[])
     intro = source.split("private theorem trivialSb", 1)[1].split('"""', 1)[0]
-    state = {"lru_cache": lru_cache, "src": ["""import SimplicialHoTT.Funext.RawFunext
+    state = {"lru_cache": lru_cache, "src": ["""import SimplicialHoTT.Syntax.Funext.RawFunext
 import HoTTLean.Syntax.InversionLemmas
 import HoTTLean.Syntax.Axioms
 

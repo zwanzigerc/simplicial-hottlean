@@ -1,0 +1,5 @@
+old_namespace	new_namespace
+Labelled	SimplicialHoTT.Labelled
+ClanPresentation	SimplicialHoTT.ClanPresentation
+SimplicialLifts	SimplicialHoTT.SimplicialLifts
+SizeCheck	SimplicialHoTT.SizeCheck

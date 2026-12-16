@@ -108,31 +108,31 @@ def check(checkout, build, download, size):
         (build / path).write_text(source)
         compile_file(path)
 
-    local("SimplicialHoTT.Agreement.RawFrontend")
+    local("SimplicialHoTT.Syntax.RawFrontend")
     lean(TESTS / "ExactFrontend.lean")
     print("Frontend terms, types and level agree by definitional equality.", flush=True)
 
     # The conversion uses only syntax. Reuse its empty signature without
     # importing the combined model or the frontend's typing derivations.
-    syntax = ROOT / "SimplicialHoTT/Soundness"
+    syntax = ROOT / "SimplicialHoTT/Syntax"
     judgments = (syntax / "Judgments.lean").read_text()
     empty = next(line for line in judgments.splitlines() if line.startswith("def noAxioms "))
-    local("SimplicialHoTT.Soundness.Judgments",
+    local("SimplicialHoTT.Syntax.Judgments",
           "import HoTTLean.Syntax.InversionLemmas\nopen SynthLean\nnamespace SimplicialHoTT\n"
           f"universe w\n{empty}\nend SimplicialHoTT\n")
     predicate = (syntax / "PredicateSyntax.lean").read_text()
-    local("SimplicialHoTT.Soundness.PredicateSyntax",
+    local("SimplicialHoTT.Syntax.PredicateSyntax",
           predicate.replace("import HoTTLean.Model.Unstructured.Interpretation",
                             "import HoTTLean.Syntax.Inversion"))
-    local("SimplicialHoTT.Soundness.LowerSyntax")
-    local("SimplicialHoTT.Agreement.ReflSyntax")
-    local("SimplicialHoTT.Agreement.NormalForm")
-    source = (ROOT / "SimplicialHoTT/Agreement/FrontendAgreement.lean").read_text()
+    local("SimplicialHoTT.Syntax.LowerSyntax")
+    local("SimplicialHoTT.Syntax.ReflSyntax")
+    local("SimplicialHoTT.Syntax.NormalForm")
+    source = (ROOT / "SimplicialHoTT/Syntax/FrontendAgreement.lean").read_text()
     print("Certificate source", hashlib.sha256(source.encode()).hexdigest(), flush=True)
     # These elaborator settings were introduced after the pinned Lean release.
     source = "".join(line for line in source.splitlines(keepends=True)
                      if not line.startswith("set_option backward.isDefEq."))
-    local("SimplicialHoTT.Agreement.FrontendAgreement", source)
+    local("SimplicialHoTT.Syntax.FrontendAgreement", source)
     lean(TESTS / "PinnedBridge.lean")
 
     # Function extensionality: the exact types of the example's happly and funext₀₀, and the derived
@@ -142,11 +142,11 @@ def check(checkout, build, download, size):
     from extract import extract
     dump = subprocess.check_output(["lean", str(ROOT / "tests/funext/Dump.lean")],
                                    cwd=build, env=env, text=True)
-    if extract(dump) != (ROOT / "SimplicialHoTT/Funext/RawFunext.lean").read_text():
+    if extract(dump) != (ROOT / "SimplicialHoTT/Syntax/Funext/RawFunext.lean").read_text():
         raise SystemExit("Extracted expressions differ from RawFunext.lean")
     print("Reproduced the function extensionality expressions.", flush=True)
     for module in ("RawFunext", "Formation", "UnivalenceInput", "DerivedFunext"):
-        local(f"SimplicialHoTT.Funext.{module}")
+        local(f"SimplicialHoTT.Syntax.Funext.{module}")
     lean(ROOT / "tests/funext/ExactFunext.lean")
     lean(ROOT / "tests/funext/AuditCleanPinned.lean")
     print("Function extensionality types agree, and the certificate uses only the standard axioms.",
@@ -159,8 +159,8 @@ def check(checkout, build, download, size):
         git(build, "apply", patch)
         compile_file(upstream[INTERPRETER], *UPSTREAM_OPTIONS)
         lean(TESTS / "SizeAudit.lean")
-        local("SimplicialHoTT.Soundness.SameUniverse")
-        local("SimplicialHoTT.Soundness.Judgments")
+        local("SimplicialHoTT.Syntax.SameUniverse")
+        local("SimplicialHoTT.Syntax.Judgments")
     print("Pinned frontend checks passed.", flush=True)
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build SimplicialHoTT, reproduce the generated certificates, and audit axioms.
 
-The audit covers every Lean source in SimplicialHoTT, Labelled and vendor,
+The audit covers every Lean source in SimplicialHoTT and vendor,
 including the two root modules. It fails if the root import drops a module.
 Run scripts/check_frontend.py separately to test the pinned upstream release.
 """
@@ -18,7 +18,7 @@ MATHLIB_IMPORT = re.compile(r"^(?:(?:public|private|meta) )*import (?:all )?(Mat
 
 
 def local_sources():
-    for name in ("SimplicialHoTT", "Labelled"):
+    for name in ("SimplicialHoTT",):
         yield ROOT, ROOT / f"{name}.lean"
         for path in sorted((ROOT / name).rglob("*.lean")):
             yield ROOT, path

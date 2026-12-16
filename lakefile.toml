@@ -20,9 +20,6 @@ name = "PaperLib"
 srcDir = "vendor"
 
 [[lean_lib]]
-name = "Labelled"
-
-[[lean_lib]]
 name = "HoTTLean"
 srcDir = "vendor"
 

@@ -17,7 +17,7 @@ def setup():
 
 def ua_conversion():
     s = setup()
-    s['src'][0] = s['src'][0].replace('import SimplicialHoTT.Funext.RawFunext','import HoTTLean.Syntax.Basic').replace(
+    s['src'][0] = s['src'][0].replace('import SimplicialHoTT.Syntax.Funext.RawFunext','import HoTTLean.Syntax.Basic').replace(
         'namespace SimplicialHoTT.Funext','namespace SimplicialHoTT.Funext.Input')
     intro,tail=s['src'][0].split('/-!',1)
     s['src'][0]=intro+'''/-!
@@ -101,7 +101,7 @@ def derive(ua,dag,cut):
     s=setup()
     oldsub,oldtm,oldty,term,ctx,prove=(s[n] for n in ('sub','tm','ty','term','ctx','prove'))
     s['eq']=equal
-    s['src'][0] = s['src'][0].replace('import SimplicialHoTT.Funext.RawFunext','import SimplicialHoTT.Funext.Formation\nimport SimplicialHoTT.Funext.UnivalenceInput').replace(
+    s['src'][0] = s['src'][0].replace('import SimplicialHoTT.Syntax.Funext.RawFunext','import SimplicialHoTT.Syntax.Funext.Formation\nimport SimplicialHoTT.Syntax.Funext.UnivalenceInput').replace(
         'namespace SimplicialHoTT.Funext','namespace SimplicialHoTT.Funext.Derivation').replace(
         'private abbrev E := Axioms.empty Lean.Name', 'private abbrev E := Input.signature')
     intro,tail=s['src'][0].split('/-!',1)

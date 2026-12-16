@@ -1,5 +1,5 @@
 import test.hott0
-import SimplicialHoTT.Funext.Formation
+import SimplicialHoTT.Syntax.Funext.Formation
 
 /-!
 Direct comparison with the declarations elaborated by HoTTLean's frontend.

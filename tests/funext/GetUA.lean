@@ -1,4 +1,4 @@
-import SimplicialHoTT.Agreement.FrontendUnivalence
+import SimplicialHoTT.Interpretation.FrontendUnivalence
 open SynthLean SimplicialHoTT.Expanded
 set_option maxRecDepth 8192
 set_option maxHeartbeats 3000000

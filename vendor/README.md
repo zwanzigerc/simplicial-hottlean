@@ -25,9 +25,9 @@ every other file is byte-identical to the upstream revision below. License texts
   (`Mathlib/AlgebraicTopology/SimplicialSet/FundamentalGroupoid/Homotopy.lean`). Three Tau Ceti
   modules import them; upstream Tau Ceti imports the Mathlib modules instead.
 * **HoTTLean** holds the syntax, its tactics and the unstructured interpreter at 31133dd5. The
-  interpreter imports `SimplicialHoTT.Hierarchy.Russell`, this package's port of
-  `Model/Unstructured/UHom.lean` at 31133dd5, which imports `Hurewicz.IdInterface` and
-  `Polynomial.Unstructured`, ported from TYPES2026 at a9344e9f
+  interpreter imports `SimplicialHoTT.NaturalModel.Russell`, this package's port of
+  `Model/Unstructured/UHom.lean` at 31133dd5, which imports `NaturalModel.IdInterface` and
+  `NaturalModel.Unstructured`, ported from TYPES2026 at a9344e9f
   (`Model/Unstructured/UnstructuredUniverse.lean`, identical at 31133dd5, with lines from
   `Model/Structured/StructuredUniverse.lean` and `ForMathlib.lean`). The interpreter's notice
   lists its changes, including the separate object and morphism universes

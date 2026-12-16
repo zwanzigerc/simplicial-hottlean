@@ -13,7 +13,7 @@ open CategoryTheory HomotopicalAlgebra
 open SSet.modelCategoryQuillen
 open scoped Simplicial SSet.modelCategoryQuillen
 
-namespace SimplicialLifts
+namespace SimplicialHoTT.SimplicialLifts
 universe u
 variable {K H : Type} (G : K → Arrow SSet.{u})
 
@@ -133,4 +133,4 @@ theorem comparison_filler (X : Equipped enlarged.{u}) (k : HornIndex)
 #print axioms comparison_forget
 #print axioms comparison_filler
 
-end SimplicialLifts
+end SimplicialHoTT.SimplicialLifts

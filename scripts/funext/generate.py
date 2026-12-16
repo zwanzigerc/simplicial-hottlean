@@ -6,7 +6,7 @@ Run from the package root under `lake env`, after building the package:
     lake env python3 scripts/funext/generate.py [--write]
 
 1. `tests/funext/GetUA.lean` prints the model's univalence statement; it must equal `ua.tree`.
-2. `formation.py` regenerates `SimplicialHoTT/Funext/Formation.lean` with the deduction generator of
+2. `formation.py` regenerates `SimplicialHoTT/Syntax/Funext/Formation.lean` with the deduction generator of
    `scripts/prove.py` (formation and typing of `happly`, conversions to normal forms).
 3. `certificate.py` regenerates `UnivalenceInput.lean` and `DerivedFunext.lean` from the extracted
    derivation `dag.json` and `ua.tree`.
@@ -23,7 +23,7 @@ import tempfile
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-FUNEXT = ROOT / "SimplicialHoTT/Funext"
+FUNEXT = ROOT / "SimplicialHoTT/Syntax/Funext"
 
 
 def settle(path, value, write):

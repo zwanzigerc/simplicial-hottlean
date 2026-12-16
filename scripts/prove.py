@@ -34,9 +34,9 @@ def parse(x):
         return val
     return go(iter(re.findall('\\(|\\)|[^ ()\\n]+', x)))
 
-ROOT = Path(__file__).resolve().parents[1] / 'SimplicialHoTT' / 'Agreement'
-QUERY = """import SimplicialHoTT.Agreement.NormalForm
-import SimplicialHoTT.Agreement.RawFrontend
+ROOT = Path(__file__).resolve().parents[1] / 'SimplicialHoTT' / 'Syntax'
+QUERY = """import SimplicialHoTT.Syntax.NormalForm
+import SimplicialHoTT.Syntax.RawFrontend
 open SimplicialHoTT.Expanded SimplicialHoTT.Expanded.Extracted
 open SynthLean
 
@@ -78,9 +78,9 @@ if len(trees) != 12:
 defs = list(enumerate(trees[:10]))
 aliases = ['sectionType', 'sectionTerm', 'predicateType', 'predicateTerm', 'transportType', 'transportTerm', 'proofType', 'proofTerm', 'rawType', 'raw']
 terms = {}
-src = ["""import SimplicialHoTT.Agreement.RawFrontend
-import SimplicialHoTT.Agreement.NormalForm
-import SimplicialHoTT.Soundness.Judgments
+src = ["""import SimplicialHoTT.Syntax.RawFrontend
+import SimplicialHoTT.Syntax.NormalForm
+import SimplicialHoTT.Syntax.Judgments
 import HoTTLean.Syntax.InversionLemmas
 
 /-!

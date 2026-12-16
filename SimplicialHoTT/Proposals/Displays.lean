@@ -1,4 +1,4 @@
-import SimplicialHoTT.PiClan.ClanUniverses
+import SimplicialHoTT.Simplicial.Clan.Kan
 import SimplicialHoTT.Proposals.GeneratorLifts
 
 /-! # Displays of Kan complexes as equipped arrows (proposal) -/
@@ -7,7 +7,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra
 open scoped SSet.modelCategoryQuillen
 
-namespace ClanPresentation
+namespace SimplicialHoTT.ClanPresentation
 universe u v
 variable {C : Type u} [Category.{v} C]
 
@@ -18,4 +18,4 @@ theorem display_iff {E B : Kan.{v}} (p : E ⟶ B) :
   (fibration_iff p.hom).symm.trans (SimplicialLifts.horns_iff (Arrow.mk p.hom)).symm
 
 #print axioms display_iff
-end ClanPresentation
+end SimplicialHoTT.ClanPresentation

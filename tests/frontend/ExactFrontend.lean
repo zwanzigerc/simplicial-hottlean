@@ -1,5 +1,5 @@
 import test.hott0
-import SimplicialHoTT.Agreement.RawFrontend
+import SimplicialHoTT.Syntax.RawFrontend
 
 open SynthLean SimplicialHoTT.Expanded SimplicialHoTT.Expanded.Extracted
 

@@ -1,5 +1,5 @@
 import test.hott0
-import SimplicialHoTT.Agreement.FrontendAgreement
+import SimplicialHoTT.Syntax.FrontendAgreement
 import Lean.Util.CollectAxioms
 
 /-!
