@@ -1,6 +1,5 @@
 import Labelled.Classification
 import SimplicialHoTT.PiClan.PiClan
-import SimplicialHoTT.PiClan.GeneratorLifts
 
 /-!
 # Algebraic universes in the Kan clan
@@ -74,13 +73,6 @@ end PiClan
 abbrev Kan := (fibrantContexts (D := SSet.{v})).FullSubcategory
 abbrev KanDisplay := PiClan.arrows (fibrations SSet.{v}) fibrantContexts
 
-/-- Display membership is exactly admission of discrete horn-filler data.
-Context morphisms are ordinary simplicial maps. -/
-theorem display_iff {E B : Kan.{v}} (p : E ⟶ B) :
-    KanDisplay p ↔ Nonempty (SimplicialLifts.Choices SimplicialLifts.horns (Arrow.mk p.hom)) :=
-  (fibration_iff p.hom).symm.trans (SimplicialLifts.horns_iff (Arrow.mk p.hom)).symm
-
 #print axioms PiClan.asUniverse
 #print axioms PiClan.classified_iff
-#print axioms display_iff
 end ClanPresentation
