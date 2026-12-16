@@ -55,7 +55,7 @@ theorem comparison_weak : WeakEquivalence (comparison w r d h) := by
 
 /-- The inverse is explicitly the map erasing the choices. The homotopy
 between a fresh choice and the given one is vertical even over B. -/
-def comparison_inverse (h : d.base = r) (b : B ⟶ C) :
+def comparisonInverse (h : d.base = r) (b : B ⟶ C) :
     BiInverse b (forget w ≫ b) (comparison w r d h) := by
   let j := comparison w r d h
   have e : j ≫ forget w = 𝟙 _ := comparison_forget w r d h
