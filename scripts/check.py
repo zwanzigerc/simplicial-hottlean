@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build SimplicialHoTT, reproduce the conversion certificate, and audit axioms.
+"""Build SimplicialHoTT, reproduce the generated certificates, and audit axioms.
 
 The audit covers every Lean source in SimplicialHoTT, Labelled and vendor,
 including the two root modules. It fails if the root import drops a module.
@@ -53,6 +53,8 @@ def main():
     lake("build", "SimplicialHoTT")
     print("Reproducing the conversion certificate.", flush=True)
     lake("env", sys.executable, "scripts/prove.py")
+    print("Reproducing the function extensionality certificates.", flush=True)
+    lake("env", sys.executable, "scripts/funext/generate.py")
     print(f"Auditing axioms in {len(modules)} modules.", flush=True)
     lake("env", "lean", "tests/Audit.lean")
     if args.replay:

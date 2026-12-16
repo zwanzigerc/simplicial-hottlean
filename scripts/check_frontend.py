@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,6 +134,23 @@ def check(checkout, build, download, size):
                      if not line.startswith("set_option backward.isDefEq."))
     local("SimplicialHoTT.Agreement.FrontendAgreement", source)
     lean(TESTS / "PinnedBridge.lean")
+
+    # Function extensionality: the exact types of the example's happly and funext₀₀, and the derived
+    # certificate in the signature with univalence as its only axiom, checked on the pinned release.
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(ROOT / "scripts/funext"))
+    from extract import extract
+    dump = subprocess.check_output(["lean", str(ROOT / "tests/funext/Dump.lean")],
+                                   cwd=build, env=env, text=True)
+    if extract(dump) != (ROOT / "SimplicialHoTT/Funext/RawFunext.lean").read_text():
+        raise SystemExit("Extracted expressions differ from RawFunext.lean")
+    print("Reproduced the function extensionality expressions.", flush=True)
+    for module in ("RawFunext", "Formation", "UnivalenceInput", "DerivedFunext"):
+        local(f"SimplicialHoTT.Funext.{module}")
+    lean(ROOT / "tests/funext/ExactFunext.lean")
+    lean(ROOT / "tests/funext/AuditCleanPinned.lean")
+    print("Function extensionality types agree, and the certificate uses only the standard axioms.",
+          flush=True)
     if size:
         lean(TESTS / "SizeAudit.lean")
         patch = TESTS / "size-only.patch"
