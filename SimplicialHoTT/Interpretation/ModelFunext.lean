@@ -8,7 +8,8 @@ The syntax proof uses only the single univalence declaration. The statements
 below identify that declaration with the one already interpreted by the model.
 -/
 noncomputable section
-open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
+open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

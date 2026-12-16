@@ -10,7 +10,8 @@ empty signature, even when the interpreter has values for other constants.
 -/
 
 noncomputable section
-open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
+open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT.Expanded
 universe v

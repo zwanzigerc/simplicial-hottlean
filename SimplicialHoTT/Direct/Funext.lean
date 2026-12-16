@@ -7,7 +7,8 @@ import SimplicialHoTT.Interpretation.ModelFunext
 noncomputable section
 
 section
-open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
+open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v
@@ -33,7 +34,8 @@ end SimplicialHoTT
 end
 
 section
-open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
+open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

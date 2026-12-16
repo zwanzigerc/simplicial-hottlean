@@ -1,4 +1,3 @@
-# Copied from the function extensionality packet (opus-brief/Funext/Frontend, 15 December 2026).
 # Changed only in the module names written into generated import lines.
 """Generate independent formation checks with the project's deduction generator.
 

@@ -12,7 +12,7 @@ Install [elan](https://github.com/leanprover/elan), Git and Python 3. From the r
 python3 scripts/check.py --cache
 ```
 
-This downloads the cache for the Mathlib imports, builds the library, regenerates the frontend conversion proof for byte comparison and audits the axioms of every declaration in the library and the vendored modules. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Use `python3 scripts/check.py --replay` for additional kernel replay with each module’s imports loaded. For subsequent builds, use `lake build`.
+This downloads the cache for the Mathlib imports, builds the library, regenerates the frontend conversion proof and the function extensionality certificates for byte comparison and audits the axioms of every declaration in the library and the vendored modules. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Use `python3 scripts/check.py --replay` for additional kernel replay with each module’s imports loaded. For subsequent builds, use `lake build`.
 
 The main build pins Lean 4.34.1 and Mathlib in [lake-manifest.json](lake-manifest.json). All other Lean sources needed for the model are in this repository. A [separate check](tests/frontend/README.md) compares the syntax with the original HoTTLean frontend on Lean 4.25.0-rc2.
 

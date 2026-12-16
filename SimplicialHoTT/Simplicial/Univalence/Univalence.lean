@@ -1,5 +1,4 @@
 import SimplicialHoTT.Simplicial.Univalence.WitnessExtension
-import SimplicialHoTT.Simplicial.Univalence.PairFibration
 import SimplicialHoTT.Simplicial.Univalence.UniverseKan
 
 /-!

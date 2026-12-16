@@ -1,4 +1,3 @@
-import SimplicialHoTT.Simplicial.Univalence.Univalence
 import SimplicialHoTT.Univalence.HigherRec
 import SimplicialHoTT.Univalence.MixedEquivalence
 import SimplicialHoTT.Univalence.EquivContract
@@ -58,7 +57,6 @@ theorem Classifier.witnesses_small {κ : Cardinal.{v}} (D : Classifier κ)
     (hκ : κ.IsInaccessible) (b : Bridge (D.ops hκ)) : KanBelow κ b.witnesses.pair :=
   (D.classify _).mpr ⟨_, _, b.classifies⟩
 
-variable {κ : Cardinal.{v}} (hκ : κ.IsInaccessible)
 
 namespace Levels
 

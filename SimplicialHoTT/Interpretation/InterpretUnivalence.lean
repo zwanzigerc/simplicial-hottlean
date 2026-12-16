@@ -9,7 +9,8 @@ model. Both equivalence predicates are evaluated by HoTTLean itself.
 -/
 
 noncomputable section
-open CategoryTheory ChosenTerminal Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation SynthLean
+open CategoryTheory ChosenTerminal Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT.Univalence
 universe v

@@ -1,11 +1,9 @@
 import SimplicialHoTT.Clan.PiClan
 
 /-!
-# Algebraic universes in the Kan clan
+# Algebraic universes in a Π-clan
 
-Hua–Xu, Definitions 2.1 and 4.1. The base is the full subcategory of
-Kan complexes. All Kan fibrations between these objects are displays.
-Only the small ones need to be classified by the chosen universe.
+Hua–Xu, Definitions 2.1 and 4.1, for a Π-clan presented in an ambient category.
 -/
 noncomputable section
 open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra

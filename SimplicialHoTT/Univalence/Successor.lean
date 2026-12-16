@@ -37,6 +37,5 @@ def successor (hκ : κ.IsInaccessible) (hμ : μ.IsInaccessible) (lt : κ < μ)
 
 end Classifier
 
-variable {κ μ : Cardinal.{v}} (hκ : κ.IsInaccessible) (hμ : μ.IsInaccessible) (lt : κ < μ)
 
 end SimplicialHoTT

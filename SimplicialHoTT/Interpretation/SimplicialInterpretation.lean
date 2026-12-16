@@ -9,7 +9,8 @@ and its operations, retaining the chosen successor inclusions.
 -/
 
 noncomputable section
-open CategoryTheory ChosenTerminal Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation SynthLean
+open CategoryTheory ChosenTerminal Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v

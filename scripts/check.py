@@ -2,7 +2,7 @@
 """Build SimplicialHoTT, reproduce the generated certificates, and audit axioms.
 
 The audit covers every Lean source in SimplicialHoTT and vendor,
-including the two root modules. It fails if the root import drops a module.
+including the root module. It fails if the root import drops a module.
 Run scripts/check_frontend.py separately to test the pinned upstream release.
 """
 

@@ -6,7 +6,8 @@ import SimplicialHoTT.Interpretation.SimplicialAgreement
 noncomputable section
 
 section
-open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
+open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v

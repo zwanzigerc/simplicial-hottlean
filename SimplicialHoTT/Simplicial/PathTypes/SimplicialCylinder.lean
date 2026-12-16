@@ -5,7 +5,7 @@ import SimplicialHoTT.Simplicial.PathTypes.NormalLift
 # The simplicial cylinder and the normal cleavage of a Kan fibration
 
 Use the right tensor with the simplicial interval so that the endpoint and
-projection maps agree definitionally with the ones in `Labelled.NormalLift`.
+projection maps agree definitionally with the ones in `SimplicialHoTT.Labelled.NormalLift`.
 -/
 
 noncomputable section

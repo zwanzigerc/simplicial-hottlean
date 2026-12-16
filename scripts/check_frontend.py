@@ -140,15 +140,15 @@ def check(checkout, build, download, size):
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT / "scripts/funext"))
     from extract import extract
-    dump = subprocess.check_output(["lean", str(ROOT / "tests/funext/Dump.lean")],
+    dump = subprocess.check_output(["lean", str(TESTS / "Dump.lean")],
                                    cwd=build, env=env, text=True)
     if extract(dump) != (ROOT / "SimplicialHoTT/Syntax/Funext/RawFunext.lean").read_text():
         raise SystemExit("Extracted expressions differ from RawFunext.lean")
     print("Reproduced the function extensionality expressions.", flush=True)
     for module in ("RawFunext", "Formation", "UnivalenceInput", "DerivedFunext"):
         local(f"SimplicialHoTT.Syntax.Funext.{module}")
-    lean(ROOT / "tests/funext/ExactFunext.lean")
-    lean(ROOT / "tests/funext/AuditCleanPinned.lean")
+    lean(TESTS / "ExactFunext.lean")
+    lean(TESTS / "AuditCleanPinned.lean")
     print("Function extensionality types agree, and the certificate uses only the standard axioms.",
           flush=True)
     if size:

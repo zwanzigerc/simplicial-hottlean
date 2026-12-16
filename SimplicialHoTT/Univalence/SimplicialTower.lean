@@ -39,7 +39,4 @@ def formers : (K.tower D).Formers where
 
 end Cutoffs
 
-variable (K : Cutoffs.{v})
-
-
 end SimplicialHoTT

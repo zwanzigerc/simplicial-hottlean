@@ -29,7 +29,6 @@ import SimplicialHoTT.Interpretation.ReflBranch
 import SimplicialHoTT.Interpretation.ReflSubst
 import SimplicialHoTT.Interpretation.SimplicialAgreement
 import SimplicialHoTT.Interpretation.SimplicialInterpretation
-import SimplicialHoTT.Interpretation.SimplicialSoundness
 import SimplicialHoTT.Interpretation.UnivalenceSyntax
 import SimplicialHoTT.NaturalModel.Adapters
 import SimplicialHoTT.NaturalModel.Composition

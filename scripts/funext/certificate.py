@@ -1,4 +1,3 @@
-# Copied from the function extensionality packet (opus-brief/Funext/Frontend, 15 December 2026).
 # Changed only in the module names written into generated import lines.
 """Generate ordinary HoTTLean deductions, with all conversions checked by Lean."""
 from functools import lru_cache

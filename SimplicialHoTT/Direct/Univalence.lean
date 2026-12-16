@@ -1,4 +1,5 @@
 import SimplicialHoTT.Simplicial.Univalence.Univalence
+import SimplicialHoTT.Simplicial.Univalence.PairFibration
 import SimplicialHoTT.Univalence.CardinalClassifier
 import SimplicialHoTT.Univalence.HigherComparison
 

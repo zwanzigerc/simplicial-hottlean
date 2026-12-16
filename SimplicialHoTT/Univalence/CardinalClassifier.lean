@@ -1,4 +1,3 @@
-import SimplicialHoTT.Simplicial.Univalence.UniverseKan
 import SimplicialHoTT.Simplicial.Clan.CardinalPi
 import SimplicialHoTT.Simplicial.Universe.CodeBound
 import SimplicialHoTT.Simplicial.PathTypes.PathTerms

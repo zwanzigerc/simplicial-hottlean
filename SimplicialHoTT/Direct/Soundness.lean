@@ -1,5 +1,5 @@
 import SimplicialHoTT.Direct.Hierarchy
-import SimplicialHoTT.Interpretation.SimplicialSoundness
+import SimplicialHoTT.Interpretation.InterpretUnivalence
 
 /-! # The direct presentation: soundness of the interpretation of HoTTLean -/
 

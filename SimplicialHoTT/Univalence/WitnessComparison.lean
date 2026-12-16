@@ -10,7 +10,8 @@ maps over each Kan context.
 -/
 
 noncomputable section
-open CategoryTheory Limits MonoidalCategory Model Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation
+open CategoryTheory Limits MonoidalCategory Model Model.UnstructuredUniverse
+open SimplicialHoTT.ClanPresentation
 open HomotopicalAlgebra
 open SimplicialHoTT.Labelled (BiInverse)
 open scoped Simplicial SSet.modelCategoryQuillen

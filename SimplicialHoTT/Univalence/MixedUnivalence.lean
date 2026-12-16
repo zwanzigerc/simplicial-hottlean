@@ -71,7 +71,6 @@ def univalenceAt :=
 
 end Cutoffs
 
-variable {κ μ : Cardinal.{v}} (hκ : κ.IsInaccessible) (hμ : μ.IsInaccessible) (lt : κ < μ)
 
 #print axioms Levels.univalenceTerm_decode
 

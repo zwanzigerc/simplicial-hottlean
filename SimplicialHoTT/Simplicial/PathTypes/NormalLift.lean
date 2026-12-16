@@ -18,7 +18,7 @@ open scoped Simplicial SSet.modelCategoryQuillen
 namespace SimplicialHoTT.Labelled.NormalLift
 variable {X Y B T U : SSet.{u}}
 
-/-- Generalize the initial endpoint extension in Labelled.RightExtension
+/-- Generalize the initial endpoint extension in `SimplicialHoTT.Simplicial.Homotopy.RightExtension`
 to arbitrary base paths. -/
 private theorem fillUnder (i : T ⟶ U) [Mono i] (q : Y ⟶ B) [Fibration q] (a : U ⟶ Y)
     (H : T ⊗ Δ[1] ⟶ Y) (h₀ : ι₀ ≫ H = i ≫ a)

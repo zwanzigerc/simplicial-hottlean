@@ -10,7 +10,8 @@ in the signature with univalence as its only axiom.
 -/
 
 noncomputable section
-open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
+open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
+open SynthLean
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v
