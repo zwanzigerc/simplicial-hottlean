@@ -1,7 +1,7 @@
 import SimplicialHoTT.Simplicial.Clan.Kan
 import SimplicialHoTT.Proposals.GeneratorLifts
 
-/-! # Displays of Kan complexes as equipped arrows (proposal) -/
+/-! # Kan displays and chosen horn fillers (proposal) -/
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra
