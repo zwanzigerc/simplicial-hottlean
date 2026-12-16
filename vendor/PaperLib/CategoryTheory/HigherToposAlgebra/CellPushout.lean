@@ -1,4 +1,7 @@
-/- Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-14. -/
+/-
+Modified from PaperLib at 6fbdced1 for Lean 4.34.1 and Mathlib d13f23b7: the proof of
+`isPushout_pullback_single_cell` closes the goal left by `simp [i_Δ, i_A]` with `pullback.lift_fst`.
+-/
 module
 
 public import PaperLib.CategoryTheory.HigherToposAlgebra.MinimalFibration

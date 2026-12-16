@@ -3,7 +3,13 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison
 -/
-/- Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-14. -/
+/-
+Modified from Tau Ceti at d91980bd for Lean 4.34.1 and Mathlib d13f23b7: the proof of `map_id` drops
+`induction p using Path.Homotopic.Quotient.ind`; that of `mapOfEq_fromPath_eq_one_iff` states the
+goal with `change` instead of passing through `End.asHom` and `End.of`; that of
+`FundamentalGroup.map_range_eq_bot_iff` destructures the path class directly instead of using
+`Quotient.exists_rep`.
+-/
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected

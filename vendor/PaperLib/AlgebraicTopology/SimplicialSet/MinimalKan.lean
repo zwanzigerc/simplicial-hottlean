@@ -1,4 +1,8 @@
-/- Modified for Lean 4.35.0-rc4 and Mathlib e6bbacd0 on 2026-12-14. -/
+/-
+Modified from PaperLib at 6fbdced1 for Lean 4.34.1 and Mathlib d13f23b7: the proof of
+`isIso_of_isMinimalFibration_of_rlp_monomorphisms` names the `Nat.strong_induction_on` case `h`
+instead of `ind`.
+-/
 module
 
 public import Mathlib.CategoryTheory.CodiscreteCategory

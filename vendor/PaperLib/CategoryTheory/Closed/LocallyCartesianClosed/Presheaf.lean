@@ -1,8 +1,9 @@
 /-
-Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-16.
-Extracted the slice pushforward and adjunction from the Formal Papers Authors'
+Modified from PaperLib at 6fbdced1 for Lean 4.34.1 and Mathlib d13f23b7: the slice pushforward
+and its adjunction, extracted from the Formal Papers Authors'
 PaperLib/CategoryTheory/Closed/LocallyCartesianClosed/Presheaf.lean at
-6fbdced1be1cb1154052f19f5ca64052e32dc819, lines 139–572, with narrower imports.
+6fbdced1be1cb1154052f19f5ca64052e32dc819 (lines 139–572), with narrower imports, an
+`open ConcreteCategory` and the closing `end`s.
 Released under the Apache 2.0 license included in LICENSES/PaperLib.txt.
 -/
 module

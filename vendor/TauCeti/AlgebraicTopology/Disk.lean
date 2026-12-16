@@ -3,7 +3,13 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-/- Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-14. -/
+/-
+Modified from Tau Ceti at d91980bd for Lean 4.34.1 and Mathlib d13f23b7: uses `ULift.ext _ _`
+instead of `ULift.ext` in the definition `diskContraction` and in the proofs of
+`diskBoundary_one_ext`, `diskBoundaryNeg_diskBoundaryNeg_apply`,
+`surjective_snd_diskBoundaryPairToCube`, `diskBoundaryIso_hom_comp_diskBoundaryInclusion` and
+`diskBoundaryIso_neg_hom`.
+-/
 module
 
 public import Mathlib.Analysis.Normed.Group.BallSphere

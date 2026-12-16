@@ -3,8 +3,12 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-/- Modified for Lean 4.35.0-rc4 and Mathlib e6bbacd0 on 2026-12-14. -/
-/- Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-14. -/
+/-
+Modified from Tau Ceti at d91980bd for Lean 4.34.1 and Mathlib d13f23b7: imports
+`Mathlib.Data.Fin.SuccPredOrder` instead of `Mathlib.Order.SuccPred.Fin`; the proof of
+`prod_univ_eq_prod_castLE_mul` rewrites with `Finset.Iio_insert` instead of `Finset.insert_Iio`, and
+that of `exists_foldl_eq_of_parent` names the `Nat.strong_induction_on` case `h` instead of `ind`.
+-/
 module
 
 public import Mathlib.Data.Fintype.Perm

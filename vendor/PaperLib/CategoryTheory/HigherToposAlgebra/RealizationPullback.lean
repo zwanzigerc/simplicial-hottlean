@@ -1,4 +1,8 @@
-/- Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-14. -/
+/-
+Modified from PaperLib at 6fbdced1 for Lean 4.34.1 and Mathlib d13f23b7: the proof of
+`exists_toTopPullbackHomeo` rewrites with `pullback.lift_fst`, `pullback.lift_snd` and
+`Equiv.apply_symm_apply` instead of `simpa [σPB]`.
+-/
 module
 
 public import PaperLib.AlgebraicTopology.SimplicialSet.MinimalKan

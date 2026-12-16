@@ -1,4 +1,7 @@
-/- Modified for Lean 4.35.0-rc4 and Mathlib e6bbacd0 on 2026-12-14. -/
+/-
+Modified from PaperLib at 6fbdced1 for Lean 4.34.1 and Mathlib d13f23b7: sets `maxHeartbeats` to
+650000 for `isClosedSDR_toTop_horn_ι`; no proof or definition is changed.
+-/
 module
 
 public import PaperLib.CategoryTheory.HigherToposAlgebra.ModelEquivalence.RealizationTopology

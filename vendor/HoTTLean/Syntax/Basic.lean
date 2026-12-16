@@ -1,4 +1,7 @@
--- Modified from sinhp/HoTTLean 31133dd5 for Lean 4.34.1 and this model. See THIRD_PARTY.md.
+/-
+Modified from HoTTLean at 31133dd5 for Lean 4.34.1 and Mathlib d13f23b7: the proof of
+`Expr.sizeOf_pos` uses `cases e <;> simp <;> omega` instead of `induction e <;> { dsimp; omega }`.
+-/
 import Lean.Meta.Tactic.Simp
 
 universe u

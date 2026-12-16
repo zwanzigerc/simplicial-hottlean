@@ -3,7 +3,11 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-/- Modified for Lean 4.35.0-rc4 and Mathlib e6bbacd0 on 2026-12-14. -/
+/-
+Modified from Tau Ceti at d91980bd for Lean 4.34.1 and Mathlib d13f23b7: the proof of
+`HasHomotopyLiftingProperty.exists_lift_openBox` adds `ContinuousMap.subtypeVal` to the `simp` call
+for the `map_one_left` field.
+-/
 module
 
 public import TauCeti.Topology.Homotopy.Lifting.Relative

@@ -5,12 +5,12 @@ import SimplicialHoTT.Polynomial.Unstructured
 
 The part of the polynomial API of HoTTLean's `StructuredUniverse` (branch TYPES2026 at
 a9344e9fde264bcf375a0c5ea0f0d370080f9db7, `HoTTLean/Model/Structured/StructuredUniverse.lean`,
-Apache 2.0) needed by the Π and Σ adapters. The names `Ptp`, `PtpEquiv` and `compDom` follow
-upstream; they are defined here through `HasPolynomials`, because upstream's polynomial functors
-require `[Category.{u} C]`. Use the universal property directly so that hom universes can
-be smaller than object universes. The simplicial instance supplies its
-representatives by the simplicial dependent product, with no global LCCC
-hypothesis on Kan complexes.
+Apache 2.0) needed by the Π and Σ adapters. The names `Ptp` and `PtpEquiv` follow upstream and are
+defined here through `HasPolynomials` (as is `compDom` in `Composition.lean`), because upstream's
+`UvPoly` (`HoTTLean/ForMathlib/CategoryTheory/Polynomial.lean`) requires `[Category.{u} C]`. They
+use the universal property directly so that hom universes can be smaller than object universes.
+The simplicial instance supplies its representatives by the simplicial dependent product, with no
+global LCCC hypothesis on Kan complexes.
 -/
 
 open CategoryTheory CategoryTheory.Limits

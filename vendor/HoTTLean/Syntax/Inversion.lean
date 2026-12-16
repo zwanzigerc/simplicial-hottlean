@@ -1,4 +1,8 @@
--- Modified from sinhp/HoTTLean 31133dd5 for Lean 4.34.1 and this model. See THIRD_PARTY.md.
+/-
+Modified from HoTTLean at 31133dd5 for Lean 4.34.1 and Mathlib d13f23b7: the proof of `WfSb.comp`
+uses `simpa only [autosubst, Expr.comp, Function.comp_apply]` instead of `autosubst%`, and that of
+`InvProof.inv_all` drops a `dsimp`.
+-/
 import HoTTLean.Syntax.Substitution
 
 namespace SynthLean

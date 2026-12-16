@@ -3,8 +3,12 @@ Copyright (c) 2026 PaperLib. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PaperLib
 -/
-/- Modified for Lean 4.35.0-rc4 and Mathlib e6bbacd0 on 2026-12-14. -/
-/- Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-14. -/
+/-
+Modified from PaperLib at 6fbdced1 for Lean 4.34.1 and Mathlib d13f23b7: the proof of
+`isPullback_toTop_of_finite` rewrites with `pullback.lift_fst` and `pullback.lift_snd` instead of
+unfolding `toPB`; those of `exists_peel_simplex_of_finite` and `isPushout_pullback_sSet` drop
+`Set.mem_union` from a `simp only`.
+-/
 module
 
 public import PaperLib.CategoryTheory.HigherToposAlgebra.CellPushout

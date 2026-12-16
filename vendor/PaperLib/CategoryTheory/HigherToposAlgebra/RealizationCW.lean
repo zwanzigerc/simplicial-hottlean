@@ -1,5 +1,10 @@
-/- Modified for Lean 4.35.0-rc4 and Mathlib e6bbacd0 on 2026-12-14. -/
-/- Modified for Lean 4.34.1 and Mathlib d13f23b7 on 2026-12-14. -/
+/-
+Modified from PaperLib at 6fbdced1 for Lean 4.34.1 and Mathlib d13f23b7: sets
+`backward.isDefEq.respectTransparency` and `backward.isDefEq.respectTransparency.types` to false;
+uses `erw` instead of `rw` in the definitions `attachCellsMapOfIso` and `buildBoundaryIsoData` and
+in the proof of `toTopRelativeCWComplex_cell_apply`; names the `Nat.strong_induction_on` case `h`
+instead of `ind` in the proof of `strictMono_weights_eq`.
+-/
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Finite

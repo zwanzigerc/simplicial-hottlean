@@ -1,4 +1,9 @@
--- Modified from sinhp/HoTTLean 31133dd5 for Lean 4.34.1 and this model. See THIRD_PARTY.md.
+/-
+Modified from HoTTLean at 31133dd5 for Lean 4.34.1 and Mathlib d13f23b7: imports
+`HoTTLean.Syntax.Inversion` and `Mathlib.Order.Defs.Unbundled` instead of `HoTTLean.Syntax.Synth`,
+and copies `Lookup.lt_length` from `HoTTLean.Syntax.Synth`; states the reflexivity instance on
+`Axioms χ` with `Std.Refl` instead of `IsRefl`.
+-/
 import HoTTLean.Syntax.Inversion
 import Mathlib.Order.Defs.Unbundled
 

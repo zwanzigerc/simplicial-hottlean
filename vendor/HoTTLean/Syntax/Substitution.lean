@@ -1,4 +1,9 @@
--- Modified from sinhp/HoTTLean 31133dd5 for Lean 4.34.1 and this model. See THIRD_PARTY.md.
+/-
+Modified from HoTTLean at 31133dd5 for Lean 4.34.1 and Mathlib d13f23b7: the proof of `WfRen.comp`
+uses `simpa only [autosubst, Function.comp_apply]` instead of `autosubst%`; that of `rename_all`
+drops a `dsimp only`; that of `SubstProof.subst_all` uses `try dsimp` instead of `dsimp` and `intro`
+instead of `introv`.
+-/
 import Mathlib.Tactic.Convert
 import Mathlib.Tactic.SimpRw
 import HoTTLean.Syntax.Typing
