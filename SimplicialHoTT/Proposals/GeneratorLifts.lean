@@ -114,23 +114,23 @@ theorem enlarged_iff (p : Arrow SSet.{u}) :
       | inl n => exact b n
       | inr i => exact h i⟩
 
-def comparison : Equipped enlarged.{u} ⥤ Equipped horns.{u} :=
+def restrictToHorns : Equipped enlarged.{u} ⥤ Equipped horns.{u} :=
   Equipped.restrict enlarged Sum.inr
 
-theorem comparison_forget :
-    comparison.{u} ⋙ Equipped.forget horns = Equipped.forget enlarged := rfl
+theorem restrictToHorns_forget :
+    restrictToHorns.{u} ⋙ Equipped.forget horns = Equipped.forget enlarged := rfl
 
-theorem comparison_filler (X : Equipped enlarged.{u}) (k : HornIndex)
+theorem restrictToHorns_filler (X : Equipped enlarged.{u}) (k : HornIndex)
     (s : horns k ⟶ X.p) :
-    ((comparison.obj X).lifts k s).l = (X.lifts (.inr k) s).l := rfl
+    ((restrictToHorns.obj X).lifts k s).l = (X.lifts (.inr k) s).l := rfl
 
 #print axioms choices_iff
 #print axioms Equipped.restrict_forget
 #print axioms horns_iff
 #print axioms boundaries_iff
 #print axioms enlarged_iff
-#print axioms comparison
-#print axioms comparison_forget
-#print axioms comparison_filler
+#print axioms restrictToHorns
+#print axioms restrictToHorns_forget
+#print axioms restrictToHorns_filler
 
 end SimplicialHoTT.SimplicialLifts

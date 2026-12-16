@@ -9,6 +9,8 @@ extensionality modules added during the cleanup. Declarations that Lean generate
   whose name is unchanged; the library `Labelled` is part of `SimplicialHoTT`.
 * `RENAMES-NAMESPACES.tsv`: namespaces that moved under `SimplicialHoTT`, with all their
   declarations.
+* `RENAMES-DECLARATIONS.tsv`: declarations with a new name, with their old and new modules (the
+  names follow Mathlib's conventions, or the restriction of appendix A of the plan).
 * `MOVES-DECLARATIONS.tsv`: declarations that moved to a module other than the new name of their old
   module, with their old and new names (the names differ only by `RENAMES-NAMESPACES.tsv`).
 
