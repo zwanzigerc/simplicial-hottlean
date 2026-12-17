@@ -58,7 +58,7 @@ theorem square (p : X ⟶ B) (a : T ⟶ B) : IsPullback (orig p a) (proj p a) p 
   · intro x t e
     exact ⟨⟨(t,x),e.symm⟩,rfl,rfl⟩
 
-instance (p : X ⟶ B) [Fibration p] (a : T ⟶ B) : Fibration (proj p a) :=
+instance instFibrationSSetProj (p : X ⟶ B) [Fibration p] (a : T ⟶ B) : Fibration (proj p a) :=
   (fibration_iff _).mpr ((fibrations SSet).of_isPullback (square p a) (mem_fibrations _))
 
 def restrict (p : X ⟶ B) (a : T ⟶ B) (i : S ⟶ T) : obj p (i ≫ a) ⟶ obj p a where
@@ -81,7 +81,8 @@ theorem restrict_square (p : X ⟶ B) (a : T ⟶ B) (i : S ⟶ T) :
     IsPullback (restrict p a i) (proj p (i ≫ a)) (proj p a) i :=
   IsPullback.of_right (square p (i ≫ a)) (restrict_proj p a i) (square p a)
 
-instance (p : X ⟶ B) (a : T ⟶ B) (i : S ⟶ T) [Mono i] : Mono (restrict p a i) :=
+instance instMonoSSetRestrict (p : X ⟶ B) (a : T ⟶ B) (i : S ⟶ T) [Mono i] :
+    Mono (restrict p a i) :=
   (restrict_square p a i).flip.mono_snd_of_mono
 
 def map (w : f ≫ q = p) (a : T ⟶ B) : obj p a ⟶ obj q a where

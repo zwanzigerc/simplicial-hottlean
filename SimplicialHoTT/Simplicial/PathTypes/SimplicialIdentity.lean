@@ -69,11 +69,11 @@ def liftTp : cylinder.Hurewicz D.ambient.tp := by
   letI : Fibration D.ambient.tp := D.small_tp.1
   exact cleavage D.ambient.tp
 
-instance : D.liftTp.IsUniform := by
+instance instIsUniformSSetLiftTp : D.liftTp.IsUniform := by
   have : Fibration D.ambient.tp := D.small_tp.1
   exact cleavage_uniform _
 
-instance : D.liftTp.IsNormal := by
+instance instIsNormalSSetLiftTp : D.liftTp.IsNormal := by
   have : Fibration D.ambient.tp := D.small_tp.1
   exact cleavage_normal _
 
