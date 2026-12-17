@@ -1,11 +1,16 @@
 /-
-Ported from sinhp/HoTTLean, commit
-31133dd5b25226ea897f8aa5e2e43b61392459eb, Apache License 2.0.
-HoTTLean/Model/Unstructured/UHom.lean
-HoTTLean/ForMathlib.lean, lines 29 and 277–287.
+Modified from HoTTLean at 31133dd5 for Lean 4.34.1 and Mathlib d13f23b7: imports
+`Mathlib.CategoryTheory.Limits.Shapes.Terminal` instead of
+`Mathlib.CategoryTheory.Limits.Shapes.StrictInitial` and `HoTTLean.ForMathlib`, and does not open
+`MonoidalCategory`; copies from `HoTTLean/ForMathlib.lean` the attribute on
+`Limits.IsTerminal.comp_from` (line 29) and the class `ChosenTerminal` with its notation (lines
+277–282 and 286–287); states `Hom.comp_assoc` and `UHom.comp_assoc` as theorems; omits
+`[ChosenTerminal Ctx]` from `Hom.extCompMapTyIsoExt_hom_comp_substWk`; marks
+`PiSeq.ofMonomorphic` `@[instance_reducible]`; adapts the proofs in `Hom.subst`, `UHom.ofTyIsoExt`
+and `UHom.ofTarskiU`.
 -/
-import SimplicialHoTT.NaturalModel.IdInterface
 import Mathlib.CategoryTheory.Limits.Shapes.Terminal
+import HoTTLean.Model.Unstructured.UnstructuredUniverse
 
 /-! Morphisms of unstructured models, and Russell-universe embeddings. -/
 
@@ -39,6 +44,8 @@ namespace UnstructuredUniverse
 variable {Ctx : Type u} [Category Ctx] (M : UnstructuredUniverse Ctx)
 
 open ChosenTerminal
+
+macro "by>" s:tacticSeq : term => `(by as_aux_lemma => $s)
 
 structure Hom (M N : UnstructuredUniverse Ctx) where
   mapTm : M.Tm ⟶ N.Tm
@@ -421,7 +428,3 @@ class IdSeq (s : UHomSeq Ctx) where
 
 abbrev idIntro := @IdSeq.idIntro
 abbrev idElim := @IdSeq.idElim
-
-end UHomSeq
-end UnstructuredUniverse
-end Model

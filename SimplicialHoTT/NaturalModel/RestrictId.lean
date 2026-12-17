@@ -1,4 +1,4 @@
-import SimplicialHoTT.NaturalModel.IdInterface
+import HoTTLean.Model.Unstructured.UnstructuredUniverse
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 

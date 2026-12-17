@@ -1,4 +1,4 @@
-import SimplicialHoTT.NaturalModel.Russell
+import HoTTLean.Model.Unstructured.UHom
 
 /-! The two choices giving a Russell universe embedding. -/
 noncomputable section

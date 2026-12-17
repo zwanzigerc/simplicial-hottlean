@@ -92,7 +92,7 @@ SimplicialHoTT.Hierarchy.MixedMaps	SimplicialHoTT.Univalence.MixedMaps
 SimplicialHoTT.Hierarchy.MixedSections	SimplicialHoTT.Univalence.MixedSections
 SimplicialHoTT.Hierarchy.MixedUnivalence	SimplicialHoTT.Univalence.MixedUnivalence
 SimplicialHoTT.Hierarchy.RestrictedRec	SimplicialHoTT.NaturalModel.RestrictedRec
-SimplicialHoTT.Hierarchy.Russell	SimplicialHoTT.NaturalModel.Russell
+SimplicialHoTT.Hierarchy.Russell	HoTTLean.Model.Unstructured.UHom
 SimplicialHoTT.Hierarchy.RussellPaths	SimplicialHoTT.Univalence.RussellPaths
 SimplicialHoTT.Hierarchy.SimplicialTower	SimplicialHoTT.Univalence.SimplicialTower
 SimplicialHoTT.Hierarchy.Successor	SimplicialHoTT.Univalence.Successor
@@ -100,7 +100,7 @@ SimplicialHoTT.Hierarchy.TowerFormers	SimplicialHoTT.NaturalModel.TowerFormers
 SimplicialHoTT.Hierarchy.UniverseTower	SimplicialHoTT.NaturalModel.UniverseTower
 SimplicialHoTT.Hurewicz.ClassifiedPath	SimplicialHoTT.Simplicial.PathTypes.ClassifiedPath
 SimplicialHoTT.Hurewicz.Hurewicz	SimplicialHoTT.NaturalModel.Hurewicz
-SimplicialHoTT.Hurewicz.IdInterface	SimplicialHoTT.NaturalModel.IdInterface
+SimplicialHoTT.Hurewicz.IdInterface	HoTTLean.Model.Unstructured.UnstructuredUniverse
 SimplicialHoTT.Hurewicz.PathTerms	SimplicialHoTT.Simplicial.PathTypes.PathTerms
 SimplicialHoTT.Hurewicz.RestrictId	SimplicialHoTT.NaturalModel.RestrictId
 SimplicialHoTT.Hurewicz.SimplicialCylinder	SimplicialHoTT.Simplicial.PathTypes.SimplicialCylinder
@@ -120,7 +120,7 @@ SimplicialHoTT.Polynomial.KanPolynomial	SimplicialHoTT.Simplicial.Clan.KanPolyno
 SimplicialHoTT.Polynomial.PolynomialCore	SimplicialHoTT.NaturalModel.PolynomialCore
 SimplicialHoTT.Polynomial.SimplicialFormers	SimplicialHoTT.Simplicial.Clan.SimplicialFormers
 SimplicialHoTT.Polynomial.SmallMapPi	SimplicialHoTT.Simplicial.Clan.SmallMapPi
-SimplicialHoTT.Polynomial.Unstructured	SimplicialHoTT.NaturalModel.Unstructured
+SimplicialHoTT.Polynomial.Unstructured	HoTTLean.Model.Unstructured.UnstructuredUniverse
 SimplicialHoTT.Soundness.ClosedUnivalence	SimplicialHoTT.Interpretation.ClosedUnivalence
 SimplicialHoTT.Soundness.CodeBinders	SimplicialHoTT.Interpretation.CodeBinders
 SimplicialHoTT.Soundness.CodeVariables	SimplicialHoTT.Interpretation.CodeVariables

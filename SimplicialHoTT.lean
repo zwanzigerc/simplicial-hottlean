@@ -35,14 +35,11 @@ import SimplicialHoTT.NaturalModel.Composition
 import SimplicialHoTT.NaturalModel.FromSquares
 import SimplicialHoTT.NaturalModel.FromSuccessorSquares
 import SimplicialHoTT.NaturalModel.Hurewicz
-import SimplicialHoTT.NaturalModel.IdInterface
 import SimplicialHoTT.NaturalModel.PolynomialCore
 import SimplicialHoTT.NaturalModel.RestrictId
 import SimplicialHoTT.NaturalModel.RestrictedRec
-import SimplicialHoTT.NaturalModel.Russell
 import SimplicialHoTT.NaturalModel.TowerFormers
 import SimplicialHoTT.NaturalModel.UniverseTower
-import SimplicialHoTT.NaturalModel.Unstructured
 import SimplicialHoTT.Proposals.Displays
 import SimplicialHoTT.Proposals.GeneratorLifts
 import SimplicialHoTT.Simplicial.Clan.CardinalBounds

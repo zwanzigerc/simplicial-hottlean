@@ -1,21 +1,17 @@
 /-
 Modified from HoTTLean at 31133dd5 for Lean 4.34.1 and Mathlib d13f23b7 and for this package:
-imports `SimplicialHoTT.NaturalModel.Russell` (this package's port of
-`Model/Unstructured/UHom.lean`) and `Mathlib.Data.Part` instead of
-`HoTTLean.Model.Unstructured.UHom` and `HoTTLean.ForMathlib`, and defines the `by>` macro from
-`HoTTLean.ForMathlib`; separates the object and morphism universes (`Category.{v}`, with `ExtSeq`
-and `CObj` in `Type (max u v)`; tests/frontend/size-only.patch); writes `ofCtx` with `Part.bind` and
-`Part.some`; uses `@[reassoc]` instead of `@[functor_map (attr := reassoc)]` on `substWk_disp`; sets
+imports `Mathlib.Data.Part` instead of `HoTTLean.ForMathlib`; separates the object and morphism
+universes (`Category.{v}`, with `ExtSeq` and `CObj` in `Type (max u v)`;
+tests/frontend/size-only.patch); writes `ofCtx` with `Part.bind` and `Part.some`; uses `@[reassoc]`
+instead of `@[functor_map (attr := reassoc)]` on `substWk_disp`; sets
 `backward.isDefEq.respectTransparency` and `backward.isDefEq.respectTransparency.types` to false;
 adapts the proofs of `mem_ofCtx_snoc`, `mem_ofType_ofTerm_subst'`, `mem_ofType_of_isClosed` and
 `EqTmIH.idRec_refl`.
 -/
 import HoTTLean.Syntax.Inversion
-import SimplicialHoTT.NaturalModel.Russell
+import HoTTLean.Model.Unstructured.UHom
 
 import Mathlib.Data.Part
-
-macro "by>" s:tacticSeq : term => `(by as_aux_lemma => $s)
 
 macro "simp_part" loc:(Lean.Parser.Tactic.location)? : tactic =>
   `(tactic| simp only [

@@ -3,7 +3,7 @@ Ported from sinhp/HoTTLean, branch TYPES2026, commit
 a9344e9fde264bcf375a0c5ea0f0d370080f9db7, Apache License 2.0.
 HoTTLean/Model/Unstructured/Hurewicz.lean.
 -/
-import SimplicialHoTT.NaturalModel.IdInterface
+import HoTTLean.Model.Unstructured.UnstructuredUniverse
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 import Mathlib.CategoryTheory.NatIso
 

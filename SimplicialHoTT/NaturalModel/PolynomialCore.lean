@@ -1,22 +1,36 @@
-import SimplicialHoTT.NaturalModel.Unstructured
+import HoTTLean.Model.Unstructured.UnstructuredUniverse
+import Mathlib.CategoryTheory.MorphismProperty.Basic
 
 /-!
 # Polynomial functors from the universal pair
 
-The part of the polynomial API of HoTTLean's `StructuredUniverse` (branch TYPES2026 at
+HoTTLean's `StructuredUniverse` with its docstring (branch TYPES2026 at
 a9344e9fde264bcf375a0c5ea0f0d370080f9db7, `HoTTLean/Model/Structured/StructuredUniverse.lean`,
-Apache 2.0) needed by the Π and Σ adapters. The names `Ptp` and `PtpEquiv` follow upstream and are
-defined here through `HasPolynomials` (as is `compDom` in `Composition.lean`), because upstream's
-`UvPoly` (`HoTTLean/ForMathlib/CategoryTheory/Polynomial.lean`) requires `[Category.{u} C]`. They
-use the universal property directly so that hom universes can be smaller than object universes.
-The simplicial instance supplies its representatives by the simplicial dependent product, with no
-global LCCC hypothesis on Kan complexes.
+lines 17–22, Apache 2.0) and the part of its polynomial API in that file that the Π and Σ adapters
+need. The names `Ptp` and `PtpEquiv` follow upstream and are defined here through `HasPolynomials`
+(as is `compDom` in `Composition.lean`), because upstream's `UvPoly`
+(`HoTTLean/ForMathlib/CategoryTheory/Polynomial.lean`) requires `[Category.{u} C]`. They use the
+universal property directly so that hom universes can be smaller than object universes. The
+simplicial instance supplies its representatives by the simplicial dependent product, with no global
+LCCC hypothesis on Kan complexes.
 -/
 
 open CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 universe v u
+
+namespace Model
+
+/-- A natural model with support for dependent types (and nothing more).
+The data is a natural transformation with representable fibers,
+stored as a choice of representative for each fiber. -/
+structure StructuredUniverse {Ctx : Type u} [Category Ctx] (R : MorphismProperty Ctx)
+    extends UnstructuredUniverse Ctx where
+  morphismProperty : R tp
+
+end Model
+
 namespace Model.StructuredUniverse
 
 variable {Ctx : Type u} [Category.{v} Ctx] {R : MorphismProperty Ctx}

@@ -1,4 +1,4 @@
-import SimplicialHoTT.NaturalModel.Russell
+import HoTTLean.Model.Unstructured.UHom
 
 /-!
 # Unbounded towers of Russell universe embeddings
