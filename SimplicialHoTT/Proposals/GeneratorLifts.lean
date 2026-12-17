@@ -45,7 +45,7 @@ variable {G}
 def Preserves {X Y : Equipped G} (f : X.p ⟶ Y.p) : Prop :=
   ∀ k (s : G k ⟶ X.p), (X.lifts k s).l ≫ f.left = (Y.lifts k (s ≫ f)).l
 
-instance : Category (Equipped G) where
+instance instCategory : Category (Equipped G) where
   Hom X Y := { f : X.p ⟶ Y.p // Preserves (X := X) (Y := Y) f }
   id X := ⟨𝟙 X.p, fun k s => by
     rw [Arrow.id_left, Category.comp_id]
