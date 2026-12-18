@@ -4,9 +4,28 @@ import SimplicialHoTT.Simplicial.PathTypes.VerticalFibration
 /-!
 # HoTTLean path types from a classified vertical path fibration
 
-A path in a fibre is represented by a map to the object of vertical paths.
-The classifying pullback then identifies paths with terms of the code
-obtained by applying the classifying map to their endpoints.
+A path in a fibre is represented by a map to the object of vertical paths (`Vertical.pack`,
+`Vertical.run`). Let `U` be a universe in simplicial sets, with a pullback square exhibiting the
+endpoint map of the vertical paths of `U.tp` as a pullback of `U.tp`. The classifying pullback
+then identifies paths with terms of the code obtained by applying the classifying map to their
+endpoints. This gives HoTTLean path types for the cylinder `X ⊗ Δ[1]` (`classifiedPath`), with all
+their equations, including stability under substitution, holding strictly. The square has the form
+of the path types of Awodey–Hua (Definition 2.3), with the object of vertical paths as the
+relative path object.
+
+These path types, with the cleavages of `SimplicialHoTT.Simplicial.PathTypes.SimplicialCylinder`,
+which are stable under reindexing and normal, are what HoTTLean's `PathType.polymorphicIdElim`
+turns into J with strict substitution and computation rules.
+
+## Main definitions
+
+* `Vertical.pack`, `Vertical.run`: vertical homotopies as maps to the object of vertical paths,
+  and back.
+* `classifiedPath`: path types from a classifying square for vertical paths.
+
+## References
+
+* S. Awodey, J. Hua, *Path types in algebraic type theory*, arXiv:2601.06567.
 -/
 
 noncomputable section
@@ -74,7 +93,11 @@ end Vertical
 
 open Vertical
 
-/-- A classifying square for vertical paths gives strictly stable path types. -/
+/-- A classifying square for vertical paths gives strictly stable path types. The square `sq`
+exhibits the endpoint map of the vertical paths of `U.tp` as the pullback of `U.tp` along `χ`. The
+path type of `a` and `b` is `χ` applied to the pair of endpoints `(a, b)`; a vertical homotopy is
+packed into a vertical path and sent to a term by `t`, and a term of the path type is unpacked
+through the pullback square. -/
 def classifiedPath (U : UnstructuredUniverse SSet.{v}) (χ : pullback U.tp U.tp ⟶ U.Ty)
     (t : paths U.tp ⟶ U.Tm) (sq : IsPullback t (endpoints U.tp) U.tp χ) :
     PathType cylinder U where

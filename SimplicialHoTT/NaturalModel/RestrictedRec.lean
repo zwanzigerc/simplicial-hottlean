@@ -1,6 +1,18 @@
 import SimplicialHoTT.NaturalModel.RestrictId
 
-/-! # Restricting the recursor to a full subcategory of contexts -/
+/-!
+# Restricting the recursor to a full subcategory of contexts
+
+For universes closed in a full subcategory `O` of contexts, with identity types and J restricted
+to `O` as in `RestrictId`, the inclusion of `O` sends the substitution `motiveInst` into the motive
+context and the recursor `idRec` of the restricted eliminator `Closed.elimOn` to those of the
+ambient identity types and eliminator.
+
+## Main results
+
+* `Closed.hom_motiveInst`: the inclusion preserves `motiveInst`.
+* `Closed.hom_idRec`: the inclusion preserves the application of `idRec`.
+-/
 
 noncomputable section
 open CategoryTheory
@@ -17,6 +29,8 @@ variable {C : Type u} [Category.{v} C] {O : ObjectProperty C}
     (b : Γ ⟶ H.restrict.Tm) (hb : b ≫ H.restrict.tp = A)
     (q : Γ ⟶ H.restrict.Tm) (hq : q ≫ H.restrict.tp = (H.introOn i).Id a b ha hb)
 
+/-- Forgetting the context predicate preserves the substitution `motiveInst` from `Γ` into the
+motive context, given by `b` and `q`. -/
 theorem hom_motiveInst :
     O.ι.map ((H.introOn i).motiveInst a ha b hb q hq) =
       i.motiveInst (O.ι.map a) (congrArg O.ι.map ha) (O.ι.map b) (congrArg O.ι.map hb)

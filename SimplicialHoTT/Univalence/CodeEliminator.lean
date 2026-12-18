@@ -3,10 +3,28 @@ import SimplicialHoTT.Univalence.UniverseJ
 /-!
 # Heterogeneous identity elimination for paths of codes
 
-The first universe has one type with terms the codes of `U`. The second
-has pairs of codes as types and paths between them as terms. The motive
-uses a separate universe whose display is a Kan fibration. This gives
-HoTTLean's Paulin-Mohring rule without requiring a code in `U` for `U`.
+Let `U` be a simplicial set; in the application it is the simplicial set of codes. The first
+universe, `UniverseJ.types U`, has one type with terms the codes of `U`. The second,
+`UniverseJ.paths U`, has pairs of codes as types and paths between them as terms. Identity
+formation takes two codes to their pair, and reflexivity is the constant path
+(`UniverseJ.codeIntro`). The motive uses a separate universe whose display is a Kan fibration.
+This gives HoTTLean's Paulin-Mohring rule without requiring a code in `U` for `U`
+(`UniverseJ.codeElim`).
+
+The eliminator shrinks the generic path of the motive context to its starting point with the
+minimum connection (`UniverseJ.codeContract`), lifts the base case along the resulting homotopy
+of motive types with the normal cleavage of the motive display, and evaluates the lift at the
+final endpoint. Uniformity of the cleavage gives stability under substitution, and normality the
+strict computation rule at reflexivity.
+
+## Main definitions
+
+* `UniverseJ.types`, `UniverseJ.paths`: the universes of codes and of paths between codes.
+* `UniverseJ.codeIntro`: identity types of codes and reflexivity.
+* `UniverseJ.codeContract`: the homotopy from the reflexivity substitution to the identity of the
+  motive context.
+* `UniverseJ.codeElim`: identity elimination with motives in any universe whose display is a Kan
+  fibration.
 -/
 
 noncomputable section
@@ -17,7 +35,8 @@ open scoped Simplicial SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT.UniverseJ
 
-/-- Use the ordinary pullbacks of a simplicial map for context extensions. -/
+/-- The universe in simplicial sets with display a simplicial map `p`, whose context extensions are
+the ordinary pullbacks of `p`. -/
 abbrev universeFrom {E B : SSet.{v}} (p : E ⟶ B) : UnstructuredUniverse SSet.{v} where
   Ty := B
   Tm := E
@@ -29,8 +48,12 @@ abbrev universeFrom {E B : SSet.{v}} (p : E ⟶ B) : UnstructuredUniverse SSet.{
 
 variable (U : SSet.{v})
 
+/-- The universe whose display is the map from `U` to the terminal simplicial set: over each
+context it has a single type, whose terms are the maps into `U`. -/
 abbrev types : UnstructuredUniverse SSet.{v} := universeFrom (terminal.from U)
 
+/-- The universe whose display is the endpoint map `P U ⟶ U ⨯ U`: its types are pairs of maps
+into `U`, and its terms of such a type are the paths in `U` between them. -/
 abbrev paths : UnstructuredUniverse SSet.{v} := universeFrom (prod.lift (p₀ U) (p₁ U))
 
 /-- Identity formation takes the pair of endpoints. Reflexivity is the constant path. -/

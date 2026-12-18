@@ -6,11 +6,27 @@ import Bridge.GenericFrontend
 /-!
 # The univalence signature through the structured interpreter
 
-There is one named axiom, the univalence witness. The comparison in its
-type is HoTTLean's elaborated definition. We identify the values of both
-expressions using the native total interpreter. Each result is the instance
-of `Bridge.GenericFrontend` at the direct classifiers; the definitions here
-unfold to the generic ones.
+There is one named axiom, the univalence witness. The comparison in its type is HoTTLean's
+elaborated definition `Identity.toEquiv₀₀`. We identify the values of both expressions using the
+native total interpreter. The structured interpretation `frontend K`, obtained from
+`Direct.frontend K`, is sound for `Expanded.signature` and returns the same partial terms as the
+unstructured interpretation. It sends the elaborated comparison to the comparison defined by
+identity elimination, and the univalence constant to the semantic univalence term. Each result is
+the instance of `Bridge.GenericFrontend` at the direct classifiers; the definitions here unfold to
+the generic ones.
+
+## Main definitions
+
+* `PR178.frontend`: the structured interpretation of the univalence signature.
+* `PR178.comparisonValue`, `PR178.witnessValue`: the values of the elaborated comparison and of
+  the univalence constant under the total structured interpreter.
+
+## Main results
+
+* `PR178.frontend_sound`: soundness for `Expanded.signature`.
+* `PR178.frontend_term`: the structured and unstructured interpreters agree on terms.
+* `PR178.toEquiv_agreement`: the elaborated comparison denotes `Univalence.closedComparison`.
+* `PR178.univalence_value`: the univalence constant denotes `Cutoffs.uaTerm`.
 -/
 
 noncomputable section
@@ -26,15 +42,18 @@ local notation "D" => Direct.classifiers K
 local notation "b" => Direct.bridgeAt (K.inaccessible 0)
 local notation "S" => direct K univMax
 
+/-- The prefix through `univMax` is long enough for the syntax. -/
 theorem length_ok : univMax ≤ (S).length := Generic.length_ok K D
 
 /-- Keep the original assignment to the sole named axiom. -/
 def frontend : StructuredUniverse.Interpretation Lean.Name (S) :=
   StructuredUniverse.Interpretation.ofUnstructured (s := S) (Direct.frontend K)
 
+/-- The structured interpretation validates the univalence signature. -/
 theorem frontend_wf : (frontend K).Wf (length_ok K) Expanded.signature :=
   Generic.frontend_wf K D b
 
+/-- Soundness of the structured interpretation for the univalence signature. -/
 theorem frontend_sound : Sound (frontend K) Expanded.signature :=
   Generic.frontend_sound K D b
 
@@ -51,15 +70,19 @@ def comparisonValue : (𝟭_ Kan.{v}) ⟶ ((D) 1).model.Tm :=
   letI : Fact ((frontend K).Wf (length_ok K) (noAxioms Lean.Name)) := ⟨empty_wf K⟩
   StructuredUniverse.Interpretation.interpTm (I := frontend K) (slen := length_ok K) Expanded.raw_wf
 
+/-- The total structured interpreter sends the expanded `Identity.toEquiv₀₀` to the J-defined
+comparison. -/
 theorem toEquiv_agreement :
     comparisonValue K = Univalence.closedComparison K D b :=
   Generic.toEquiv_agreement K D b
 
+/-- The value of the univalence witness under the total structured interpreter. -/
 def witnessValue : (𝟭_ Kan.{v}) ⟶ ((D) 1).model.Tm :=
   letI : Fact ((frontend K).Wf (length_ok K) Expanded.signature) := ⟨frontend_wf K⟩
   StructuredUniverse.Interpretation.interpTm (I := frontend K) (slen := length_ok K)
     Expanded.witness_wf
 
+/-- The witness evaluates to the original semantic univalence term. -/
 theorem univalence_value : witnessValue K = K.uaTerm D b :=
   Generic.univalence_value K D b
 

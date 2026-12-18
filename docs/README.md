@@ -1,5 +1,8 @@
 # Tables of changes
 
+[PR178.md](PR178.md) pairs this package's notions with those of HoTTLean pull request #178,
+which the bridge in `interop/pr178` checks in Lean. The rest of this folder records changes.
+
 These tables record how the cleanup of December 2026 renamed and moved the modules and declarations
 of the published version (9438be0, with the dependent product of 16 December) and of the function
 extensionality modules added during the cleanup. Declarations that Lean generates (auxiliary proofs,

@@ -3,11 +3,26 @@ import SimplicialHoTT.Univalence.JTransport
 import SimplicialHoTT.Simplicial.Homotopy.BiInverse
 
 /-!
-# The reflexivity branch of Identity.toEquiv₀₀
+# The reflexivity branch of `Identity.toEquiv₀₀`
 
+In HoTTLean's `test/hott0.lean`, `isEquiv₀₀_transport₀` is defined by path induction; its case
+for reflexivity proves that the identity function is an equivalence.
 Use two copies of the identity function and two lambda abstractions of
-reflexivity. Decode all of them, including the actual interval maps.
+reflexivity. Decode all of them, including the actual interval maps: they are the identity maps
+and the constant homotopies.
+
+## Main definitions
+
+* `Operations.identityProof`: the proof that the identity function is an equivalence.
+* `Operations.identityPair`: the identity function paired with `identityProof`.
+
+## Main results
+
+* `Operations.identityTerm_lam`: the identity term is the λ-abstraction of the variable.
+* `Operations.read_identityProof`, `Operations.read_identityPair`: both decode to the identity
+  maps with constant homotopies.
 -/
+
 noncomputable section
 open CategoryTheory SimplicialHoTT.ClanPresentation
 open scoped SSet.modelCategoryQuillen
@@ -26,11 +41,15 @@ lemma twice_identity :
   dsimp only [composite]
   rw [M.read_identity, Category.id_comp]
 
+/-- The proof that the identity function of `A` is an equivalence, as a term of the interpreted
+`isEquiv₀₀`: both inverses are the identity function and both section laws are `λ a. refl a`. -/
 def identityProof : M.Tm (M.isEquivCode A A (M.identityTerm A)) :=
   let i := M.identityTerm A
   let r := M.sectionRefl A (M.composite A A i i) (M.twice_identity A)
   (M.unpack A A i).symm ⟨i,i,r,r⟩
 
+/-- The identity function of `A` paired with `identityProof`, as a term of the interpreted type
+`Σ f, isEquiv₀₀ f` of equivalences from `A` to `A`. -/
 def identityPair : M.Tm (M.equivCode A A) :=
   (M.split A A).symm ⟨M.identityTerm A, M.identityProof A⟩
 

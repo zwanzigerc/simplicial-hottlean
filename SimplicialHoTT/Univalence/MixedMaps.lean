@@ -3,9 +3,26 @@ import SimplicialHoTT.Univalence.CardinalFormers
 /-!
 # Mixed-level functions as maps of extensions
 
-Interpret a nondependent product over a code in D, with codomain in F
-and product in G. Only the product uses G. The maps between extensions
+Interpret a nondependent product over a code in `D`, with codomain in `F`
+and product in `G`. Only the product uses `G`. The maps between extensions
 live over the original Kan context.
+
+This is the counterpart of `SimplicialFunctions` for classifiers `D`, `F` and `G` at cutoffs that
+may differ: for a type `A` of `D` and a type `B` of `F` over a Kan context `Γ`, terms of the
+function type `A → B` in `G`, formed with a Π-structure `P`, correspond to maps of context
+extensions `Γ.A ⟶ Γ.B` over `Γ`, compatibly with substitution.
+
+## Main definitions
+
+* `Classifier.arr`: the code in `G` of the function type `A → B`.
+* `Classifier.Map`: maps of context extensions `Γ.A ⟶ Γ.B` over `Γ`.
+* `Classifier.readMap`: function terms of `A → B` correspond to maps `Γ.A ⟶ Γ.B` over `Γ`.
+
+## Main results
+
+* `Classifier.arr_subst`: the function type commutes with substitution.
+* `Classifier.readMap_subst`: the map decoded from a substituted function term and the map decoded
+  from the original term commute with the weakenings of the substitution.
 -/
 
 noncomputable section
@@ -18,18 +35,26 @@ universe v
 variable {κ μ ν : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ) {G : Classifier ν}
   (P : PolymorphicPi D.model F.model G.model) {Γ Δ : Kan.{v}}
 
+/-- Types of the universe of `D` over a Kan context `Γ`: maps from `Γ` to the codes. -/
 abbrev Ty (Γ : Kan.{v}) := Γ ⟶ D.model.Ty
+/-- Terms over `Γ` of a type `A` of the universe of `D`. -/
 abbrev Tm (A : D.Ty Γ) := {t : Γ ⟶ D.model.Tm // t ≫ D.model.tp = A}
 
 variable (A : D.Ty Γ) (B : F.Ty Γ)
 
+/-- The simplicial set underlying the context extension `Γ.A`. -/
 abbrev X := (D.model.ext A).obj
+/-- The display map `Γ.A ⟶ Γ`, as a map of simplicial sets. -/
 abbrev pairMap := (D.model.disp A).hom
+/-- The variable of type `A` over `Γ.A`, as a map of simplicial sets to the total space of
+`D`. -/
 abbrev x := (D.model.var A).hom
 
 lemma square : IsPullback (D.x A) (D.pairMap A) D.p A.hom :=
   D.ambient.disp_pullback A.hom
 
+/-- The weakening `Δ.(σ ≫ A) ⟶ Γ.A` of a substitution `σ : Δ ⟶ Γ`, as a map of simplicial
+sets. -/
 abbrev wk (σ : Δ ⟶ Γ) := (D.model.substWk σ A).hom
 
 @[reassoc] theorem wk_x (σ : Δ ⟶ Γ) : D.wk A σ ≫ D.x A = D.x (σ ≫ A) :=
@@ -39,14 +64,18 @@ abbrev wk (σ : Δ ⟶ Γ) := (D.model.substWk σ A).hom
     D.wk A σ ≫ D.pairMap A = D.pairMap (σ ≫ A) ≫ σ.hom :=
   congrArg (fun f => f.hom) (D.model.substWk_disp σ A _ rfl)
 
+/-- Maps of simplicial sets `Γ.A ⟶ Γ.B` over `Γ`, for a type `A` of `D` and a type `B` of `F`. -/
 abbrev Map := {f : D.X A ⟶ F.X B // f ≫ F.pairMap B = D.pairMap A}
 
+/-- The code in `G` of the function type `A → B`: the Π-type of `B` weakened to `Γ.A`. -/
 def arr : G.Ty Γ := P.Pi (D.model.disp A ≫ B)
 
 lemma arr_subst (σ : Δ ⟶ Γ) : D.arr F P (σ ≫ A) (σ ≫ B) = σ ≫ D.arr F P A B := by
   unfold arr
   rw [← P.Pi_comp σ A rfl (D.model.disp A ≫ B), substWk_disp_assoc]
 
+/-- The body of a function: terms over `Γ` of the Π-type in `G` of a family `T` of `F` over `Γ.A`
+correspond to terms of `T`, with λ-abstraction as the inverse. -/
 def bodies (T : F.Ty (D.model.ext A)) : G.Tm (P.Pi T) ≃ F.Tm T where
   toFun f := ⟨P.unLam T f.val f.property, P.unLam_tp ..⟩
   invFun b := ⟨P.lam T b.val b.property, P.lam_tp ..⟩
@@ -63,7 +92,10 @@ lemma bodies_subst (σ : Δ ⟶ Γ) (T : F.Ty (D.model.ext A)) (T' : F.Ty (D.mod
   subst f'
   exact P.unLam_comp σ rfl f.val f.property
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
+/-- Terms of `B` weakened to `Γ.A` correspond to maps `Γ.A ⟶ Γ.B` over `Γ`, by the pullback
+square of the context extension `Γ.B`. -/
 def maps : F.Tm (D.model.disp A ≫ B) ≃ D.Map F A B where
   toFun t :=
     ⟨(F.square B).lift t.val.hom (D.pairMap A) (congrArg (fun f => f.hom) t.property),
@@ -76,6 +108,8 @@ def maps : F.Tm (D.model.disp A ≫ B) ≃ D.Map F A B where
   right_inv f := Subtype.ext ((F.square B).hom_ext
     ((F.square B).lift_fst ..) (((F.square B).lift_snd ..).trans f.property.symm))
 
+/-- Function terms of `A → B` correspond to maps `Γ.A ⟶ Γ.B` over `Γ`: take the body of the
+function and read it as a map by `maps`. -/
 def readMap : G.Tm (D.arr F P A B) ≃ D.Map F A B :=
   (D.bodies F P A (D.model.disp A ≫ B)).trans (D.maps F A B)
 

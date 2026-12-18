@@ -6,6 +6,27 @@ import SimplicialHoTT.Univalence.HigherCodePaths
 The upper display classifies both the lower codes and their identity type.
 The two pullback squares let us recover the path of codes from the bound
 variable in an arbitrary motive context.
+
+`RussellPaths U V I` records these two squares for a simplicial set `U` of codes and a universe
+`V` with identity types `I`: the codes are the terms of a closed type `u` of `V`, the paths of
+codes are the terms of the identity type of two codes, and constant paths are reflexivity.
+`RussellPaths.decode` reads the motive context `T.(y : u).Id(x, y)` of identity elimination at a
+code `x` as a path of codes. `HigherRec` turns elimination rules for `I` into path induction on
+codes in this way, and constructs these data for the Russell embedding of a lower universe into a
+higher one.
+
+## Main definitions
+
+* `UniverseJ.RussellPaths`: a closed type of codes and the paths of codes as its identity type.
+* `UniverseJ.RussellPaths.decode`: the path of codes represented by a motive context.
+
+## Main results
+
+* `UniverseJ.RussellPaths.decode_inst`: instantiating the motive context at a code `y` and a proof
+  of `Id(x, y)`, then decoding, gives the path that the proof represents.
+* `UniverseJ.RussellPaths.decode_refl`: the instance at reflexivity decodes to the constant path.
+* `UniverseJ.RussellPaths.inst_refl`: where a path is constant, its instance agrees with the
+  instance at reflexivity.
 -/
 
 noncomputable section
@@ -14,16 +35,26 @@ open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT.UniverseJ
 universe v
 
+/-- Paths of codes as identity proofs in a universe `V` with identity types `I`: the codes `U` are
+the terms of a closed type `u`, the paths between two codes are the terms of their identity type,
+and constant paths are reflexivity. -/
 structure RussellPaths (U : SSet.{v}) (V : UnstructuredUniverse SSet.{v})
     (I : PolymorphicIdIntro V V) where
+  /-- The closed type whose terms are the codes. -/
   u : ⊤_ SSet ⟶ V.Ty
+  /-- Each code as a term of `V`. -/
   a : U ⟶ V.Tm
+  /-- The codes are exactly the terms of type `u`. -/
   codes : IsPullback a (terminal.from U) V.tp u
+  /-- Each path of codes as a term of `V`. -/
   t : P U ⟶ V.Tm
+  /-- Over the pairs of codes, the paths are exactly the terms of the identity type of the two
+  codes. -/
   paths : IsPullback t (prod.lift (p₀ U) (p₁ U)) V.tp
     (I.Id (A := terminal.from (U ⨯ U) ≫ u) (prod.fst ≫ a) (prod.snd ≫ a)
       (by rw [Category.assoc, codes.w, ← Category.assoc, terminal.comp_from])
       (by rw [Category.assoc, codes.w, ← Category.assoc, terminal.comp_from]))
+  /-- Constant paths are reflexivity. -/
   constant : refl U ≫ t = I.refl a codes.w
 
 namespace RussellPaths
@@ -31,12 +62,15 @@ variable {U : SSet.{v}} {V : UnstructuredUniverse SSet.{v}}
     {I : PolymorphicIdIntro V V} (R : RussellPaths U V I)
     {T D : SSet.{v}}
 
+/-- The closed type `u` of codes, weakened to the context `T`. -/
 abbrev A (T : SSet.{v}) := terminal.from T ≫ R.u
+/-- A code over `T`, as a term of `V`; it has type `A T` by `typed`. -/
 abbrev α (x : T ⟶ U) := x ≫ R.a
 
 theorem typed (x : T ⟶ U) : R.α x ≫ V.tp = R.A T := by
   rw [α, Category.assoc, R.codes.w, ← Category.assoc, terminal.comp_from]
 
+/-- The identity type of two codes, over the context `U ⨯ U` of pairs of codes. -/
 abbrev code := I.Id (R.α (prod.fst : U ⨯ U ⟶ U)) (R.α prod.snd) (R.typed _) (R.typed _)
 
 theorem code_comp (x y : T ⟶ U) :
@@ -59,13 +93,19 @@ theorem other_a (T : SSet.{v}) : R.other T ≫ R.a = V.var (R.A T) :=
 
 variable (x : T ⟶ U)
 
+/-- The two codes over the context `T.(y : u)`: the code `x`, weakened, and the variable `y`, read
+as a code. -/
 abbrev params := prod.lift (V.disp (R.A T) ≫ x) (R.other T)
+/-- The identity type `Id(x, y)` over `T.(y : u)`, whose context extension is the motive context
+of identity elimination at `x`. -/
 abbrev W := I.weakenId (R.α x) (R.typed x)
 
 theorem params_code : R.params x ≫ R.code = R.W x := by
   rw [params, R.code_comp]
   simp only [W, PolymorphicIdIntro.weakenId, α, Category.assoc, other_a, A, terminal.comp_from_assoc]
 
+/-- The path of codes represented by the motive context `T.(y : u).(h : Id(x, y))` of identity
+elimination at `x`: the variable `h`, read as a path from `x` to `y`. -/
 def decode : I.motiveCtx (R.α x) (R.typed x) ⟶ P U :=
   R.paths.lift (V.var (R.W x)) (V.disp _ ≫ R.params x) (by
     change _ = _ ≫ R.code

@@ -1,6 +1,23 @@
 import SimplicialHoTT.Simplicial.Homotopy.Basic
 
-/-! # Strict reindexing computes ordinary pullbacks -/
+/-!
+# Strict reindexing computes ordinary pullbacks
+
+For a labelled family `F` over `B` and a map `f : A ⟶ B`, the reindexed family `F.reindex f` is
+defined simplexwise, so reindexing is functorial on the nose. This module shows that it also
+computes ordinary pullbacks: the comparison map from its total space to that of `F`, together
+with the two projections and `f`, forms a pullback square of simplicial sets. Hence reindexing
+preserves Kan fibrations. Moreover, if the supports of a family have cardinality below `κ`, so do
+the fibres of its projection, in every degree.
+
+## Main results
+
+* `Family.isPullback`: the comparison map exhibits the projection of `F.reindex f` as the
+  pullback of the projection of `F` along `f`.
+* `Family.fibration_reindex`: reindexing preserves Kan fibrations.
+* `Family.smallMap`: if the supports of a family have cardinality below `κ`, so do the fibres of
+  its projection, in every degree.
+-/
 
 open CategoryTheory CategoryTheory.Limits Opposite HomotopicalAlgebra
 open scoped SSet.modelCategoryQuillen Simplicial
@@ -28,11 +45,15 @@ theorem isPullback (f : A ⟶ B) :
     subst b
     exact ⟨⟨(a,l),hl⟩,rfl,rfl⟩
 
+/-- If the projection of `F` is a Kan fibration, so is the projection of its reindexing along
+any map. -/
 theorem fibration_reindex (f : A ⟶ B) (h : Fibration F.proj) :
     Fibration (F.reindex f).proj := by
   rw [SSet.modelCategoryQuillen.fibration_iff] at h ⊢
   exact SSet.modelCategoryQuillen.J.rlp.of_isPullback (F.isPullback f) h
 
+/-- If every support of `F` has cardinality below `κ`, then every fibre of its projection has
+cardinality below `κ`: the fibre over a simplex injects into the support over it. -/
 theorem smallMap {κ : Cardinal.{u}} (h : F.Small κ) : SmallMap κ F.proj := by
   intro n b
   let j : {x : F.total.obj n // F.proj.app n x = b} → F.supp n b :=

@@ -3,7 +3,22 @@ import SimplicialHoTT.Univalence.MixedUnivalence
 import SimplicialHoTT.Univalence.MixedApplication
 import SimplicialHoTT.Univalence.TermEquations
 
-/-! # Substitution and reflexivity for the interpreted eliminator -/
+/-!
+# Substitution and reflexivity for the interpreted eliminator
+
+For classifiers `D` and `F`, with `D` at an inaccessible cutoff κ, the identity eliminator
+`Classifier.idElim` for the identity types of `D` with motives in `F` is stable under
+substitution (`Classifier.j_subst`) and computes strictly on reflexivity (`Classifier.j_refl`).
+These restate the fields `jElim_comp` and `reflSubst_jElim` of HoTTLean's `PolymorphicIdElim` for
+`Classifier.idElim`, which gives identity elimination in the tower of universes
+(`Cutoffs.formers`).
+
+## Main results
+
+* `Classifier.j_subst`: `jElim` commutes with substitution.
+* `Classifier.j_refl`: restricted along the reflexivity substitution, `jElim` is the base case.
+-/
+
 noncomputable section
 open CategoryTheory Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation
 open scoped SSet.modelCategoryQuillen

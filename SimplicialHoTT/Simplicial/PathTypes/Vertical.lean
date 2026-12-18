@@ -4,9 +4,19 @@ import SimplicialHoTT.Simplicial.PathTypes.VerticalFibration
 /-!
 # Smallness of the vertical path family
 
-A simplex of the endpoint fibre gives a map from a simplex times the
-interval to E over the base. The source endpoint is fixed, so that map
-already determines the original simplex.
+For a map `p : E ⟶ B` in `SSet.{v+1}` with `v`-small fibres, the endpoint map
+`Vertical.endpoints p` of its vertical paths again has `v`-small fibres (`bounded_endpoints`); if
+`p` is moreover a Kan fibration, the endpoint map is a small Kan fibration (`small_endpoints`),
+which is what a universe of small Kan fibrations needs in order to classify it
+(`Presentation.path_square`). A simplex of the endpoint fibre gives a map from a simplex times the
+interval to `E` over the base. The source endpoint is fixed, so that map already determines the
+original simplex.
+
+## Main results
+
+* `Vertical.bounded_endpoints`: the endpoint map of a map with `v`-small fibres has `v`-small
+  fibres.
+* `Vertical.small_endpoints`: the endpoint map of a small Kan fibration is a small Kan fibration.
 -/
 
 noncomputable section
@@ -19,7 +29,8 @@ namespace SimplicialHoTT.Vertical
 universe v
 variable {E B : SSet.{v+1}} (p : E ⟶ B)
 
-/-- The size bound for the two-endpoint map does not require fibrancy. -/
+/-- If `p` has `v`-small fibres, so does the endpoint map of its vertical paths. The size bound for
+the two-endpoint map does not require fibrancy. -/
 theorem bounded_endpoints (hp : Bounded p) : Bounded (endpoints p) := by
   intro n y
   let b := (SSet.yonedaEquiv (X := pullback p p) (n := n.unop)).symm y
@@ -50,7 +61,8 @@ theorem bounded_endpoints (hp : Bounded p) : Bounded (endpoints p) := by
   apply Labelled.RelativePath.ext ((hs x).trans (hs z).symm)
   exact congrArg (fun g => g.left) e
 
-/-- The ordinary family of vertical paths is again classified at the same level. -/
+/-- If `p` is a small Kan fibration, so is the endpoint map of its vertical paths: the ordinary
+family of vertical paths is again classified at the same level. -/
 theorem small_endpoints (hp : ClanPresentation.SmallKan p) : ClanPresentation.SmallKan (endpoints p) := by
   have := hp.1
   exact ⟨endpoints_fibration p, bounded_endpoints p hp.2⟩

@@ -4,9 +4,30 @@ import SimplicialHoTT.Interpretation.MixedPredicate
 /-!
 # Interpreting the lower equivalence type
 
-Each Σ body is evaluated at the generic element of the preceding
-family. In the two section laws, evaluate both applications at the
-bound variable and use the lower identity introduction operation.
+Let `M` be the operations `Levels.operations` of the two lowest levels of the simplicial tower:
+the display of level 0 with its path types, Π- and Σ-types, and path induction on codes through
+the identity eliminator of level 1. For types `a` and `b` of level 0 to which HoTTLean's
+interpreter evaluates expressions `A` and `B`, it evaluates the expanded type of equivalences
+`LowerEquiv.equiv A B = Σ (f : A → B), isEquiv f` of `LowerSyntax` to the code
+`Operations.equivCode a b` of the interpreted type of equivalences (`mem`). `InterpretUnivalence`
+and `AppliedAgreement` use this for the target `El A ≃ El B` of the comparison in the univalence
+statement.
+
+The proof interprets the nested Σ-types from the inside out, for any terms `F` of `a → b` and `G`,
+`H` of `b → a` that interpret expressions `f`, `g` and `h`: a section law (`section_mem`), both
+laws (`laws_mem`), the second inverse with both laws (`second_mem`) and `isEquiv f`
+(`isEquiv_mem`). Each Σ body is evaluated at the generic element of the preceding family, that is,
+over the context extension by the type of the bound component, whose variable interprets
+`.bvar 0`. In the two section laws, both applications are evaluated at the bound variable
+(`MixedPredicate.sectionBody_mem`), and the identity type is that of level 0.
+
+## Main results
+
+* `LowerEquiv.arrow_mem`: the function type `a → b` interprets `arrow 0 0 A B`.
+* `LowerEquiv.section_mem`, `LowerEquiv.laws_mem`: one section law, and both.
+* `LowerEquiv.second_mem`, `LowerEquiv.isEquiv_mem`: the second inverse with both laws, and
+  `isEquiv f`.
+* `LowerEquiv.mem`: the type of equivalences.
 -/
 
 noncomputable section
@@ -21,6 +42,8 @@ universe v
 section
 variable (N : Operations.{v}) {Γ : Kan.{v}} (a b : N.Ty Γ)
 
+/-- The variable of the context extension by the function type `a → b`, as a term of the weakened
+function type. -/
 private def generic : N.Tm (N.arr (N.U.disp (N.arr a b) ≫ a) (N.U.disp (N.arr a b) ≫ b)) :=
   ⟨N.U.var _, (N.U.var_tp _).trans (N.arr_subst _ _ _).symm⟩
 
@@ -75,6 +98,8 @@ theorem second_mem (F : (M).Tm ((M).arr a b)) (G : (M).Tm ((M).arr b a))
     (I.mem_ofTerm_wk (X := c) zeroOk hf) (I.mem_ofTerm_wk (X := c) zeroOk hg)
     (var_mem K D I (Γ := Γ) zeroOk c)
 
+/-- HoTTLean's interpreter evaluates `isEquiv 0 0 A B f` to the code `Operations.isEquivCode a b F`
+of the interpreted predicate, whenever `a`, `b` and `F` interpret `A`, `B` and `f`. -/
 theorem isEquiv_mem (F : (M).Tm ((M).arr a b))
     (ha : a ∈ I.ofType Γ 0 A zeroOk) (hb : b ∈ I.ofType Γ 0 B zeroOk)
     (hf : F.val ∈ I.ofTerm Γ 0 f zeroOk) :
@@ -88,7 +113,9 @@ theorem isEquiv_mem (F : (M).Tm ((M).arr a b))
     (I.mem_ofType_wk (X := c) zeroOk ha) (I.mem_ofType_wk (X := c) zeroOk hb)
     (I.mem_ofTerm_wk (X := c) zeroOk hf) (var_mem K D I (Γ := Γ) zeroOk c)
 
-/-- The expanded sum of lower equivalences evaluates to the target of the J comparison. -/
+/-- HoTTLean's interpreter evaluates the expanded type of equivalences `equiv A B` between types of
+level 0 to the code `Operations.equivCode a b` of the interpreted type of equivalences, for any
+`a` and `b` that interpret `A` and `B`. -/
 theorem mem (ha : a ∈ I.ofType Γ 0 A zeroOk) (hb : b ∈ I.ofType Γ 0 B zeroOk) :
     (M).equivCode a b ∈ I.ofType Γ 0 (equiv A B) zeroOk := by
   let c := (M).arr a b

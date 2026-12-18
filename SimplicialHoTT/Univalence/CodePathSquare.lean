@@ -3,9 +3,24 @@ import SimplicialHoTT.Univalence.UniverseJ
 /-!
 # Paths in a fibre of the universal family
 
-If a Kan complex U is the fibre over u, its ordinary path object is the
-pullback of the universal vertical paths along U × U. Work in simplicial
-sets so the lifting argument may use arbitrary cylinders.
+Let `U` be the fibre of a map `p : E ⟶ B` over a vertex `u`, given by a pullback square `h`.
+Then the endpoint map of the simplicial set `P U` of paths in `U` is the pullback of the endpoint
+map of the vertical paths of `p` along the map `UniverseJ.pairInFibre h : U ⨯ U ⟶ pullback p p`
+(`UniverseJ.pathInFibre_square`); no fibrancy is assumed. In the application, `p` is the display
+of a universe, `u` is the code in it of a lower universe, and `U` is the simplicial set of codes of
+the lower universe, a Kan complex, for which `P U` is its ordinary path object. We work in
+simplicial sets so that the lifting argument may use arbitrary cylinders.
+
+## Main definitions
+
+* `UniverseJ.pairInFibre`: pairs of elements of the fibre as pairs of elements of `E` over a
+  common element of `B`.
+* `UniverseJ.pathInFibre`: paths in the fibre as vertical paths of `p`.
+
+## Main results
+
+* `UniverseJ.pathInFibre_square`: the square formed by these two maps and the endpoint maps is a
+  pullback.
 -/
 
 noncomputable section
@@ -19,12 +34,14 @@ variable {U E B : SSet.{v}} {t : U ⟶ E} {p : E ⟶ B} {u : ⊤_ SSet ⟶ B}
   (h : IsPullback t (terminal.from U) p u)
 include h
 
-/-- The pair of codes as two elements of the upper universe's display. -/
+/-- A pair of elements of the fibre `U` as a pair of elements of `E` over the same element of `B`;
+in the application, the pair of codes as two elements of the upper universe's display. -/
 def pairInFibre : U ⨯ U ⟶ pullback p p :=
   pullback.lift (prod.fst ≫ t) (prod.snd ≫ t) (by
     rw [Category.assoc, Category.assoc, h.w, ← Category.assoc, ← Category.assoc]
     exact congrArg (· ≫ u) (terminalIsTerminal.hom_ext _ _))
 
+/-- A path in the fibre `U` as a vertical path of `p` lying over the vertex `u`. -/
 def pathInFibre : P U ⟶ paths p :=
   pack p (A := terminal.from (P U) ≫ u) (eval U ≫ t) (by
     rw [Category.assoc, h.w, ← Category.assoc, ← Category.assoc]

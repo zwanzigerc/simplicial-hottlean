@@ -8,9 +8,26 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 /-!
 # Dependent products of simplicial sets
 
-Specialize PaperLib’s slice adjunction to simplicial sets.
-Pullback along a Kan fibration takes a horn to an anodyne extension, hence
-the right adjoint preserves fibrations of objects and maps in the slice.
+Specialize PaperLib's slice adjunction to simplicial sets: `ssetPi p` is the dependent product
+along a map `p`, right adjoint to pullback along `p` (`ssetPiAdjunction`). Pullback along a Kan
+fibration takes a horn to an anodyne extension (`ssetPi_horn_pullback`), hence the right adjoint
+preserves fibrations of objects and maps in the slice (`ssetPi_fibration`,
+`ssetPi_map_fibration`). The proof for horns goes through PaperLib's minimal fibrations
+(`exists_minimal_subcomplex_sdr`, `trivial_minimal_fibration_over_stdSimplex`).
+
+## Main definitions
+
+* `ClanPresentation.ssetPi`: the dependent product along a map of simplicial sets.
+* `ClanPresentation.ssetPiAdjunction`: pullback along `p` is left adjoint to `ssetPi p`.
+
+## Main results
+
+* `ClanPresentation.ssetPi_horn_pullback`: the pullback of a horn inclusion along a Kan fibration
+  over the simplex is an anodyne extension.
+* `ClanPresentation.ssetPi_map_fibration`: the dependent product along a Kan fibration takes
+  fibrations between arbitrary objects of the slice to fibrations.
+* `ClanPresentation.ssetPi_fibration`: dependent products of Kan fibrations along Kan fibrations
+  are Kan fibrations.
 -/
 
 noncomputable section
@@ -20,11 +37,12 @@ namespace SimplicialHoTT.ClanPresentation
 universe v
 variable {X Y : SSet.{v}} (p : X ⟶ Y)
 
-/-- PaperLib's dependent product for presheaves on the simplex category. -/
+/-- The dependent product along `p : X ⟶ Y`, a functor `Over X ⥤ Over Y`: PaperLib's dependent
+product for presheaves on the simplex category. -/
 def ssetPi : Over X ⥤ Over Y :=
   PaperLib.CategoryTheory.FunctorToTypes.overPushforward p
 
-/-- The dependent product is right adjoint to ordinary pullback. -/
+/-- The dependent product is right adjoint to ordinary pullback along `p`. -/
 def ssetPiAdjunction : Over.pullback p ⊣ ssetPi p :=
   PaperLib.CategoryTheory.FunctorToTypes.overPullbackPushforwardAdj p
 
@@ -99,7 +117,8 @@ private theorem anodyne_pullback_minimal {n : ℕ} {M A : SSet.{v}}
     Arrow.isoMk sq'.isoPullback e sq'.isoPullback_hom_snd
   exact (anodyneExtensions.arrow_mk_iso_iff ei).mp (ha.whiskerLeft F)
 
-/-- Pulling a horn back along a Kan fibration gives an anodyne extension. -/
+/-- Pulling a horn back along a Kan fibration gives an anodyne extension: the pullback of the horn
+inclusion `Λ[n + 1, i] ⟶ Δ[n + 1]` along a Kan fibration over `Δ[n + 1]` is anodyne. -/
 theorem ssetPi_horn_pullback {n : ℕ} (i : Fin (n + 2)) {E : SSet.{v}} (p : E ⟶ Δ[n + 1])
     [Fibration p] : SSet.anodyneExtensions (pullback.snd Λ[n + 1, i].ι p) := by
   obtain ⟨M, r, H, hm, hjr, hrp, h₀, h₁, _, hHp⟩ := exists_minimal_subcomplex_sdr p
@@ -168,7 +187,8 @@ theorem ssetPi_map_fibration {U V : Over X} (g : U ⟶ V)
     fac_right := congrArg (fun r => r.left) sq'.fac_right
   }⟩⟩
 
-/-- In particular dependent products of Kan fibrations are Kan fibrations. -/
+/-- In particular dependent products of Kan fibrations along a Kan fibration are Kan
+fibrations. -/
 theorem ssetPi_fibration (T : Over X) (hp : Fibration p) (hT : Fibration T.hom) :
     Fibration ((ssetPi p).obj T).hom := by
   let g : T ⟶ Over.mk (𝟙 X) := Over.homMk T.hom (Category.comp_id _)

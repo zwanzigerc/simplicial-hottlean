@@ -3,8 +3,33 @@ import SimplicialHoTT.Simplicial.Clan.SimplicialPi
 /-!
 # Pullback of anodyne extensions along fibrations
 
-A lifting problem for a pullback reduces to a section problem. Transpose
-that section along the dependent product and extend it on the base.
+The Frobenius property for the Kan–Quillen model structure, in the sense of van Woerkom–van den
+Berg (Definition 3): the pullback of an anodyne extension along a Kan fibration is anodyne
+(`anodyne_pullback`). The argument works for any map along which pullback has a right adjoint
+that takes fibrations over the domain to fibrations over the base (`anodyne_pullback_of_pi`). A
+lifting problem for a pullback reduces to a section problem. Transpose that section along the
+dependent product and extend it on the base. The simplicial dependent product
+`ClanPresentation.ssetPi` along a Kan fibration is such a right adjoint
+(`ClanPresentation.ssetPi_fibration`).
+
+Only the Frobenius property is proved, as a property of the class of anodyne extensions. None of
+its structured forms is constructed: no functorial Frobenius structure (Gambino–Larrea,
+Definition 3.5), no type-theoretic algebraic weak factorisation system (Gambino–Larrea,
+Definition 3.10), no Frobenius structure satisfying the Beck–Chevalley condition (van Woerkom–van
+den Berg, Definition 76) and no π-awfs (van Woerkom–van den Berg, Definition 87).
+
+## Main results
+
+* `anodyne_pullback_of_pi`: pullback along `p` preserves anodyne extensions when it has a right
+  adjoint that preserves fibrations.
+* `anodyne_pullback`: the Frobenius property for anodyne extensions and Kan fibrations.
+
+## References
+
+* N. Gambino, M. F. Larrea, *Models of Martin-Löf type theory from algebraic weak factorisation
+  systems*, arXiv:1906.01491.
+* W. van Woerkom, B. van den Berg, *The Frobenius equivalence and Beck–Chevalley condition for
+  algebraic weak factorisation systems*, arXiv:2404.15443.
 -/
 
 open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra SSet
@@ -13,6 +38,9 @@ open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v
 
+/-- Let `p : E ⟶ B` be a map along which pullback has a right adjoint `P` that takes fibrations
+over `E` to fibrations over `B`. Then the pullback of an anodyne extension `j` along `p` is
+anodyne. The map `p` itself need not be a fibration. -/
 theorem anodyne_pullback_of_pi {A B E : SSet.{v}} (j : A ⟶ B) (p : E ⟶ B)
     (hj : anodyneExtensions j) (P : Over E ⥤ Over B) (adj : Over.pullback p ⊣ P)
     (hp : ∀ U : Over E, Fibration U.hom → Fibration (P.obj U).hom) :
@@ -47,7 +75,8 @@ theorem anodyne_pullback_of_pi {A B E : SSet.{v}} (j : A ⟶ B) (p : E ⟶ B)
   · rw [Category.assoc, Category.assoc, ← pullback.condition,
       ← Category.assoc k.left, hk, IsIso.inv_hom_id_assoc]
 
-/-- The Frobenius property for ordinary anodyne extensions and Kan fibrations. -/
+/-- The Frobenius property for ordinary anodyne extensions and Kan fibrations: the pullback of an
+anodyne extension along a Kan fibration is anodyne. -/
 theorem anodyne_pullback {A B E : SSet.{v}} (j : A ⟶ B) (p : E ⟶ B)
     (hj : anodyneExtensions j) [Fibration p] : anodyneExtensions (pullback.snd j p) :=
   anodyne_pullback_of_pi j p hj (ClanPresentation.ssetPi p)

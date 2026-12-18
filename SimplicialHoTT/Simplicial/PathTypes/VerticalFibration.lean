@@ -5,9 +5,27 @@ import all SimplicialHoTT.Simplicial.Homotopy.RightExtension
 /-!
 # Vertical path fibrations
 
-For a Kan fibration, the paired endpoint map of vertical paths is
-again a Kan fibration. The two endpoints supply the whole boundary
-condition for extension along an anodyne simplicial map.
+For a map `p : E ⟶ B` of simplicial sets, `Vertical.paths p` is the object of vertical paths: a
+simplex of `E` together with a path in `E` that starts at it and whose image in `B` is constant.
+`Vertical.endpoints p` sends a vertical path to its pair of endpoints in the fibre product
+`E ×_B E`. For a Kan fibration, the paired endpoint map of vertical paths is again a Kan
+fibration. The two endpoints supply the whole boundary condition for extension along an anodyne
+simplicial map.
+
+The endpoint map serves as the relative path object of path types:
+`SimplicialHoTT.Simplicial.PathTypes.ClassifiedPath` builds HoTTLean path types from a pullback
+square that classifies it.
+
+## Main definitions
+
+* `Vertical.paths`: the object of vertical paths of `p`.
+* `Vertical.endpoints`: the map sending a vertical path to its endpoints.
+
+## Main results
+
+* `Vertical.endpoints_lifts`: for a Kan fibration `p`, the endpoint map has the right lifting
+  property against anodyne extensions.
+* `Vertical.endpoints_fibration`: for a Kan fibration `p`, the endpoint map is a Kan fibration.
 -/
 
 public section
@@ -21,8 +39,11 @@ namespace SimplicialHoTT.Vertical
 universe u v
 variable {E B : SSet.{u}} (p : E ⟶ B)
 
+/-- The object of vertical paths of `p`: a simplex of `E` with a path in `E` starting at it whose
+image under `p` is constant. It is the relative mapping path object of `𝟙 E` over `p`. -/
 abbrev paths := Labelled.RelativePath.obj p (𝟙 E)
 
+/-- The pair of endpoints of a vertical path, in the fibre product `E ×_B E`. -/
 def endpoints : paths p ⟶ pullback p p :=
   pullback.lift (source p (𝟙 E)) (target p (𝟙 E)) (by rw [target_over, Category.id_comp])
 
@@ -34,6 +55,8 @@ theorem endpoints_fst : endpoints p ≫ pullback.fst p p = source p (𝟙 E) :=
 theorem endpoints_snd : endpoints p ≫ pullback.snd p p = target p (𝟙 E) :=
   pullback.lift_snd ..
 
+/-- For a Kan fibration `p`, the endpoint map of vertical paths has the right lifting property
+against every anodyne extension. -/
 theorem endpoints_lifts [Fibration p] {T U : SSet.{u}} {i : T ⟶ U}
     (hi : anodyneExtensions i) : HasLiftingProperty i (endpoints p) := by
   refine ⟨fun {s t} sq ↦ ?_⟩
@@ -70,6 +93,7 @@ theorem endpoints_lifts [Fibration p] {T U : SSet.{u}} {i : T ⟶ U}
     · rw [Category.assoc, endpoints_snd]
       exact mk_target.trans k₁
 
+/-- For a Kan fibration `p`, the endpoint map of vertical paths is a Kan fibration. -/
 theorem endpoints_fibration [Fibration p] : Fibration (endpoints p) := by
   rw [modelCategoryQuillen.fibration_iff]
   intro _ _ i hi

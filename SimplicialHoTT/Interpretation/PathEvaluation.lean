@@ -5,9 +5,30 @@ import SimplicialHoTT.Interpretation.ReflSubst
 /-!
 # Evaluation at a path of codes
 
-The first elimination takes place under the argument binder. Its value
-also occurs in the motive of the second elimination. Evaluate the latter
-in the extended context, including both laws at reflexivity.
+Let `M` be the operations `Levels.operations` of the two lowest levels of the simplicial tower,
+and `z : Γ ⟶ M.pathCtx` a path of codes of level 0 that satisfies `Expanded.Inputs` for
+expressions `x`, `y` and `p` (`PathInputs`). HoTTLean's interpreter evaluates the components of
+the normal form of `Identity.toEquiv₀₀` (`NormalForm`) at `x`, `y` and `p` to the corresponding
+semantic terms reindexed along `z`: transport `Expanded.transport x y p` to
+`Operations.transportTerm` (`Inputs.transport_mem`), its equivalence predicate to the motive
+`Operations.transportMotive` of the second path induction (`Inputs.isEquiv_mem`), the proof
+`Expanded.transportProof x y p` that transport is an equivalence to `Operations.transportProof`
+(`Inputs.proof_mem`), and the equivalence `Expanded.pair x y p` to `Operations.toEquivTerm`
+(`Inputs.pair_mem`).
+
+The first elimination takes place under the argument binder of transport: it is evaluated by
+`FrontJ.mem` and `FrontJ.transport_eq` in the context extended by the source type, where the
+inputs hold after weakening (`Inputs.wk`). Its value also occurs in the motive of the second
+elimination; that motive is evaluated in the motive context of J, the extension by a code and a
+path (`Inputs.underJ`). The reflexivity branch of the second elimination, including both section
+laws at reflexivity, is evaluated by `ReflBranch.proof_mem`.
+
+## Main results
+
+* `Expanded.Inputs.transport_mem`: transport along the path.
+* `Expanded.Inputs.isEquiv_mem`: the predicate `isEquiv` of transport.
+* `Expanded.Inputs.proof_mem`: the proof that transport is an equivalence.
+* `Expanded.Inputs.pair_mem`: the equivalence induced by the path.
 -/
 
 noncomputable section
@@ -38,6 +59,8 @@ variable {z : Γ.1 ⟶ ((K.lowerPair D).operations (K.embedding D)).pathCtx}
 
 include h
 
+/-- At a path `z` that satisfies `Inputs` for `x`, `y` and `p`, transport along `z`
+(`Operations.transportTerm`) interprets `transport x y p`. -/
 theorem transport_mem :
     z ≫ (M).transportTerm.val ∈ I.ofTerm Γ 0 (transport x y p) ok₀ := by
   let a := z ≫ (M).src
@@ -50,6 +73,8 @@ theorem transport_mem :
   congr 1
   exact (FrontJ.transport_tp K D z).symm
 
+/-- At such a path, the predicate `isEquiv` of transport along `z`
+(`Operations.transportMotive`) interprets `isEquiv 0 0 (.el x) (.el y) (transport x y p)`. -/
 theorem isEquiv_mem :
     z ≫ (M).transportMotive ∈
       I.ofType Γ 0 (isEquiv 0 0 (.el x) (.el y) (transport x y p)) ok₀ := by
@@ -59,6 +84,8 @@ theorem isEquiv_mem :
       ((M).isEquiv.naturality z ⟨((M).src,(M).tgt),(M).transportTerm⟩).symm]
   exact LowerEquiv.isEquiv_mem K D I _ h.src h.tgt h.transport_mem
 
+/-- At such a path, the proof that transport along `z` is an equivalence
+(`Operations.transportProof`) interprets `transportProof x y p`. -/
 theorem proof_mem :
     z ≫ (M).transportProof.val ∈ I.ofTerm Γ 0 (transportProof x y p) ok₀ := by
   rw [FrontJ.transportProof_eq]
@@ -67,6 +94,8 @@ theorem proof_mem :
   rw [Operations.identityProof_generic]
   exact ReflBranch.proof_mem K D I h.src (ReflBranch.ident_mem K D I h.src)
 
+/-- At such a path, the interpreted pair `Operations.toEquivTerm` of transport along `z` and the
+proof that it is an equivalence interprets `pair x y p`. -/
 theorem pair_mem :
     z ≫ (M).toEquivTerm.val ∈ I.ofTerm Γ 0 (pair x y p) ok₀ := by
   let f := (M).along _ _ (M).transportTerm z

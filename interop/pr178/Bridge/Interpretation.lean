@@ -4,10 +4,23 @@ import HoTTLean.Model.Structured.Interpretation
 /-!
 # Structured soundness
 
-Use the structured interpreter on Kan contexts at every prefix long enough
-for the syntax. The five judgments here are those of HoTTLean PR #178.
-Soundness of the empty signature holds for the tower of any family of
-classifiers (`Generic.core_sound`); `core_sound` is its direct instance.
+Use the structured interpreter on Kan contexts at every prefix long enough for the syntax. The
+five judgments here are those of HoTTLean PR #178. The predicate `Sound I E` states that every
+context, type and term derivable in the signature `E` has an interpretation under the structured
+interpretation `I`, that the interpretation of a term lies over that of its type, and that
+judgmentally equal types or terms have equal interpretations. Soundness of the empty signature
+holds for the tower of any family of classifiers (`Generic.core_sound`); `core_sound` is its
+direct instance.
+
+## Main definitions
+
+* `PR178.Sound`: soundness of a structured interpretation for a signature.
+
+## Main results
+
+* `PR178.sound_of_wf`: a well-formed structured interpretation is sound.
+* `PR178.Generic.core_sound`, `PR178.core_sound`: soundness of the empty signature for every
+  prefix through a level `n ≥ univMax`.
 -/
 
 noncomputable section
@@ -31,6 +44,9 @@ def Sound : Prop :=
   (∀ {Γ l A t}, (E ∣ Γ ⊢[l] t : A) → I.WfTmIH Γ l A t) ∧
   (∀ {Γ l A t u}, (E ∣ Γ ⊢[l] t ≡ u : A) → I.EqTmIH Γ l A t u)
 
+/-- The pull request's soundness theorem: on a structured universe sequence with Π, Σ and identity
+types and at least `univMax` embeddings, an interpretation that is well formed for the signature
+`E` is sound for it. -/
 theorem sound_of_wf {h : univMax ≤ s.length} (wf : I.Wf h E) : Sound I E := by
   have : Fact (I.Wf h E) := ⟨wf⟩
   exact Interpretation.ofType_ofTerm_sound (I := I) (slen := h) (E := E)

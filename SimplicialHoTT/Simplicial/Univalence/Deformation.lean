@@ -4,9 +4,33 @@ import SimplicialHoTT.Simplicial.Homotopy.Whitehead
 /-!
 # Deformation over a base after extension along a monomorphism
 
-For a cartesian square of monomorphisms, the pushout of the two subobjects
-embeds as their union. A retraction on one subobject extends over the whole
-space by first constructing a vertical homotopy on the union.
+This module proves the equivalence extension property for Kan fibrations whose fibres have
+cardinality below an inaccessible cardinal. Let `p : X ⟶ B` be such a fibration, `i : A ⟶ B` a
+monomorphism, and `f` a weak equivalence into the restriction of `p` to `A` whose source is again
+such a fibration over `A`. Then `f` is the restriction of a weak equivalence into `X` whose
+source is such a fibration over `B`. The extension of `f` is its dependent product along the
+inclusion of the restriction (`Glue`). Factor `f` as an anodyne extension followed by a trivial
+fibration. The extension of the trivial fibration is a trivial fibration, and the extension of `f`
+is a fibrewise deformation retract of it over `B`, so it is a fibration over `B` and a weak
+equivalence.
+
+For a cartesian square of monomorphisms, the pushout of the two subobjects embeds as their union.
+A retraction on one subobject extends over the whole space by first constructing a vertical
+homotopy on the union.
+
+Kapulkin and Lumsdaine construct the corresponding extension in the proof of their
+Theorem 3.4.1, also from a dependent product along the monomorphism; for a trivial cofibration
+they too use a deformation over the base.
+
+## Main results
+
+* `equivalenceExtension`: the equivalence extension property for Kan fibrations with fibres of
+  cardinality below an inaccessible cardinal.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 noncomputable section
@@ -226,9 +250,14 @@ private theorem glue_deform {i : A ⟶ B} {j : T ⟶ X} [Mono j] {r : T ⟶ A} {
   dsimp [q]
   infer_instance
 
-/-- Equivalence extension for small Kan fibrations. The extension of the
-source is the dependent product along the inclusion of the restricted
-target. The intermediate fibration need not satisfy the cardinal bound. -/
+/-- Equivalence extension for small Kan fibrations. Let `κ` be inaccessible, `p : X ⟶ B` a Kan
+fibration with fibres of cardinality below `κ`, `i : A ⟶ B` a monomorphism along which `p`
+restricts to `r : T ⟶ A`, with inclusion `j : T ⟶ X`, and `f : Y ⟶ T` a weak equivalence such
+that `f ≫ r` is again a Kan fibration with fibres of cardinality below `κ`. Then some weak
+equivalence `g : G ⟶ X` restricts to `f` along `j`, and `g ≫ p` is a Kan fibration with fibres
+of cardinality below `κ`. The extension of the source is the dependent product along the
+inclusion of the restricted target. The intermediate fibration, in the factorization of `f` used
+by the proof, need not satisfy the cardinal bound. -/
 theorem equivalenceExtension {κ : Cardinal.{v}} {i : A ⟶ B} [Mono i]
     {j : T ⟶ X} {r : T ⟶ A} {p : X ⟶ B} (hκ : κ.IsInaccessible)
     (h : IsPullback j r p i) (hp : KanBelow κ p) (f : Y ⟶ T) (hf : WeakEquivalence f)

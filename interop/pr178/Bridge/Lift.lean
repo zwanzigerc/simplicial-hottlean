@@ -4,8 +4,19 @@ import Bridge.Identity
 /-!
 # Agreement of native structured and unstructured interpreters
 
-The hypotheses involve arbitrary type formers, including their choices of
-eliminators. The three equalities of operations suffice for every expression.
+Let `I` be an unstructured interpretation on the underlying sequence of a structured universe
+sequence `s`, with arbitrary Π, Σ and identity operations `P`, `S` and `J`. With the structured
+operations built from `P`, `S` and `J`, the structured interpretation
+`Interpretation.ofUnstructured I` returns the same partial contexts, types and terms as `I`, and
+it is well formed for a signature whenever `I` is. The hypotheses involve arbitrary type formers,
+including their choices of eliminators. The three equalities of operations (`piSeq_roundtrip`,
+`sigSeq_roundtrip` and `idSeq_roundtrip`) suffice for every expression.
+
+## Main results
+
+* `PR178.lift_wf`: well-formedness transfers to the structured interpretation.
+* `PR178.lift_ctx`, `PR178.lift_type`, `PR178.lift_term`: the two interpreters agree on contexts,
+  types and terms.
 -/
 noncomputable section
 open CategoryTheory Model Model.StructuredUniverse SynthLean
@@ -17,6 +28,8 @@ variable {C : Type u} [Category.{v} C] [ChosenTerminal C] {R : MorphismProperty 
     (P : s.toUnstructured.PiSeq) (S : s.toUnstructured.SigSeq) (J : s.toUnstructured.IdSeq)
     (I : UnstructuredUniverse.Interpretation χ s.toUnstructured)
 
+/-- If `I` is well formed for the signature `E`, so is the structured interpretation obtained from
+it, with the structured operations built from `P`, `S` and `J`. -/
 theorem lift_wf (h : univMax ≤ s.length) (E : Axioms χ)
     (wf : @UnstructuredUniverse.Interpretation.Wf _ _ _ _ _ P S J h I E) :
     letI := UHomSeq.PiSeq.ofUnstructured s P
@@ -33,6 +46,8 @@ theorem lift_wf (h : univMax ≤ s.length) (E : Axioms χ)
   rw [piSeq_roundtrip s P, sigSeq_roundtrip s S, idSeq_roundtrip s J]
   exact wf
 
+/-- The structured and unstructured interpreters give every context the same partial
+interpretation. -/
 theorem lift_ctx (Γ : Ctx χ) :
     letI := UHomSeq.PiSeq.ofUnstructured s P
     letI := UHomSeq.SigSeq.ofUnstructured s S
@@ -43,6 +58,8 @@ theorem lift_ctx (Γ : Ctx χ) :
   rw [piSeq_roundtrip s P, sigSeq_roundtrip s S, idSeq_roundtrip s J]
   rfl
 
+/-- The structured and unstructured interpreters give every type, at every level and in every
+interpreted context, the same partial interpretation. -/
 theorem lift_type (Γ : s.CObj) (l : ℕ) (A : Expr χ) (hl : l < s.length + 1) :
     letI := UHomSeq.PiSeq.ofUnstructured s P
     letI := UHomSeq.SigSeq.ofUnstructured s S
@@ -53,6 +70,8 @@ theorem lift_type (Γ : s.CObj) (l : ℕ) (A : Expr χ) (hl : l < s.length + 1) 
   rw [piSeq_roundtrip s P, sigSeq_roundtrip s S, idSeq_roundtrip s J]
   rfl
 
+/-- The structured and unstructured interpreters give every term, at every level and in every
+interpreted context, the same partial interpretation. -/
 theorem lift_term (Γ : s.CObj) (l : ℕ) (t : Expr χ) (hl : l < s.length + 1) :
     letI := UHomSeq.PiSeq.ofUnstructured s P
     letI := UHomSeq.SigSeq.ofUnstructured s S

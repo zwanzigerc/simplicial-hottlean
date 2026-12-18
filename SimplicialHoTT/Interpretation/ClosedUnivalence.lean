@@ -3,9 +3,35 @@ import SimplicialHoTT.Univalence.HierarchyContract
 /-!
 # Closing a semantic term over two codes
 
-A Russell embedding identifies a lower type in any context with a term of
-the universe in the next context extension. Use this twice to turn a family
-over the product of code spaces into the body of two dependent products.
+Let `L` be a pair of classifiers of small Kan fibrations, at inaccessible cutoffs `κ ≤ μ`, and let
+`e` be a Russell embedding of the lower universe in the upper one, with `U` (`e.U`) the closed
+upper type of lower codes. The embedding identifies lower types over a context with upper terms of
+type `U`; in particular, the variable of the extension of a context by `U` decodes to a lower type
+(`codeVar`). Using this twice, the module reads the two variables of the context `secondCtx` of two
+lower codes as a map to the Kan complex `L.low.pairs` of pairs of lower codes (`readPair`), and
+conversely substitutes any pair of lower codes for the two variables (`instantiatePair`).
+
+Reindexing along `readPair` and abstracting both variables turns a family `C` of upper types over
+the product of code spaces into the closed type `Π (A B : U), C (A, B)` (`closeType`), and a
+section of `C` into a closed term of that type (`closeTerm`); `openTerm` undoes both abstractions.
+Applied to the family `univalenceBody` of bi-invertibility types of the J-defined comparison and
+to its section `univalenceTerm`, this gives the closed univalence type and term.
+
+## Main definitions
+
+* `readPair`: the two variables of `secondCtx`, read as a pair of lower codes.
+* `instantiatePair`: the substitution of a pair of lower codes for the two variables.
+* `closeType`, `closeTerm`, `openTerm`: closing a family and a section over pairs of lower codes
+  under two dependent products, and opening a closed term.
+* `closedUnivalenceType`, `closedUnivalence`: the closed univalence type and its term.
+
+## Main results
+
+* `instantiatePair_readPair`: `readPair` recovers the pair substituted by `instantiatePair`.
+* `openTerm_closeTerm`, `closeTerm_apply`: opening the closed term of a section gives back the
+  section, at the two variables and at every pair of lower codes.
+* `closedUnivalence_apply`: opening the closed univalence term gives back `univalenceTerm` at every
+  pair of lower codes.
 -/
 
 noncomputable section
@@ -17,10 +43,14 @@ universe v
 
 variable (L : Levels.{v}) (e : L.low.model.UHom L.high.model)
 
-/-- One lower code in the empty context, and then a second lower code. -/
+/-- The context of one lower code: the empty context extended by the closed upper type `U` of lower
+codes. -/
 abbrev firstCtx := L.high.model.ext (e.wkU (𝟭_ Kan.{v}))
+/-- The context of two lower codes: `firstCtx` extended by a second lower code. -/
 abbrev secondCtx := L.high.model.ext (e.wkU (L.firstCtx e))
 
+/-- The variable of the extension of `Γ` by `U`, decoded as a lower type through the pullback
+square of the embedding; its code is the variable (`codeVar_asTm`). -/
 def codeVar (Γ : Kan.{v}) : L.high.model.ext (e.wkU Γ) ⟶ L.low.model.Ty :=
   e.U_pb.lift (L.high.model.var _) (isTerminal.from _) (by
     rw [(L.high.model.disp_pullback _).w, UHom.wkU, ← Category.assoc]
@@ -30,6 +60,8 @@ theorem codeVar_asTm (Γ : Kan.{v}) :
     L.codeVar e Γ ≫ e.asTm = L.high.model.var (e.wkU Γ) :=
   e.U_pb.lift_fst ..
 
+/-- The two variables of the context of two lower codes, decoded as a pair of lower codes
+(`readPair_first`, `readPair_second`). -/
 def readPair : L.secondCtx e ⟶ L.low.pairs :=
   ObjectProperty.homMk (prod.lift
     (L.high.model.disp (e.wkU (L.firstCtx e)) ≫ L.codeVar e (𝟭_ Kan.{v})).hom
@@ -46,6 +78,8 @@ theorem readPair_second :
 
 variable {Δ Γ : Kan.{v}}
 
+/-- The extension of the substitution `σ` by the lower type `A`, coded as an upper term of type `U`:
+a substitution into the extension of `Γ` by `U` (`extendCode_disp`, `extendCode_var`). -/
 def extendCode (σ : Δ ⟶ Γ) (A : Δ ⟶ L.low.model.Ty) : Δ ⟶ L.high.model.ext (e.wkU Γ) :=
   L.high.model.substCons σ _ (A ≫ e.asTm)
     (by rw [L.low.asTerm_tp L.high e, UHom.comp_wkU])
@@ -61,6 +95,8 @@ theorem extendCode_var (σ : Δ ⟶ Γ) (A : Δ ⟶ L.low.model.Ty) :
   · rw [Category.assoc, codeVar_asTm, extendCode, substCons_var]
   · exact isTerminal.hom_ext ..
 
+/-- The substitution into the context of two lower codes that sends the two variables to the two
+components of `σ`; `readPair` recovers `σ` (`instantiatePair_readPair`). -/
 def instantiatePair (σ : Γ ⟶ L.low.pairs) : Γ ⟶ L.secondCtx e :=
   L.extendCode e (L.extendCode e (isTerminal.from Γ)
     (σ ≫ L.low.first)) (σ ≫ L.low.second)
@@ -79,15 +115,20 @@ abbrev upperPi := L.high.pi L.high L.high L.hμ le_rfl le_rfl
 
 variable (C : L.high.Ty L.low.pairs) (u : L.high.Tm C)
 
+/-- The closed upper type `Π (A B : U), C (A, B)` of a family `C` of upper types over pairs of
+lower codes: `C` reindexed along `readPair`, under two dependent products. -/
 def closeType : L.high.Ty (𝟭_ Kan.{v}) :=
   L.upperPi.Pi (L.upperPi.Pi (L.readPair e ≫ C))
 
+/-- The closed term `λ A B, u (A, B)` of `closeType C` given by a section `u` of `C`. -/
 def closeTerm : L.high.Tm (L.closeType e C) :=
   let v := L.upperPi.lam (L.readPair e ≫ C) (L.readPair e ≫ u.val)
     (by rw [Category.assoc, u.property])
   ⟨L.upperPi.lam (L.upperPi.Pi (L.readPair e ≫ C)) v (L.upperPi.lam_tp ..),
     L.upperPi.lam_tp ..⟩
 
+/-- The body of a closed term `w` of `closeType C` at the two variables of the context of two lower
+codes: `w` with both abstractions undone, a term of `C` reindexed along `readPair`. -/
 def openTerm (w : L.high.Tm (L.closeType e C)) : L.high.Tm (L.readPair e ≫ C) :=
   let v := L.upperPi.unLam (L.upperPi.Pi (L.readPair e ≫ C)) w.val w.property
   ⟨L.upperPi.unLam (L.readPair e ≫ C) v (L.upperPi.unLam_tp ..), L.upperPi.unLam_tp ..⟩
@@ -104,13 +145,19 @@ theorem closeTerm_apply (σ : Γ ⟶ L.low.pairs) :
 
 variable (b : Bridge (L.low.ops L.hκ))
 
+/-- The family over pairs of lower codes `(A, B)` of the mixed-level bi-invertibility types of the
+J-defined comparison `comparisonTerm`, from the upper identity type of `A` and `B` to the lower
+type of equivalences between their decodings. -/
 abbrev univalenceBody :=
   L.isEquivCode (L.sourceCode e) (L.targetCode e) (L.comparisonTerm e b)
 
-/-- The closed type Π (A B : U), isEquiv (Identity.toEquiv A B). -/
+/-- The closed type `Π (A B : U), isEquiv (Identity.toEquiv A B)`, with the J-defined comparison
+`comparisonTerm` in place of `Identity.toEquiv`. -/
 def closedUnivalenceType : (𝟭_ Kan.{v}) ⟶ L.high.model.Ty :=
   L.closeType e (L.univalenceBody e b)
 
+/-- The closed univalence term `λ A B, univalenceTerm (A, B)` of `closedUnivalenceType`
+(`closedUnivalence_tp`). -/
 def closedUnivalence : (𝟭_ Kan.{v}) ⟶ L.high.model.Tm :=
   (L.closeTerm e (L.univalenceBody e b) (L.univalenceTerm e b)).val
 

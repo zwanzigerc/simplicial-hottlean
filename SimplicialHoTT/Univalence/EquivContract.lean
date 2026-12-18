@@ -1,6 +1,22 @@
 import SimplicialHoTT.Univalence.WitnessFibre
 
-/-! # Verification of the interpreted comparison -/
+/-!
+# Verification of the interpreted comparison
+
+Two consequences of a `Bridge` for operations `M`, that is, of an object representing
+bi-inverse data over pairs of codes whose pair map is a Kan fibration and whose reflexivity is a
+weak equivalence. The interpreted code of the type of equivalences classifies the witness object
+(`Bridge.classifies`). The comparison map defined by identity elimination, from the path object
+of the simplicial set of codes to the total space of the interpreted type of equivalences, is a
+weak equivalence (`Bridge.comparison_weak`).
+
+## Main results
+
+* `Bridge.classifies`: the pair map of the witness object is the pullback of the display of the
+  ambient universe along the interpreted code of equivalences.
+* `Bridge.comparison_weak`: the interpreted comparison is a weak equivalence.
+-/
+
 noncomputable section
 open CategoryTheory Limits HomotopicalAlgebra SimplicialHoTT.ClanPresentation
 open scoped SSet.modelCategoryQuillen

@@ -7,6 +7,35 @@ import SimplicialHoTT.Univalence.SimplicialFunctions
 The section isomorphism compares the two interpretations through all
 five pieces of bi-inverse data. Its naturality identifies the representing
 maps over each Kan context.
+
+An `Interpretation` of a type of equivalences decodes its terms over every Kan context `Γ` as maps
+of context extensions `Γ.A ⟶ Γ.B` with bi-inverse data over `Γ` (the map, two inverses and two
+homotopies), naturally in `Γ`. A witness object `W` (`WitnessSemantics`) represents the same data
+by maps into `W` over the pairs of codes. The section isomorphism `Interpretation.compare` matches
+the two. Applied to the variable, it gives the classifying map `toWitness` from the context
+extension by the interpreted type to `W`, and the resulting square is a pullback of simplicial
+sets. Over the context of pairs of codes this gives an isomorphism of the context extension with
+`W`, and the interpreted code classifies `W`.
+
+## Main definitions
+
+* `Interpretation`: a type of equivalences with a natural decoding of its terms.
+* `Interpretation.compare`: terms of the interpreted type correspond to maps into `W` over the
+  pair of types.
+* `Interpretation.toWitness`: the classifying map from the context extension to `W`.
+* `Interpretation.totalIso`: the context extension is the pullback of `W` along the pair of types.
+* `Interpretation.genericIso`: over the pairs of codes, the context extension is isomorphic to
+  `W`.
+
+## Main results
+
+* `Interpretation.compare_natural`: `compare` commutes with substitution.
+* `Interpretation.compare_refl`: identity data correspond to the reflexivity of `W`.
+* `Interpretation.toWitness_isPullback`: the context extension is a pullback of `W`.
+* `Interpretation.totalIso_natural`: the identification with the pullback is natural in the
+  context.
+* `Interpretation.classify_witness`: `W` is the pullback of the display along the interpreted code
+  over the pairs of codes.
 -/
 
 noncomputable section
@@ -19,13 +48,20 @@ open scoped Simplicial SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v
 
-/-- An interpreted type with a substitution-stable description of its terms. -/
+/-- An interpreted type with a substitution-stable description of its terms: a type of
+equivalences between two types, whose terms decode, naturally in the context, to maps of context
+extensions with bi-inverse data. -/
 structure Interpretation (M : Operations.{v}) where
+  /-- The code of the type, for two types `A` and `B` over `Γ`. -/
   code : ∀ {Γ : Kan.{v}}, M.Ty Γ → M.Ty Γ → M.Ty Γ
+  /-- The code commutes with substitution. -/
   subst : ∀ {Γ Δ : Kan.{v}} (A B : M.Ty Γ) (σ : Δ ⟶ Γ),
     code (σ ≫ A) (σ ≫ B) = σ ≫ code A B
+  /-- Terms of `code A B` correspond to maps `Γ.A ⟶ Γ.B` with bi-inverse data over `Γ`. -/
   decode : ∀ {Γ : Kan.{v}} (A B : M.Ty Γ),
     M.Tm (code A B) ≃ Σ f : M.X A ⟶ M.X B, BiInverse (M.p A) (M.p B) f
+  /-- Decoding commutes with substitution in all five components: the map, both inverses and both
+  homotopies commute with the weakenings of the substitution. -/
   natural : ∀ {Γ Δ : Kan.{v}} (A B : M.Ty Γ) (σ : Δ ⟶ Γ) (t : M.Tm (code A B))
     (t' : M.Tm (code (σ ≫ A) (σ ≫ B))), t'.val = σ ≫ t.val →
     let z := decode (σ ≫ A) (σ ≫ B) t'
@@ -41,6 +77,8 @@ namespace Interpretation
 variable {M : Operations.{v}} (I : Interpretation M) (W : WitnessSemantics M.D.ambient.tp)
   {Γ Δ : Kan.{v}} (A B : M.Ty Γ)
 
+/-- Terms of the interpreted type correspond to maps `Γ ⟶ W` over the pair of types `(A, B)`:
+both decode to the same bi-inverse data. -/
 def compare : M.Tm (I.code A B) ≃
     {e : Γ.obj ⟶ W.W // e ≫ W.pair = prod.lift A.hom B.hom} :=
   (I.decode A B).trans (W.decode (M.square A) (M.square B)).symm
@@ -169,7 +207,7 @@ private theorem witness_ext {r s : Δ ⟶ M.U.ext (I.code A B)}
   exact (M.U.disp_pullback _).hom_ext (congrArg Subtype.val h) hp
 
 /-- The comparison is a pullback square in ordinary simplicial sets.
-The comparison was initially tested only on Kan contexts. Its proposed
+A priori the comparison is tested only on Kan contexts. Its proposed
 pullback is itself Kan, so the inverse exists on that very context. -/
 theorem toWitness_isPullback :
     IsPullback (I.toWitness W A B) (M.p (I.code A B)) W.pair (prod.lift A.hom B.hom) := by
@@ -252,9 +290,11 @@ abbrev codePairs (M : Operations.{v}) : Kan.{v} :=
     change IsFibrant _
     exact isFibrant_of_fibration (prod.snd : _ ⟶ M.D.ambient.Ty)⟩
 
+/-- The first code of a pair, as a type over the context of pairs of codes. -/
 abbrev first (M : Operations.{v}) : M.Ty (codePairs M) :=
   ObjectProperty.homMk prod.fst
 
+/-- The second code of a pair, as a type over the context of pairs of codes. -/
 abbrev second (M : Operations.{v}) : M.Ty (codePairs M) :=
   ObjectProperty.homMk prod.snd
 

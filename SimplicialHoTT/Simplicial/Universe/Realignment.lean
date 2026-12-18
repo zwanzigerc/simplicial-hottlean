@@ -1,6 +1,32 @@
 import SimplicialHoTT.Simplicial.Universe.LabelNames
 
-/-! # Extending prescribed classifying squares along monomorphisms -/
+/-!
+# Extending prescribed classifying squares along monomorphisms
+
+Strict realignment for the labelled universe. Let the label type `L` have cardinality `k`, and
+let `p` be a Kan fibration whose fibres have cardinality below `k`. A classifying square for the
+restriction of `p` to a subobject of its base extends to a classifying square for `p` that agrees
+with the given one on the nose. Start from any classifying square for `p`, replace the labels over
+the subobject by those of the prescribed square, classify `p` with the new labels, and compare the
+restriction with the prescribed square by uniqueness of classifying squares with fixed labels.
+
+In the proofs of Theorems 2.2.1 and 3.4.1 of Kapulkin and Lumsdaine, the corresponding step
+extends the well-orderings of the fibres.
+
+## Main results
+
+* `extend_labels`: for a pullback of types along an injective map, if the whole has a labelling
+  that is injective on fibres, then every labelling of the subobject that is injective on fibres
+  extends to such a labelling of the whole.
+* `realign`: for labels of cardinality `k` and a Kan fibration with fibres of cardinality below
+  `k`, a classifying square prescribed on a subobject extends, strictly, to a classifying square
+  for the whole fibration.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
+-/
 
 open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra
 open scoped SSet.modelCategoryQuillen
@@ -9,8 +35,11 @@ universe v
 noncomputable section
 namespace SimplicialHoTT.Labelled
 
-/-- Replace labels on the subobject. Each fibre is either entirely inside or
-entirely outside the pullback, so injectivity is preserved. -/
+/-- Given a pullback of types along an injective map `i`, a labelling `l` of `X` that is
+injective on the fibres of `p` and a labelling `m` of `Y` that is injective on the fibres of `q`,
+some labelling of `X` that is injective on the fibres of `p` restricts to `m` along `j`. Replace
+labels on the subobject. Each fibre is either entirely inside or entirely outside the pullback,
+so injectivity is preserved. -/
 lemma extend_labels {X Y B C L : Type v} {j : Y ⟶ X} {q : Y ⟶ C} {p : X ⟶ B} {i : C ⟶ B}
     (h : IsPullback j q p i) [Mono i]
     (l : X → L) (m : Y → L) (hl : ∀ x y : X, p x = p y → l x = l y → x = y)
@@ -56,9 +85,11 @@ private lemma fibre_injective (k : Cardinal.{v}) {p : X ⟶ B} {χ : B ⟶ unive
   · exact e
   · exact hl
 
-/-- Strict realignment. Given a cartesian presentation of the restriction
-of a small Kan fibration to an arbitrary subobject, the global classifying
-square can be chosen to extend both prescribed maps on the nose. -/
+/-- Strict realignment. Let `L` have cardinality `k` and let `p` be a Kan fibration whose fibres
+have cardinality below `k`. Given a cartesian presentation of the restriction of `p` to an
+arbitrary subobject, that is, a pullback square from the restriction to the projection of
+`El k L`, the global classifying square can be chosen to extend both prescribed maps on the
+nose. -/
 theorem realign (hL : Cardinal.mk L = k) {p : X ⟶ B} {q : Y ⟶ C} {i : C ⟶ B} [Mono i] {j : Y ⟶ X}
     (h : IsPullback j q p i) (hf : Fibration p) (hs : SmallMap k p)
     {a : C ⟶ universeSet k L} {b : Y ⟶ (El k L).total} (g : IsPullback b q ((El k L).proj) a) :

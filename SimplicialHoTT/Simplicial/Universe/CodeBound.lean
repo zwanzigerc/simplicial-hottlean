@@ -4,9 +4,28 @@ import Mathlib.SetTheory.Cardinal.Regular
 /-!
 # Size of the labelled simplicial classifier
 
-A code on a standard simplex is determined by the graphs of its restriction
-maps on their supports. Identity restrictions recover the supports, including
-the empty ones. Off the support the map on labels is the identity.
+For an infinite cardinal `κ` and a label type of cardinality `κ`, there are at most `2 ^ κ` codes
+on each standard simplex. A code on a standard simplex is determined by the graphs of its
+restriction maps on their supports. Identity restrictions recover the supports, including the
+empty ones. Off the support the map on labels is the identity. Since `Δ[n]` has countably many
+simplices, each with countably many restrictions, the graphs of a code form a subset of a fixed
+set of cardinality at most `κ`. Consequently, if `κ < μ` are inaccessible, every degree of the
+universe at `κ` has cardinality below `μ`.
+
+Kapulkin and Lumsdaine use the corresponding fact, that the universe at an inaccessible `β` is
+`α`-small for every inaccessible `α > β`, in the proof of their Theorem 2.3.4.
+
+## Main results
+
+* `code_le`: for infinite `κ` and labels of cardinality `κ`, there are at most `2 ^ κ` codes on
+  each standard simplex.
+* `code_lt`: if `κ < μ` are inaccessible and the labels have cardinality `κ`, there are fewer
+  than `μ` codes on each standard simplex.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 open CategoryTheory Opposite Cardinal
@@ -16,7 +35,7 @@ namespace SimplicialHoTT.Labelled
 
 variable {κ μ : Cardinal.{v}} {L : Type v} {n : SimplexCategoryᵒᵖ}
 
-/-- A simplex of Δ[n] and a restriction out of its degree. -/
+/-- A simplex of `Δ[n]` and a restriction out of its degree. -/
 private abbrev RestrictionIndex (n : SimplexCategoryᵒᵖ) :=
   Σ i j : SimplexCategory, (j ⟶ i) × (i ⟶ n.unop)
 
@@ -55,7 +74,9 @@ private theorem graphs_injective :
   · exact ((eq f a x _).mp ⟨hx, rfl⟩).2.symm
   · exact (c.1.off f a x hx).trans (d.1.off f a x (by rwa [← supp])).symm
 
-/-- The restriction graphs encode every code as a subset of a set of size at most κ. -/
+/-- For infinite `κ` and labels of cardinality `κ`, there are at most `2 ^ κ` codes on each
+standard simplex. The restriction graphs encode every code as a subset of a set of size at most
+`κ`. -/
 theorem code_le (hκ : ℵ₀ ≤ κ) (hL : Cardinal.mk L = κ) (n : SimplexCategoryᵒᵖ) :
     Cardinal.mk (Code κ L n) ≤ 2 ^ κ := by
   have : Countable (RestrictionIndex n) := countable_indices n
@@ -66,7 +87,8 @@ theorem code_le (hκ : ℵ₀ ≤ κ) (hL : Cardinal.mk L = κ) (n : SimplexCate
   apply Cardinal.mul_le_of_le hκ _ le_rfl
   exact (Cardinal.lift_le.mpr Cardinal.mk_le_aleph0).trans (by simpa using hκ)
 
-/-- In each degree the universe of κ-small labelled Kan fibrations is μ-small. -/
+/-- In each degree the universe of `κ`-small labelled Kan fibrations is `μ`-small, if `κ < μ`
+are inaccessible and the labels have cardinality `κ`. -/
 theorem code_lt (hκ : κ.IsInaccessible) (hμ : μ.IsInaccessible) (hlt : κ < μ)
     (hL : Cardinal.mk L = κ) (n : SimplexCategoryᵒᵖ) :
     Cardinal.mk (Code κ L n) < μ :=

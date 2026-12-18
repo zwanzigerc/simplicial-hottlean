@@ -5,9 +5,22 @@ public import SimplicialHoTT.Simplicial.Homotopy.Whitehead
 /-!
 # Extending a left inverse and its specified homotopy
 
-Write M(f) for the mapping cylinder, with the zero end attached to Y via f.
-The desired map is an extension from the union of the free end X and M(f')
-inside M(f). This union includes by a trivial cofibration.
+Let `f : X ⟶ Y` be a weak equivalence over `B` between Kan fibrations `p` and `q`, and let
+monomorphisms `x : X' ⟶ X` and `y : Y' ⟶ Y` form a pullback square with `f` and a weak
+equivalence `f' : X' ⟶ Y'`. `extend_left` shows that a map `g : Y' ⟶ X` over `B`, given with a
+homotopy over `B` from `f' ≫ g` to `x`, extends to a map `G : Y ⟶ X` over `B` with a homotopy
+over `B` from `f ≫ G` to the identity of `X`. The extension restricts to `g` and to the given
+homotopy as equalities of maps.
+
+Write M(f) for the mapping cylinder, with the zero end attached to `Y` via `f`. A map `G` with
+such a homotopy is a map from M(f) to `X` over `B` that is the identity on the free end `X`. The
+desired map is an extension from the union of the free end `X` and M(f') inside M(f). This union
+includes by a trivial cofibration, so the extension exists because `p` is a Kan fibration.
+
+## Main results
+
+* `extend_left`: a partial left inverse and its homotopy extend simultaneously, as described
+  above.
 -/
 
 public section
@@ -215,8 +228,12 @@ private theorem extend_left_aux (p : X ⟶ B) (q : Y ⟶ B) (over : f ≫ q = p)
   · rw [← Category.assoc, ← hb, Category.assoc, ml, bh]
   · rw [Homotopy.mk'_h, ← Category.assoc, ← ha, Category.assoc, ml, ah]
 
-/-- A partial left inverse and its homotopy extend simultaneously. The proof
-uses only the commutativity of the pullback square once both monos are given. -/
+/-- A partial left inverse and its homotopy extend simultaneously. Let `f` be a weak equivalence
+over the base between Kan fibrations, and let monomorphisms `x` and `y` form a pullback square
+with `f` and a weak equivalence `f'`. A map `g : Y' ⟶ X` over the base with a homotopy over the
+base from `f' ≫ g` to `x` extends to a map `G : Y ⟶ X` over the base with a homotopy over the
+base from `f ≫ G` to the identity: `y ≫ G = g`, and the homotopy restricts to the given one. The
+proof uses only the commutativity of the pullback square once both monos are given. -/
 theorem extend_left {B X Y X' Y' : SSet.{u}} (p : X ⟶ B) (q : Y ⟶ B) (f : X ⟶ Y)
     (over : f ≫ q = p) [Fibration p] [Fibration q] [WeakEquivalence f]
     (x : X' ⟶ X) (y : Y' ⟶ Y) (f' : X' ⟶ Y') [Mono x] [Mono y] [WeakEquivalence f']

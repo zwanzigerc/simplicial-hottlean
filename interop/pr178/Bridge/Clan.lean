@@ -4,10 +4,37 @@ import HoTTLean.ForMathlib.CategoryTheory.Clan
 /-!
 # The native HoTTLean Π-clan of Kan complexes
 
-Transport the ambient presentation to the ordinary slices of the full
-subcategory of contexts. The test arrow in the representing property is
-arbitrary. Only the input family and the map along which we take the
-dependent product have to be displays.
+From a Π-clan presented in an ambient category with pullbacks (`ClanPresentation.PiClan R O`),
+this module builds the pull request's `CategoryTheory.Clan` and `CategoryTheory.PiClan` on the
+full subcategory of contexts, with the displays as fibrations. Transport the ambient presentation
+to the ordinary slices of the full subcategory of contexts: for displays `p : X ⟶ Y` and `Q` over
+`X`, `nativeHomEquiv` gives `(T ⟶ Πₚ Q) ≃ (p* T ⟶ Q)`, naturally in `T` and `Q`. The test arrow
+`T` in the representing property is arbitrary. Only the input family and the map along which we
+take the dependent product have to be displays. The instance `kanPiClan` is the case of Kan
+complexes with all Kan fibrations between them as displays.
+
+## Main definitions
+
+* `PR178.sliceEquivalence`: the slice of contexts over `Y` is equivalent to its ambient
+  presentation.
+* `PR178.nativeProduct`, `PR178.nativeHomEquiv`, `PR178.nativeIsPushforward`: the dependent
+  product along a display, as a pushforward in the sense of the pull request.
+* `PR178.kanPiClan`: the `CategoryTheory.PiClan` instance on Kan complexes.
+* `PR178.kanBeckChevalley`: the pull request's Beck–Chevalley isomorphism for Kan displays.
+
+## Main results
+
+* `PR178.nativeHomEquiv_comp`, `PR178.nativeHomEquiv_right`: naturality of `nativeHomEquiv` in
+  the test object and in the family.
+* `PR178.nativeClan`, `PR178.nativePiClan`: a Π-clan presentation induces the pull request's clan
+  and Π-clan on its contexts.
+
+## Implementation notes
+
+The file sets `backward.isDefEq.respectTransparency` and
+`backward.isDefEq.respectTransparency.types` to `false`: implicit arguments are unified, and the
+types of assigned metavariables checked, at default transparency, as Lean did before these
+options.
 -/
 
 noncomputable section
@@ -24,7 +51,10 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C] [HasTerminal C]
   (M : ClanPresentation.PiClan R O) {X Y : O.FullSubcategory}
   (p : X ⟶ Y) (hp : arrows R O p)
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false
+-- Checks the types of assigned metavariables at default transparency, as Lean did before this
+-- option.
 set_option backward.isDefEq.respectTransparency.types false
 
 /-- The ordinary slice of contexts is equivalent to its ambient presentation.
@@ -67,6 +97,7 @@ private theorem comparePullback_fst (T : Over Y) :
       (pullback.fst T.hom p).hom :=
   congrArg (fun a => a.hom) (testSquare M p hp T).isoPullback_inv_fst
 
+/-- The isomorphism `comparePullback` is natural in the test object. -/
 theorem comparePullback_natural {T T' : Over Y} (f : T ⟶ T') :
     (Over.post O.ι).map ((Over.pullback p).map f) ≫ (comparePullback M p hp T').hom =
       (comparePullback M p hp T).hom ≫ (Over.pullback p.hom).map ((Over.post O.ι).map f) := by
@@ -95,11 +126,14 @@ def nativeProduct (Q : Over X) (hQ : arrows R O Q.hom) : Over Y :=
     (⟨S.obj.left, M.context_product Y.property p.hom hp A⟩ : O.FullSubcategory) ⟶ Y)
 
 omit [HasPullbacksAlong p] in
+/-- The product of a display family along a display is a display. -/
 theorem nativeProduct_mem (Q : Over X) (hQ : arrows R O Q.hom) :
     arrows R O (nativeProduct M p hp Q hQ).hom :=
   ((M.products p.hom hp).push.obj ⟨(Over.post O.ι).obj Q, hQ⟩).property
 
-/-- The test object T is any object of the slice of contexts over Y. -/
+/-- The adjunction bijection `(T ⟶ Πₚ Q) ≃ (p* T ⟶ Q)` for the product `nativeProduct` of a
+display family `Q` along a display `p`. The test object `T` is any object of the slice of
+contexts over `Y`. -/
 def nativeHomEquiv (Q : Over X) (hQ : arrows R O Q.hom) (T : Over Y) :
     (T ⟶ nativeProduct M p hp Q hQ) ≃ ((Over.pullback p).obj T ⟶ Q) :=
   let A : (displays R X.obj).FullSubcategory := ⟨(Over.post O.ι).obj Q, hQ⟩
@@ -117,6 +151,7 @@ private theorem nativeHomEquiv_map (Q : Over X) (hQ : arrows R O Q.hom) (T : Ove
           ⟨(Over.post O.ι).obj Q, hQ⟩).symm ((Over.post O.ι).map g) := by
   exact (Functor.FullyFaithful.ofFullyFaithful (Over.post O.ι)).homEquiv.apply_symm_apply _
 
+/-- Naturality of `nativeHomEquiv` in the test object. -/
 theorem nativeHomEquiv_comp (Q : Over X) (hQ : arrows R O Q.hom) {T T' : Over Y}
     (f : T ⟶ T') (g : T' ⟶ nativeProduct M p hp Q hQ) :
     nativeHomEquiv M p hp Q hQ T (f ≫ g) =

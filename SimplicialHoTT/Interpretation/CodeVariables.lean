@@ -1,7 +1,23 @@
 import SimplicialHoTT.Interpretation.UnivalenceSyntax
 import SimplicialHoTT.Interpretation.SimplicialInterpretation
 
-/-! # The bound variables in the univalence statement -/
+/-!
+# The bound variables in the univalence statement
+
+In the simplicial tower `K.seq D`, the map `Levels.readPair` reads the two variables of the context
+of two codes, `FamilySyntax.pairCtx`, as a map to the Kan complex `(D 0).pairs` of pairs of lower
+codes. This module identifies the codes of its two components with the two variables used by
+HoTTLean's interpreter (`first_code`, `second_code`). Hence the two components interpret `El A`
+and `El B` (`first_el`, `second_el`), and the upper identity type of the two codes, reindexed along
+`readPair`, interprets the identity type `source` of `A` and `B` in `U₀` from the univalence
+statement (`source_mem`).
+
+## Main results
+
+* `first_code`, `second_code`: the codes of the two components of `readPair` are the two variables.
+* `first_el`, `second_el`: the two components of `readPair` interpret `El A` and `El B`.
+* `source_mem`: the reindexed upper identity type interprets `source`.
+-/
 
 noncomputable section
 open CategoryTheory Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation SynthLean

@@ -1,6 +1,28 @@
 import SimplicialHoTT.Univalence.CodeEliminator
 
-/-! # HoTTLean's identity recursor applied to the path between two codes -/
+/-!
+# HoTTLean's identity recursor applied to the path between two codes
+
+Let `e` be an identity eliminator for the identity types of codes `UniverseJ.codeIntro U`, with
+motives in a universe `V`. Given a motive `d` over the simplicial set `P U` of paths of codes, a
+family of paths `z` and a term `c` of the motive at the constant paths on the starting points of
+`z`, `UniverseJ.applyRec` applies HoTTLean's `idRec` to `z`. The result is a term of the motive at
+`z` (`UniverseJ.applyRec_tp`), which agrees with `c` after any substitution that makes `z` a
+constant path (`UniverseJ.applyRec_on_refl`). `UniverseJ.Recursor` packages such an operation with
+these two equations.
+
+## Main definitions
+
+* `UniverseJ.applyRec`: path induction along paths of codes, for a given identity eliminator.
+* `UniverseJ.codeRec`: the same for the eliminator `UniverseJ.codeElim`.
+* `UniverseJ.Recursor`: path induction on codes with its typing and computation equations.
+* `UniverseJ.standard`: the recursor given by `UniverseJ.codeRec`.
+
+## Main results
+
+* `UniverseJ.applyRec_tp`, `UniverseJ.applyRec_on_refl`: the typing and computation equations.
+-/
+
 noncomputable section
 universe v
 open CategoryTheory Limits HomotopicalAlgebra Model Model.UnstructuredUniverse
@@ -20,6 +42,9 @@ private lemma typed :
 section
 variable (e : PolymorphicIdElim (codeIntro U) V)
 
+/-- Path induction along the family of paths `z`: HoTTLean's `idRec` for the eliminator `e`, with
+the motive `d` over the paths in `U` and the term `c` of the motive at the constant paths on the
+starting points of `z`. -/
 def applyRec (e : PolymorphicIdElim (codeIntro U) V) (h : c ≫ V.tp = z ≫ p₀ U ≫ refl U ≫ d) :
     T ⟶ V.Tm :=
   e.idRec (A := terminal.from T) (z ≫ p₀ U) (terminalIsTerminal.hom_ext ..) _ rfl
@@ -60,7 +85,8 @@ end
 
 variable [Fibration V.tp]
 
-/-- Apply HoTTLean's idRec in a code-indexed motive. -/
+/-- Path induction along `z` for a universe `V` whose display is a Kan fibration: HoTTLean's
+`idRec` in a code-indexed motive, for the eliminator `codeElim` (`applyRec`). -/
 def codeRec (h : c ≫ V.tp = z ≫ p₀ U ≫ refl U ≫ d) : T ⟶ V.Tm :=
   applyRec U V d z c (codeElim U V) h
 
@@ -78,10 +104,14 @@ namespace SimplicialHoTT.UniverseJ
 /-- Path induction on codes, with its typing and computation equations.
 Both uses in the equivalence comparison use the same induction operation. -/
 structure Recursor (U : SSet.{v}) (V : UnstructuredUniverse SSet.{v}) where
+  /-- Path induction: from a motive `d` over the paths in `U`, a family of paths `z` and a term
+  `c` of the motive at the constant paths on the starting points of `z`, a term of `V`. -/
   run : ∀ {T : SSet.{v}} (d : P U ⟶ V.Ty) (z : T ⟶ P U) (c : T ⟶ V.Tm),
     c ≫ V.tp = z ≫ p₀ U ≫ refl U ≫ d → (T ⟶ V.Tm)
+  /-- The result of `run` is a term of the motive at `z`. -/
   tp : ∀ {T : SSet.{v}} (d : P U ⟶ V.Ty) (z : T ⟶ P U) (c : T ⟶ V.Tm)
     (h : c ≫ V.tp = z ≫ p₀ U ≫ refl U ≫ d), run d z c h ≫ V.tp = z ≫ d
+  /-- After any substitution that makes `z` a constant path, `run` agrees with `c`. -/
   on_refl : ∀ {T D : SSet.{v}} (d : P U ⟶ V.Ty) (z : T ⟶ P U) (c : T ⟶ V.Tm)
     (h : c ≫ V.tp = z ≫ p₀ U ≫ refl U ≫ d) (σ : D ⟶ T) (a : D ⟶ U),
     σ ≫ z = a ≫ refl U → σ ≫ run d z c h = σ ≫ c

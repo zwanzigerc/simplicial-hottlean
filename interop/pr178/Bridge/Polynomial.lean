@@ -3,9 +3,28 @@ import Bridge.Tower
 /-!
 # The two representations of the universe polynomial
 
-Compare the simplicial object of pairs with HoTTLean's intrinsic
-polynomial. The isomorphism preserves the actual code and family in
-every test context, including their dependence on the context.
+Compare the simplicial object of pairs with HoTTLean's intrinsic polynomial. For a classifier `D`,
+the model's polynomial functor of its universe `D.universeOf`, given by the chosen universal pairs
+of codes and families (the simplicial dependent product of constant families), is naturally
+isomorphic to the pull request's polynomial functor of the structured universe `level D`. The
+isomorphism preserves the actual code and family in every test context, including their
+dependence on the context.
+
+## Main definitions
+
+* `PR178.polynomialIso`: the natural isomorphism of polynomial functors.
+
+## Main results
+
+* `PR178.polynomialIso_mk`: the isomorphism sends the pair of a code and a family to the same
+  pair.
+
+## Implementation notes
+
+`Model.SimplicialUniverse` is the model's own structured universe with its polynomial functors,
+declared as `Model.StructuredUniverse` in `SimplicialHoTT.NaturalModel.PolynomialCore` and renamed
+in the bridge's staged copy of the model, so that `Model.StructuredUniverse` is the pull request's
+structure.
 -/
 noncomputable section
 open CategoryTheory Model SimplicialHoTT.ClanPresentation
@@ -25,6 +44,7 @@ variable {Γ X Y : Kan.{v}}
 def encode (X : Kan.{v}) : (M).Ptp.obj X ⟶ (N).Ptp.obj X :=
   StructuredUniverse.PtpEquiv.mk (N) ((M).generic X).a ((M).generic X).b
 
+/-- The map `encode` sends the concrete pair of a code `A` and a family `B` to the native pair. -/
 theorem encode_mk (A : Γ ⟶ (M).Ty) (B : (M).ext A ⟶ X) :
     SimplicialUniverse.PtpEquiv.mk (M) A B ≫ encode D X =
       StructuredUniverse.PtpEquiv.mk (N) A B := by
@@ -33,16 +53,20 @@ theorem encode_mk (A : Γ ⟶ (M).Ty) (B : (M).ext A ⟶ X) :
     (((M).generic X).first A B) _).trans ?_
   exact congrArg (StructuredUniverse.PtpEquiv.mk (N) A) (((M).generic X).second A B)
 
+/-- Composing a map into the concrete polynomial with `encode` pairs its code and family in the
+native polynomial. -/
 theorem encode_apply (f : Γ ⟶ (M).Ptp.obj X) :
     f ≫ encode D X = StructuredUniverse.PtpEquiv.mk (N)
       (SimplicialUniverse.PtpEquiv.fst (M) f) (SimplicialUniverse.PtpEquiv.snd (M) f) :=
   StructuredUniverse.PtpEquiv.mk_comp_left (N) f _ _ rfl _
 
 open StructuredUniverse.PtpEquiv in
+/-- Send the native universal pair to the concrete one. -/
 def decode (X : Kan.{v}) : (N).Ptp.obj X ⟶ (M).Ptp.obj X :=
   SimplicialUniverse.PtpEquiv.mk (M) (fst (N) (𝟙 _)) (snd (N) (𝟙 _))
 
 open StructuredUniverse.PtpEquiv in
+/-- The map `decode` sends the native pair of a code `A` and a family `B` to the concrete pair. -/
 theorem decode_mk (A : Γ ⟶ (M).Ty) (B : (M).ext A ⟶ X) :
     mk (N) A B ≫ decode D X = SimplicialUniverse.PtpEquiv.mk (M) A B := by
   let f := mk (N) A B
@@ -55,6 +79,7 @@ theorem decode_mk (A : Γ ⟶ (M).Ty) (B : (M).ext A ⟶ X) :
   rw! [Category.comp_id] at h
   exact h.symm.trans (snd_mk (N) A B)
 
+/-- The component at `X` of the comparison of polynomials: `encode` and `decode` are inverse. -/
 def iso (X : Kan.{v}) : (M).Ptp.obj X ≅ (N).Ptp.obj X where
   hom := encode D X
   inv := decode D X
@@ -69,6 +94,7 @@ def iso (X : Kan.{v}) : (M).Ptp.obj X ≅ (N).Ptp.obj X where
     refine (encode_mk D _ _).trans ?_
     exact StructuredUniverse.PtpEquiv.eta (N) (𝟙 _)
 
+/-- The maps `encode` are natural in the argument of the polynomials. -/
 theorem naturality (g : X ⟶ Y) :
     (M).Ptp.map g ≫ encode D Y = encode D X ≫ (N).Ptp.map g := by
   unfold encode
@@ -80,8 +106,8 @@ theorem naturality (g : X ⟶ Y) :
 
 end Polynomial
 
-/-- The native polynomial realizes the simplicial dependent product of
-constant families, naturally in its argument. -/
+/-- The native polynomial functor of `level D` is naturally isomorphic to the model's, the
+simplicial dependent product of constant families. -/
 def polynomialIso : (M).Ptp ≅ (N).Ptp :=
   NatIso.ofComponents (Polynomial.iso D) (fun g => Polynomial.naturality D g)
 

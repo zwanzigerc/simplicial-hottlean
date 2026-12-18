@@ -3,13 +3,26 @@ import HoTTLean.Syntax.Basic
 /-!
 # Frontend expansions for HoTTLean's Identity.toEquiv₀₀
 
-The raw syntax trees include all application and pair annotations, with
-repeated subexpressions shared. Their values and types are checked against
-the unmodified frontend by definitional equality in `tests/frontend/ExactFrontend.lean`.
+Raw syntax trees for HoTTLean's comparison `HoTT0.Identity.toEquiv₀₀` of paths with
+equivalences and for its dependencies `isSection₀₀`, `isEquiv₀₀`, `transport₀` and
+`isEquiv₀₀_transport₀`. The raw syntax trees include all application and pair annotations, with
+repeated subexpressions shared (the declarations `part0`, `part1`, …). Their values and types are
+checked against the unmodified frontend by definitional equality in
+`tests/frontend/ExactFrontend.lean`. `SimplicialHoTT.Syntax.FrontendAgreement` proves that `raw`
+and `rawType` are judgmentally equal to the normal forms of `SimplicialHoTT.Syntax.NormalForm`.
 
 The trees are the elaborated values and types of `Identity.toEquiv₀₀` and its dependencies,
 declared in HoTTLean's `test/hott0.lean` (lines 9–16 and 44–51) at
 31133dd5b25226ea897f8aa5e2e43b61392459eb (Apache 2.0, see `LICENSES/HoTTLean.txt`).
+
+## Main definitions
+
+* `Expanded.raw`, `Expanded.rawType`: the value and the type of `Identity.toEquiv₀₀`.
+* `Expanded.Extracted.sectionTerm`, `Expanded.Extracted.sectionType`: those of `isSection₀₀`.
+* `Expanded.Extracted.predicateTerm`, `Expanded.Extracted.predicateType`: those of `isEquiv₀₀`.
+* `Expanded.Extracted.transportTerm`, `Expanded.Extracted.transportType`: those of `transport₀`.
+* `Expanded.Extracted.proofTerm`, `Expanded.Extracted.proofType`: those of
+  `isEquiv₀₀_transport₀`.
 -/
 open SynthLean
 namespace SimplicialHoTT.Expanded

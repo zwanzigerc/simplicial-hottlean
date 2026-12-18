@@ -5,8 +5,24 @@ import HoTTLean.Syntax.Axioms
 /-!
 # Univalence with the actual comparison as a definition
 
-The statement has only one axiom. Its type contains the frontend value of
-Identity.toEquiv₀₀ and all of the code that value uses.
+The signature `signature` has only one axiom, the univalence constant `name`. Its type
+`univalenceType raw` contains the frontend value `raw` of `Identity.toEquiv₀₀` (extracted in
+`RawFrontend`) and all of the code that value uses, in place of a comparison constant. The statement
+is a well-formed closed type in every signature (`statement_wf`), and interpreting the constant by
+the closed univalence term of the simplicial model is sound for this signature
+(`frontend_sound`).
+
+## Main definitions
+
+* `signature`: the signature with univalence for `Identity.toEquiv₀₀` as its only axiom.
+* `witness`: the univalence constant as a term.
+
+## Main results
+
+* `statement_wf`: the univalence statement is a well-formed closed type in every signature.
+* `signature_wf`, `witness_wf`: the signature is well formed, and the constant has the univalence
+  type.
+* `frontend_sound`: soundness of the simplicial interpretation for this signature.
 -/
 
 noncomputable section
@@ -32,8 +48,11 @@ theorem statement_wf (E : Axioms Lean.Name) : E ∣ [] ⊢[1] univalenceType raw
     Binder.body_wf v wf (Binder.body_wf u (.pi' v wf) f)
   exact .pi' u (.pi' v (MixedPredicate.wf h t g))
 
+/-- The name `SimplicialHoTT.univalence` of the univalence constant. -/
 def name : Lean.Name := `SimplicialHoTT.univalence
 
+/-- The signature whose only axiom is the constant `name` of type `univalenceType raw`: univalence
+for the elaborated value `raw` of `Identity.toEquiv₀₀`. -/
 def signature : Axioms Lean.Name :=
   theory name raw (statement_wf (noAxioms Lean.Name)).isClosed
 
@@ -45,6 +64,7 @@ theorem signature_wf : signature.Wf := by
     exact statement_wf signature
   · cases h
 
+/-- The univalence constant `name` as a term, annotated with its type `univalenceType raw`. -/
 def witness : Expr Lean.Name := .ax name (univalenceType raw)
 
 theorem witness_wf : signature ∣ [] ⊢[1] witness : univalenceType raw :=
@@ -54,6 +74,13 @@ theorem witness_wf : signature ∣ [] ⊢[1] witness : univalenceType raw :=
 variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
     (b : Bridge ((D 0).ops (K.inaccessible 0)))
 
+/-- Soundness of the simplicial interpretation of HoTTLean's syntax with univalence for
+`Identity.toEquiv₀₀` as its only axiom, for any strictly increasing sequence `K` of inaccessible
+cardinals, any classifiers `D` of small Kan fibrations at them and any bridge `b` for the lowest
+classifier `D 0`. With the constant `name` interpreted by the closed univalence term
+`Cutoffs.uaTerm`, every context, type and term derivable over `signature` is interpreted in the
+simplicial tower `K.seq D`, each term with its interpreted type, and judgmentally equal types and
+terms are interpreted equally (`Sound`). -/
 theorem frontend_sound : Sound (interpretation K D b name) signature :=
   sound K D b name raw _ (raw_mem K D _ b)
 

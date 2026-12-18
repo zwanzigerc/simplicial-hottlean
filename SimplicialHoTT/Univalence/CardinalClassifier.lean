@@ -4,6 +4,39 @@ import SimplicialHoTT.Simplicial.PathTypes.PathTerms
 
 /-!
 # Labelled simplicial classifiers at variable cutoffs
+
+A classifier at a cardinal κ (`Classifier κ`) is a map of simplicial sets `p : total ⟶ base`,
+with `base` a Kan complex, whose pullbacks are exactly the Kan fibrations with fewer than κ
+simplices over each simplex of their base (`KanBelow κ`), together with an isomorphism of
+`base` with the simplicial set `Labelled.universeSet κ κ.ord.ToType` of κ-small labelled Kan
+fibrations over standard simplices. `Direct.classifier` constructs one at each inaccessible
+cardinal from the labelled universe; the type formers, the identity types and the hierarchy of
+universes are built from classifiers.
+
+A classifier gives HoTTLean's unstructured universe on all simplicial sets with display `p` and
+the chosen pullbacks as context extensions (`Classifier.ambient`). It restricts to Kan contexts
+(`Classifier.closed`), which gives a structured universe on Kan complexes whose display is a Kan
+fibration (`Classifier.universeOf`). It classifies exactly the κ-small Kan fibrations between
+Kan complexes (`Classifier.principal`).
+
+## Main definitions
+
+* `Classifier κ`: a classifier of κ-small Kan fibrations whose simplicial set of codes is
+  isomorphic to the labelled universe at κ.
+* `Classifier.family`: the classifier as an `AlgebraicUniverse` for the Π-clan of Kan complexes
+  presented by `ClanPresentation.kan`.
+* `Classifier.ambient`: the unstructured universe on all simplicial sets with display `p`.
+* `Classifier.universeOf`, `Classifier.model`: the structured universe on Kan complexes, and its
+  underlying unstructured universe.
+
+## Main results
+
+* `Classifier.small`: the classifying map is itself a κ-small Kan fibration.
+* `Classifier.principal`: a map of Kan complexes is classified by `Classifier.universeOf` if and
+  only if it is a κ-small Kan fibration.
+* `Classifier.codes_lt`: for inaccessible cardinals κ < μ, the simplicial set of codes has fewer
+  than μ simplices in each degree.
+* `KanBelow.mono`: κ-small Kan fibrations are μ-small for κ ≤ μ.
 -/
 
 noncomputable section
@@ -12,13 +45,24 @@ open scoped SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT
 universe v
+/-- A classifier of κ-small Kan fibrations: a map `p` into a Kan complex whose pullbacks are
+exactly the Kan fibrations with fewer than κ simplices over each simplex of their base, together
+with an isomorphism of its base with the labelled universe at κ. -/
 structure Classifier (κ : Cardinal.{v}) where
+  /-- The base of the classifying map: the simplicial set of codes. -/
   base : SSet.{v}
+  /-- The total space of the classifying map. -/
   total : SSet.{v}
+  /-- The classifying map. -/
   p : total ⟶ base
+  /-- The simplicial set of codes is a Kan complex. -/
   fibrant : SSet.KanComplex base
+  /-- A map of simplicial sets is a κ-small Kan fibration if and only if it is a pullback of
+  `p`. -/
   classify {X Y : SSet.{v}} (f : X ⟶ Y) :
     KanBelow κ f ↔ ∃ (a : Y ⟶ base) (b : X ⟶ total), IsPullback b f p a
+  /-- An isomorphism of the simplicial set of codes with the simplicial set of κ-small labelled
+  Kan fibrations over standard simplices, labelled in a type of cardinality κ. -/
   codesIso : base ≅ Labelled.universeSet κ κ.ord.ToType
 
 namespace Classifier
@@ -27,9 +71,14 @@ variable {κ μ : Cardinal.{v}} (D : Classifier κ)
 theorem small : KanBelow κ D.p :=
   (D.classify D.p).mpr ⟨_, _, IsPullback.id_horiz _⟩
 
+/-- The classifier as an `AlgebraicUniverse` for the Π-clan of Kan complexes and Kan fibrations
+presented in simplicial sets by `ClanPresentation.kan`: its display is `p`, and its context
+extensions are the chosen pullbacks of simplicial sets. -/
 def family : AlgebraicUniverse KanDisplay.{v} :=
   kan.asUniverse D.p D.fibrant ((fibration_iff _).mp D.small.1)
 
+/-- HoTTLean's unstructured universe on all simplicial sets with display `p`, whose context
+extensions are the chosen pullbacks. -/
 def ambient := displayOf D.p
 
 theorem closed : D.ambient.Closed fibrantContexts where
@@ -38,10 +87,13 @@ theorem closed : D.ambient.Closed fibrantContexts where
   extension h A := kan.domain h
     (kan.baseChange (D.ambient.disp_pullback A) D.family.display)
 
+/-- The structured universe on Kan complexes obtained by restricting `ambient` to Kan contexts;
+its display `p` is a Kan fibration. -/
 def universeOf : StructuredUniverse KanDisplay.{v} where
   toUnstructuredUniverse := D.closed.restrict
   morphismProperty := D.family.display
 
+/-- The unstructured universe on Kan complexes underlying `universeOf`. -/
 abbrev model := D.universeOf.toUnstructuredUniverse
 
 theorem principal {X Y : Kan.{v}} (f : X ⟶ Y) :

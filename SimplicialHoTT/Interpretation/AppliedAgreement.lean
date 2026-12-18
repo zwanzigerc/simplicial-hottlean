@@ -1,6 +1,32 @@
 import SimplicialHoTT.Interpretation.AbstractPath
 
-/-! # Substituting the frontend comparison into the univalence statement -/
+/-!
+# Substituting the frontend comparison into the univalence statement
+
+The univalence statement of `UnivalenceSyntax` applies a comparison constant to two codes. Here the
+comparison is an arbitrary expression `raw`: `applied raw` applies it to the two code variables,
+`claim raw` is the expanded predicate `isEquiv` of the result, and
+`univalenceType raw = Π (A B : U₀), claim raw` is univalence for `raw`. In any interpretation in
+which the closed comparison `Univalence.closedComparison` interprets `raw`, the closed univalence
+type interprets `univalenceType raw` (`univalenceType_mem`). The signature `theory` has univalence
+for `raw` as its only axiom, and `interpretation` interprets that axiom by the closed univalence
+term; if the closed comparison interprets `raw` there, this interpretation is well formed and
+sound (`wf`, `sound`). `FrontendUnivalence` takes for `raw` the elaborated value of
+`Identity.toEquiv₀₀`.
+
+## Main definitions
+
+* `univalenceType`: univalence for a comparison `raw`.
+* `theory`: the signature with univalence for `raw` as its only axiom.
+* `interpretation`: the interpretation of that axiom by the closed univalence term.
+
+## Main results
+
+* `univalenceType_mem`: if the closed comparison interprets `raw`, the closed univalence type
+  interprets `univalenceType raw`.
+* `wf`, `sound`: if the closed comparison interprets `raw` in `interpretation`, this interpretation
+  is well formed and sound for `theory`.
+-/
 
 noncomputable section
 open CategoryTheory SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
@@ -10,10 +36,17 @@ open MixedPredicate
 universe v
 
 variable {χ : Type*}
+/-- The type `El A ≃ El B` of equivalences between the decodings of the two code variables, an
+expanded Σ-type at level 0. -/
 def target : Expr χ := LowerEquiv.equiv (.el (.bvar 1)) (.el (.bvar 0))
+/-- The level-1 type `Id(A, B) → (El A ≃ El B)` of a comparison at the two code variables. -/
 def functionType : Expr χ := arrow 1 0 paths target
+/-- The expression `raw` applied to the two code variables (`Binder.openPair`). -/
 def applied (raw : Expr χ) := Binder.openPair functionType raw
+/-- The expanded mixed-level predicate `isEquiv` of `applied raw`: the type of a left and a right
+inverse with their section laws. -/
 def claim (raw : Expr χ) := predicate paths target (applied raw)
+/-- Univalence for the comparison `raw`: the type `Π (A B : U₀), claim raw`. -/
 def univalenceType (raw : Expr χ) := Binder.close (claim raw)
 
 variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
@@ -72,10 +105,13 @@ end
 
 variable [DecidableEq χ] (name : χ) (raw : Expr χ) (closed : (univalenceType raw).isClosed)
 
-/-- Only univalence remains a named axiom. -/
+/-- The signature whose only axiom is the constant `name` of type `univalenceType raw` at level 1,
+univalence for the comparison `raw`. -/
 def theory (closed : (univalenceType raw).isClosed) : Axioms χ :=
   fun c => if name = c then some ⟨(univalenceType raw, 1), closed, by change 1 ≤ 3; decide⟩ else none
 
+/-- The interpretation of the constant `name` at level 1 by the closed univalence term
+`Cutoffs.uaTerm`; no other constant is interpreted. -/
 def interpretation : Model.UnstructuredUniverse.Interpretation χ (S) :=
   (Model.UnstructuredUniverse.Interpretation.empty χ (S)).snoc name 1
     (by change 1 < 3; decide) (K.uaTerm D b)

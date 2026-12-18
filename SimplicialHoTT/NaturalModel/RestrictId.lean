@@ -5,8 +5,27 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 /-!
 # Restricting identity types to a full subcategory
 
+A universe `U` in a category `C` is closed in a full subcategory `O` when its objects `Tm` and
+`Ty` lie in `O`, and so does the chosen context extension `Γ.A` of every object `Γ` of `O`. Then
+`U` restricts to a universe on `O` with the same extensions (`Closed.restrict`), and identity
+types with a J eliminator for `U` restrict with it (`Closed.introOn`, `Closed.elimOn`), keeping
+the strict substitution and computation equations. The motives of J may take values in a second
+closed universe.
+
 We only need closure under the chosen context extensions. The cylinder
 used to construct J in the ambient category need not preserve contexts.
+
+## Main definitions
+
+* `Closed`: closure of a universe in a full subcategory.
+* `Closed.restrict`: the restricted universe.
+* `Closed.introOn`, `Closed.elimOn`: the restricted identity types and J eliminator.
+
+## Main results
+
+* `Closed.hom_substCons`, `Closed.hom_substWk`, `Closed.hom_reflInst`, `Closed.hom_motiveSubst`:
+  the inclusion of `O` sends the substitutions built from the restricted universe and its identity
+  types to those built from `U`.
 -/
 noncomputable section
 open CategoryTheory
@@ -17,8 +36,11 @@ variable {C : Type u} [Category.{v} C] {O : ObjectProperty C}
 
 /-- Membership of the universe objects and closure under display pullbacks. -/
 structure Closed (U : UnstructuredUniverse C) (O : ObjectProperty C) : Prop where
+  /-- The object of terms is in `O`. -/
   terms : O U.Tm
+  /-- The object of types is in `O`. -/
   types : O U.Ty
+  /-- The chosen extension of an object of `O` by a type is in `O`. -/
   extension {Γ : C} (h : O Γ) (A : Γ ⟶ U.Ty) : O (U.ext A)
 
 namespace Closed
@@ -27,6 +49,9 @@ variable (H : U.Closed O) (K : V.Closed O)
 private lemma map_mk {X Y : O.FullSubcategory} (f : X.obj ⟶ Y.obj) :
     O.ι.map (ObjectProperty.homMk (X := X) (Y := Y) f) = f := rfl
 
+/-- The universe on the full subcategory `O` with the objects, projection, chosen extensions,
+variables and display maps of `U`; the display squares are pullbacks in `O` because the
+inclusion of `O` reflects them. -/
 def restrict : UnstructuredUniverse O.FullSubcategory where
   Tm := ⟨U.Tm, H.terms⟩
   Ty := ⟨U.Ty, H.types⟩
@@ -54,6 +79,8 @@ lemma hom_substWk (σ : Δ ⟶ Γ) (A : Γ ⟶ H.restrict.Ty) (A' : Δ ⟶ H.res
       U.substWk (O.ι.map σ) (O.ι.map A) (O.ι.map A') (congrArg O.ι.map h) :=
   H.hom_substCons ..
 
+/-- The identity types and reflexivity terms of `i` on the restricted universe: on objects of `O`
+they are those of `U`, and their equations are inherited. -/
 def introOn (i : PolymorphicIdIntro U U) :
     PolymorphicIdIntro H.restrict H.restrict where
   Id {_ A} a b ha hb := ObjectProperty.homMk (i.Id (A := O.ι.map A) (O.ι.map a) (O.ι.map b)
@@ -89,7 +116,8 @@ lemma hom_typed (T : (H.introOn i).motiveCtx a ha ⟶ K.restrict.Ty) (c : Γ ⟶
   rw [← H.hom_reflInst i a ha]
   exact congrArg O.ι.map hc
 
-/-- Strict stability and the computation equation are inherited by restriction.
+/-- The J eliminator `e` on the restricted universes, for the identity types `introOn i`.
+Strict stability and the computation equation are inherited by restriction.
 The motive may take values in a second closed universe. -/
 def elimOn (e : PolymorphicIdElim i V) : PolymorphicIdElim (H.introOn i) K.restrict where
   jElim a ha T c hc := ObjectProperty.homMk

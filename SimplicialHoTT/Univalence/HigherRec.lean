@@ -5,8 +5,28 @@ import SimplicialHoTT.NaturalModel.RestrictedRec
 /-!
 # Higher identity elimination with a lower motive
 
-Use the same upper Hurewicz eliminator that provides J in the tower.
-Pull the motive back to its context via the two classifying squares.
+This module derives path induction on the codes of a classifier `D` from the identity types of a
+classifier `F` at an inaccessible cutoff μ, given a Russell universe embedding `e` of the universe
+of `D` into that of `F`. Given Russell paths data (`UniverseJ.RussellPaths`), that is, the two
+classifying squares for the codes and for their identity type, compatible with reflexivity, any
+identity eliminator gives path induction on codes: the motive is pulled back to its context via
+the two classifying squares (`UniverseJ.RussellPaths.recursor`). We use the same upper Hurewicz
+eliminator that provides J in the tower, `Classifier.ambientElim`, with motives in the ambient
+universe of `D` (`Classifier.higherRecursor`).
+
+## Main definitions
+
+* `UniverseJ.RussellPaths.applyRec`, `UniverseJ.RussellPaths.recursor`: path induction on codes
+  from an identity eliminator, through Russell paths data.
+* `Classifier.russellPaths`: the Russell paths data of the codes of `D` in the ambient universe
+  of `F`.
+* `Classifier.higherRecursor`: path induction on the codes of `D`, with motives in the ambient
+  universe of `D`, from the identity eliminator of `F`.
+
+## Main results
+
+* `UniverseJ.RussellPaths.applyRec_tp`, `UniverseJ.RussellPaths.applyRec_on_refl`: the typing and
+  computation equations.
 -/
 
 noncomputable section
@@ -22,6 +42,10 @@ variable {U : SSet.{v}} {V W : UnstructuredUniverse SSet.{v}}
     (d : P U ⟶ W.Ty) (z : T ⟶ P U) (c : T ⟶ W.Tm)
     (h : c ≫ W.tp = z ≫ p₀ U ≫ refl U ≫ d)
 
+/-- Path induction along the family of paths `z`: HoTTLean's `idRec` for the eliminator `J`,
+applied to `z` read as an identity term through `R`, with the motive `d` pulled back to the motive
+context by `RussellPaths.decode` and the term `c` of the motive at the constant paths on the
+starting points of `z`. -/
 def applyRec (h : c ≫ W.tp = z ≫ p₀ U ≫ refl U ≫ d) : T ⟶ W.Tm :=
   J.idRec _ (R.typed (z ≫ p₀ U)) _ rfl (R.decode (z ≫ p₀ U) ≫ d) c (by
     change c ≫ W.tp = I.reflInst _ (R.typed (z ≫ p₀ U)) ≫ R.decode (z ≫ p₀ U) ≫ d
@@ -40,6 +64,8 @@ theorem applyRec_on_refl (σ : D ⟶ T) (a : D ⟶ U) (hz : σ ≫ z = a ≫ ref
   unfold applyRec PolymorphicIdElim.idRec
   rw [← Category.assoc, inst_refl R z σ a hz, Category.assoc, J.reflSubst_jElim]
 
+/-- Path induction on the codes `U` with motives in `W`, from the identity eliminator `J` through
+the Russell paths data `R`. -/
 def recursor : Recursor U W where
   run d z c h := R.applyRec J d z c h
   tp d z c h := R.applyRec_tp J d z c h
@@ -51,6 +77,10 @@ namespace Classifier
 variable {κ μ : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ)
     (e : D.model.UHom F.model) (hμ : μ.IsInaccessible)
 
+/-- The Russell paths data of the codes of `D` in the ambient universe of `F`: the code `e.U` of
+the universe of `D`, the inclusion `e.asTm` of codes as terms, the map `pathTerm` from paths of
+codes to identity terms, the classifying squares `ambient_codes` and `higherId_square`, and the
+compatibility `pathTerm_refl` with reflexivity. -/
 def russellPaths : UniverseJ.RussellPaths D.base F.ambient
     (F.pathType hμ).polymorphicIdIntro where
   u := e.U.hom
@@ -60,6 +90,8 @@ def russellPaths : UniverseJ.RussellPaths D.base F.ambient
   paths := D.higherId_square F e hμ
   constant := D.pathTerm_refl F e hμ
 
+/-- Path induction on the codes of `D`, with motives in the ambient universe of `D`, from the
+ambient identity eliminator `ambientElim` of `F` through `russellPaths`. -/
 def higherRecursor : UniverseJ.Recursor D.base D.ambient :=
   (D.russellPaths F e hμ).recursor (F.ambientElim D hμ)
 

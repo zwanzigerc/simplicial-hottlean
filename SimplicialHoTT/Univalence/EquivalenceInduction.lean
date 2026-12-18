@@ -3,10 +3,34 @@ import SimplicialHoTT.Univalence.EquivContract
 /-!
 # Equivalence induction from interpreted univalence
 
-The identity-equivalence map splits by the source projection. Univalence
-makes it a weak equivalence, so it admits elimination into every Kan
-fibration with strict computation at identities. The same holds with a
-dependent family of parameters over the equivalence.
+For operations `M`, the identity-equivalence map `Operations.identityEquivalence` takes each code
+to its identity equivalence, an element of the total space of the interpreted type of
+equivalences over pairs of codes. It is split by the source projection
+`Operations.equivalenceSource`. Assume univalence in the form of bi-inverse data `ua` over pairs
+of codes for the comparison map defined by identity elimination. Univalence makes the
+identity-equivalence map a weak equivalence; since it has a retraction, it is also a
+monomorphism, hence anodyne, so it admits elimination into every Kan fibration with strict
+computation at identities. The same holds with a dependent family of parameters over the
+equivalence.
+
+## Main definitions
+
+* `Operations.identityEquivalence`, `Operations.equivalenceSource`: the identity equivalence of
+  each code, and the source code of each equivalence.
+* `Operations.equivalenceInduction`: given `ua`, a section of a Kan fibration over the
+  interpreted equivalences extending a given lift of the identity-equivalence map.
+* `Operations.equivalenceInductionWith`: the same for a Kan fibration over a dependent family of
+  parameters.
+
+## Main results
+
+* `Operations.identityEquivalence_weak`, `Operations.equivalenceSource_weak`: given `ua`, both
+  maps are weak equivalences.
+* `Operations.equivalenceSource_fibration`: the source projection is a Kan fibration.
+* `Operations.identityEquivalence_anodyne`, `Operations.identityEquivalence_parameters_anodyne`:
+  given `ua`, the identity-equivalence map and its pullback along any Kan fibration are anodyne.
+* `Operations.equivalenceInduction_id`, `Operations.equivalenceInductionWith_id`: the strict
+  computation rules at identity equivalences.
 -/
 
 noncomputable section
@@ -83,6 +107,8 @@ abbrev equivalences := M.X M.interpretation.equivCode
 def identityEquivalence : M.D.ambient.Ty ⟶ M.equivalences :=
   M.codePaths.ι ≫ M.comparison.hom
 
+/-- The source code of each equivalence: the display map of the interpreted type of equivalences
+to pairs of codes, followed by the first projection. -/
 def equivalenceSource : M.equivalences ⟶ M.D.ambient.Ty :=
   M.p M.interpretation.equivCode ≫ prod.fst
 

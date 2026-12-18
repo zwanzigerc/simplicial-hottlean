@@ -5,9 +5,24 @@ import SimplicialHoTT.Simplicial.Univalence.Horn
 /-!
 # Fibrancy of the labelled universe
 
-Extend a small Kan family from the horn up to weak equivalence, then
-extend that equivalence. Realignment recovers the original labels on
-the horn, so the resulting simplex restricts to the prescribed code.
+For an inaccessible cardinal `κ`, the labelled universe `universeSet κ κ.ord.ToType` is a Kan
+complex. A horn in the universe classifies a Kan family over the horn with fibres of cardinality
+below `κ`. Extend a small Kan family from the horn up to weak equivalence (`horn_weakExtension`),
+then extend that equivalence (`equivalenceExtension`). Realignment (`Labelled.realign`) recovers
+the original labels on the horn, so the resulting simplex restricts to the prescribed code.
+
+This is the analogue of Theorem 2.2.1 of Kapulkin and Lumsdaine for the labelled universe. Their
+proof uses minimal fibrations and the extension of trivial fibrations along cofibrations
+(Lemmas 2.2.2, 2.2.3 and 2.2.5) where this one uses the equivalence extension property.
+
+## Main results
+
+* `Direct.universe_kan`: for inaccessible `κ`, the labelled universe is a Kan complex.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra
@@ -16,7 +31,9 @@ open scoped SSet.modelCategoryQuillen Simplicial
 namespace SimplicialHoTT.Direct
 universe v
 
-/-- The universe of small Kan fibrations is itself a Kan complex. -/
+/-- The universe of small Kan fibrations is itself a Kan complex: for an inaccessible cardinal
+`κ`, the universe of labelled Kan fibrations with fibres of cardinality below `κ` and labels
+`κ.ord.ToType` is a Kan complex. -/
 theorem universe_kan {κ : Cardinal.{v}} (hκ : κ.IsInaccessible) :
     SSet.KanComplex (Labelled.universeSet κ κ.ord.ToType) := by
   refine (isFibrant_iff _).mpr ⟨?_⟩

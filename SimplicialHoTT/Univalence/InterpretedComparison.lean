@@ -4,8 +4,30 @@ import SimplicialHoTT.Univalence.ToEquiv
 # The arrow of the interpreted comparison, before change of codomain
 
 The generic term over paths gives a map into the actual total space of
-the nested sum. Its image under the canonical isomorphism is toEquiv.
+the nested sum. Its image under the canonical isomorphism is `toEquiv`.
+
+In detail, the interpreted pair `toEquivTerm` over the context of paths of codes is a term of the
+interpreted type `Σ f, isEquiv₀₀ f` of equivalences from the source to the target of the path.
+With the pair of endpoints it forms the substitution `comparison` from the context of paths into
+the context extension of the pairs of codes by the interpreted type of equivalences
+`Interpretation.equivCode`, the total space of the nested Σ-type. Followed by the isomorphism
+`Interpretation.genericIso` with the witness object `W`, it is `toEquiv` (`comparison_commutes`).
+Bi-inverse data for `toEquiv` therefore give bi-inverse data for `comparison` (`transfer`).
+
+## Main definitions
+
+* `Operations.endpoints`: the pair of endpoints of a path of codes.
+* `Operations.comparison`: the map from paths of codes to the total space of the interpreted type
+  of equivalences over the pairs of codes.
+* `Operations.transfer`: bi-inverse data for `toEquiv` correspond to bi-inverse data for
+  `comparison`.
+
+## Main results
+
+* `Operations.comparison_commutes`: followed by `Interpretation.genericIso`, the comparison is
+  `toEquiv`.
 -/
+
 noncomputable section
 open CategoryTheory Limits SimplicialHoTT.ClanPresentation
 open SimplicialHoTT.Labelled
@@ -16,6 +38,8 @@ open Interpretation (codePairs first second)
 universe v
 variable (M : Operations.{v})
 
+/-- The pair of endpoints of a path of codes, as a map from the context of paths to the context of
+pairs of codes. -/
 def endpoints : M.pathCtx ⟶ codePairs M := ObjectProperty.homMk M.codePaths.p
 
 lemma endpoints_first : M.endpoints ≫ first M = M.src :=
@@ -29,6 +53,9 @@ lemma comparison_tp :
   change M.equivCode M.src M.tgt = M.endpoints ≫ M.equivCode (first M) (second M)
   rw [← M.equivCode_subst, M.endpoints_first, M.endpoints_second]
 
+/-- The comparison map: the pair of endpoints of a path of codes, extended by the interpreted pair
+`toEquivTerm`, as a map into the context extension of the pairs of codes by the interpreted type
+of equivalences. -/
 def comparison : M.pathCtx ⟶ M.U.ext M.interpretation.equivCode :=
   M.U.substCons M.endpoints _ M.toEquivTerm.val M.comparison_tp
 
@@ -52,7 +79,7 @@ private theorem apply_at {Γ Δ : Kan.{v}}
   subst A' B'
   exact M.interpretation.toWitness_apply W A B r σ hr t ht
 
-/-- The comparison to the actual sum agrees after changing codomain to W. -/
+/-- The comparison to the actual sum agrees after changing codomain to `W`. -/
 theorem comparison_commutes :
     M.comparison.hom ≫ (M.interpretation.genericIso W).hom = M.toEquiv W :=
   M.apply_at W (first M) (second M) M.endpoints M.src M.tgt

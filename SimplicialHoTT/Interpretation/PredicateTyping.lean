@@ -3,8 +3,27 @@ import SimplicialHoTT.Syntax.LowerSyntax
 /-!
 # Derivations of the two section laws and the equivalence predicate
 
-The source and target can have distinct levels. The final section law
-stays at the target level under the additional binder for the first law.
+Typing derivations, in any signature, for the expressions of `PredicateSyntax` and `LowerSyntax`.
+Let `A` be a type of level `i` and `B` a type of level `j`; the source and target can have
+distinct levels. For functions `f : A → B` and `g h : B → A`, the section law
+`Π x, g (f x) = x` is a type of level `i` (`sectionLaw_wf`). In the pair of both laws, the final
+section law `Π y, f (h y) = y` stays at the target level `j` under the additional binder for the
+first law (`laws_wf`). The second inverse with both laws and the predicate `isEquiv f` follow
+(`secondInverse_wf`, `isEquiv_wf`), and so do the two instances used in the univalence statement:
+`isEquiv` with source of level 1 and target of level 0 (`MixedPredicate.wf`), and the type
+`Σ (f : A → B), isEquiv f` of equivalences between two types of level 0 (`LowerEquiv.wf`).
+
+## Main results
+
+* `MixedPredicate.arrow_wf`, `MixedPredicate.app_arrow`: formation of the function type `A → B`,
+  and typing of an application.
+* `MixedPredicate.shift_arrow`, `MixedPredicate.arrow_shift`, `MixedPredicate.arrow_var`: the
+  function type and its terms under weakening, and the variable of the extension by `A → B`.
+* `MixedPredicate.sectionLaw_wf`, `MixedPredicate.laws_wf`: one section law, and both.
+* `MixedPredicate.secondInverse_wf`, `MixedPredicate.isEquiv_wf`: the second inverse with both
+  laws, and `isEquiv f`, a type of level `max i j`.
+* `MixedPredicate.wf`: the predicate with source of level 1 and target of level 0.
+* `LowerEquiv.wf`: the type of equivalences between two types of level 0 is a type of level 0.
 -/
 
 open SynthLean

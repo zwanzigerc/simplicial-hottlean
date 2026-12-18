@@ -2,11 +2,45 @@ import SimplicialHoTT.Simplicial.Clan.SimplicialPi
 import SimplicialHoTT.Simplicial.Clan.CardinalBounds
 import Mathlib.CategoryTheory.Adjunction.Triple
 
-/-! # Extension along a monomorphism
+/-!
+# Extension along a monomorphism
 
-The dependent product along a mono extends a map on the subobject.
-Its restriction recovers the original map by full faithfulness of the
-outer functors of the slice adjunctions.
+The dependent product along a mono extends a map on the subobject: for a monomorphism
+`j : T ⟶ X` and a map `f : Y ⟶ T`, the dependent product of `f` along `j` is a map
+`Glue.proj j f : Glue.obj j f ⟶ X`. Its restriction recovers the original map by full
+faithfulness of the outer functors of the slice adjunctions: the counit of the adjunction between
+pullback and dependent product is an isomorphism, so the restriction of `Glue.proj j f` along `j`
+is `f`. A map into the extension over a map `g : Z ⟶ X` is the same as a map over `T` into `Y`
+from the pullback of `j` along `g`. If `f` is a trivial fibration, so is its extension, and the
+extension preserves fibres of cardinality below an inaccessible cardinal.
+
+Kapulkin and Lumsdaine prove the corresponding properties of exponentiation along a cofibration
+in Lemmas 2.2.4 and 2.2.5, after Joyal.
+
+## Main definitions
+
+* `Glue.obj`, `Glue.proj`: the dependent product of `f` along `j`, a simplicial set over `X`.
+* `Glue.incl`: the inclusion of `Y` into the extension, over `j`.
+* `Glue.lift`: the extension of a map given on the restriction.
+
+## Main results
+
+* `Glue.square`: the restriction of the extension along `j` is `f`.
+* `Glue.hom_ext`: two maps into the extension over the same map to `X` are equal if they agree on
+  the restriction.
+* `Glue.trivial`: the extension of a trivial fibration is a trivial fibration.
+* `Glue.small_proj`, `Glue.small`: the extension preserves fibres of cardinality below an
+  inaccessible cardinal.
+
+## Implementation notes
+
+The proofs of `Glue.hom_ext` and `Glue.lift_incl` unify implicit arguments at default
+transparency, hence the option `backward.isDefEq.respectTransparency false` on both.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 noncomputable section
@@ -19,8 +53,11 @@ universe v
 variable {T X Y Z W : SSet.{v}} (j : T ⟶ X) [Mono j] (f : Y ⟶ T)
 
 
+/-- The total space of the dependent product of `f : Y ⟶ T` along `j : T ⟶ X`. When `j` is a
+monomorphism, its projection to `X` extends `f` from `T` to `X`. -/
 def obj : SSet.{v} := ((ssetPi j).obj (Over.mk f)).left
 
+/-- The projection to `X` of the dependent product of `f` along `j`. -/
 def proj : obj j f ⟶ X := ((ssetPi j).obj (Over.mk f)).hom
 
 /-- The left adjoint to restriction is fully faithful because the inclusion
@@ -42,8 +79,11 @@ private def evaluation : pullback (proj j f) j ≅ Y := by
   have := counit_isIso j
   exact (Over.forget T).mapIso (asIso ((ssetPiAdjunction j).counit.app (Over.mk f)))
 
+/-- For a monomorphism `j`, the inclusion of `Y` into the extension, lying over `j`: the inverse
+of the counit at `f`, followed by the projection from the pullback of `proj j f` along `j`. -/
 def incl : Y ⟶ obj j f := (evaluation j f).inv ≫ pullback.fst (proj j f) j
 
+/-- For a monomorphism `j`, the restriction of the extension along `j` is `f`. -/
 theorem square : IsPullback (incl j f) f (proj j f) j := by
   refine (IsPullback.of_hasPullback (proj j f) j).of_iso (evaluation j f)
     (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ (by simp) (by simp)
@@ -56,6 +96,8 @@ variable {k : W ⟶ Z} {r : W ⟶ T} {g : Z ⟶ X} (s : IsPullback k r g j)
 include s in
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
+/-- For a monomorphism `j`, two maps into the extension over the same map `g : Z ⟶ X` are equal
+if they agree on the pullback `W` of `j` along `g`. -/
 theorem hom_ext {a b : Z ⟶ obj j f}
     (ha : a ≫ proj j f = g) (hb : b ≫ proj j f = g) (hk : k ≫ a = k ≫ b) : a = b := by
   let a' : Over.mk g ⟶ (ssetPi j).obj (Over.mk f) := Over.homMk a ha
@@ -86,11 +128,14 @@ def lift : Z ⟶ obj j f :=
   ((ssetPiAdjunction j).homEquiv (Over.mk g) (Over.mk f) (transpose j f s u e)).left
 
 omit [Mono j] in
+/-- The map `lift j f s u e` lies over `g`. -/
 @[reassoc] theorem lift_proj : lift j f s u e ≫ proj j f = g :=
   Over.w ((ssetPiAdjunction j).homEquiv (Over.mk g) (Over.mk f) (transpose j f s u e))
 
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
+/-- For a monomorphism `j`, the map `lift j f s u e` restricts on the pullback `W` of `j` along
+`g` to `u`, followed by the inclusion of `Y` into the extension. -/
 @[reassoc] theorem lift_incl : k ≫ lift j f s u e = u ≫ incl j f := by
   let h := (ssetPiAdjunction j).homEquiv (Over.mk g) (Over.mk f)
   let a := h (transpose j f s u e)
@@ -105,7 +150,8 @@ set_option backward.isDefEq.respectTransparency false in
   rw [← Category.assoc, s.isoPullback_inv_fst, ← hw, ← Category.assoc, ← he]
   simp [incl]
 
-/-- Right lifting against monomorphisms is stable under extension. -/
+/-- The extension of a trivial fibration along a monomorphism is a trivial fibration. Right
+lifting against monomorphisms is stable under extension. -/
 theorem trivial [Fibration f] [WeakEquivalence f] :
     Fibration (proj j f) ∧ WeakEquivalence (proj j f) := by
   rw [← mem_trivialFibrations_iff, SSet.modelCategoryQuillen.trivialFibrations_eq_rlp_monomorphisms]
@@ -139,8 +185,10 @@ theorem trivial [Fibration f] [WeakEquivalence f] :
 
 variable {κ : Cardinal.{v}} {A B : SSet.{v}} {p : X ⟶ B} {q : T ⟶ A} {i : A ⟶ B}
 
-/-- Over a simplex, restriction along a mono has degreewise small source.
-The smallness of the composed map already bounds the possible sections. -/
+/-- Let `j` be a monomorphism and `κ` inaccessible. If `f ≫ q` has fibres of cardinality below
+`κ` for some `q : T ⟶ A`, then so does the extension `proj j f`. Over a simplex, restriction
+along a mono has degreewise small source. The smallness of the composed map already bounds the
+possible sections. -/
 theorem small_proj (hκ : κ.IsInaccessible) (hf : Labelled.SmallMap κ (f ≫ q)) :
     Labelled.SmallMap κ (proj j f) := by
   intro n x
@@ -165,7 +213,10 @@ theorem small_proj (hκ : κ.IsInaccessible) (hf : Labelled.SmallMap κ (f ≫ q
   intro z w h
   exact Subtype.ext (ev.injective (congrArg (fun r => r.left) h))
 
-/-- The extension is small over the original base as well. -/
+/-- The extension is small over the original base as well. Let `j` be a monomorphism, `κ`
+inaccessible, `p` a Kan fibration with fibres of cardinality below `κ`, and `q` the pullback of
+`p` along `i` (the square `_h`, which the proof does not use). If `f ≫ q` has fibres of
+cardinality below `κ`, then so does `proj j f ≫ p`. -/
 theorem small (hκ : κ.IsInaccessible) (_h : IsPullback j q p i) (hp : KanBelow κ p)
     (hf : Labelled.SmallMap κ (f ≫ q)) : Labelled.SmallMap κ (proj j f ≫ p) := by
   intro n b

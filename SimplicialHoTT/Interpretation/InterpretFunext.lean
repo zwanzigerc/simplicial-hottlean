@@ -4,9 +4,23 @@ import SimplicialHoTT.Syntax.Funext.Formation
 /-!
 # Interpreting a derivation of function extensionality
 
-The type is the one extracted from HoTTLean's example. Its interpretation
-is defined before choosing any inhabitant. The supplied term is checked
-in the signature with univalence as its only axiom.
+The type `funextType` is the one extracted from HoTTLean's example: the elaborated type of its
+function extensionality axiom `HoTT0.funext₀₀` (`RawFunext`). Its interpretation in the simplicial
+tower, under the interpretation `Expanded.interpretation` of the univalence constant, is defined
+before choosing any inhabitant (`interpretedType`). The supplied term `t` is checked in the
+signature `Expanded.signature`, with univalence as its only axiom: every derivation of
+`t : funextType` there gives a closed term of the interpreted type (`interpret`), which is the
+interpretation of `t` (`interpret_mem`).
+
+## Main definitions
+
+* `interpretedType`: the interpretation of `funextType`.
+* `interpret`: the closed term of the interpreted type given by a derivation from univalence.
+
+## Main results
+
+* `interpretedType_mem`, `interpret_mem`: the interpreted type and term are the values of
+  HoTTLean's interpreter on `funextType` and on `t`.
 -/
 
 noncomputable section

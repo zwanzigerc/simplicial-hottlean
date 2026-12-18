@@ -5,12 +5,26 @@ import SimplicialHoTT.Interpretation.FrontendUnivalence
 /-!
 # The univalence signature for any family of classifiers
 
-The results of `Bridge.Frontend` hold for every family `D` of classifiers at
-the cutoffs `K` with a bridge `b` at level 0. The structured interpreter on
-`sequence K D univMax` keeps the original assignment to the sole named axiom,
-is sound, sends the expanded `Identity.toEquiv₀₀` to the J-defined comparison
-and sends the witness to the original semantic term. `Bridge.Frontend`
+The results of `Bridge.Frontend` hold for every family `D` of classifiers at the cutoffs `K` with
+a bridge `b` at level 0. The structured interpreter on `sequence K D univMax` keeps the original
+assignment to the sole named axiom, is sound, sends the expanded `Identity.toEquiv₀₀` to the
+J-defined comparison and sends the witness to the original semantic term. `Bridge.Frontend`
 instantiates these results for the direct presentation.
+
+## Main definitions
+
+* `PR178.Generic.frontend`: the structured interpretation of `Expanded.signature`.
+* `PR178.Generic.comparisonValue`, `PR178.Generic.witnessValue`: the values of the elaborated
+  comparison and of the univalence constant under the total structured interpreter.
+
+## Main results
+
+* `PR178.Generic.frontend_wf`, `PR178.Generic.frontend_sound`: well-formedness and soundness for
+  `Expanded.signature`.
+* `PR178.Generic.frontend_term`: the structured and unstructured interpreters agree on terms.
+* `PR178.Generic.toEquiv_agreement`: the elaborated comparison denotes
+  `Univalence.closedComparison`.
+* `PR178.Generic.univalence_value`: the univalence constant denotes `Cutoffs.uaTerm`.
 -/
 
 noncomputable section

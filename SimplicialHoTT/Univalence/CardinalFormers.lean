@@ -3,8 +3,29 @@ import SimplicialHoTT.Univalence.CardinalClassifier
 /-!
 # Polynomial Π and Σ with independent source levels
 
-Use the previous slice polynomial and HoTTLean's conversions. Classify
-the two generic maps at any inaccessible upper bound of the input sizes.
+Let `D`, `F` and `G` be classifiers at cutoffs κ, μ and ν. In HoTTLean's polynomial formulation,
+a Π-structure with domains in `D`, families in `F` and products in `G` is a pullback square
+exhibiting the image of the display of `F` under the polynomial functor of `D` as a pullback of
+the display of `G`; a Σ-structure is such a square for the composite of the two displays at the
+generic pair of codes. With the polynomial functors of
+`ClanPresentation.KanPolynomial.polynomials`, given by the dependent product of simplicial sets,
+both generic maps are Kan fibrations with fewer than ν simplices over each simplex of their base
+whenever ν is inaccessible, κ ≤ ν and μ ≤ ν. Hence `G` classifies them (`Classifier.pi_square`,
+`Classifier.sigma_square`) at any inaccessible upper bound of the two cutoffs. The squares give
+the polynomial structures, and HoTTLean's conversions give the unstructured formers used by the
+hierarchy of universes.
+
+## Main definitions
+
+* `Classifier.polynomialPi`, `Classifier.polynomialSigma`: the polynomial Π- and Σ-structures on
+  the structured universes of `D`, `F` and `G`.
+* `Classifier.pi`, `Classifier.sigma`: the corresponding formers on the unstructured universes.
+
+## Main results
+
+* `Classifier.small_disp`: the display maps of the context extensions of the universe of `D` are
+  κ-small Kan fibrations.
+* `Classifier.pi_square`, `Classifier.sigma_square`: `G` classifies the generic maps for Π and Σ.
 -/
 
 noncomputable section
@@ -35,15 +56,24 @@ theorem sigma_square :
     ((F.small_disp (D.universeOf.compB F.universeOf)).mono r)
     ((D.small_disp (D.universeOf.compA F.universeOf)).mono l))
 
+/-- The polynomial Π-structure with domains in `D`, families in `F` and products in `G`, for ν
+inaccessible with κ ≤ ν and μ ≤ ν, given by a choice of the classifying square whose existence is
+`pi_square`. -/
 def polynomialPi : StructuredUniverse.PolymorphicPi D.universeOf F.universeOf G.universeOf :=
   piOfSquare _ _ _ (D.pi_square F G hν l r)
 
+/-- The polynomial Σ-structure with first components in `D`, second components in `F` and sums
+in `G`, for ν inaccessible with κ ≤ ν and μ ≤ ν, given by a choice of the classifying square whose
+existence is `sigma_square`. -/
 def polynomialSigma : StructuredUniverse.PolymorphicSigma D.universeOf F.universeOf G.universeOf :=
   sigmaOfSquare _ _ _ (D.sigma_square F G hν l r)
 
+/-- The Π-former on the unstructured universes of `D`, `F` and `G` given by `polynomialPi`. -/
 def pi : UnstructuredUniverse.PolymorphicPi D.model F.model G.model :=
   (D.polynomialPi F G hν l r).toUnstructured
 
+/-- The Σ-former on the unstructured universes of `D`, `F` and `G` given by
+`polynomialSigma`. -/
 def sigma : UnstructuredUniverse.PolymorphicSigma D.model F.model G.model :=
   (D.polynomialSigma F G hν l r).toUnstructured
 

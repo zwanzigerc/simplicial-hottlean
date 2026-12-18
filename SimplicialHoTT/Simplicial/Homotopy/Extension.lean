@@ -5,9 +5,22 @@ import SimplicialHoTT.Simplicial.Homotopy.RightExtension
 /-!
 # Extending bi-inverse data along a monomorphism of parameters
 
-Lift each partial inverse and each specified interval map into the family
-over the larger parameter. The two extension lemmas apply independently.
-Projection to the original families recovers all four maps on restriction.
+Let `f : X ⟶ Y` be a map over `B` between Kan fibrations `p` and `q`, let `a : T ⟶ B` be a
+parameter and `i : S ⟶ T` a monomorphism. `InverseData.extend` shows that inverse data over
+`i ≫ a` extend to inverse data over `a` whose restriction along `i` is exactly the given data,
+provided that the maps of test families induced by `f` over `a` and over `i ≫ a` are weak
+equivalences.
+
+Lift each partial inverse and each specified interval map into the family over the larger
+parameter. Then `extend_left` (`SimplicialHoTT.Simplicial.Homotopy.LeftExtension`) and
+`extend_right` (`SimplicialHoTT.Simplicial.Homotopy.RightExtension`) extend the two halves of
+the data; the two extension lemmas apply independently. Projection to the original families
+recovers all four maps on restriction.
+
+## Main results
+
+* `InverseData.extend`: inverse data extend along a monomorphism of parameters, with the given
+  restriction, under the hypotheses above.
 -/
 
 open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory HomotopicalAlgebra
@@ -58,8 +71,10 @@ private lemma project_homotopy (a : T ⟶ B) {z : obj p a ⟶ obj p a}
     (H.homotopy.h ≫ orig p a) ≫ p = fst _ _ ≫ orig p a ≫ p := by
   rw [Category.assoc, (square p _).w, ← Category.assoc, H.over, Category.assoc]
 
-/-- Both partial inverses and both prescribed homotopies extend, provided
-the map on each of the two test families is a weak equivalence. -/
+/-- Both partial inverses and both prescribed homotopies extend, provided the map on each of the
+two test families is a weak equivalence: for Kan fibrations `p` and `q`, a monomorphism
+`i : S ⟶ T`, and weak equivalences `TestFamily.map w a` and `TestFamily.map w (i ≫ a)`, inverse
+data over `i ≫ a` extend to inverse data over `a` whose restriction along `i` is the given data. -/
 theorem extend {w : f ≫ q = p} [Fibration p] [Fibration q]
     (a : T ⟶ B) (i : S ⟶ T) [Mono i] (d : InverseData w S) (hd : d.base = i ≫ a)
     (h1 : WeakEquivalence (TestFamily.map w a))

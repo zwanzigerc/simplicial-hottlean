@@ -3,9 +3,20 @@ import SimplicialHoTT.Simplicial.Clan.SmallPi
 /-!
 # Closure of small Kan maps under slice dependent products
 
-Bound each fibre of the induced map by transposing a simplex over a
-fixed target via the adjunction. Only the pullback of a simplex and
-the fibres of the input map must be small.
+The dependent product along a small Kan fibration `p` takes small Kan fibrations between arbitrary
+objects of the slice over the domain of `p` to small Kan fibrations (`smallKan_pi_map`), the
+version for maps of the slice of `smallKan_pi` (`SimplicialHoTT.Simplicial.Clan.SmallPi`). The
+size bound holds for every right adjoint to pullback along `p` (`bounded_pi_map`): bound each fibre
+of the induced map by transposing a simplex over a fixed target via the adjunction. Only the
+pullback of a simplex and the fibres of the input map must be small. Fibrancy comes from
+`ssetPi_map_fibration`.
+
+## Main results
+
+* `ClanPresentation.bounded_pi_map`: a right adjoint to pullback along a small Kan fibration takes
+  maps of the slice with `v`-small fibres to maps with `v`-small fibres.
+* `ClanPresentation.smallKan_pi_map`: the dependent product along a small Kan fibration takes small
+  Kan fibrations between objects of the slice to small Kan fibrations.
 -/
 
 noncomputable section
@@ -16,8 +27,9 @@ namespace SimplicialHoTT.ClanPresentation
 universe v
 variable {X Y : SSet.{v+1}} {U V : Over X}
 
-/-- Maps out of a degreewise small test object lifting one prescribed
-map form a small type, even when the target of the latter map is large. -/
+/-- When `T` is degreewise `v`-small and `g.left` is bounded, the maps `f : T ⟶ U` over `X` with
+`f ≫ g = k` form a `v`-small type: maps out of a degreewise small test object lifting one
+prescribed map form a small type, even when the target of the latter map is large. -/
 theorem bounded_over_lifts {T : Over X} (g : U ⟶ V) (k : T ⟶ V)
     (hT : ∀ n, Small.{v} (T.left.obj n)) (hg : Bounded g.left) :
     Small.{v} {f : T ⟶ U // f ≫ g = k} := by
@@ -74,8 +86,10 @@ theorem bounded_pi_map (p : X ⟶ Y) (P : Over X ⥤ Over Y) (adj : Over.pullbac
     (adj.homEquiv (Over.mk a) U).symm.injective (congrArg Subtype.val e)
   exact Subtype.ext (ev.injective (congrArg (fun t => t.left) h))
 
-/-- Closure under dependent product on maps, without any smallness or
-fibrancy hypotheses on the two structure maps to X. -/
+/-- The dependent product along a small Kan fibration `p` takes a map `g` of the slice whose
+underlying map is a small Kan fibration to a map whose underlying map is a small Kan fibration:
+closure under dependent product on maps, without any smallness or fibrancy hypotheses on the two
+structure maps to `X`. -/
 theorem smallKan_pi_map (p : X ⟶ Y) {U V : Over X} (g : U ⟶ V) (hp : SmallKan p) (hg : SmallKan g.left) :
     SmallKan ((ssetPi p).map g).left :=
   ⟨ssetPi_map_fibration p g hp.1 hg.1, bounded_pi_map p _ (ssetPiAdjunction p) g hp hg.2⟩

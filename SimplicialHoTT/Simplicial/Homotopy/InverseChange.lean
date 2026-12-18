@@ -3,8 +3,27 @@ import SimplicialHoTT.Simplicial.Homotopy.InverseData
 /-!
 # Bi-inverses after a change of base
 
-For a fixed test parameter, the inverse data determine the same witnesses as
-bi-inverses of the reindexed map. The comparison retains both interval maps.
+Let `f : X ⟶ Y` be a map over `B`, with `w : f ≫ q = p`. For a fixed test parameter
+`a : T ⟶ B`, the inverse data over `a` (`InverseData`) determine the same witnesses as
+bi-inverses of the reindexed map `TestFamily.map w a` between the test families over `T`:
+`InverseData.fibreEquiv` is a bijection, with no fibrancy assumption. The comparison retains both
+interval maps.
+
+Restricting global bi-inverse data along `a` (`InverseData.ofGlobal`) then shows, with
+Whitehead's theorem over `B`, that base change along any map takes a weak equivalence between
+Kan fibrations over `B` to a weak equivalence (`TestFamily.map_weak`).
+
+## Main definitions
+
+* `InverseData.toBiInverse`, `InverseData.ofBiInverse`: the two directions of the comparison.
+* `InverseData.fibreEquiv`: inverse data over `a` correspond to bi-inverse data for the map of
+  test families over `a`.
+* `InverseData.ofGlobal`: the restriction of bi-inverse data for `f` along a parameter.
+
+## Main results
+
+* `BiInverse.ext`: bi-inverse data are determined by the two inverses and the two interval maps.
+* `TestFamily.map_weak`: weak equivalences between Kan fibrations are stable under base change.
 -/
 
 noncomputable section
@@ -95,13 +114,16 @@ def ofBiInverse (w : f ≫ q = p) (a : T ⟶ B)
     rw [SSet.Homotopy.postcomp_h, Category.assoc, (square q a).w, ← Category.assoc,
       b.right.over, Category.assoc]⟩
 
+/-- The inverse data projected from bi-inverse data over `a` have parameter `a`. -/
 @[simp] theorem ofBiInverse_base (w : f ≫ q = p) (a : T ⟶ B)
     (b : BiInverse (proj p a) (proj q a) (TestFamily.map w a)) :
     (ofBiInverse w a b).base = a := rfl
 
+/-- Lifting inverse data and projecting back recovers them. -/
 @[simp] theorem ofBiInverse_toBiInverse {w : f ≫ q = p} (d : InverseData w T) :
     ofBiInverse w d.base d.toBiInverse = d := by cases d; rfl
 
+/-- Projecting bi-inverse data of the map of test families and lifting back recovers them. -/
 @[simp] theorem toBiInverse_ofBiInverse (w : f ≫ q = p) (a : T ⟶ B)
     (b : BiInverse (proj p a) (proj q a) (TestFamily.map w a)) :
     (ofBiInverse w a b).toBiInverse = b := by
@@ -111,7 +133,8 @@ def ofBiInverse (w : f ≫ q = p) (a : T ⟶ B)
   · exact (square p a).hom_ext rfl b.left.over.symm
   · exact (square q a).hom_ext rfl b.right.over.symm
 
-/-- The entire fibre of specified inverse data, without any fibrancy assumption. -/
+/-- The entire fibre of specified inverse data, without any fibrancy assumption: inverse data over
+the parameter `a` correspond to bi-inverse data for the map of test families over `a`. -/
 def fibreEquiv (w : f ≫ q = p) (a : T ⟶ B) :
     {d : InverseData w T // d.base = a} ≃
       BiInverse (proj p a) (proj q a) (TestFamily.map w a) where
@@ -135,8 +158,8 @@ def ofGlobal (w : f ≫ q = p) (a : T ⟶ B) (b : BiInverse p q f) : InverseData
 
 end InverseData
 
-/-- A weak equivalence between fibrations over a common base remains one after
-arbitrary base change. -/
+/-- A weak equivalence between Kan fibrations over a common base remains one after base change
+along an arbitrary map `a : T ⟶ B`. -/
 theorem TestFamily.map_weak (w : f ≫ q = p) (a : T ⟶ B)
     [Fibration p] [Fibration q] [WeakEquivalence f] :
     WeakEquivalence (TestFamily.map w a) := by

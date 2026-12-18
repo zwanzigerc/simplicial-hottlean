@@ -2,7 +2,39 @@ import SimplicialHoTT.Syntax.NormalForm
 import SimplicialHoTT.Interpretation.JBridge
 import SimplicialHoTT.Interpretation.PathArgument
 
-/-! # The two endpoints and the bound path under weakening and path induction -/
+/-!
+# The two endpoints and the bound path under weakening and path induction
+
+Let `M` be the operations `Levels.operations` of the two lowest levels of the simplicial tower, so
+that the Kan complex `M.pathCtx` consists of the simplicial paths between codes of level 0. A map
+`z : Γ ⟶ M.pathCtx` gives the codes of the two endpoints of a path as upper terms
+`FrontJ.left z` and `FrontJ.right z` of type `U₀`, the universe of level-0 types, and the path
+itself as an upper term `z ≫ FrontJ.pathTerm` of their identity type (`JBridge`). The predicate
+`Expanded.Inputs I Γ z x y p` states that HoTTLean's interpreter evaluates the expressions `x`,
+`y` and `p` to these three terms. It is the hypothesis under which `PathEvaluation` evaluates the
+normal form of `Identity.toEquiv₀₀` at `z`.
+
+The two endpoints, as types of level 0, then interpret `El x` and `El y` (`Inputs.src`,
+`Inputs.tgt`). The predicate survives the two context extensions in the normal form: weakening by
+a type of level 0, under the binder of the argument of transport (`Inputs.wk`), and the motive
+context of J, the extension by a code and a path, where the path read from the motive context
+satisfies it for `x` weakened twice and the variables `.bvar 1` and `.bvar 0` (`Inputs.underJ`).
+Finally, in the context `(A B : U₀) (p : Id(A, B))` of the three binders of the frontend
+definition, the bound identity proof read as a simplicial path (`Levels.pathArgument`) satisfies
+the predicate for the three variables (`bound_inputs`).
+
+## Main definitions
+
+* `Expanded.Inputs`: three expressions interpreted by the endpoints and the path term of a path of
+  codes.
+
+## Main results
+
+* `Expanded.Inputs.src`, `Expanded.Inputs.tgt`: the endpoint types interpret `El x` and `El y`.
+* `Expanded.Inputs.wk`: stability under weakening by a type of level 0.
+* `Expanded.Inputs.underJ`: the predicate in the motive context of J.
+* `Expanded.bound_inputs`: the predicate for the bound path of the frontend definition.
+-/
 
 noncomputable section
 open CategoryTheory SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
@@ -25,10 +57,16 @@ local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length (Cutoffs.seq K D))
 local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
 
 
+/-- The path of lower codes `z` over `Γ` interprets the expressions `x`, `y` and `p`: HoTTLean's
+interpreter evaluates `x` and `y` to the codes of the two endpoints of `z`, as upper terms of type
+`U₀`, and `p` to the upper identity term coded from `z`. -/
 structure Inputs (I : Model.UnstructuredUniverse.Interpretation χ (S))
     (Γ : (S).CObj) (z : Γ.1 ⟶ (M).pathCtx) (x y p : Expr χ) : Prop where
+  /-- The code of the source of `z` interprets `x`. -/
   left : FrontJ.left K D z ∈ I.ofTerm Γ 1 x ok₁
+  /-- The code of the target of `z` interprets `y`. -/
   right : FrontJ.right K D z ∈ I.ofTerm Γ 1 y ok₁
+  /-- The upper identity term coded from `z` interprets `p`. -/
   path : z ≫ FrontJ.pathTerm K D ∈ I.ofTerm Γ 1 p ok₁
 
 namespace Inputs
@@ -47,6 +85,7 @@ theorem tgt : z ≫ (M).tgt ∈ I.ofType Γ 0 (.el y) ok₀ :=
 -- Checks the types of assigned metavariables at default transparency, as Lean did before this
 -- option.
 set_option backward.isDefEq.respectTransparency.types false in
+/-- The predicate `Inputs` is stable under weakening by a type `a` of level 0. -/
 theorem wk (a : (D 0).Ty Γ.1) :
     Inputs I (Γ.snoc ok₀ a) ((M).U.disp a ≫ z) (shift x) (shift y) (shift p) := by
   constructor
@@ -59,6 +98,9 @@ theorem wk (a : (D 0).Ty Γ.1) :
 
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
+/-- In the motive context of J at `z`, which extends `Γ` by a code `c : U₀` and an identity proof
+`q : Id(left z, c)`, the path read from the motive context (`FrontJ.decode`) satisfies `Inputs`
+for `x` weakened twice and the variables `c` and `q`, that is, `.bvar 1` and `.bvar 0`. -/
 theorem underJ : Inputs I (FrontJ.motiveCtx K D (Γ := Γ) z) (FrontJ.decode K D z)
     (shift (shift x)) (.bvar 1) (.bvar 0) := by
   constructor
@@ -79,7 +121,10 @@ variable (K D I)
 set_option maxHeartbeats 1000000 in
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
-/-- The third binder in the frontend definition names the path between the first two. -/
+/-- The third binder in the frontend definition names the path between the first two: in the
+context `(A B : U₀) (p : Id(A, B))`, the bound identity proof read as a simplicial path of codes
+(`Levels.pathArgument` at `Levels.readPair`) satisfies `Inputs` for the variables `A`, `B` and `p`,
+that is, `.bvar 2`, `.bvar 1` and `.bvar 0`. -/
 theorem bound_inputs :
     let ρ := (L).readPair (E)
     let Δ := FamilySyntax.pairCtx (S) (K.length_ok D)

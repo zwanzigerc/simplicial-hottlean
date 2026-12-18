@@ -1,16 +1,36 @@
-/-
-API adapted from sinhp/HoTTLean, branch TYPES2026, commit
-a9344e9fde264bcf375a0c5ea0f0d370080f9db7, Apache License 2.0.
-HoTTLean/Model/Structured/StructuredUniverse.lean, lines 188–352.
--/
 import SimplicialHoTT.NaturalModel.PolynomialCore
 
 /-!
 # Composition of universe projections
 
-Over the object of pairs of codes, extend twice by the generic pair.
-The universal property of this composite follows from the two display
-pullbacks and the naturality of the polynomial representation.
+For structured universes `M` and `N`, a map `Γ ⟶ M.Ptp.obj N.Ty` classifies a pair of codes: a
+type `A` of `M` and a family `B` of `N`-types over `A`. Over the object of pairs of codes, extend
+twice by the generic pair, first by its type `compA` and then by its family `compB`. The result
+is `compDom`, with the composite `compP` of the two display maps as its projection; Σ-types are
+given by a pullback square from `compP` (`PolymorphicSigma` in `Adapters`). A map `Γ ⟶ compDom`
+amounts to a term `α` of `M`, of some type `A`, a family `B` of `N`-types over `A`, and a term
+`β` of `N` of type `B[α]` (namespace `compDomEquiv`). The universal property of this composite
+follows from the two display pullbacks and the naturality of the polynomial representation.
+
+## Main definitions
+
+* `compA`, `compB`: the type and the family of the generic pair of codes.
+* `compDom`, `compP`: the twice extended object and its projection to `M.Ptp.obj N.Ty`.
+* `compDomEquiv.fst`, `compDomEquiv.dependent`, `compDomEquiv.snd`: the components of a map into
+  `compDom`.
+* `compDomEquiv.mk`: the map into `compDom` with given components.
+
+## Main results
+
+* `compDomEquiv.fst_mk`, `compDomEquiv.snd_mk`, `compDomEquiv.mk_comp`: the components of `mk`.
+* `compDomEquiv.eta`, `compDomEquiv.ext`: a map into `compDom` is determined by its components.
+* `compDomEquiv.comp_mk`: `mk` is stable under substitution.
+
+## References
+
+* API adapted from sinhp/HoTTLean, branch TYPES2026, commit
+  a9344e9fde264bcf375a0c5ea0f0d370080f9db7, Apache License 2.0:
+  `HoTTLean/Model/Structured/StructuredUniverse.lean`, lines 188–352.
 -/
 
 noncomputable section
@@ -28,8 +48,12 @@ abbrev compA : M.Ptp.obj N.Ty ⟶ M.Ty := PtpEquiv.fst M (𝟙 (M.Ptp.obj N.Ty))
 /-- The second code, depending on the generic element of the first. -/
 abbrev compB : M.ext (M.compA N) ⟶ N.Ty := PtpEquiv.snd M (𝟙 (M.Ptp.obj N.Ty))
 
+/-- The object of pairs of codes extended by the generic type and then by the generic family: a
+point is a pair of codes `(A, B)` with a term `a` of type `A` and a term `b` of type `B[a]`. -/
 abbrev compDom : Ctx := N.ext (M.compB N)
 
+/-- The projection of `compDom` to the object of pairs of codes, the composite of the two display
+maps. -/
 abbrev compP : M.compDom N ⟶ M.Ptp.obj N.Ty :=
   N.disp (M.compB N) ≫ M.disp (M.compA N)
 
@@ -50,6 +74,7 @@ private theorem snd_generic (f : Γ ⟶ M.Ptp.obj N.Ty) {A} (e : PtpEquiv.fst M 
   rw! [Category.comp_id] at h
   exact h
 
+/-- The first term `α`, a term of `M`, of a map `ab : Γ ⟶ compDom`. -/
 abbrev fst (ab : Γ ⟶ M.compDom N) : Γ ⟶ M.Tm :=
   ab ≫ N.disp (M.compB N) ≫ M.var (M.compA N)
 
@@ -62,6 +87,8 @@ theorem fst_tp (ab : Γ ⟶ M.compDom N) :
 theorem fst_comp (ab : Γ ⟶ M.compDom N) (σ : Δ ⟶ Γ) :
     fst (σ ≫ ab) = σ ≫ fst ab := Category.assoc ..
 
+/-- The family `B` of `N`-types of a map `ab : Γ ⟶ compDom`, over the extension by any type `A`
+equal to the type of `fst ab`. -/
 def dependent (ab : Γ ⟶ M.compDom N)
     (A := fst ab ≫ M.tp) (eq : fst ab ≫ M.tp = A := by rfl) : M.ext A ⟶ N.Ty :=
   PtpEquiv.snd M (ab ≫ M.compP N) A ((fst_tp ab).symm.trans eq)
@@ -70,6 +97,8 @@ lemma dependent_eq (ab : Γ ⟶ M.compDom N)
     (A := fst ab ≫ M.tp) (eq : fst ab ≫ M.tp = A := by rfl) :
     dependent ab A eq = PtpEquiv.snd M (ab ≫ M.compP N) A ((fst_tp ab).symm.trans eq) := rfl
 
+/-- The second term `β`, a term of `N`, of a map `ab : Γ ⟶ compDom`; its type is the family
+`dependent ab` at `fst ab` (`snd_tp`). -/
 abbrev snd (ab : Γ ⟶ M.compDom N) : Γ ⟶ N.Tm := ab ≫ N.var (M.compB N)
 
 @[reassoc]
@@ -87,7 +116,8 @@ theorem snd_tp (ab : Γ ⟶ M.compDom N) {A} (eq : fst ab ≫ M.tp = A := by rfl
   rw [hs]
   simp [snd]
 
-/-- Extend the classifying map once by each term, in order. -/
+/-- The map into `compDom` with components a term `α` of type `A`, a family `B` of `N`-types over
+`A` and a term `β` of type `B[α]`. Extend the classifying map once by each term, in order. -/
 def mk (α : Γ ⟶ M.Tm) {A} (eq : α ≫ M.tp = A) (B : M.ext A ⟶ N.Ty) (β : Γ ⟶ N.Tm)
     (h : β ≫ N.tp = M.sec A α eq ≫ B) : Γ ⟶ M.compDom N :=
   N.substCons (M.sec A α eq ≫ M.substWk (PtpEquiv.mk M A B) (M.compA N) A

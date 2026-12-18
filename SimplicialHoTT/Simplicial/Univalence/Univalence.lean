@@ -4,10 +4,29 @@ import SimplicialHoTT.Simplicial.Univalence.UniverseKan
 /-!
 # Univalence for the labelled simplicial universe
 
-Project a bi-invertible map to its target code. For a lifting problem
-against a monomorphism, extend the equivalence over the given target,
-realign the new source, then extend the specified inverse data.
-Reflexivity is a section of the resulting trivial fibration.
+Let `κ` be inaccessible and `W` a witness object for the projection of the universal family
+`Labelled.universal κ`. Reflexivity, from the universe to `W`, is a weak equivalence. Project a
+bi-invertible map to its target code; this projection is a trivial fibration. For a lifting
+problem against a monomorphism, extend the equivalence over the given target
+(`equivalenceExtension`), realign the new source (`Labelled.realign`), then extend the specified
+inverse data (`WitnessObject.extend`). Reflexivity is a section of the resulting trivial
+fibration, hence a weak equivalence by two-out-of-three.
+
+This is the analogue of Theorem 3.4.1 of Kapulkin and Lumsdaine, whose proof has the same
+structure, with bi-inverse data in place of their object of weak equivalences: they call a
+fibration univalent when the diagonal map into that object is a weak equivalence
+(Definition 3.2.10).
+
+## Main results
+
+* `WitnessObject.target_trivial`: the projection from `W` to the target code is a trivial
+  fibration.
+* `WitnessObject.refl_weak`: reflexivity is a weak equivalence.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 noncomputable section
@@ -20,6 +39,8 @@ universe v
 namespace WitnessObject
 variable {κ : Cardinal.{v}} (W : WitnessObject (Labelled.universal κ).proj)
 
+/-- For inaccessible `κ`, the projection from a witness object for the universal family to the
+target code is a trivial fibration. -/
 theorem target_trivial (hκ : κ.IsInaccessible) :
     trivialFibrations SSet (W.pair ≫ prod.snd) := by
   rw [SSet.modelCategoryQuillen.trivialFibrations_eq_rlp_monomorphisms]
@@ -60,6 +81,9 @@ theorem target_trivial (hκ : κ.IsInaccessible) :
     W.extend hx hy hX hY hS hT ea rfl ex rfl e he d hd rfl hl
   exact ⟨⟨⟨w, hw, by rw [← Category.assoc, hw', prod.lift_snd]⟩⟩⟩
 
+/-- Univalence of the labelled universe: for inaccessible `κ`, reflexivity from the universe to
+any witness object for the universal family is a weak equivalence. It is a section of the
+projection to the target code, which is a trivial fibration by `target_trivial`. -/
 theorem refl_weak (hκ : κ.IsInaccessible) : WeakEquivalence W.refl := by
   have := ((mem_trivialFibrations_iff _).mp (W.target_trivial hκ)).2
   have s : W.refl ≫ W.pair ≫ prod.snd = 𝟙 _ := by

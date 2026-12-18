@@ -1,11 +1,57 @@
-/-
-Ported from sinhp/HoTTLean, branch TYPES2026, commit
-a9344e9fde264bcf375a0c5ea0f0d370080f9db7, Apache License 2.0.
-HoTTLean/Model/Unstructured/Hurewicz.lean.
--/
 import HoTTLean.Model.Unstructured.UnstructuredUniverse
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 import Mathlib.CategoryTheory.NatIso
+
+/-!
+# Identity types from path types and Hurewicz lifts
+
+A cylinder on a category of contexts is an endofunctor `I`, with inclusions `δ0` and `δ1` of the
+two ends, a projection `π` back to the base, and a symmetry of the iterated cylinder; a map
+`I;Γ ⟶ X` is thought of as a path in `X` in context `Γ`. A Hurewicz cleavage of a map
+`f : Y ⟶ X` chooses, for every path in `X` and every lift to `Y` of its starting point, a lift of
+the path to `Y` with that starting point. It is uniform when the choice commutes with
+substitution in `Γ`, a stability under reindexing of the context only (lifts are not required to
+be natural in other maps between lifting problems), and normal when constant paths lift to
+constant paths. A path type structure on a universe gives types `Path_A(a0, a1)` whose terms
+correspond, naturally in `Γ`, to the paths `I;Γ ⟶ Tm` from `a0` to `a1` with constant type `A`.
+
+A path type structure gives identity types with reflexivity (`PathType.polymorphicIdIntro`).
+Given uniform normal Hurewicz cleavages of the projections of its universe and of a second
+universe, `PathType.polymorphicIdElim` constructs the J eliminator with motives in the second
+universe: it transports along `substConnection`, a path in the context `Γ.(x : A).Id(a, x)` from
+`(a, refl a)` to the generic point `(x, p)`, built from the connection `connection`. Its
+substitution and computation equations hold strictly; this construction is the source of the
+strict equations of J in the simplicial model.
+
+## Main definitions
+
+* `Cylinder`: a cylinder functor with end inclusions, projection and symmetry.
+* `Cylinder.ofCartesianMonoidalCategoryLeft`: the cylinder `Interval ⊗ -` of an interval object.
+* `Cylinder.Hurewicz`, `Cylinder.Hurewicz.IsUniform`, `Cylinder.Hurewicz.IsNormal`: Hurewicz
+  cleavages, and their uniformity and normality.
+* `PathType`: path types in a universe, given by their cubical paths.
+* `PathType.polymorphicIdIntro`: identity types and reflexivity from path types.
+* `PathType.connection`, `PathType.substConnection`: a connection square on the generic path `p`
+  from `a` to `x`, and the path from `(a, refl a)` to `(x, p)` built from it.
+* `PathType.polymorphicIdElim`: the J eliminator, from uniform normal Hurewicz cleavages.
+
+## Main results
+
+* `PathType.δ0_substConnection`, `PathType.δ1_substConnection`: the ends of `substConnection`.
+* `PathType.substConnection_comp_motiveSubst`, `PathType.reflInst_comp_substConnection`:
+  for a uniform cleavage, `substConnection` commutes with substitution; if the cleavage is also
+  normal, its restriction to the point `(a, refl a)` is the constant path there.
+
+## References
+
+* Awodey and Hua, *Path Types in Algebraic Type Theory*, arXiv:2601.06567: path types, Hurewicz
+  fibrations and normality (Definitions 2.3–2.5), the connection (Lemma 2.6) and identity types
+  from path types (Proposition 2.7). Section 5 describes the HoTTLean formalization ported here.
+* Ported from sinhp/HoTTLean, branch TYPES2026, commit
+  a9344e9fde264bcf375a0c5ea0f0d370080f9db7, Apache License 2.0:
+  `HoTTLean/Model/Unstructured/Hurewicz.lean`, with adjustments to imports, proofs and
+  documentation.
+-/
 
 universe v u
 
@@ -26,11 +72,18 @@ to the identity endofunctor, and a symmetry isomorphism `symm : I ⋙ I → I �
 
 These satisfy some minimal equations to allow for abstract cubical-style reasoning. -/
 structure Cylinder (Ctx : Type u) [Category.{v} Ctx] where
+  /-- The cylinder functor; `I.obj Γ` is the cylinder `I;Γ` on `Γ`. -/
   (I : Ctx ⥤ Ctx)
+  /-- The inclusions `Γ ⟶ I;Γ` of the two ends of the cylinder: `δ0` at `0` and `δ1` at `1`. -/
   (δ0 δ1 : 𝟭 Ctx ⟶ I)
+  /-- The projection `I;Γ ⟶ Γ` of the cylinder onto its base, a retraction of both end
+  inclusions (`δ0_π`, `δ1_π`). -/
   (π : I ⟶ 𝟭 Ctx)
   (δ0_π : δ0 ≫ π = 𝟙 _)
   (δ1_π : δ1 ≫ π = 𝟙 _)
+  /-- The symmetry of the iterated cylinder `I;I;Γ`, thought of as exchanging its two cylinder
+  coordinates: an involution that swaps the two ways of including an end and is compatible with
+  the projection onto the base. -/
   (symm : I ⋙ I ⟶ I ⋙ I)
   (symm_symm : symm ≫ symm = 𝟙 _)
   (whiskerLeft_I_δ0_symm : whiskerLeft I δ0 ≫ symm = whiskerRight δ0 I)
@@ -100,6 +153,10 @@ lemma symm_π_π'_app (X) : cyl.symm.app X ≫ cyl.π.app (cyl.I.obj X) ≫ cyl.
 
 attribute [local instance] BraidedCategory.ofCartesianMonoidalCategory in
 open MonoidalCategory CartesianMonoidalCategory in
+/-- The cylinder `Interval ⊗ -` in a cartesian monoidal category, for an object `Interval` with
+two points `δ0 δ1 : 𝟙_ Ctx ⟶ Interval`: the ends are included by the two points, the projection
+discards the factor `Interval`, and the symmetry exchanges the two factors `Interval` by the
+braiding. -/
 def ofCartesianMonoidalCategoryLeft [CartesianMonoidalCategory Ctx] (Interval : Ctx)
     (δ0 δ1 : 𝟙_ Ctx ⟶ Interval) : Cylinder Ctx where
   I := tensorLeft Interval
@@ -152,6 +209,8 @@ I;Γ ---> X
 ```
 -/
 structure Hurewicz {X Y : Ctx} (f : Y ⟶ X) where
+  /-- The chosen lift: for `y : Γ ⟶ Y` and a path `p : I;Γ ⟶ X` starting at `y ≫ f`, a path
+  `I;Γ ⟶ Y` over `p` starting at `y` (`lift_comp_self`, `δ0_comp_lift`). -/
   (lift : ∀ {Γ} (y : Γ ⟶ Y) (p : cyl.I.obj Γ ⟶ X), y ≫ f = cyl.δ0.app Γ ≫ p →
     (cyl.I.obj Γ ⟶ Y))
   (lift_comp_self : ∀ {Γ} (y : Γ ⟶ Y) (p : cyl.I.obj Γ ⟶ X)
@@ -217,7 +276,7 @@ or the presence of any limits (other than a terminal object and chosen pullbacks
 on the category of contexts.
 
 `Path` constructs the identity type,
-`unPath` and `path` form a natural (as in stable under precomposition)
+`unpath` and `path` form a natural (as in stable under precomposition)
 bijection between terms of `Γ ⊢ e : Path_A (a,b)`
 ```
      e
@@ -242,12 +301,16 @@ V          V
 ```
 -/
 structure PathType (U : UnstructuredUniverse Ctx) where
+  /-- The path type `Path_A(a0, a1)` of two terms `a0` and `a1` of type `A`, a type of the same
+  universe. -/
   (Path : ∀ {Γ} {A : Γ ⟶ U.Ty} (a0 a1 : Γ ⟶ U.Tm), (a0 ≫ U.tp = A) → a1 ≫ U.tp = A →
     (Γ ⟶ U.Ty))
   (Path_comp : ∀ {Γ Δ} (σ : Δ ⟶ Γ) {A : Γ ⟶ U.Ty} (a0 a1 : Γ ⟶ U.Tm)
     (a0_tp : a0 ≫ U.tp = A) (a1_tp : a1 ≫ U.tp = A),
     Path (A := σ ≫ A) (σ ≫ a0) (σ ≫ a1) (by simp [a0_tp]) (by simp [a1_tp]) =
     σ ≫ Path a0 a1 a0_tp a1_tp)
+  /-- The term of a path type given by a cubical path `p : I;Γ ⟶ U.Tm` of constant type `A`; it
+  is a term of `Path_A(p 0, p 1)` (`path_tp`). -/
   (path : ∀ {Γ} {A : Γ ⟶ U.Ty} (p : cyl.I.obj Γ ⟶ U.Tm),
     p ≫ U.tp = cyl.π.app Γ ≫ A → (Γ ⟶ U.Tm))
   (path_comp : ∀ {Γ Δ} (σ : Δ ⟶ Γ) {A : Γ ⟶ U.Ty}
@@ -258,6 +321,8 @@ structure PathType (U : UnstructuredUniverse Ctx) where
     (p_tp : p ≫ U.tp = cyl.π.app Γ ≫ A) (δ0_p : cyl.δ0.app Γ ≫ p = a0)
     (δ1_p : cyl.δ1.app Γ ≫ p = a1), path p p_tp ≫ U.tp =
     Path (A := A) a0 a1 (by simp [← δ0_p, p_tp]) (by simp [← δ1_p, p_tp]))
+  /-- The cubical path `I;Γ ⟶ U.Tm` of a term of `Path_A(a0, a1)`: it has constant type `A`,
+  runs from `a0` to `a1`, and is inverse to `path` (`unpath_path`, `path_unpath`). -/
   (unpath : ∀ {Γ} {A : Γ ⟶ U.Ty} (a0 a1 : Γ ⟶ U.Tm) (a0_tp : a0 ≫ U.tp = A)
     (a1_tp : a1 ≫ U.tp = A) (p : Γ ⟶ U.Tm), p ≫ U.tp =
     Path a0 a1 a0_tp a1_tp → (cyl.I.obj Γ ⟶ U.Tm))
@@ -558,8 +623,8 @@ lemma I_map_I_map_reflInst_comp_connection [hrwcz0.IsUniform] [hrwcz0.IsNormal] 
     <;> simp [a_tp, ← unpath_comp, reflInst, motiveInst]
   erw [I_map_reflInst_comp_connectionLift]
 
-/-- `symmConnection` is the symmetrically flipped homotopy `j i ⊢ χ i j` (of `connection`),
-visualised as
+/-- The homotopy `symmConnection`, the symmetrically flipped homotopy `j i ⊢ χ i j` of
+`connection`, visualised as
 ```
 j→   i↓
 
@@ -574,7 +639,7 @@ Note that we know the left unpath is `χ i 0 = refl a i`
 but we do not know how the right unpath `χ i 1` computes.
 We need to switch the indices using `cyl.symm` since
 1. we need to do unpath lifting in the `j` direction (i.e. starting at `χ i 0 = refl a i`)
-2. we ultimately want a homotopy in the `i` direction (i.e. from `χ 0 j` to `χ 1 j`)
+2. we ultimately want a homotopy in the `i` direction (i.e. from `χ 0 j` to `χ 1 j`).
 -/
 def symmConnection := cyl.symm.app _ ≫ P0.connection hrwcz0 a a_tp
 
@@ -590,21 +655,21 @@ lemma δ0_symmConnection : cyl.δ0.app _ ≫ P0.symmConnection hrwcz0 a a_tp =
     cyl.π.app _ ≫ disp .. ≫ U0.disp A ≫ a := by
   simp only [motiveCtx, Functor.id_obj, symmConnection, Functor.comp_obj,
     δ0_app_I_obj_comp_symm_app_assoc]
-  erw [I_δ0_connection] -- FIXME
+  erw [I_δ0_connection]
 
 @[simp]
 lemma I_δ0_symmConnection : cyl.I.map (cyl.δ0.app _) ≫ P0.symmConnection hrwcz0 a a_tp =
     cyl.π.app _ ≫ disp .. ≫ U0.disp A ≫ a := by
   simp only [motiveCtx, Functor.id_obj, symmConnection, Functor.comp_obj,
     I_map_δ0_app_comp_symm_app_assoc]
-  erw [δ0_connection] -- FIXME
+  erw [δ0_connection]
 
 @[simp]
 lemma I_δ1_symmConnection : cyl.I.map (cyl.δ1.app _) ≫ P0.symmConnection hrwcz0 a a_tp =
     P0.ev a a_tp := by
   simp only [motiveCtx, Functor.id_obj, symmConnection, Functor.comp_obj,
     I_map_δ1_app_comp_symm_app_assoc]
-  erw [δ1_connection] -- FIXME
+  erw [δ1_connection]
 
 lemma I_map_I_map_reflInst_comp_symmConnection [hrwcz0.IsUniform] [hrwcz0.IsNormal] :
     cyl.I.map (cyl.I.map (P0.polymorphicIdIntro.reflInst a a_tp)) ≫
@@ -727,7 +792,7 @@ lemma substConnection_comp_motiveSubst [hrwcz0.IsUniform] :
     · simp [substConnection, symmConnection_comp _ _ _ _ a_tp, δ1_naturality_assoc, motiveSubst]
     · simp [substConnection]
 
-/-- `substConnection` is *normal*. -/
+/-- The path `substConnection` is *normal*: at `(a, refl a)` it is the constant path. -/
 @[reassoc]
 lemma reflInst_comp_substConnection [hrwcz0.IsUniform] [hrwcz0.IsNormal] :
     cyl.I.map (reflInst _ a a_tp) ≫
@@ -741,11 +806,19 @@ lemma reflInst_comp_substConnection [hrwcz0.IsUniform] [hrwcz0.IsNormal] :
 
 end connection
 
+/-- The J eliminator for the identity types `polymorphicIdIntro` of `U0`, with motives in a
+universe `U1`, given uniform normal Hurewicz cleavages of `U0.tp` and `U1.tp`. Over the context
+`Γ.(x : A).Id(a, x)`, it lifts the given term `c` of the motive `C` at `(a, refl a)` along the
+path `substConnection ≫ C` of types, by the cleavage of `U1.tp`, and evaluates the lift at the
+end `δ1`. Stability under substitution (`jElim_comp`) follows from the uniformity of the two
+cleavages, and the computation rule (`reflSubst_jElim`) holds strictly because they are also
+normal. This is the source of the strict equations of J; compare Awodey and Hua,
+Proposition 2.7. -/
 def polymorphicIdElim (hrwcz0 : Hurewicz cyl U0.tp) [hrwcz0.IsUniform] [hrwcz0.IsNormal]
     (U1 : UnstructuredUniverse Ctx) (hrwcz1 : Hurewicz cyl U1.tp) [Hurewicz.IsUniform hrwcz1]
     [Hurewicz.IsNormal hrwcz1] : PolymorphicIdElim (polymorphicIdIntro P0) U1 where
   jElim a a_tp C c c_tp := cyl.δ1.app _ ≫ hrwcz1.lift (disp .. ≫ disp .. ≫ c)
-    (substConnection P0 hrwcz0 a a_tp ≫ C) (by rw [δ0_substConnection_assoc]; simp [c_tp]) -- FIXME simp failed
+    (substConnection P0 hrwcz0 a a_tp ≫ C) (by rw [δ0_substConnection_assoc]; simp [c_tp])
   jElim_comp σ A a a_tp C c c_tp := by
     slice_rhs 1 2 => rw [← δ1_naturality]
     slice_rhs 2 3 => rw [← hrwcz1.lift_comp]
@@ -754,7 +827,7 @@ def polymorphicIdElim (hrwcz0 : Hurewicz cyl U0.tp) [hrwcz0.IsUniform] [hrwcz0.I
     · rw [substConnection_comp_motiveSubst_assoc]
   jElim_tp a a_tp C c c_tp := by
     simp only [motiveCtx, Category.assoc, Hurewicz.lift_comp_self']
-    erw [δ1_substConnection_assoc] -- FIXME simp, rw failed
+    erw [δ1_substConnection_assoc]
   reflSubst_jElim {Γ A} a a_tp C c c_tp := calc _
     _ = cyl.δ1.app Γ ≫ cyl.I.map (reflInst _ a a_tp) ≫
         hrwcz1.lift (U0.disp (weakenId _ a a_tp) ≫ U0.disp A ≫ c)

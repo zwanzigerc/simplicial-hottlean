@@ -4,9 +4,29 @@ import SimplicialHoTT.Univalence.SimplicialTower
 /-!
 # The mixed-level isEquiv witness for the transported comparison
 
-Use the actual upper identity type as the source and the previously
-interpreted lower sum as the target. The map is obtained by reindexing
+Use the actual upper identity type as the source and the interpreted lower sum
+(`EquivalenceCode`) as the target. The map is obtained by reindexing
 the two higher J terms along the identity-space isomorphism.
+
+For a map of context extensions with bi-inverse data, `functionTerm` and `witnessTerm` are the
+function term and the term of the mixed-level `isEquiv` that decode to them. Applied to the
+higher comparison `Levels.higherMap` with its bi-inverse data `Levels.higherUnivalence`, they give
+the comparison term and the univalence term between two levels. For a sequence of cutoffs, any two
+levels `i < j` of the tower give such a pair of levels.
+
+## Main definitions
+
+* `Levels.readTotal`: pairs of a function term and a mixed-level `isEquiv` term correspond to maps
+  with bi-inverse data.
+* `Levels.comparisonTerm`: the function term of the higher comparison.
+* `Levels.univalenceTerm`: the mixed-level `isEquiv` term of the higher comparison.
+* `Cutoffs.levels`: two levels `i < j` of a sequence of cutoffs.
+* `Cutoffs.univalenceAt`: the univalence term between the levels `i < j` of the tower.
+
+## Main results
+
+* `Levels.univalenceTerm_decode`: the comparison term and the univalence term decode to the higher
+  comparison and its bi-inverse data.
 -/
 
 noncomputable section
@@ -18,6 +38,8 @@ universe v
 namespace Levels
 variable (L : Levels.{v}) {Γ : Kan.{v}} (A : L.high.Ty Γ) (B : L.low.Ty Γ)
 
+/-- Pairs of a function term `f : A → B` and a term of its mixed-level type of bi-inverse data
+correspond to pairs of a map `Γ.A ⟶ Γ.B` over `Γ` and bi-inverse data for it. -/
 def readTotal :
     (Σ f : L.high.Tm (L.arrow A B), L.high.Tm (L.isEquivCode A B f)) ≃
     Σ m : L.high.Map L.low A B, BiInverse (L.high.pairMap A) (L.low.pairMap B) m.val :=
@@ -42,9 +64,16 @@ end Levels
 namespace Levels
 variable (L : Levels.{v}) (e : L.low.model.UHom L.high.model) (b : Bridge (L.low.ops L.hκ))
 
+/-- The comparison term, for a Russell embedding `e` of the lower universe into the higher one and
+a bridge `b` at the lower level: the mixed-level function term, over the pairs of lower codes,
+from the higher identity type of the two codes to the lower interpreted type of equivalences
+between them, whose decoded map is the higher comparison `higherMap`. -/
 def comparisonTerm :=
   L.functionTerm (L.sourceCode e) (L.targetCode e) (L.higherMap e) (L.higherUnivalence e b)
 
+/-- The univalence term between two levels, for `e` and `b` as in `comparisonTerm`: the term of
+the mixed-level `isEquiv` of `comparisonTerm` that decodes to the bi-inverse data
+`higherUnivalence`. -/
 def univalenceTerm :
     L.high.Tm (L.isEquivCode (L.sourceCode e) (L.targetCode e) (L.comparisonTerm e b)) :=
   L.witnessTerm (L.sourceCode e) (L.targetCode e) (L.higherMap e) (L.higherUnivalence e b)
@@ -62,10 +91,12 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
   (B : ∀ i, Bridge ((D i).ops (K.inaccessible i)))
   {i j : ℕ} (ij : i < j)
 
+/-- The levels `i < j` of a sequence of cutoffs, with the classifiers `D i` and `D j`. -/
 def levels : Levels.{v} :=
   ⟨_, _, K.inaccessible i, K.inaccessible j, (K.increasing ij).le, D i, D j⟩
 
-/-- Use the composite embeddings of this tower even when levels are skipped. -/
+/-- The univalence term between the levels `i < j` of the tower, given bridges `B` at every level.
+Use the composite embeddings of this tower even when levels are skipped. -/
 def univalenceAt :=
   (K.levels D ij).univalenceTerm ((K.tower D).hom i j ij) (B i)
 

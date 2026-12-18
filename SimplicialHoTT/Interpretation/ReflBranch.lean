@@ -1,7 +1,35 @@
 import SimplicialHoTT.Syntax.ReflSyntax
 import SimplicialHoTT.Interpretation.LowerEquiv
 
-/-! # Evaluation of the two identity functions and both section laws -/
+/-!
+# Evaluation of the two identity functions and both section laws
+
+HoTTLean's `isEquiv₀₀_transport₀` proves by identity elimination that transport is an
+equivalence. Its reflexivity branch `ReflBranch.proof A f` (`ReflSyntax`) uses the identity
+function `ReflBranch.ident A` as both inverses and pointwise reflexivity `ReflBranch.refl A` as
+both section laws. Let `M` be the operations `Levels.operations` of the two lowest levels of the
+simplicial tower, whose universe is that of level 0. For a type `a` to which HoTTLean's
+interpreter evaluates an expression `A`, this module shows that the interpreter evaluates
+`ident A` to the identity function `Operations.identityTerm a` (`ident_mem`), `refl A` to the term
+`λ x, refl x` of its section law (`Operations.lawRefl`, `refl_mem`), and `proof A f` to the proof
+`Operations.identityProof a` that the identity function is an equivalence (`proof_mem`), whenever
+it evaluates `f` to the identity function. Pairs in the iterated Σ-types are evaluated
+componentwise (`pair_mem`, `equiv_mem`).
+
+## Main definitions
+
+* `Operations.lawRefl`: the term `λ x, refl x` of the section law of the identity function.
+
+## Main results
+
+* `Operations.identityTerm_val`, `Operations.lawRefl_val`: the identity function and `lawRefl`
+  as λ-abstractions of the variable and of its reflexivity, in the form that HoTTLean's
+  interpreter produces.
+* `ReflBranch.ident_mem`, `ReflBranch.refl_mem`: the interpretations of `ident A` and `refl A`.
+* `ReflBranch.pair_mem`, `ReflBranch.equiv_mem`: pairs of a Σ-family of level 0, and of the
+  interpreted type of equivalences, interpret HoTTLean's pairs.
+* `ReflBranch.proof_mem`: `Operations.identityProof a` interprets `proof A f`.
+-/
 
 noncomputable section
 open CategoryTheory Opposite SimplicialHoTT.ClanPresentation SynthLean
@@ -14,6 +42,9 @@ universe v
 namespace Operations
 variable (M : Operations.{v}) {Γ : Kan.{v}} (A : M.Ty Γ)
 
+/-- The term `λ x, refl x` of the section law `Π x, Id(i (i x), x)` of the identity function `i`
+of `A`, whose composite with itself is the identity (`twice_identity`). Both section laws of
+`identityProof A` are this term. -/
 abbrev lawRefl := M.sectionRefl A
   (M.composite A A (M.identityTerm A) (M.identityTerm A)) (M.twice_identity A)
 
@@ -48,15 +79,21 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 local notation "M" => Levels.operations (Cutoffs.lowerPair K D) (Cutoffs.embedding K D)
 local notation "zeroOk" => Nat.zero_lt_succ (Model.UnstructuredUniverse.UHomSeq.length (Cutoffs.seq K D))
 
+/-- If `a` interprets `A`, the identity function of `a` interprets `ident A`. -/
 theorem ident_mem (ha : a ∈ I.ofType Γ 0 A zeroOk) :
     ((M).identityTerm a).val ∈ I.ofTerm Γ 0 (ident A) zeroOk :=
   I.mem_ofTerm_lam.mpr ⟨rfl, a, ha, _, var_mem K D I zeroOk a, (M).identityTerm_val a⟩
 
+/-- If `a` interprets `A`, the term `λ x, refl x` of the section law of the identity function of
+`a` interprets `refl A`. -/
 theorem refl_mem (ha : a ∈ I.ofType Γ 0 A zeroOk) :
     ((M).lawRefl a).val ∈ I.ofTerm Γ 0 (refl A) zeroOk :=
   I.mem_ofTerm_lam.mpr ⟨rfl, a, ha, _,
     I.mem_ofTerm_refl.mpr ⟨_, var_mem K D I zeroOk a, rfl⟩, (M).lawRefl_val a⟩
 
+/-- A pair in the Σ-family of families `U` and `V` of level 0 interprets HoTTLean's pair
+`.pair 0 0 B t u` whenever its two components interpret `t` and `u` and the family `V`, at the
+generic term of `U`, interprets `B`. -/
 theorem pair_mem {P : Kan.{v}ᵒᵖ ⥤ Type v} (U : Family (M).U P)
     (V : Family (M).U U.Tm) (p : P.obj (op Γ.1)) (x : U.Term p) (y : V.Term ⟨p,x⟩)
     {B t u : Expr χ}
@@ -67,6 +104,9 @@ theorem pair_mem {P : Kan.{v}ᵒᵖ ⥤ Type v} (U : Family (M).U P)
   I.mem_ofTerm_pair.mpr ⟨rfl, _, ht, _, x.property, _, hB, _, hu,
     y.property.trans (U.code_sec V p x), rfl⟩
 
+/-- The pair of a function term `F : a → b` and a term `W` of its predicate `isEquiv`, a term of
+the interpreted type of equivalences, interprets HoTTLean's pair of `t` and `u` in the type of
+equivalences, whenever `a`, `b`, `F` and `W` interpret `A`, `B`, `t` and `u`. -/
 theorem equiv_mem {B t u : Expr χ} {b : (D 0).Ty Γ.1}
     (F : (M).Tm ((M).arr a b)) (W : (M).Tm ((M).isEquivCode a b F))
     (ha : a ∈ I.ofType Γ 0 A zeroOk) (hb : b ∈ I.ofType Γ 0 B zeroOk)
@@ -82,6 +122,8 @@ theorem equiv_mem {B t u : Expr χ} {b : (D 0).Ty Γ.1}
     (I.mem_ofType_wk (X := c) zeroOk ha) (I.mem_ofType_wk (X := c) zeroOk hb)
     (var_mem K D I (Γ := Γ) zeroOk c)
 
+/-- If `a` interprets `A` and the identity function of `a` interprets `f`, the proof
+`identityProof a` that the identity function is an equivalence interprets `proof A f`. -/
 theorem proof_mem (ha : a ∈ I.ofType Γ 0 A zeroOk)
     (hf : ((M).identityTerm a).val ∈ I.ofTerm Γ 0 f zeroOk) :
     ((M).identityProof a).val ∈ I.ofTerm Γ 0 (proof A f) zeroOk := by

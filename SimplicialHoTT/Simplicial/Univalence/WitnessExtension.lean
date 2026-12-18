@@ -2,11 +2,22 @@ import SimplicialHoTT.Simplicial.Homotopy.WitnessSemantics
 import SimplicialHoTT.Simplicial.Homotopy.Extension
 import SimplicialHoTT.Simplicial.Universe.Classification
 
-/-! # Extending a prescribed point of the bi-inverse classifier
+/-!
+# Extending a prescribed point of the bi-inverse classifier
 
-Given a weak equivalence extending the underlying map on a subobject,
-extend both inverses and both homotopies. Naturality and monicity recover
-the exact original point of the classifier.
+Let `W` be a witness object for a map `π`. A point of `W` over `A` decodes to a map between two
+families over `A` with bi-inverse data. Suppose these families are the restrictions along
+`i : A ⟶ B` of two Kan fibrations over `B`, with monomorphic inclusions into them, and the decoded
+map is a weak equivalence that is the restriction of a weak equivalence between the two
+fibrations. Then the point extends along `i` to a point of `W` over the codes of the two
+fibrations. Given a weak equivalence extending the underlying map on a subobject, extend both
+inverses and both homotopies. Naturality and monicity recover the exact original point of the
+classifier.
+
+## Main results
+
+* `WitnessObject.extend`: a point of a witness object extends along `i`, given a weak
+  equivalence extending its underlying map.
 -/
 
 noncomputable section
@@ -58,6 +69,12 @@ private theorem eq_of_components [Mono x] [Mono y] {l : S ⟶ T} (d : BiInverse 
   subst e
   rfl
 
+/-- Extension of a point of a witness object along `i : A ⟶ B`. Let `p` and `q` be Kan
+fibrations over `B`, presented as pullbacks of `π` along `a` and `b`, whose restrictions `r` and
+`s` along `i`, included by monomorphisms `x` and `y`, are presented compatibly along `i ≫ a` and
+`i ≫ b`. Suppose that `e : A ⟶ W.W` over these codes decodes to a weak equivalence `l` with
+bi-inverse data, and that `l` is the restriction of a weak equivalence `f` from `p` to `q` over
+`B`. Then `e` extends along `i` to a point of `W.W` over `(a, b)`. -/
 theorem extend [Fibration p] [Fibration q] [Mono x] [Mono y]
     (hx : IsPullback x r p i) (hy : IsPullback y s q i)
     (hX : IsPullback u p π a) (hY : IsPullback v' q π b)

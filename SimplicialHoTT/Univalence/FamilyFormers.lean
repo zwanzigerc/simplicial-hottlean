@@ -3,9 +3,24 @@ import SimplicialHoTT.Univalence.TermFamilies
 /-!
 # Strict dependent sums of parameterized families
 
-Evaluate the dependent family at the generic variable of the first one.
-HoTTLean's introduction, elimination and conversion rules yield the
-corresponding bijection on typed terms and its substitution equation.
+Let `A` be a family of types of a universe `U` over a presheaf `P` of parameters, `B` a family of
+types of `V` over the presheaf `A.Tm` of pairs of a parameter and a term of `A` at it, and `S`
+HoTTLean's Σ-types with first components in `U`, second components in `V` and sums in `W`. The
+family `Family.sigma` of types of `W` over `P` evaluates the dependent family `B` at the generic
+variable of `A` and takes its Σ-type. HoTTLean's introduction, elimination and conversion rules
+yield the corresponding bijection on typed terms (`Family.sigmaEquiv`) and its substitution
+equation (`Family.sigmaEquiv_reindex`).
+
+## Main definitions
+
+* `Family.wk`: the weakening of a substitution to the context extensions by the codes of `A`.
+* `Family.sigma`: the family of Σ-types of `B` over `A`.
+* `Family.sigmaEquiv`: terms of `Family.sigma` correspond to pairs of a term of `A` and a term of
+  `B` over it.
+
+## Main results
+
+* `Family.sigmaEquiv_reindex`: `Family.sigmaEquiv` commutes with substitution.
 -/
 
 noncomputable section
@@ -16,6 +31,8 @@ variable {C : Type u} [Category.{v} C] {U V W : UnstructuredUniverse C}
   {P : Cᵒᵖ ⥤ Type v} (A : Family U P) (B : Family V A.Tm)
   {Γ Δ : C}
 
+/-- The weakening of `σ : Δ ⟶ Γ` from the context extension by the code of `A` at the reindexed
+parameter to the context extension by the code of `A` at `p`. -/
 abbrev wk (σ : Δ ⟶ Γ) (p : P.obj (op Γ)) :
     U.ext (A.code (P.map σ.op p)) ⟶ U.ext (A.code p) :=
   U.substWk σ (A.code p) _ (A.naturality σ p).symm
@@ -48,6 +65,8 @@ theorem code_sec (p : P.obj (op Γ)) (a : A.Term p) :
 section Sum
 variable (S : U.PolymorphicSigma V W)
 
+/-- The family of Σ-types of `B` over `A`: its code at a parameter `p` is the Σ-type, formed by
+`S`, of the code of `B` at the generic term of `A` at `p`. -/
 def sigma : Family W P where
   code p := S.Sig (B.code (A.generic p))
   naturality σ p := by
@@ -63,6 +82,8 @@ theorem fibre_ext (p : P.obj (op Γ))
   subst c
   exact congrArg (Sigma.mk a) (Subtype.ext eb)
 
+/-- Terms of the Σ-type at `p` correspond to pairs of a term `a` of `A` at `p` and a term of `B` at
+the parameter `(p, a)`, by the projections and the pairing of `S`. -/
 def sigmaEquiv (p : P.obj (op Γ)) :
     (A.sigma B S).Term p ≃ Σ a : A.Term p, B.Term ⟨p,a⟩ where
   toFun s :=

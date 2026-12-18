@@ -1,6 +1,37 @@
 import SimplicialHoTT.Interpretation.SimplicialInterpretation
 
-/-! # The tower eliminator on the path of two lower codes -/
+/-!
+# The tower eliminator on the path of two lower codes
+
+Let `M` be the operations `Levels.operations` of the two lowest levels of the simplicial tower,
+whose path induction on codes uses the identity eliminator of the upper universe with a lower
+motive. A map `z : T ⟶ M.pathCtx` to the Kan complex of simplicial paths between lower codes
+gives the two endpoints of the path as upper terms `left z` and `right z` of type `U₀`, the lower
+universe, and an upper term `z ≫ pathTerm` of their identity type (`path_tp`). The motive context
+of J, the extension of `T` by a code `y : U₀` and a path `q : Id(left z, y)`, maps back to the Kan
+complex of paths by `decode`.
+
+This module shows that path induction on codes at `z` (`run`), with a lower motive `d` over the
+Kan complex of paths, is the identity eliminator `idRec` of the tower with the motive `d` read
+through `decode` (`rec_eq`). Hence `run` interprets HoTTLean's `idRec 1 0` whenever `left z`,
+`right z`, `z ≫ pathTerm`, `decode z ≫ d` and the reflexivity branch interpret the endpoints, the
+path, the motive and the branch (`mem`).
+
+## Main definitions
+
+* `pathTerm`: a simplicial path of lower codes as a term of the upper identity type.
+* `decode`: the motive context of J read as a path of lower codes.
+* `run`: path induction on lower codes at a given path.
+* `motiveCtx`: the motive context of J as a contextual object of HoTTLean's interpreter.
+
+## Main results
+
+* `rec_eq`: `run` is the identity eliminator of the tower.
+* `mem`: `run` interprets HoTTLean's `idRec 1 0 a C r b p` whenever `left z`, `right z`,
+  `z ≫ pathTerm`, `decode z ≫ d` (over `motiveCtx z`) and the branch interpret `a`, `b`, `p`, `C`
+  and `r`.
+-/
+
 noncomputable section
 open CategoryTheory Limits Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation SynthLean
 open scoped SSet.modelCategoryQuillen
@@ -19,12 +50,15 @@ local notation "P" => Classifier.idIntro (D 1) (K.inaccessible 1)
 /-- Code an actual simplicial path as a term of the upper identity type. -/
 def pathTerm : (M).pathCtx ⟶ (V).Tm := ObjectProperty.homMk (R).t
 
+/-- The lower universe `U₀`, weakened to an upper type in the context `T`. -/
 abbrev lower (T : Kan.{v}) := (E).wkU T
 
 section
 variable {T : Kan.{v}} (z : T ⟶ ((K.lowerPair D).operations (K.embedding D)).pathCtx)
 
+/-- The source code of the path `z`, as an upper term of type `U₀`. -/
 abbrev left := (z ≫ (M).src) ≫ (E).asTm
+/-- The target code of the path `z`, as an upper term of type `U₀`. -/
 abbrev right := (z ≫ (M).tgt) ≫ (E).asTm
 
 theorem left_tp : left K D z ≫ (V).tp = lower K D T :=
@@ -33,6 +67,8 @@ theorem left_tp : left K D z ≫ (V).tp = lower K D T :=
 theorem right_tp : right K D z ≫ (V).tp = lower K D T :=
   (D 0).asTerm_tp (D 1) (E) _
 
+/-- The upper identity family `y ↦ Id(left z, y)` over the extension of `T` by a code
+`y : U₀`. -/
 abbrev paths := (P).weakenId _ (left_tp K D z)
 
 /-- Read the path variable in the context extended by a second code and a path. -/
@@ -61,6 +97,9 @@ theorem decode_tgt :
 variable (d : ((K.lowerPair D).operations (K.embedding D)).pathCtx ⟶ (K.lowerPair D).low.model.Ty)
     (c : T ⟶ (K.lowerPair D).low.model.Tm)
 
+/-- Path induction on lower codes at the path `z`, with the lower motive `d` over the Kan complex
+of paths and the reflexivity branch `c`: the recursor of `Levels.operations`, a lower term over `T`
+of type `z ≫ d`. By `rec_eq` it is the identity eliminator of the tower. -/
 def run (hc : c ≫ (M).U.tp = z ≫ (M).src ≫ (M).diag ≫ d) : T ⟶ (M).U.Tm :=
   ObjectProperty.homMk ((M).recursor.run d.hom z.hom c.hom (congrArg (fun f => f.hom) hc))
 
@@ -91,6 +130,8 @@ theorem rec_eq (hc : c ≫ (M).U.tp = z ≫ (M).src ≫ (M).diag ≫ d) :
 
 end
 
+/-- The motive context of J at the path `z`, as a contextual object of HoTTLean's interpreter: `Γ`
+extended by a code `y : U₀` and a path `q : Id(left z, y)`. -/
 abbrev motiveCtx {Γ : (S).CObj} (z : Γ.1 ⟶ (M).pathCtx) :=
   (FamilySyntax.extend (S) (K.length_ok D) Γ).snoc (l := 1) (by change 1 < 4; decide) (paths K D z)
 

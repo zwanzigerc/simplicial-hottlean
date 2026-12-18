@@ -2,11 +2,40 @@ import SimplicialHoTT.Interpretation.SimplicialInterpretation
 import SimplicialHoTT.Syntax.PredicateSyntax
 
 /-!
-# Interpreting isEquiv₁₀ over arbitrary parameters
+# Interpreting the mixed-level predicate `isEquiv` over arbitrary parameters
 
-Evaluate the two applications in each section law using the chosen mixed
-products. Then interpret the three sums over the generic variables used by
-the existing semantic family.
+Let `K` be a strictly increasing sequence of inaccessible cardinals, `D i` a classifier of
+`K.κ i`-small Kan fibrations for each `i`, and `I` an interpretation of a signature on the levels
+0 through 3 of the simplicial tower (`Cutoffs.seq`). Let `A`, `B` and `f` be expressions that
+HoTTLean's interpreter evaluates to a type `a` of level 1, a type `b` of level 0 and a term `F` of
+the function type `a → b`. Then it evaluates the expanded predicate
+`MixedPredicate.predicate A B f = isEquiv 1 0 A B f` of `PredicateSyntax` to the code
+`Levels.isEquivCode a b F` of the mixed-level type of bi-inverse data (`MixedEquivalence`) of the
+two lowest levels (`mem`). The parameters are arbitrary: nothing beyond these three evaluations is
+assumed.
+
+The first part of the module works at any two levels `i` and `j`. The variable of a context
+extension interprets `.bvar 0` (`var_mem`). The two applications in a section law,
+`g (f x)` at the bound variable `x`, are evaluated with the chosen Π-types of the tower between
+the two levels (`applyAt_mem`, `composite_mem`), so that the body `Id(m x, x)` of the semantic
+section law of a self-map `m` of a context extension `Γ.a` over `Γ` interprets the body of
+HoTTLean's section law whenever `m x` is `g (f x)` (`sectionBody_mem`). The second part
+interprets, for the levels 1 and 0, both function types, both section laws, the second inverse
+with its laws and the predicate. The three Σ-types are interpreted over the generic variables of
+the families of the semantic type of bi-inverse data: each Σ body is evaluated over the context
+extension by the type of the bound component, at the generic term of the preceding family.
+
+## Main results
+
+* `MixedPredicate.var_mem`: the variable of a context extension interprets `.bvar 0`.
+* `MixedPredicate.applyAt_mem`, `MixedPredicate.composite_mem`: an application, and the
+  composite `g (f x)` at the bound variable.
+* `MixedPredicate.sectionBody_mem`: the body of a section law.
+* `MixedPredicate.arrow_mem`, `MixedPredicate.back_mem`: the function types `A → B` and `B → A`.
+* `MixedPredicate.leftLaw_mem`, `MixedPredicate.rightLaw_mem`, `MixedPredicate.laws_mem`: the left
+  section law at level 1, the right section law at level 0, and both.
+* `MixedPredicate.secondInverse_mem`: the second inverse with both section laws.
+* `MixedPredicate.mem`: the predicate `isEquiv f`.
 -/
 
 noncomputable section
@@ -24,6 +53,7 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 local notation "s" => K.seq D
 
 
+/-- The variable of the extension of `Γ` by a type `a` of level `i` interprets `.bvar 0`. -/
 theorem var_mem {i : ℕ} (hi : i < (K.seq D).length + 1) (a : (D i).Ty Γ.1) :
     (D i).model.var a ∈ I.ofTerm (Γ.snoc hi a) i (.bvar 0) hi := by
   rw [Model.UnstructuredUniverse.Interpretation.ofTerm_bvar]
@@ -67,6 +97,9 @@ theorem composite_mem {i j : ℕ} (hi : i < (K.seq D).length + 1)
   exact applyAt_mem K D I hi hj F _ (I.mem_ofTerm_wk hi hf)
     (I.mem_ofType_wk hi hb) _ (var_mem K D I hi a)
 
+/-- For a self-map `m` over `Γ` of the extension of `Γ` by `a`, whose value at the variable `x` is
+`G (F x)`, the body `Id(m x, x)` of its section law interprets the body `Id(g (f x), x)` of
+HoTTLean's section law, whenever `a`, `b`, `F` and `G` interpret `A`, `B`, `f` and `g`. -/
 theorem sectionBody_mem {i j : ℕ} (hi : i < (K.seq D).length + 1)
     (hj : j < (K.seq D).length + 1)
     {a : (D i).Ty Γ.1} {b : (D j).Ty Γ.1}
@@ -157,8 +190,10 @@ theorem secondInverse_mem :
   exact I.mem_ofType_sigma.mpr ⟨rfl, _, back_mem K D I ha hb, _, hh, rfl⟩
 
 include ha hb hf in
-/-- The expanded mixed isEquiv expression evaluates to the classifier of
-the existing bi-inverse family for any interpreted source, target and map. -/
+/-- HoTTLean's interpreter evaluates the expanded predicate `predicate A B f`, with source of
+level 1 and target of level 0, to the code `Levels.isEquivCode a b F` of the mixed-level type of
+bi-inverse data, for any source `a`, target `b` and function `F` that interpret `A`, `B` and
+`f`. -/
 theorem mem :
     (K.lowerPair D).isEquivCode a b F ∈ I.ofType Γ 1 (predicate A B f) hi := by
   let z := (K.lowerPair D).inverse₁.generic (Γ := Γ.1) ⟨(a,b),F⟩

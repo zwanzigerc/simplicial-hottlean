@@ -4,9 +4,25 @@ import SimplicialHoTT.Syntax.FrontendAgreement
 /-!
 # The frontend definition interpreted by HoTTLean
 
-Use the five-judgment theorem to transport the evaluation of the explicit
-J expression across a judgmental equality. The derivation is closed in the
-empty signature, even when the interpreter has values for other constants.
+The elaborated value `raw` of `Identity.toEquiv₀₀` has a typing derivation `raw_wf` in the empty
+signature. Since the derivation is closed in the empty signature, HoTTLean's total term
+interpreter evaluates `raw` in every interpretation over a sequence of at least `univMax` universe
+embeddings, even when the interpreter has values for other constants (`interpret`). HoTTLean's
+soundness theorem for the five judgment forms (`Sound`) transports this evaluation across the
+judgmental equality `value_eq` between `raw` and the explicit J expression `normal`
+(`convert_mem`, `interpret_normal`). In the simplicial tower, `normal` evaluates to the closed
+J-defined comparison of the model (`normal_mem`), hence so does `raw` (`agreement`).
+
+## Main definitions
+
+* `interpret`: HoTTLean's interpreter applied to the typing derivation of `raw`.
+
+## Main results
+
+* `convert_mem`: an interpretation of a closed term of level 1 also interprets every term
+  judgmentally equal to it in the empty signature.
+* `agreement`: the interpreted frontend comparison is `Univalence.closedComparison`.
+* `raw_mem`: `Univalence.closedComparison` interprets `raw`.
 -/
 
 noncomputable section
@@ -60,6 +76,9 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
     (I : Model.UnstructuredUniverse.Interpretation Lean.Name (K.seq D))
     (b : Bridge ((D 0).ops (K.inaccessible 0)))
 
+/-- In every interpretation over the simplicial tower, HoTTLean's interpreter sends the elaborated
+value `raw` of `Identity.toEquiv₀₀` to the closed J-defined comparison
+`Univalence.closedComparison` of the model. -/
 theorem agreement :
     interpret I (K.length_ok D) = Univalence.closedComparison K D b :=
   Part.mem_unique (interpret_normal I (K.length_ok D)) (normal_mem K D I b)

@@ -5,8 +5,29 @@ import SimplicialHoTT.Univalence.SimplicialFunctions
 # Transport as a term of the interpreted function type
 
 The function term over the context of paths is obtained from the first
-path induction in `test/hott0.lean`. Pulling it back to the diagonal gives
+path induction in HoTTLean's `test/hott0.lean`. Pulling it back to the diagonal gives
 the identity function as an equality of terms.
+
+For a universe `V` with path induction on its codes, `UniverseJ.codeTransport` sends an element
+over the source of a path of codes to an element over its target. It is obtained by path
+induction with the type at the target of the path as motive, and it is the identity on constant
+paths. For `Operations`, `transportTerm` is this map as a term of the function type `src → tgt`
+over the context `pathCtx` of paths of codes, and its restriction along the constant paths `diag`
+is the identity function `identityTerm`.
+
+## Main definitions
+
+* `UniverseJ.transported`, `UniverseJ.codeTransport`: transport along paths of codes.
+* `Operations.pathCtx`: the context of paths of codes, with the codes `src` and `tgt` of the
+  endpoints and the constant paths `diag`.
+* `Operations.transportTerm`: transport as a term of the function type `src → tgt`.
+* `Operations.identityTerm`: the identity function of a type, as a term.
+
+## Main results
+
+* `UniverseJ.codeTransport_refl`: transport along constant paths is the identity.
+* `Operations.transportTerm_refl`: restricted to constant paths, the transport term is the identity
+  term.
 -/
 
 noncomputable section
@@ -71,9 +92,12 @@ def pathCtx : Kan.{v} :=
   letI : IsFibrant M.D.ambient.Ty := M.D.closed.types
   ⟨UniverseJ.P M.D.ambient.Ty, UniverseJ.fibrant_P _⟩
 
+/-- The source of a path of codes, as a type over the context of paths. -/
 def src : M.Ty M.pathCtx := ObjectProperty.homMk (UniverseJ.p₀ M.D.ambient.Ty)
+/-- The target of a path of codes, as a type over the context of paths. -/
 def tgt : M.Ty M.pathCtx := ObjectProperty.homMk (UniverseJ.p₁ M.D.ambient.Ty)
 
+/-- The constant paths, as a map from the Kan complex of codes to the context of paths. -/
 def diag : M.U.Ty ⟶ M.pathCtx := ObjectProperty.homMk (UniverseJ.refl M.D.ambient.Ty)
 
 @[reassoc (attr := simp)]
@@ -95,6 +119,8 @@ theorem read_transport :
   unfold transportTerm
   rw [Equiv.apply_symm_apply]
 
+/-- The identity function of `A`: the term of `A → A` whose decoded map is the identity of
+`Γ.A`. -/
 def identityTerm (A : M.Ty Γ) : M.Tm (M.arr A A) :=
   (M.readMap A A).symm ⟨𝟙 _, Category.id_comp _⟩
 

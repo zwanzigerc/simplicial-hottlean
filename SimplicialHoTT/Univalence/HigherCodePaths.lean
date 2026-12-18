@@ -2,7 +2,33 @@ import SimplicialHoTT.Univalence.CodePathSquare
 import SimplicialHoTT.Univalence.Successor
 import SimplicialHoTT.Univalence.CardinalIdentity
 
-/-! # The interpreted identity of lower codes at a higher level -/
+/-!
+# The interpreted identity of lower codes at a higher level
+
+Let `D` and `F` be classifiers at cutoffs κ and μ, and `e` a Russell universe embedding of the
+universe of `D` into that of `F` (HoTTLean's `UHom`): the types of `D` correspond to the terms of
+a closed type `e.U` of `F`. The simplicial set of codes of `D` is the fibre of the display of `F`
+over `e.U` (`Classifier.ambient_codes`). For μ inaccessible, the identity type of `F` between the
+two codes of a pair, as terms of `e.U`, is `Classifier.higherId`. By
+`UniverseJ.pathInFibre_square`, the display of `F` pulls back along it to the ordinary path
+object of the simplicial set of codes of `D` (`Classifier.higherId_square`), and constant paths
+go to reflexivity (`Classifier.pathTerm_refl`).
+
+## Main definitions
+
+* `Classifier.pairs`, `Classifier.first`, `Classifier.second`: the Kan context of pairs of codes
+  of `D` and the two codes of a pair.
+* `Classifier.higherId`: the identity type of `F` between the two codes of a pair.
+* `Classifier.pathTerm`: paths of codes of `D` as identity terms of `F`.
+
+## Main results
+
+* `Classifier.ambient_codes`: the codes of `D` form the fibre of the display of `F` over `e.U`.
+* `Classifier.higherId_square`: the path object of the codes of `D` is the pullback of the
+  display of `F` along `Classifier.higherId`.
+* `Classifier.pathTerm_refl`: constant paths go to reflexivity.
+* `Classifier.higherId_subst`: `Classifier.higherId` is stable under substitution.
+-/
 
 noncomputable section
 open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
@@ -18,8 +44,10 @@ variable {κ μ : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ)
 
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
-/-- The cylinder is formed in simplicial sets. Recover the ambient pullback
-from the chosen display pullback in Kan contexts. -/
+/-- The simplicial set of codes of `D` is the fibre of the display `F.p` over the code `e.U`: the
+square of `e.asTm` and `e.U` is a pullback of simplicial sets. This ambient square is needed
+because the cylinder is formed in simplicial sets; it is recovered from the chosen display
+pullback in Kan contexts. -/
 theorem ambient_codes : IsPullback e.asTm.hom (terminal.from D.base) F.p e.U.hom := by
   let sq := F.model.disp_pullback e.U
   let i := sq.isoIsPullback _ _ e.U_pb
@@ -29,13 +57,16 @@ theorem ambient_codes : IsPullback e.asTm.hom (terminal.from D.base) F.p e.U.hom
     exact congrArg (fun f => f.hom) (sq.isoIsPullback_hom_fst _ _ e.U_pb).symm
   · exact terminalIsTerminal.hom_ext _ _
 
+/-- The product of the simplicial set of codes of `D` with itself, as a Kan context. -/
 abbrev pairs : Kan.{v} :=
   ⟨D.base ⨯ D.base, by
     have : IsFibrant D.base := D.fibrant
     change IsFibrant _
     exact isFibrant_of_fibration (prod.snd : _ ⟶ D.base)⟩
 
+/-- The first code of a pair, a type of `D` over `pairs`. -/
 abbrev first : D.pairs ⟶ D.model.Ty := ObjectProperty.homMk prod.fst
+/-- The second code of a pair, a type of `D` over `pairs`. -/
 abbrev second : D.pairs ⟶ D.model.Ty := ObjectProperty.homMk prod.snd
 
 theorem asTerm_tp {Γ : Kan.{v}} (a : Γ ⟶ D.model.Ty) :
@@ -45,12 +76,15 @@ theorem asTerm_tp {Γ : Kan.{v}} (a : Γ ⟶ D.model.Ty) :
 
 variable (hμ : μ.IsInaccessible)
 
-/-- The actual identity type on the two terms of the Russell universe. -/
+/-- The actual identity type of `F`, for μ inaccessible, on the two codes of a pair, read as terms
+of the Russell universe `e.U`. -/
 def higherId : D.pairs ⟶ F.model.Ty :=
   (F.idIntro hμ).Id (D.first ≫ e.asTm) (D.second ≫ e.asTm)
     (D.asTerm_tp F e _) (D.asTerm_tp F e _)
 
-/-- Turn a simplicial path of codes into an upper-level identity term. -/
+/-- A simplicial path of codes as an upper-level identity term: the path read as a vertical path
+of `F.p` (`pathInFibre`), followed by the top map of the chosen square classifying the endpoint map
+of the vertical paths of `F.p`. -/
 def pathTerm : P D.base ⟶ F.total :=
   pathInFibre (D.ambient_codes F e) ≫
     ((F.classify _).mp (F.small_endpoints hμ)).choose_spec.choose
@@ -82,7 +116,7 @@ theorem pathTerm_refl :
   rw [pathTerm, ← Category.assoc, eq]
   rfl
 
-/-- The comparison is stable under every substitution into the pair of codes. -/
+/-- The identity type `higherId` is stable under every substitution into the pair of codes. -/
 theorem higherId_subst {Γ : Kan.{v}} (σ : Γ ⟶ D.pairs) :
     σ ≫ D.higherId F e hμ =
     (F.idIntro hμ).Id (σ ≫ D.first ≫ e.asTm) (σ ≫ D.second ≫ e.asTm)

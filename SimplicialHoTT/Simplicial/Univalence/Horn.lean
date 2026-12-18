@@ -4,10 +4,31 @@ import SimplicialHoTT.Simplicial.Clan.CardinalBounds
 /-!
 # Weak extension of a small Kan fibration over a horn
 
-The vertex opposite the missing face includes into the horn by an anodyne
-extension. Its pullback along a Kan fibration therefore includes the fibre
-by an anodyne extension too. Extend the identity of the fibre to obtain
-a weak equivalence over the horn to the constant family with that fibre.
+A Kan fibration over a horn `Λ[n + 1, i]` whose fibres have cardinality below `κ` admits a weak
+equivalence over the horn to a constant family, the product of the horn with a Kan complex that
+has fewer than `κ` simplices in each degree, and the constant family extends to the simplex
+`Δ[n + 1]` with the same bound on its fibres. The vertex opposite the missing face includes into
+the horn by an anodyne extension. Its pullback along a Kan fibration therefore includes the fibre
+by an anodyne extension too. Extend the identity of the fibre to obtain a weak equivalence over
+the horn to the constant family with that fibre.
+
+In the proof of Theorem 2.2.1 of Kapulkin and Lumsdaine, a fibration over a horn is instead
+factored through a minimal fibration, which is a product over the horn by their Lemma 2.2.3.
+Here a weak equivalence to the product suffices, since `Direct.universe_kan` combines it with
+the equivalence extension property.
+
+## Main results
+
+* `horn_weakEquivalence`: a Kan fibration over a horn with fibres of cardinality below `κ` admits
+  a weak equivalence over the horn to a constant family on a Kan complex with fewer than `κ`
+  simplices in each degree.
+* `horn_weakExtension`: such a fibration admits a weak equivalence over the horn to the
+  restriction of a Kan fibration over the simplex with fibres of cardinality below `κ`.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra
@@ -65,8 +86,10 @@ private theorem small_fibre {κ : Cardinal.{v}} {A Y : SSet.{v}} (b : Δ[0] ⟶ 
   exact Types.ext_of_isPullback ((IsPullback.of_hasPullback b q).app m) (he _ _)
     (congrArg Subtype.val e)
 
-/-- Over the horn, the family admits a weak equivalence to the constant family
-of its fibre at the vertex opposite the missing face. -/
+/-- Let `q` be a Kan fibration over the horn `Λ[n + 1, i]` whose fibres have cardinality below
+`κ`. Over the horn, `q` admits a weak equivalence to a constant family `F ⊗ Λ[n + 1, i]`, where
+`F` is a Kan complex with fewer than `κ` simplices in each degree. The proof takes for `F` the
+fibre of `q` at the vertex opposite the missing face. -/
 theorem horn_weakEquivalence {n : ℕ} (i : Fin (n + 2)) {Y : SSet.{v}}
     (q : Y ⟶ (Λ[n + 1, i] : SSet.{v})) [Fibration q] {κ : Cardinal.{v}}
     (hq : Labelled.SmallMap κ q) :
@@ -100,7 +123,10 @@ private theorem product_baseChange {A B : SSet.{v}} (F : SSet.{v}) (a : A ⟶ B)
     exact product_over_terminal _ _
   · simp
 
-/-- A weak extension across the horn inclusion, retaining the same strict fibre bound. -/
+/-- A weak extension across the horn inclusion, retaining the same strict fibre bound. Let `q` be
+a Kan fibration over the horn `Λ[n + 1, i]` whose fibres have cardinality below `κ`. Then there
+are a Kan fibration `p` over `Δ[n + 1]` with fibres of cardinality below `κ` and a weak
+equivalence over the horn from `q` to the restriction of `p`. -/
 theorem horn_weakExtension {n : ℕ} (i : Fin (n + 2)) {Y : SSet.{v}}
     (q : Y ⟶ (Λ[n + 1, i] : SSet.{v})) [Fibration q] {κ : Cardinal.{v}}
     (hq : Labelled.SmallMap κ q) :

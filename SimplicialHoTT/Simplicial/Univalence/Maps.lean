@@ -3,10 +3,32 @@ import SimplicialHoTT.Simplicial.Clan.SimplicialPi
 /-!
 # Maps between two displayed families
 
-Over a pair of codes the source family is the pullback along the first
-projection. Pull the target family back to that source and take the dependent
-product along the source projection. The slice adjunction identifies sections
-with maps between any two presentations of the families.
+For a map `p : E ⟶ U`, a `MapObject p` is a simplicial set `F` over `U ⨯ U` that represents
+maps between pullbacks of `p`: if `X` and `Y` are pullbacks of `p` along maps `a` and `b` from
+`B` to `U`, then maps `B ⟶ F` over `(a, b)` correspond to maps `X ⟶ Y` over `B`, naturally in
+`B`. `MapObject.ofDisplay` constructs one for every `p`. Over a pair of codes the source family
+is the pullback along the first projection. Pull the target family back to that source and take
+the dependent product along the source projection. The slice adjunction identifies sections with
+maps between any two presentations of the families.
+
+The construction is the internal hom from the pullback of `p` along the first projection
+`U ⨯ U ⟶ U` to its pullback along the second, as in Definition 3.2.1 of Kapulkin and Lumsdaine.
+Here its universal property is stated for arbitrary pullback presentations of the two families.
+
+## Main definitions
+
+* `MapObject`: a simplicial set over `U ⨯ U` that represents maps between pullbacks of `p`.
+* `MapObject.ofDisplay`: the dependent product construction, for every map `p`.
+
+## Implementation notes
+
+The proofs of `section_over` and `domain_natural` unify implicit arguments at default
+transparency, hence the option `backward.isDefEq.respectTransparency false` on both.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 noncomputable section
@@ -16,13 +38,22 @@ open CategoryTheory CategoryTheory.Limits SimplicialHoTT.ClanPresentation
 namespace SimplicialHoTT
 universe u
 
-/-- The object of all maps between fibres of a display. -/
+/-- The object of all maps between fibres of a display: a simplicial set over `U ⨯ U` whose maps
+from `B` over `(a, b)` correspond, naturally in `B`, to maps over `B` between pullbacks of `p`
+along `a` and `b`. -/
 structure MapObject {E U : SSet.{u}} (p : E ⟶ U) where
+  /-- The simplicial set of maps between fibres of `p`. -/
   F : SSet.{u}
+  /-- The source and target codes of a map. -/
   pair : F ⟶ U ⨯ U
+  /-- For pullbacks `X` and `Y` of `p` along `a` and `b`, the bijection between maps `B ⟶ F`
+  over `(a, b)` and maps `X ⟶ Y` over `B`. -/
   decode : ∀ {B X Y : SSet.{u}} {a b : B ⟶ U} {r : X ⟶ B} {q : Y ⟶ B}
     {t : X ⟶ E} {s : Y ⟶ E}, IsPullback t r p a → IsPullback s q p b →
     {e : B ⟶ F // e ≫ pair = prod.lift a b} ≃ {f : X ⟶ Y // f ≫ q = r}
+  /-- Decoding is natural in the base: if `σ : B ⟶ B'` restricts `e'` to `e` and is covered by
+  maps `i` and `j` of the presentations, compatible with their maps to `E` and to the bases, then
+  the decoded maps commute with `i` and `j`. -/
   natural : ∀ {B X Y B' X' Y' : SSet.{u}} {a b : B ⟶ U} {a' b' : B' ⟶ U}
     {r : X ⟶ B} {q : Y ⟶ B} {t : X ⟶ E} {s : Y ⟶ E}
     {r' : X' ⟶ B'} {q' : Y' ⟶ B'} {t' : X' ⟶ E} {s' : Y' ⟶ E}

@@ -2,10 +2,34 @@ import SimplicialHoTT.Univalence.IdentityEquivalence
 import SimplicialHoTT.Univalence.EquivalenceNaturality
 
 /-!
-# Identity.toEquiv₀₀
+# `Identity.toEquiv₀₀`
 
-The motive of the second recursion is isEquiv₀₀ applied to the function
+The motive of the second recursion is `isEquiv₀₀` applied to the function
 obtained by the first recursion. Pair these terms only after both eliminations.
+
+This module interprets HoTTLean's `Identity.toEquiv₀₀` over the context of paths of codes. The
+first path induction gives the transport function `transportTerm` (`JTransport`); the second, with
+`identityProof` as its case for reflexivity, gives `transportProof`. Their pair `toEquivTerm` is,
+on constant paths, the pair `identityPair` of the identity function and `identityProof`.
+
+For a witness object `W` of the display (`WitnessSemantics`), `toEquiv` is the map from paths of
+codes to `W` that represents `toEquivTerm`. It lies over the pair of endpoints, restricts on
+constant paths to the reflexivity of `W`, and decodes to the transport map with the bi-inverse
+data read from `transportProof`.
+
+## Main definitions
+
+* `Operations.transportProof`: the interpretation of `isEquiv₀₀_transport₀`.
+* `Operations.toEquivTerm`: the interpreted pair in the body of `Identity.toEquiv₀₀`.
+* `Operations.codePaths`: the path object of the codes.
+* `Operations.toEquiv`: the map from paths of codes to `W` that represents `toEquivTerm`.
+
+## Main results
+
+* `Operations.toEquivTerm_refl`: on constant paths, `toEquivTerm` is `identityPair`.
+* `Operations.toEquiv_refl`: on constant paths, `toEquiv` is the reflexivity of `W`, including
+  both constant homotopies.
+* `Operations.toEquiv_decode`: `toEquiv` decodes to precisely the two terms produced by J.
 -/
 
 noncomputable section
@@ -16,6 +40,8 @@ namespace SimplicialHoTT.Operations
 universe v
 variable (M : Operations.{v})
 
+/-- The motive of the second path induction: the interpreted `isEquiv₀₀` of the transport
+function, over the context of paths of codes. -/
 abbrev transportMotive := M.isEquivCode M.src M.tgt M.transportTerm
 
 private lemma parameters_refl :
@@ -45,7 +71,7 @@ private lemma start_tp :
       𝟙 _ ≫ UniverseJ.p₀ M.D.ambient.Ty ≫ UniverseJ.refl M.D.ambient.Ty ≫ M.transportMotive.hom := by
   rw [start, Category.assoc, M.branch_tp, Category.id_comp]
 
-/-- The interpretation of isEquiv₀₀_transport₀. -/
+/-- The interpretation of `isEquiv₀₀_transport₀`. -/
 def transportProof : M.Tm M.transportMotive :=
   ⟨ObjectProperty.homMk (M.recursor.run M.transportMotive.hom
     (𝟙 _) M.start M.start_tp), ObjectProperty.hom_ext _
@@ -60,7 +86,7 @@ theorem transportProof_refl :
     (UniverseJ.refl M.D.ambient.Ty) (𝟙 _) (by simp)).trans ?_
   rw [start, UniverseJ.refl_p₀_assoc]
 
-/-- The interpreted pair in the body of Identity.toEquiv₀₀. -/
+/-- The interpreted pair in the body of `Identity.toEquiv₀₀`. -/
 def toEquivTerm : M.Tm (M.equivCode M.src M.tgt) :=
   (M.split M.src M.tgt).symm ⟨M.transportTerm, M.transportProof⟩
 
@@ -91,6 +117,7 @@ theorem toEquivTerm_refl :
 
 variable (W : WitnessSemantics M.D.ambient.tp)
 
+/-- The path object `UniverseJ.pathObject` of the Kan complex of codes. -/
 abbrev codePaths : PathObject M.D.ambient.Ty :=
   letI : IsFibrant M.D.ambient.Ty := M.D.closed.types
   UniverseJ.pathObject M.D.ambient.Ty
@@ -99,6 +126,8 @@ theorem codePaths_good : M.codePaths.IsGood :=
   letI : IsFibrant M.D.ambient.Ty := M.D.closed.types
   (UniverseJ.pathObject_veryGood M.D.ambient.Ty).toIsGood
 
+/-- The map from paths of codes to the witness object `W` that represents the interpreted pair
+`toEquivTerm` over the pair of endpoints (`Interpretation.compare`). -/
 def toEquiv : M.codePaths.P ⟶ W.W :=
   (M.interpretation.compare W M.src M.tgt M.toEquivTerm).val
 

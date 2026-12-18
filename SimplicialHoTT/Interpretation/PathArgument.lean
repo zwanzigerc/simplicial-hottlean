@@ -1,6 +1,35 @@
 import SimplicialHoTT.Interpretation.InterpretUnivalence
 
-/-! # The bound identity proof as a simplicial path -/
+/-!
+# The bound identity proof as a simplicial path
+
+Let `L` be a pair of classifiers at inaccessible cutoffs `κ ≤ μ`, `e` a Russell universe embedding
+of the lower universe into the upper one, and `σ : Γ ⟶ L.low.pairs` a generalized pair `(A, B)`
+of lower codes over a Kan complex `Γ`. In the extension `Levels.pathDomain` of `Γ` by the upper
+identity type `Id(A, B)` of the two codes, the bound identity proof `p : Id(A, B)` is read as a
+simplicial path between the codes `A` and `B` (`Levels.pathArgument`): weaken `σ` to a map into
+the total space of the upper identity type over all pairs of lower codes, and apply the
+isomorphism `Classifier.identityIso` of that total space with the path object of the simplicial
+set of lower codes. This path lies over `σ` (`pathArgument_over`), has endpoints `A` and `B`
+(`pathArgument_src`, `pathArgument_tgt`), and the identity term coded from it is the variable `p`
+(`pathArgument_var`). At this path, the interpreted pair `Operations.toEquivTerm` of transport and
+the proof that it is an equivalence is the body of the J-defined comparison
+`Levels.comparisonTerm` at `σ` and `p` (`comparison_body`).
+
+## Main definitions
+
+* `Levels.pathDomain`: the extension of `Γ` by the upper identity type of a pair of lower codes.
+* `Levels.pathArgument`: the bound identity proof as a map to the Kan complex of paths of lower
+  codes.
+
+## Main results
+
+* `Levels.pathArgument_over`, `Levels.pathArgument_src`, `Levels.pathArgument_tgt`: the path lies
+  over `σ`, and its endpoints are the two codes.
+* `Levels.pathArgument_var`: the identity term coded from the path is the bound variable.
+* `Levels.comparison_body`: the body of the comparison at `σ` is `Operations.toEquivTerm` at the
+  path.
+-/
 
 noncomputable section
 open CategoryTheory Limits SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
@@ -15,8 +44,15 @@ variable (L : Levels.{v}) (e : L.low.model.UHom L.high.model)
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false
 
+/-- The extension of `Γ` by the upper identity type `Id(A, B)` of the pair `σ = (A, B)` of lower
+codes: the context of a bound identity proof `p : Id(A, B)`. -/
 abbrev pathDomain := L.high.model.ext (σ ≫ L.sourceCode e)
 
+/-- The bound identity proof `p : Id(A, B)` read as a simplicial path between the lower codes `A`
+and `B`: the weakening of `σ`, from `pathDomain` to the total space of the upper identity type
+over all pairs of lower codes, followed by the isomorphism `Classifier.identityIso` of that total
+space with the path object of the lower codes. It lies over `σ` (`pathArgument_over`), and the
+identity term coded from it is `p` (`pathArgument_var`). -/
 def pathArgument : L.pathDomain e σ ⟶ (L.operations e).pathCtx :=
   ObjectProperty.homMk (L.high.wk (L.sourceCode e) σ ≫
     (L.low.identityIso L.high e L.hμ).hom)
@@ -43,6 +79,8 @@ theorem pathArgument_tgt :
   rw [← Category.assoc, ← L.pathArgument_over e σ, Category.assoc]
   exact congrArg (L.pathArgument e σ ≫ ·) (L.operations e).endpoints_second.symm
 
+/-- The upper identity term coded from the path `pathArgument` (`Classifier.pathTerm`) is the
+bound variable `p` of `pathDomain`. -/
 theorem pathArgument_var :
     (L.pathArgument e σ).hom ≫ L.low.pathTerm L.high e L.hμ =
       L.high.x (σ ≫ L.sourceCode e) := by
@@ -55,6 +93,9 @@ theorem pathArgument_var :
 
 variable (b : Bridge (L.low.ops L.hκ))
 
+/-- The body of the J-defined comparison `comparisonTerm` at the pair `σ` and the bound identity
+proof `p` is the interpreted pair `Operations.toEquivTerm` of transport and the proof that it is
+an equivalence, at the path `pathArgument`. -/
 theorem comparison_body :
     L.high.model.substWk σ (L.sourceCode e) ≫
       (L.high.bodies L.low L.down (L.sourceCode e)

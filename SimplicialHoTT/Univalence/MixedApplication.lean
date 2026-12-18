@@ -1,6 +1,23 @@
 import SimplicialHoTT.Univalence.MixedEquivalence
 
-/-! # Application in the two mixed-level section laws -/
+/-!
+# Application in the two mixed-level section laws
+
+The mixed-level counterpart of `Operations.sectionValue_apply`: for function terms `f : A → B`
+and `g : B → A` between a type `A` of one classifier and a type `B` of another, the composite of
+the decoded maps, evaluated at the variable `a`, is `g (f a)` computed with the Π-eliminations of
+the two function types.
+
+## Main definitions
+
+* `Classifier.applyAt`: application of a substituted function term to a term.
+
+## Main results
+
+* `Classifier.applyAt_eq`: application evaluates the decoded map at a generalized element.
+* `Classifier.sectionValue_apply`: the composite of the decoded maps at the variable `a` is
+  `g (f a)`.
+-/
 
 noncomputable section
 open CategoryTheory Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation
@@ -13,6 +30,8 @@ variable {κ μ ν : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ) {G : 
     {Γ Δ : Kan.{v}} (A : D.Ty Γ) (B : F.Ty Γ) (f : G.Tm (D.arr F P A B))
     (σ : Δ ⟶ Γ)
 
+/-- Application of the function term `f : A → B`, substituted along `σ : Δ ⟶ Γ`, to a term `a` of
+`σ ≫ A`, by the Π-elimination of `P`. -/
 def applyAt (a : D.Tm (σ ≫ A)) : F.Tm (σ ≫ B) :=
   let t : G.Tm (D.arr F P (σ ≫ A) (σ ≫ B)) :=
     ⟨σ ≫ f.val, by rw [Category.assoc, f.property, arr_subst]⟩
@@ -41,7 +60,7 @@ theorem applyAt_eq (a : D.Tm (σ ≫ A)) (z : Δ.obj ⟶ D.X A)
   rw [w, ← F.wk_x B σ, ← Category.assoc _ (F.wk B _), D.readMap_subst F P A B σ f t rfl,
     Category.assoc (D.wk A _), ← Category.assoc s, hs]
 
-/-- The semantic composite is precisely the body g (f a) at the variable a. -/
+/-- The semantic composite is precisely the body `g (f a)` at the variable `a`. -/
 theorem sectionValue_apply (Q : PolymorphicPi F.model D.model G.model)
     (g : G.Tm (F.arr D Q B A)) :
     D.sectionValue A (D.composite F P Q A B f g) =

@@ -1,6 +1,25 @@
 import SimplicialHoTT.Interpretation.PathEvaluation
 
-/-! # Abstracting first the path and then its two endpoints -/
+/-!
+# Abstracting first the path and then its two endpoints
+
+The normal form `normal` of `Identity.toEquiv₀₀` abstracts two codes `A B : U₀` and a path
+`p : Id(A, B)` over the pair `pair A B p` of transport and the proof that it is an equivalence.
+`PathEvaluation` evaluates this pair at any interpreted path of codes, in particular at the bound
+path variable (`bound_inputs`). This module evaluates the three abstractions in the simplicial
+tower: first the path (`body_mem`), using the J-defined comparison `Levels.comparisonTerm` at the
+two code variables, and then its two endpoints (`normal_mem`). In every interpretation, `normal`
+therefore evaluates to the closed comparison `Univalence.closedComparison`.
+
+## Main results
+
+* `abstract_mem`, `reindexed_mem`: the interpreter evaluates a λ-abstraction to the semantic
+  abstraction of its evaluated body, also for a reindexed function `σ ≫ f`, from its reindexed
+  body.
+* `paths_mem`: the reindexed upper identity type interprets `paths` in the context of two codes.
+* `body_mem`: the comparison at the two code variables interprets `body`.
+* `normal_mem`: `Univalence.closedComparison` interprets `normal`.
+-/
 
 noncomputable section
 open CategoryTheory SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean

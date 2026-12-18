@@ -137,4 +137,63 @@ import SimplicialHoTT.Univalence.UniverseJ
 import SimplicialHoTT.Univalence.WitnessComparison
 import SimplicialHoTT.Univalence.WitnessFibre
 
-/-! # The univalent simplicial interpretation of HoTTLean -/
+/-!
+# The univalent simplicial interpretation of HoTTLean
+
+This file imports every module of the library `SimplicialHoTT`, a simplicial model of the type
+theory of HoTTLean. Contexts are Kan complexes and displays are the Kan fibrations between them.
+For each inaccessible cardinal κ, a labelled universe, itself a Kan complex, classifies the Kan
+fibrations whose fibres in every simplicial degree have cardinality less than κ. Given a strictly
+increasing sequence of inaccessible cardinals (`Cutoffs`), these universes form a tower with Π, Σ
+and identity types, and HoTTLean's interpreter evaluates its syntax in the first four levels. The
+interpretation is sound for the signature with one constant, which asserts univalence of the
+bottom universe for the comparison `Identity.toEquiv₀₀` of HoTTLean's frontend. The constant
+denotes a witness obtained by proving that the comparison, defined by identity elimination, has a
+left and a right inverse up to homotopy over pairs of codes. Function extensionality, derived in
+the syntax from this constant, is interpreted as well.
+
+The results are quantified over the sequence of cardinals; the existence of such a sequence is
+not asserted. Module and declaration names below are relative to `SimplicialHoTT`.
+
+## Organization
+
+* `Clan`: Π-clans presented in an ambient category, and their universes.
+* `Simplicial`: the Π-clan of Kan complexes; the labelled universe, its classification and
+  realignment; path types; bi-invertible maps over a base; Kan fibrancy and univalence of the
+  labelled universe.
+* `NaturalModel`: towers of HoTTLean universes, and Π, Σ and identity types from polynomial and
+  Hurewicz data.
+* `Univalence`: classifiers at variable cutoffs, the tower and its type formers, and the
+  comparison defined by identity elimination with its inverses.
+* `Syntax`: HoTTLean expressions for the frontend comparison and for function extensionality,
+  their judgmental normal forms, and the statement of soundness.
+* `Interpretation`: HoTTLean's interpretation on the tower and its agreement with the semantic
+  constructions.
+* `Direct`: the results for the classifiers given by the labelled universes themselves.
+* `Proposals`: discrete lifting data against the Kan–Quillen generators, part of a proposal; no
+  module outside `Proposals` uses them.
+
+## Main results
+
+* `Labelled.universal_iff`, `Labelled.realign`: classification and strict realignment of small
+  Kan fibrations.
+* `ClanPresentation.ssetPi_map_fibration`: the dependent product along a Kan fibration preserves
+  fibrations in the slice.
+* `equivalenceExtension`, `Direct.universe_kan`: equivalence extension, and the labelled universe
+  is a Kan complex.
+* `WitnessObject.pair_fibration`, `WitnessObject.refl_weak`: the object of bi-inverse data over
+  pairs of codes is a Kan fibration over them, and its reflexivity section is a weak equivalence.
+* `Direct.univalence`: the comparison defined by identity elimination is bi-invertible over pairs
+  of codes.
+* `Direct.toEquiv_agreement`, `Direct.frontend_sound`, `Direct.univalence_value`: the interpreted
+  frontend comparison is the semantic one, the interpretation is sound for the univalence
+  signature, and the univalence constant denotes the semantic witness.
+* `Direct.funext₀₀`: the interpretation of the function extensionality term derived from
+  univalence.
+
+## References
+
+The model uses Google DeepMind's PaperLib for the Kan–Quillen model structure and dependent
+products of presheaves. It also uses Tau Ceti, Mathlib and the syntax and semantics of HoTTLean.
+`THIRD_PARTY.md` gives the revisions, modifications and license texts.
+-/

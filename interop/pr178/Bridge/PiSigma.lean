@@ -3,9 +3,17 @@ import HoTTLean.Model.Structured.Interpretation
 /-!
 # Agreement of the polynomial and elementary operations
 
-Representing the elementary operations by the two generic pullback squares
-and then evaluating those squares recovers the given operations. The β and
-η laws determine the elimination maps once the introduction maps agree.
+The pull request presents Π and Σ structures by pullback squares of polynomial functors. Starting
+from HoTTLean's elementary operations (`UnstructuredUniverse.PolymorphicPi` and
+`UnstructuredUniverse.PolymorphicSigma`), representing them by the two generic pullback squares
+and then evaluating those squares recovers the given operations. The β and η laws determine the
+elimination maps once the introduction maps agree.
+
+## Main results
+
+* `PR178.pi_roundtrip`, `PR178.sig_roundtrip`: the round trip returns the original Π and Σ.
+* `PR178.piSeq_roundtrip`, `PR178.sigSeq_roundtrip`: the same for the Π and Σ operations of a
+  structured universe sequence, for every pair of levels.
 -/
 
 open CategoryTheory Model Model.StructuredUniverse
@@ -52,6 +60,7 @@ end
 variable {R : MorphismProperty C} [ChosenTerminal C] [PiClan R]
   {U V W : StructuredUniverse R}
 
+/-- Forgetting the structured Π built from an unstructured Π returns the original operations. -/
 theorem pi_roundtrip (P : UnstructuredUniverse.PolymorphicPi U.toUnstructuredUniverse
     V.toUnstructuredUniverse W.toUnstructuredUniverse) :
     (PolymorphicPi.ofUnstructured P).toUnstructured = P := by
@@ -70,6 +79,7 @@ theorem pi_roundtrip (P : UnstructuredUniverse.PolymorphicPi U.toUnstructuredUni
     rw! [PtpEquiv.fst_mk, PtpEquiv.snd_mk]
     rfl
 
+/-- Forgetting the structured Σ built from an unstructured Σ returns the original operations. -/
 theorem sig_roundtrip (S : UnstructuredUniverse.PolymorphicSigma U.toUnstructuredUniverse
     V.toUnstructuredUniverse W.toUnstructuredUniverse) :
     (PolymorphicSigma.ofUnstructured S).toUnstructured = S := by
@@ -90,6 +100,8 @@ theorem sig_roundtrip (S : UnstructuredUniverse.PolymorphicSigma U.toUnstructure
 
 variable (s : UHomSeq R)
 
+/-- The structured Π operations of a universe sequence built from unstructured ones give these
+back when forgotten, for every pair of levels. -/
 theorem piSeq_roundtrip (P : UnstructuredUniverse.UHomSeq.PiSeq s.toUnstructured) :
     UHomSeq.PiSeq.toUnstructured s (P := UHomSeq.PiSeq.ofUnstructured s P) = P := by
   rcases P with ⟨p⟩
@@ -97,6 +109,8 @@ theorem piSeq_roundtrip (P : UnstructuredUniverse.UHomSeq.PiSeq s.toUnstructured
   funext i j hi hj
   exact pi_roundtrip (U := s[i]) (V := s[j]) (W := s[max i j]'(max_lt hi hj)) (p i j hi hj)
 
+/-- The structured Σ operations of a universe sequence built from unstructured ones give these
+back when forgotten, for every pair of levels. -/
 theorem sigSeq_roundtrip (S : UnstructuredUniverse.UHomSeq.SigSeq s.toUnstructured) :
     UHomSeq.SigSeq.toUnstructured s (S := UHomSeq.SigSeq.ofUnstructured s S) = S := by
   rcases S with ⟨p⟩

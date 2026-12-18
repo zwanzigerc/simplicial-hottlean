@@ -5,9 +5,28 @@ import SimplicialHoTT.Simplicial.Homotopy.WitnessSpace
 /-!
 # Representing equivalence witnesses
 
-Over the universal map, the simplicial set of inverse data remembers both
-choices of inverse and their specified paths. Compare its test families with
-arbitrary pullback presentations of the two codes.
+Every map `p : E ⟶ U` has a witness object `WitnessObject.ofDisplay p`: a simplicial set over
+`U ⨯ U` whose maps from `B` over `(a, b)` correspond, naturally in `B`, to maps between the
+pullbacks of `p` along `a` and `b` together with bi-inverse data over `B`, namely a left and a
+right inverse and their two specified homotopies. It is built from a `MapObject` for `p` as the
+simplicial set of inverse data for the universal map between the two families over the map
+object. Over the universal map, the simplicial set of inverse data remembers both choices of
+inverse and their specified paths. Compare its test families with arbitrary pullback
+presentations of the two codes. Reflexivity picks out the identity map, with identity inverses
+and constant homotopies.
+
+Kapulkin and Lumsdaine (Definition 3.2.5) take instead the subobject of the internal hom
+consisting of the weak equivalences; a witness object keeps the bi-inverse data.
+
+## Main definitions
+
+* `MapObject.witnessObject`: the witness object built from a `MapObject` for `p`.
+* `WitnessObject.ofDisplay`: the witness object of an arbitrary map `p`.
+
+## References
+
+* K. Kapulkin and P. LeFanu Lumsdaine, *The simplicial model of univalent foundations (after
+  Voevodsky)*, J. Eur. Math. Soc. 23 (2021), 2071–2126. Numbering as in arXiv:1211.2851v5.
 -/
 
 noncomputable section
@@ -210,7 +229,8 @@ private theorem identity_natural (hx : IsPullback t r p a) :
   · exact hx.hom_ext (w.2.2.2.1.trans (by simp [identityData])) d.left.over
   · exact hx.hom_ext (w.2.2.2.2.trans (by simp [identityData])) d.right.over
 
-/-- Adjoin the full bi-inverse data to the universal map. -/
+/-- Adjoin the full bi-inverse data to the universal map: the witness object whose simplices are
+inverse data for the universal map between the two families over `M.F`. -/
 def witnessObject : WitnessObject p where
   W := M.space
   pair := M.project ≫ M.pair
@@ -222,7 +242,8 @@ def witnessObject : WitnessObject p where
 
 end MapObject
 
-/-- The representing simplicial set exists for every display. -/
+/-- The representing simplicial set exists for every display, with no fibrancy or size
+hypotheses: the witness object built from `MapObject.ofDisplay p`. -/
 def WitnessObject.ofDisplay {E U : SSet.{u}} (p : E ⟶ U) : WitnessObject p :=
   (MapObject.ofDisplay p).witnessObject
 

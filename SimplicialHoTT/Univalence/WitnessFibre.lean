@@ -1,6 +1,23 @@
 import SimplicialHoTT.Univalence.SimplicialUnivalence
 
-/-! # The actual fibre of W over a given interpreted function -/
+/-!
+# The actual fibre of `W` over a given interpreted function
+
+For a bridge `B` with witness object `W` and a function term `f` from `A` to `C`, terms of the
+interpreted `isEquiv₀₀ f` correspond to the maps `Γ ⟶ W` over the pair of types whose decoded map
+is the map decoded from `f`: the fibre of `W` over `f`, with every choice of both inverses and
+both homotopies. The correspondence agrees with `Interpretation.compare` on pairs.
+
+## Main definitions
+
+* `Bridge.isEquivFibre`: terms of the interpreted `isEquiv₀₀ f` correspond to the maps into `W`
+  over `f`.
+
+## Main results
+
+* `Bridge.isEquivFibre_val`: the map into `W` assigned to a term `z` is the comparison of the pair
+  `(f, z)`.
+-/
 
 noncomputable section
 open CategoryTheory Limits SimplicialHoTT.ClanPresentation HomotopicalAlgebra
@@ -33,7 +50,7 @@ private def fibre {X : Type*} {Y : X → Type*} {Z : Type*} (e : Z ≃ Σ x : X,
 variable {M : Operations.{v}} (B : Bridge M) {Γ : Kan.{v}} (A C : M.Ty Γ)
   (f : M.Tm (M.arr A C))
 
-/-- The fibre over f includes every choice of both inverses and both homotopies. -/
+/-- The fibre over `f` includes every choice of both inverses and both homotopies. -/
 def isEquivFibre :
     M.Tm (M.isEquivCode A C f) ≃
     {w : {r : Γ.obj ⟶ B.witnesses.W // r ≫ B.witnesses.pair = prod.lift A.hom C.hom} //

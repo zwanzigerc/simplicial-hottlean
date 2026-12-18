@@ -5,10 +5,38 @@ public import SimplicialHoTT.Simplicial.Homotopy.Whitehead
 /-!
 # Extending a right inverse and its specified homotopy
 
-The relative mapping path object consists of an element of X and a path
-in Y starting at its image, constant over the base. Its projection to X
-lifts against monomorphisms. Its endpoint in Y is a fibration, and a weak
-equivalence whenever the original map is one.
+Let `f : X ⟶ Y` be a weak equivalence over `B` between Kan fibrations `p` and `q`, and let
+`y : Y' ⟶ Y` be a monomorphism. `extend_right` shows that a map `g : Y' ⟶ X` over `B`, given
+with a homotopy over `B` from `g ≫ f` to `y`, extends to a map `G : Y ⟶ X` over `B` with a
+homotopy over `B` from `G ≫ f` to the identity of `Y`. The extension restricts to `g` and to the
+given homotopy as equalities of maps.
+
+The relative mapping path object `RelativePath.obj q f` consists of an element of `X` and a path
+in `Y` starting at its image, constant over the base. When `q` is a Kan fibration, its
+projection `source` to `X` lifts against monomorphisms. When `q` and `f ≫ q` are Kan
+fibrations, its endpoint `target` in `Y` is a fibration, and a weak equivalence whenever the
+original map is one. The given data then form a lifting problem against `y`, and the lift is a
+section of `target` that gives the extension. When `f` is an identity, the same object is the
+object of vertical paths of `q` (`Vertical.paths`, in
+`SimplicialHoTT.Simplicial.PathTypes.VerticalFibration`).
+
+## Main definitions
+
+* `RelativePath.obj q f`: the relative mapping path object of `f` over `q`.
+* `RelativePath.source`, `RelativePath.trace`, `RelativePath.target`: its starting point in `X`,
+  its path and the endpoint of the path in `Y`.
+* `RelativePath.mk`: the map into it given by a starting point and a path.
+
+## Main results
+
+* `RelativePath.source_rlp`: when `q` is a Kan fibration, the starting projection is a trivial
+  fibration.
+* `RelativePath.target_fibration`: when `q` and `f ≫ q` are Kan fibrations, so is the endpoint
+  projection.
+* `RelativePath.target_rlp`: if moreover `f` is a weak equivalence, the endpoint projection is a
+  trivial fibration.
+* `extend_right`: a partial right inverse and its homotopy extend simultaneously, as described
+  above.
 -/
 
 public section
@@ -168,29 +196,37 @@ private def fromPoint : X ⟶ Y ⊗ paths B :=
 private def fromPath : paths Y ⟶ Y ⊗ paths B :=
   lift (ι₀ ≫ run (𝟙 (paths Y))) ((ihom Δ[1]).map q)
 
-/-- The pullback imposes both the start value and the condition that the
-path projects to the constant path in B. -/
+/-- The relative mapping path object of `f` over `q`: a simplex `x` of `X` together with a path in
+`Y` that starts at `f x` and projects to a constant path in `B`. The pullback imposes both the
+start value and the condition that the path projects to the constant path in `B`. -/
 def obj := pullback (fromPoint q f) (fromPath q)
 
+/-- The starting point in `X`: the simplex whose image under `f` is the start of the path. -/
 def source : obj q f ⟶ X := pullback.fst _ _
 private def path : obj q f ⟶ paths Y := pullback.snd _ _
+/-- The path, as a map from the cylinder on `obj q f` to `Y`. It starts at the image under `f` of
+the starting point (`trace_zero`) and is constant over `B` (`trace_over`). -/
 def trace : obj q f ⊗ Δ[1] ⟶ Y := run (path q f)
+/-- The endpoint of the path, in `Y`. -/
 def target : obj q f ⟶ Y := ι₁ ≫ trace q f
 
 private lemma condition :
     source q f ≫ fromPoint q f = path q f ≫ fromPath q := pullback.condition
 
+/-- The path starts at the image of the starting point under `f`. -/
 lemma trace_zero : ι₀ ≫ trace q f = source q f ≫ f := by
   have e := congrArg (· ≫ fst Y (paths B)) (condition q f)
   rw [Category.assoc, Category.assoc, fromPoint, fromPath, lift_fst, lift_fst] at e
   rw [e, ← ι₀_comp_assoc, ← run_pre, Category.comp_id]
   rfl
 
+/-- The path is constant over `B`, at the image of the starting point. -/
 lemma trace_over : trace q f ≫ q = fst _ _ ≫ source q f ≫ f ≫ q := by
   have e := congrArg (· ≫ snd Y (paths B)) (condition q f)
   rw [Category.assoc, Category.assoc, fromPoint, fromPath, lift_snd, lift_snd] at e
   rw [trace, ← run_post, ← e, run_pre, run_pack, whiskerRight_fst_assoc]
 
+/-- The endpoint lies over the same simplex of `B` as the image of the starting point. -/
 lemma target_over : target q f ≫ q = source q f ≫ f ≫ q := by
   rw [target, Category.assoc, trace_over, ι₁_fst_assoc]
 
@@ -206,6 +242,8 @@ private lemma compatible (x : T ⟶ X) (H : T ⊗ Δ[1] ⟶ Y)
     apply run_inj
     rw [run_pre, run_pack, run_post, run_pack, ho, whiskerRight_fst_assoc]
 
+/-- The map into the relative mapping path object given by a starting point `x : T ⟶ X` and a
+homotopy `H` that starts at `x ≫ f` and is constant over `B`. -/
 def mk (x : T ⟶ X) (H : T ⊗ Δ[1] ⟶ Y)
     (h₀ : ι₀ ≫ H = x ≫ f) (ho : H ≫ q = fst _ _ ≫ x ≫ f ≫ q) : T ⟶ obj q f :=
   pullback.lift x (pack H) (compatible x H h₀ ho)
@@ -213,15 +251,20 @@ def mk (x : T ⟶ X) (H : T ⊗ Δ[1] ⟶ Y)
 variable {x : T ⟶ X} {H : T ⊗ Δ[1] ⟶ Y}
     {h₀ : ι₀ ≫ H = x ≫ f} {ho : H ≫ q = fst _ _ ≫ x ≫ f ≫ q}
 
+/-- The starting point of `mk x H h₀ ho` is `x`. -/
 lemma mk_source : mk x H h₀ ho ≫ source q f = x := pullback.lift_fst _ _ _
 
+/-- The path of `mk x H h₀ ho` is `H`. -/
 lemma mk_trace : mk x H h₀ ho ▷ Δ[1] ≫ trace q f = H := by
   rw [trace, ← run_pre, show mk x H h₀ ho ≫ path q f = pack H from pullback.lift_snd _ _ _,
     run_pack]
 
+/-- The endpoint of `mk x H h₀ ho` is the end of `H`. -/
 lemma mk_target : mk x H h₀ ho ≫ target q f = ι₁ ≫ H := by
   rw [target, ← ι₁_comp_assoc, mk_trace]
 
+/-- A map into the relative mapping path object is determined by its starting point and its
+path. -/
 lemma ext {a b : T ⟶ obj q f} (hx : a ≫ source q f = b ≫ source q f)
     (hh : a ▷ Δ[1] ≫ trace q f = b ▷ Δ[1] ≫ trace q f) : a = b := by
   rw [trace, ← run_pre, ← run_pre] at hh
@@ -233,7 +276,8 @@ section Lifting
 
 variable (q : Y ⟶ B) (f : X ⟶ Y)
 
-/-- The starting projection is a trivial fibration, even for arbitrary f. -/
+/-- The starting projection is a trivial fibration, even for arbitrary `f`: if `q` is a Kan
+fibration, it has the right lifting property against all monomorphisms. -/
 theorem source_rlp [Fibration q] :
     (MorphismProperty.monomorphisms SSet.{u}).rlp (source q f) := by
   intro T U i hi
@@ -253,7 +297,8 @@ theorem source_rlp [Fibration q] :
   · rw [Category.assoc, mk_source, sq.w]
   · rw [comp_whiskerRight_assoc, mk_trace, kh]
 
-/-- The ending projection is a fibration when both families are fibrations. -/
+/-- If `q` and `f ≫ q` are Kan fibrations, the ending projection has the right lifting property
+against every anodyne extension, so it is a Kan fibration (`target_fibration`). -/
 theorem target_lifts [Fibration q] [Fibration (f ≫ q)] {i : T ⟶ U}
     (hi : anodyneExtensions i) : HasLiftingProperty i (target q f) := by
   refine ⟨fun {a b} sq ↦ ?_⟩
@@ -280,14 +325,17 @@ theorem target_lifts [Fibration q] [Fibration (f ≫ q)] {i : T ⟶ U}
   · rw [Category.assoc, mk_source, sqX.fac_left]
   · rw [comp_whiskerRight_assoc, mk_trace, kh]
 
+/-- If `q` and `f ≫ q` are Kan fibrations, the ending projection is a Kan fibration. -/
 theorem target_fibration [Fibration q] [Fibration (f ≫ q)] : Fibration (target q f) := by
   rw [modelCategoryQuillen.fibration_iff]
   intro _ _ i hi
   exact target_lifts q f (fun _ _ p hp ↦ (modelCategoryQuillen.fibration_iff p).mp
     ((HomotopicalAlgebra.fibration_iff p).mpr hp) _ hi)
 
-/-- The constant-path section exhibits f as the composite of a weak
-equivalence with the ending projection. -/
+/-- If `q` and `f ≫ q` are Kan fibrations and `f` is a weak equivalence, the ending projection has
+the right lifting property against all monomorphisms, so it is a trivial fibration. The
+constant-path section exhibits `f` as the composite of a weak equivalence with the ending
+projection. -/
 theorem target_rlp [Fibration q] [Fibration (f ≫ q)] [WeakEquivalence f] :
     (MorphismProperty.monomorphisms SSet.{u}).rlp (target q f) := by
   let c := mk (𝟙 X) (fst X Δ[1] ≫ f) (by rw [ι₀_fst_assoc, Category.id_comp])
@@ -308,8 +356,12 @@ end
 end RelativePath
 
 open RelativePath in
-/-- Extend the right inverse and the specific homotopy prescribed on a
-subobject, with both restrictions holding as equalities of maps. -/
+/-- Extend the right inverse and the specific homotopy prescribed on a subobject, with both
+restrictions holding as equalities of maps. Let `f` be a weak equivalence over the base between
+Kan fibrations and `y : Y' ⟶ Y` a monomorphism. A map `g : Y' ⟶ X` over the base with a homotopy
+over the base from `g ≫ f` to `y` extends to a map `G : Y ⟶ X` over the base with a homotopy over
+the base from `G ≫ f` to the identity: `y ≫ G = g`, and the homotopy restricts to the given
+one. -/
 theorem extend_right {B X Y Y' : SSet.{u}} (p : X ⟶ B) (q : Y ⟶ B) (f : X ⟶ Y)
     (over : f ≫ q = p) [Fibration p] [Fibration q] [WeakEquivalence f]
     (y : Y' ⟶ Y) [Mono y] (g : Y' ⟶ X) (hg : g ≫ p = y ≫ q)

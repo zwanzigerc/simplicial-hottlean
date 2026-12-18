@@ -6,8 +6,29 @@ import Mathlib.AlgebraicTopology.ModelCategory.PathObject
 
 Ordinary paths in a simplicial set `U` are vertical paths over the terminal
 object. The minimum connection contracts a path onto its starting point
-and fixes constant paths. A normal, uniform cleavage along this contraction
-therefore computes strictly at reflexivity.
+and fixes constant paths. A lift along this contraction by a normal cleavage that is stable
+under substitution therefore computes strictly at reflexivity; `CodeEliminator` uses this for
+identity elimination on paths of codes.
+
+This module defines the simplicial set `P U` of paths in `U` with its endpoints and evaluation, the
+path object it forms when `U` is a Kan complex, and the contraction. For a map `p : E ⟶ U` it also
+defines the pullbacks of `p` along the source and the target maps: pairs of an element of `E` and a
+path that starts, or ends, at its image in `U`.
+
+## Main definitions
+
+* `UniverseJ.P`: the simplicial set of paths in `U`, with `p₀`, `p₁` and `eval`.
+* `UniverseJ.refl`: the inclusion of constant paths.
+* `UniverseJ.pathObject`: the path object of a Kan complex `U` given by `P U`.
+* `UniverseJ.contract`: the contraction of a path onto its starting point.
+* `UniverseJ.X`, `UniverseJ.Y`: the pullbacks of a map `p : E ⟶ U` along the source and the
+  target maps.
+
+## Main results
+
+* `UniverseJ.pathObject_veryGood`: for a Kan complex `U` the path object is very good.
+* `UniverseJ.contract_zero`, `UniverseJ.contract_one`, `UniverseJ.contract_refl`: the contraction
+  starts at the constant path at the source, ends at the given path, and fixes constant paths.
 -/
 
 noncomputable section
@@ -21,9 +42,13 @@ namespace SimplicialHoTT.UniverseJ
 section Paths
 variable (U : SSet.{v})
 
+/-- The simplicial set of paths in `U`: the vertical paths over the terminal object. -/
 abbrev P := Vertical.paths (terminal.from U)
+/-- The source of a path. -/
 abbrev p₀ : P U ⟶ U := source (terminal.from U) (𝟙 U)
+/-- The target of a path. -/
 abbrev p₁ : P U ⟶ U := target (terminal.from U) (𝟙 U)
+/-- The evaluation of paths on the simplicial interval. -/
 abbrev eval : P U ⊗ Δ[1] ⟶ U := trace (terminal.from U) (𝟙 U)
 
 /-- The path represented by a homotopy. -/
@@ -185,11 +210,16 @@ end Contraction
 section Transport
 variable {U E : SSet.{v}} (p : E ⟶ U)
 
-/-- Elements of the source and target families over a path of codes. -/
+/-- Elements of the source family over a path of codes: pairs of a path and an element of `E`
+over its source. -/
 abbrev X := pullback p (p₀ U)
+/-- Elements of the target family over a path of codes: pairs of a path and an element of `E`
+over its target. -/
 abbrev Y := pullback p (p₁ U)
 
+/-- An element of `E` with the constant path at its code, as an element over the source. -/
 def reflX : E ⟶ X p := pullback.lift (𝟙 E) (p ≫ refl U) (by simp)
+/-- An element of `E` with the constant path at its code, as an element over the target. -/
 def reflY : E ⟶ Y p := pullback.lift (𝟙 E) (p ≫ refl U) (by simp)
 
 @[reassoc (attr := simp)]

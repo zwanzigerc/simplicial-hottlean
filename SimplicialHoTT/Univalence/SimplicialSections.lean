@@ -4,9 +4,27 @@ import SimplicialHoTT.Univalence.SimplicialFunctions
 /-!
 # Decoding sections as vertical homotopies
 
-For a self-map of a context extension over Γ, a term of Π a, Id(m a, a)
-is exactly a simplicial homotopy over Γ from m to the identity. The
+For a self-map `m` of a context extension `Γ.A` over `Γ`, a term of `Π a, Id(m a, a)`
+is exactly a simplicial homotopy over `Γ` from `m` to the identity. The
 interval map is computed in the ambient simplicial category.
+
+The correspondence `readSection` composes three steps: take the body of the function, a term of
+the identity type `Id(m a, a)` over `Γ.A`; read that term as a path in the fibres of the display,
+by its path type; and lift the path through the pullback square of `Γ.A`. It commutes with
+substitution, and the term `λ a. refl a` decodes to the constant homotopy.
+
+## Main definitions
+
+* `Operations.sectionCode`: the code of the section law `Π a, Id(m a, a)`.
+* `Operations.readSection`: terms of `Π a, Id(m a, a)` correspond to homotopies over `Γ` from `m`
+  to the identity.
+* `Operations.sectionRefl`: the term `λ a. refl a`, when `m` is the identity.
+
+## Main results
+
+* `Operations.sectionCode_subst`: the section law commutes with substitution.
+* `Operations.readSection_subst`: the decoded homotopy commutes with substitution.
+* `Operations.readSection_refl`: `λ a. refl a` decodes to the constant homotopy.
 -/
 
 noncomputable section
@@ -25,16 +43,24 @@ def sectionValue : M.U.ext A ⟶ M.U.Tm := ObjectProperty.homMk (m.val ≫ M.x A
 theorem sectionValue_tp : M.sectionValue A m ≫ M.U.tp = M.U.disp A ≫ A :=
   ((M.maps A A).symm m).property
 
+/-- The identity type `Id(m a, a)` over `Γ.A`, between the value of `m` at the variable `a` and
+`a` itself. -/
 def sectionBody : M.Ty (M.U.ext A) :=
   M.D.idIntro.Id (M.sectionValue A m) (M.U.var A) (M.sectionValue_tp A m) (M.U.var_tp A)
 
+/-- The code of the section law `Π a, Id(m a, a)` for a self-map `m` of `Γ.A` over `Γ`. -/
 def sectionCode : M.Ty Γ := M.pi.Pi (M.sectionBody A m)
 
+/-- Paths in the fibres of the display from the value of `m` at the variable to the variable: maps
+`Γ.A ⊗ Δ[1] ⟶ Tm` of simplicial sets that lie over the type `A` at every time and have these two
+endpoints. -/
 abbrev SectionPath :=
   {H : M.X A ⊗ Δ[1] ⟶ M.D.ambient.Tm //
     H ≫ M.D.ambient.tp = fst (M.X A) Δ[1] ≫ M.p A ≫ A.hom ∧
     ι₀ ≫ H = m.val ≫ M.x A ∧ ι₁ ≫ H = M.x A}
 
+/-- Terms of `Id(m a, a)` over `Γ.A` correspond to the paths of `SectionPath`, by the path type of
+the display. -/
 def sectionPaths : M.Tm (M.sectionBody A m) ≃ M.SectionPath A m :=
   M.D.pathTerms (M.sectionValue A m) (M.U.var A) (M.sectionValue_tp A m) (M.U.var_tp A)
 
@@ -57,6 +83,8 @@ private def liftSection (H : M.SectionPath A m) :
 
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
+/-- The paths of `SectionPath` correspond to homotopies over `Γ` from `m` to the identity of `Γ.A`,
+by the pullback square of `Γ.A`. -/
 def sectionHomotopy :
     M.SectionPath A m ≃ SliceHomotopy (M.p A) (M.p A) m.val (𝟙 (M.X A)) where
   toFun := M.liftSection A m
@@ -68,6 +96,8 @@ def sectionHomotopy :
   right_inv H := InverseData.slice_ext ((M.square A).hom_ext
     ((M.square A).lift_fst ..) (((M.square A).lift_snd ..).trans H.over.symm))
 
+/-- Terms of the section law `Π a, Id(m a, a)` correspond to homotopies over `Γ` from `m` to the
+identity of `Γ.A`. -/
 def readSection : M.Tm (M.sectionCode A m) ≃
     SliceHomotopy (M.p A) (M.p A) m.val (𝟙 (M.X A)) :=
   (M.bodies A (M.sectionBody A m)).trans
@@ -141,6 +171,8 @@ theorem sectionValue_id : M.sectionValue A m = M.U.var A := by
   change m.val ≫ M.x A = M.x A
   rw [hm, Category.id_comp]
 
+/-- For `m` equal to the identity, the term `λ a. refl a` of the section law
+`Π a, Id(m a, a)`. -/
 def sectionRefl : M.Tm (M.sectionCode A m) :=
   (M.bodies A (M.sectionBody A m)).symm
     ⟨M.D.idIntro.refl (M.U.var A) (M.U.var_tp A), by

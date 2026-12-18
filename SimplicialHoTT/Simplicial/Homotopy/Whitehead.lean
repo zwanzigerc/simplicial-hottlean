@@ -5,10 +5,26 @@ public import SimplicialHoTT.Simplicial.Homotopy.Frames
 /-!
 # Whitehead's theorem over an arbitrary simplicial base
 
-Factor a weak equivalence over the base as an anodyne extension followed by
-a trivial fibration. A retraction of the first factor and a section of the
-second compose to give an inverse over the base. The two homotopies come
-from lifting cylinders. The base itself need not be a Kan complex.
+Let `p : X ⟶ B` and `q : Y ⟶ B` be Kan fibrations and `f : X ⟶ Y` a map over `B`. If `f` is a
+weak equivalence, it has a homotopy inverse over `B`, with both homotopies over `B`
+(`nonempty_frameWitness_of_weakEquivalence`). Together with `BiInverse.weakEquivalence` this
+shows that `f` has bi-inverse data over `B` if and only if it is a weak equivalence
+(`nonempty_biInverse_iff_weakEquivalence`). The base itself need not be a Kan complex.
+
+Factor a weak equivalence over the base as an anodyne extension followed by a trivial
+fibration. A retraction of the first factor and a section of the second compose to give an
+inverse over the base. The two homotopies come from lifting cylinders; the second uses
+`sliceHomotopy_of_anodyne`, for two maps over the base that agree on an anodyne subobject.
+
+## Main results
+
+* `sliceHomotopy_of_anodyne`: maps over `B` into a Kan fibration that agree on an anodyne
+  subobject are homotopic over `B`.
+* `nonempty_frameWitness_of_weakEquivalence`: a weak equivalence between Kan fibrations over `B`
+  is a homotopy equivalence over `B`.
+* `nonempty_biInverse_iff_weakEquivalence`: Whitehead's theorem for bi-inverse data: a map over
+  `B` between Kan fibrations has bi-inverse data over `B` if and only if it is a weak
+  equivalence.
 -/
 
 public section
@@ -42,8 +58,9 @@ private lemma ends_ext {a b : Z ⊗ ends ⟶ Y} (h : Z ◁ start ≫ a = Z ◁ s
     (k : Z ◁ finish ≫ a = Z ◁ finish ≫ b) : a = b :=
   (endsPushout Z).hom_ext h k
 
-/-- Two maps over the same base that agree on an anodyne subobject are
-homotopic over that base, by the pushout product with the two endpoints. -/
+/-- Two maps over the same base that agree on an anodyne subobject are homotopic over that base,
+by the pushout product with the two endpoints. Here `q` is a Kan fibration, `f` and `g` have the
+same composite with `q`, and the homotopy runs from `f` to `g`. -/
 theorem sliceHomotopy_of_anodyne {i : X ⟶ Z} (hi : anodyneExtensions i)
     (q : Y ⟶ B) [Fibration q] (f g : Z ⟶ Y) (eq : i ≫ f = i ≫ g) (over : f ≫ q = g ≫ q) :
     Nonempty (SliceHomotopy (g ≫ q) q f g) := by
@@ -84,8 +101,8 @@ theorem sliceHomotopy_of_anodyne {i : X ⟶ Z} (hi : anodyneExtensions i)
       Category.assoc, whiskerLeft_comp_assoc, whiskerLeft_comp_assoc, ends_lift, ψ₁,
       whiskerLeft_fst_assoc, ← isoProdDeltaZero_hom, Iso.inv_hom_id_assoc]
 
-/-- A weak equivalence of Kan fibrations over B has a simplicial homotopy
-inverse over B. No fibrancy of B is required. -/
+/-- A weak equivalence of Kan fibrations over `B` has a simplicial homotopy inverse over `B`, with
+both homotopies over `B`. No fibrancy of `B` is required. -/
 theorem nonempty_frameWitness_of_weakEquivalence (p : X ⟶ B) (q : Y ⟶ B) (f : X ⟶ Y)
     [Fibration p] [Fibration q] (over : f ≫ q = p) (hw : WeakEquivalence f) :
     Nonempty (FrameWitness p q f) := by
@@ -109,7 +126,7 @@ theorem nonempty_frameWitness_of_weakEquivalence (p : X ⟶ B) (q : Y ⟶ B) (f 
   have hs : s ≫ d.p = 𝟙 Y := IsSplitEpi.id d.p
   have sg : (s ≫ sq.lift) ≫ p = q := by
     rw [Category.assoc, sq.fac_right, ← Category.assoc, hs, Category.id_comp]
-  -- The maps f ≫ s and i agree after projection to Y.
+  -- The maps f ≫ s and d.i agree after projection to Y.
   have w : (f ≫ s) ≫ d.p = d.i ≫ d.p := by rw [Category.assoc, hs, Category.comp_id, d.fac]
   obtain ⟨H, hH⟩ := exists_homotopy_of_rlp_monomorphisms hp (f ≫ s) d.i w
   have h : SliceHomotopy p (d.p ≫ q) (f ≫ s) d.i := by
@@ -117,7 +134,7 @@ theorem nonempty_frameWitness_of_weakEquivalence (p : X ⟶ B) (q : Y ⟶ B) (f 
     rw [← Category.assoc, hH, w, d.fac, Category.assoc, over]
   have left := h.postcomp sq.lift sq.fac_right
   rw [sq.fac_left, Category.assoc] at left
-  -- The maps r ≫ f and d.p agree on the anodyne subobject.
+  -- The maps sq.lift ≫ f and d.p agree on the anodyne subobject.
   obtain ⟨K⟩ := sliceHomotopy_of_anodyne hi q (sq.lift ≫ f) d.p
     (by rw [← Category.assoc, sq.fac_left, Category.id_comp, d.fac])
     (by rw [Category.assoc, over, sq.fac_right])
@@ -125,7 +142,9 @@ theorem nonempty_frameWitness_of_weakEquivalence (p : X ⟶ B) (q : Y ⟶ B) (f 
   rw [hs, ← Category.assoc s sq.lift] at right
   exact ⟨⟨over, s ≫ sq.lift, sg, left, right⟩⟩
 
-/-- Whitehead's theorem for the two-inverse formulation of equivalence. -/
+/-- Whitehead's theorem for the two-inverse formulation of equivalence: a map `f` over `B` between
+Kan fibrations `p` and `q` has bi-inverse data over `B` if and only if it is a weak equivalence.
+No fibrancy of `B` is required. -/
 theorem nonempty_biInverse_iff_weakEquivalence (p : X ⟶ B) (q : Y ⟶ B) (f : X ⟶ Y)
     [Fibration p] [Fibration q] (over : f ≫ q = p) :
     Nonempty (BiInverse p q f) ↔ WeakEquivalence f :=

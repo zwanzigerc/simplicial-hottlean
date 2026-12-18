@@ -3,10 +3,44 @@ import SimplicialHoTT.Simplicial.Homotopy.RightExtension
 /-!
 # Uniform normal lifting for ordinary Kan fibrations
 
-Standalone test of the lifting conditions for Awodey and Hua's path types.
-Use the existing relative mapping path with terminal base to represent all
-lifting problems, and solve one problem relative to constant paths.
-The interval is on the right, in the convention of Mathlib's SSet.
+A standalone check, for an ordinary Kan fibration `p : X ⟶ Y`, of the lifting conditions for
+Awodey and Hua's path types: `p` is a Hurewicz fibration (Awodey–Hua, Definition 2.4) with a
+normal lifting operation, which sends constant paths to constant paths (Definition 2.5), and the
+chosen lifts are stable under reindexing of the context. Use the existing relative mapping path
+with terminal base (`problems p`) to represent all lifting problems, and solve one problem
+relative to constant paths (`exists_generic`). Every chosen lift `pathLift` restricts that one
+generic lift. The interval is on the right, in the convention of Mathlib's SSet.
+
+These lifts give the normal cleavage of `SimplicialHoTT.Simplicial.PathTypes.SimplicialCylinder`,
+from which HoTTLean's `PathType.polymorphicIdElim` obtains J's substitution and computation rules
+as strict equations.
+
+## Main definitions
+
+* `Labelled.NormalLift.problems`: the object of all path-lifting problems for `p`.
+* `Labelled.NormalLift.pathLift`: the chosen lift of a path starting at a given point.
+
+## Main results
+
+* `Labelled.NormalLift.start`, `Labelled.NormalLift.over`: the chosen lift starts at the given
+  point and lies over the given path.
+* `Labelled.NormalLift.uniform`: chosen lifts are stable under reindexing of the context.
+* `Labelled.NormalLift.normal`: the chosen lift of a constant path is constant.
+
+## Implementation notes
+
+"Uniform" means stability under reindexing of the context, the condition of HoTTLean's
+`Hurewicz.IsUniform`, which Awodey–Hua describe as stability under substitution: the chosen lifts
+against the end inclusions `ι₀ : T ⟶ T ⊗ Δ[1]` commute with reindexing along maps `U ⟶ T`, and
+are not required to commute with other maps between lifting problems. This is not a uniform
+fibration structure in the sense of Awodey, which gives lifts against the pushout products of
+cofibrations with the endpoints of the interval, stable under pullback of the cofibrations; no
+such structure is constructed in this package.
+
+## References
+
+* S. Awodey, J. Hua, *Path types in algebraic type theory*, arXiv:2601.06567.
+* S. Awodey, *Cartesian cubical model categories*, arXiv:2305.00893.
 -/
 
 noncomputable section
@@ -52,12 +86,18 @@ private theorem fillUnder (i : T ⟶ U) [Mono i] (q : Y ⟶ B) [Fibration q] (a 
 open RelativePath
 
 variable (p : X ⟶ Y)
+/-- The object of all path-lifting problems for `p`: a simplex of `X` with a path in `Y` starting
+at its image. It is the relative mapping path object of `p` over the map from `Y` to the terminal
+object. -/
 abbrev problems := obj (terminal.from Y) p
 
+/-- The classifying map of the lifting problem given by `x : T ⟶ X` and a homotopy
+`H : T ⊗ Δ[1] ⟶ Y` that starts at `x ≫ p`. -/
 def problem (x : T ⟶ X) (H : T ⊗ Δ[1] ⟶ Y) (h : ι₀ ≫ H = x ≫ p) :
     T ⟶ problems p :=
   RelativePath.mk x H h (terminalIsTerminal.hom_ext _ _)
 
+/-- The constant problems: each point `x` of `X` with the constant path at its image `p x`. -/
 def constant : X ⟶ problems p :=
   problem p (𝟙 X) (fst X Δ[1] ≫ p) (by simp)
 
@@ -79,16 +119,24 @@ theorem exists_generic [Fibration p] :
 
 variable [Fibration p] (x : T ⟶ X) (H : T ⊗ Δ[1] ⟶ Y) (h : ι₀ ≫ H = x ≫ p)
 
-/-- Every lift is obtained by restricting the same generic one. -/
+/-- The chosen lift of the homotopy `H`, starting at `x`: the restriction of the generic lift of
+`exists_generic` along the classifying map `problem p x H h`. Every lift is obtained by
+restricting the same generic one. -/
 def pathLift (h : ι₀ ≫ H = x ≫ p) : T ⊗ Δ[1] ⟶ X :=
   problem p x H h ▷ Δ[1] ≫ (exists_generic p).choose
 
+/-- The chosen lift starts at `x`. -/
 theorem start : ι₀ ≫ pathLift p x H h = x := by
   rw [pathLift, ι₀_comp_assoc, (exists_generic p).choose_spec.1, problem, mk_source]
 
+/-- The chosen lift lies over `H`. -/
 theorem over : pathLift p x H h ≫ p = H := by
   rw [pathLift, Category.assoc, (exists_generic p).choose_spec.2.1, problem, mk_trace]
 
+/-- Uniformity, in the sense of stability under reindexing of the context: the chosen lift of the
+problem reindexed along `i : U ⟶ T` is the reindexed chosen lift. This is the condition of
+HoTTLean's `Hurewicz.IsUniform`, not a uniform fibration structure in the sense of Awodey (see the
+implementation notes of this module). -/
 theorem uniform (i : U ⟶ T) :
     pathLift p (i ≫ x) (i ▷ Δ[1] ≫ H) (by rw [ι₀_comp_assoc, h, Category.assoc]) =
       i ▷ Δ[1] ≫ pathLift p x H h := by
@@ -99,6 +147,8 @@ theorem uniform (i : U ⟶ T) :
   · rw [problem, problem, mk_source, Category.assoc, mk_source]
   · rw [problem, problem, mk_trace, comp_whiskerRight, Category.assoc, mk_trace]
 
+/-- Normality: if `H` is constant along the interval, `H = fst ≫ a`, the chosen lift is the
+constant homotopy at `x`. -/
 theorem normal (a : T ⟶ Y) (ha : H = fst T Δ[1] ≫ a) :
     pathLift p x H h = fst T Δ[1] ≫ x := by
   have e : a = x ≫ p := by rw [← h, ha, ι₀_fst_assoc]

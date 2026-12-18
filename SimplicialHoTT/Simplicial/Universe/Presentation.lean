@@ -3,9 +3,18 @@ import SimplicialHoTT.Simplicial.Homotopy.Basic
 /-!
 # Presenting a small Kan fibration by labels
 
-Choose an injection of each fibre into the same set of labels. On the support
-the simplicial operators are transported along these injections. Outside the
-support they fix every label.
+A Kan fibration whose fibres have cardinality below `κ` is isomorphic over its base to the
+projection of a labelled family whose supports have cardinality below `κ`, with labels in any
+type of cardinality `κ`. Choose an injection of each fibre into the same set of labels. On the
+support the simplicial operators are transported along these injections. Outside the support
+they fix every label.
+
+## Main results
+
+* `presentation_with_labels`: a labelling that is injective on each fibre presents the fibration
+  as a labelled family in which every simplex carries its prescribed label.
+* `exists_presentation`: if the label type has cardinality `κ`, such a labelling exists, so the
+  fibration is isomorphic over its base to the projection of a small labelled family.
 -/
 
 open CategoryTheory HomotopicalAlgebra
@@ -16,7 +25,10 @@ universe u
 
 variable {X B : SSet.{u}}
 
-/-- Present a fibration using the prescribed fibrewise injective labelling. -/
+/-- Present a fibration using the prescribed fibrewise injective labelling. For a Kan fibration
+`p` whose fibres have cardinality below `κ`, there is a labelled family whose supports have
+cardinality below `κ` and whose projection is a Kan fibration isomorphic to `p` over the base, by
+an isomorphism under which each simplex of the domain of `p` carries its prescribed label. -/
 theorem presentation_with_labels (p : X ⟶ B) {L : Type u} (κ : Cardinal.{u})
     (hs : SmallMap κ p) [Fibration p] (label : ∀ n, X.obj n → L)
     (inj : ∀ n (x y : X.obj n), p.app n x = p.app n y → label n x = label n y → x = y) :
@@ -79,8 +91,8 @@ theorem presentation_with_labels (p : X ⟶ B) {L : Type u} (κ : Cardinal.{u})
   · rw [← over]
     infer_instance
 
-/-- A degreewise small Kan fibration is isomorphic over its base to the
-projection of a small labelled family with the prescribed label set. -/
+/-- A degreewise `κ`-small Kan fibration is isomorphic over its base to the projection of a
+`κ`-small labelled family with the prescribed label set `L`, provided `L` has cardinality `κ`. -/
 theorem exists_presentation (p : X ⟶ B) (L : Type u) (κ : Cardinal.{u})
     (hL : Cardinal.mk L = κ) (hs : SmallMap κ p) [Fibration p] :
     ∃ (F : Family B L) (e : F.total ≅ X),

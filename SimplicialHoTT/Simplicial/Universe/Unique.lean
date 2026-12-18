@@ -1,6 +1,24 @@
 import SimplicialHoTT.Simplicial.Universe.Classification
 
-/-! # Uniqueness of a classifying square with fixed fibre labels -/
+/-!
+# Uniqueness of a classifying square with fixed fibre labels
+
+A classifying square for a map `p` is a pullback square from `p` to the projection of the
+universal family `El κ L`. It assigns a label to every simplex of the domain of `p`. A map into
+the universe is determined by the family it classifies, and two classifying squares for `p` that
+assign the same labels are equal: the labels determine the supports of the classified family and,
+on them, the action of the simplicial operators, while both actions fix every unused label.
+
+## Main definitions
+
+* `readLabel`: the label carried by a simplex of the total space of `El κ L`.
+
+## Main results
+
+* `decode_injective`: a map into `universeSet κ L` is determined by the family it classifies.
+* `unique_with_labels`: two classifying squares for the same map that assign the same labels are
+  equal.
+-/
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
@@ -15,8 +33,9 @@ def readLabel (κ : Cardinal.{u}) {L : Type u} {n : SimplexCategoryᵒᵖ}
 variable {κ : Cardinal.{u}} {L : Type u} {X B : SSet.{u}}
   {p : X ⟶ B} {χ ψ : B ⟶ universeSet κ L} {t : X ⟶ (El κ L).total}
 
-/-- Each simplex of a classifying map can be recovered by restricting the
-decoded family to the corresponding simplex of the base. -/
+/-- A map into the universe is determined by the family it classifies. Each simplex of a
+classifying map can be recovered by restricting the decoded family to the corresponding simplex
+of the base. -/
 theorem decode_injective :
     Function.Injective (fun f : B ⟶ universeSet κ L => (El κ L).reindex f) := by
   intro χ ψ h

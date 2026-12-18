@@ -1,6 +1,24 @@
 import SimplicialHoTT.Univalence.EquivContract
 
-/-! # Application and abstraction in the source expressions -/
+/-!
+# Application and abstraction in the source expressions
+
+The semantic terms of the comparison are defined through maps of context extensions
+(`Operations.readMap`), while the interpretation of HoTTLean's expressions uses the application
+and abstraction operations of the Π-types. These equations identify the two for the applications
+in the section laws and for the abstraction in the first path induction.
+
+## Main results
+
+* `Operations.generic_apply`: a function weakened to `Γ.A` and applied to the variable gives its
+  body.
+* `Operations.sectionValue_apply`: the composite of the maps decoded from `f` and `g`, at the
+  variable `a`, is `g (f a)` computed with the Π-elimination of the model.
+* `Operations.transportTerm_lam`: the transport term is the λ-abstraction of the result of the
+  first path induction.
+* `Operations.toEquiv_components`: the components of `toEquivTerm` are `transportTerm` and
+  `transportProof`.
+-/
 
 noncomputable section
 open CategoryTheory SimplicialHoTT.ClanPresentation HomotopicalAlgebra
@@ -10,6 +28,7 @@ universe v
 variable (M : Operations.{v}) {Γ : Kan.{v}} (A B : M.Ty Γ)
   (f : M.Tm (M.arr A B)) (g : M.Tm (M.arr B A))
 
+/-- The variable of type `A`, as a term of `A` weakened to `Γ.A`. -/
 abbrev variableTerm : M.Tm (M.U.disp A ≫ A) := ⟨M.U.var A, M.U.var_tp A⟩
 
 lemma generic_apply :
@@ -33,7 +52,7 @@ lemma generic_apply :
   change s ≫ _ ≫ _ = _
   rw [Category.assoc (M.wk A _), ← Category.assoc s, hs, Category.id_comp]
 
-/-- Both applications in g (f a) use the actual Pi elimination operation. -/
+/-- Both applications in `g (f a)` use the actual Π elimination operation. -/
 theorem sectionValue_apply :
     M.sectionValue A (M.composite A B f g) =
       (M.applyTo _ _ (M.along B A g (M.U.disp A))

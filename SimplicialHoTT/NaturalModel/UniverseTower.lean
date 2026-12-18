@@ -3,9 +3,28 @@ import HoTTLean.Model.Unstructured.UHom
 /-!
 # Unbounded towers of Russell universe embeddings
 
-Every finite prefix uses HoTTLean's own `UHomSeq`. Take the shortest prefix
-containing the requested levels to define an operation on the tower. The
-agreement lemmas allow the same operation to be computed in any longer prefix.
+A tower is a sequence of universes indexed by the natural numbers, with a Russell universe
+embedding of each level into the next. Every finite prefix uses HoTTLean's own `UHomSeq`
+(`Tower.truncate`). Take the shortest prefix containing the requested levels to define an
+operation on the tower: the embeddings between two levels, and the codes of the types of a level
+as terms of the next level, with their decoding. The agreement lemmas allow the same operation to
+be computed in any longer prefix.
+
+## Main definitions
+
+* `Tower`: universes at all levels with Russell universe embeddings into the next level.
+* `Tower.truncate`: the finite prefix of levels `0` through `n`, as a `UHomSeq`.
+* `Tower.hom`, `Tower.homOfLe`: the Russell universe embedding of level `i` into level `j` for
+  `i < j`, and the underlying cartesian hom of universes, defined for `i ≤ j`.
+* `Tower.code`, `Tower.el`: the code of a type of level `i` as a term of level `i + 1`, and the
+  type decoded from such a term.
+
+## Main results
+
+* `Tower.truncate_hom`, `Tower.truncate_homOfLe`, `Tower.truncate_code`, `Tower.truncate_el`:
+  every longer prefix computes the same operations.
+* `Tower.hom_comp_trans`, `Tower.homOfLe_comp_trans`: the embeddings compose.
+* `Tower.el_code`, `Tower.code_el`: decoding and coding are inverse.
 -/
 
 noncomputable section
@@ -15,7 +34,9 @@ namespace Model.UnstructuredUniverse
 
 /-- One natural model at each level, with a chosen embedding into its successor. -/
 structure Tower (Ctx : Type*) [Category Ctx] [ChosenTerminal Ctx] where
+  /-- The universe at level `i`. -/
   obj : ℕ → UnstructuredUniverse Ctx
+  /-- The Russell universe embedding of level `i` into level `i + 1`. -/
   step : ∀ i, UHom (obj i) (obj (i + 1))
 
 namespace Tower
@@ -91,6 +112,8 @@ theorem homOfLe_comp_trans {i j k : ℕ} (ij : i ≤ j) (jk : j ≤ k) :
 
 variable {Γ Δ : Ctx}
 
+/-- The code of a type `A` of level `i`: a term of level `i + 1` whose type is the universe `U`
+of `step i` (`code_tp`), computed in the prefix `truncate (i + 1)`. -/
 def code (i : ℕ) (A : Γ ⟶ (s.obj i).Ty) : Γ ⟶ (s.obj (i + 1)).Tm :=
   (s.truncate (i + 1)).code (Nat.lt_succ_self i) A
 
@@ -105,6 +128,8 @@ theorem truncate_code {n i : ℕ} (h : i < n) (A : Γ ⟶ (s.obj i).Ty) :
     σ ≫ s.code i A = s.code i (σ ≫ A) :=
   (s.truncate (i + 1)).comp_code (Nat.lt_succ_self i) σ A
 
+/-- The type of level `i` decoded from a term `a` of level `i + 1` whose type is the universe
+`U` of `step i`; inverse to `code` (`el_code`, `code_el`). -/
 def el (i : ℕ) (a : Γ ⟶ (s.obj (i + 1)).Tm) (ha : a ≫ (s.obj (i + 1)).tp = (s.step i).wkU Γ) :
     Γ ⟶ (s.obj i).Ty :=
   (s.truncate (i + 1)).el (Nat.lt_succ_self i) a ha

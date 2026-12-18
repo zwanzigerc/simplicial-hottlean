@@ -1,6 +1,25 @@
 import SimplicialHoTT.Simplicial.Homotopy.InverseChange
 
-/-! # Transport of bi-inverse data through isomorphisms over a base -/
+/-!
+# Transport of bi-inverse data through isomorphisms over a base
+
+Bi-inverse data (`Labelled.BiInverse`) for a map over a simplicial set `B` move along
+isomorphisms of its source and target over `B`. The bijection `biInverseCongr` conjugates both
+inverses and both homotopies by the isomorphisms, so it retains the inverse choices and the
+interval maps themselves, not only their existence. In
+`SimplicialHoTT.Simplicial.Univalence.Witnesses` it carries bi-inverse data from test families
+to arbitrary pullback presentations of the same codes.
+
+`identityData` gives bi-inverse data for a map equal to the identity: identity inverses and
+constant homotopies. A `WitnessObject` (`SimplicialHoTT.Simplicial.Homotopy.WitnessSemantics`)
+requires reflexivity to decode to the identity map with these data.
+
+## Main definitions
+
+* `biInverseCongr`: bi-inverse data for `f` and for `f'` correspond when isomorphisms over the
+  base carry `f` to `f'`.
+* `identityData`: bi-inverse data for a map equal to the identity, with constant homotopies.
+-/
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -69,7 +88,9 @@ private theorem moveData_back (d : BiInverse p q f) :
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, ← comp_whiskerRight_assoc,
       id_whiskerRight, Category.id_comp]
 
-/-- Change of presentations by isomorphisms retains both inverse choices
+/-- Isomorphisms `α : X ≅ X'` and `β : Y ≅ Y'` over the base that carry `f` to `f'` give a
+bijection between bi-inverse data for `f` and for `f'`, conjugating the inverses and the
+homotopies by `α` and `β`. Change of presentations by isomorphisms retains both inverse choices
 and both of the specified interval maps. -/
 def biInverseCongr (hp : α.hom ≫ p' = p) (hq : β.hom ≫ q' = q)
     (hf : α.hom ≫ f' = f ≫ β.hom) : BiInverse p q f ≃ BiInverse p' q' f' where
@@ -78,7 +99,8 @@ def biInverseCongr (hp : α.hom ≫ p' = p) (hq : β.hom ≫ q' = q)
   left_inv := moveData_back α β hp hq hf
   right_inv := moveData_back α.symm β.symm (inv_over α hp) (inv_over β hq) (inv_square α β hf)
 
-/-- The two identity maps and their constant homotopies over the base. -/
+/-- Bi-inverse data for a map `f` equal to the identity: the two identity maps as inverses, and
+their constant homotopies over the base, given by the projection `X ⊗ Δ[1] ⟶ X`. -/
 def identityData (p : X ⟶ B) (f : X ⟶ X) (h : f = 𝟙 _) : BiInverse p p f where
   over := by rw [h, Category.id_comp]
   leftInv := 𝟙 X

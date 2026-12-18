@@ -2,10 +2,23 @@ import SimplicialHoTT.Interpretation.JSubstitution
 import SimplicialHoTT.Univalence.TermEquations
 
 /-!
-# Opening the two uses of J in Identity.toEquiv₀₀
+# Opening the two uses of J in `Identity.toEquiv₀₀`
 
-The first calculation reindexes J under the binder for an element of
-the source type. The second uses the same path directly.
+The semantic comparison pairs two terms defined by path induction on codes: the transport function
+`Operations.transportTerm` and the proof `Operations.transportProof` that it is an equivalence.
+For a map `z` to the Kan complex of paths of lower codes, this module writes both, reindexed along
+`z`, with the recursor `FrontJ.run`, the form in which `FrontJ.mem` evaluates HoTTLean's `idRec`.
+The first calculation reindexes J under the binder for an element of the source type: transport
+along `z` is the λ-abstraction of J at `z`, with the target type as motive and the bound element
+as reflexivity branch (`transport_eq`). The second uses the same path directly, with the
+equivalence predicate of transport as motive and the proof that the identity is an equivalence
+as reflexivity branch (`transportProof_eq`).
+
+## Main results
+
+* `transport_eq`: transport reindexed along `z` as a λ-abstraction of `FrontJ.run`.
+* `transportProof_eq`: the proof for transport reindexed along `z` as an application of
+  `FrontJ.run`.
 -/
 
 noncomputable section

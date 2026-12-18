@@ -1,6 +1,27 @@
 import SimplicialHoTT.Interpretation.ReflBranch
 
-/-! # Substitution of the reflexivity branch at an arbitrary code -/
+/-!
+# Substitution of the reflexivity branch at an arbitrary code
+
+The proof `Operations.identityProof A` that the identity function of a type `A` is an equivalence
+(`IdentityEquivalence`) is natural in `A`. For a substitution `σ`, the identity function, the
+term `λ x, refl x` of its section law (`Operations.lawRefl`) and `identityProof` at `A`,
+reindexed along `σ`, are those at `σ ≫ A` (`identityTerm_subst`, `lawRefl_subst`,
+`identityProof_subst`). In particular, the proof at a type `A`, a map from a Kan complex to the
+codes, is the proof at the generic code, the identity of the Kan complex of codes, reindexed along
+`A` (`identityProof_generic`). The reflexivity branch of the second identity elimination in
+`Identity.toEquiv₀₀` has this generic form (`FrontJ.transportProof_eq`); `PathEvaluation`
+rewrites it with `identityProof_generic` to evaluate it at the source code of a path. Naturality
+of the nested pairs in `identityProof` follows from `Family.pair_subst`: a pair of a Σ-family is
+reindexed componentwise.
+
+## Main results
+
+* `Family.pair_subst`: reindexing a pair of a Σ-family reindexes both components.
+* `Operations.identityTerm_subst`, `Operations.lawRefl_subst`, `Operations.identityProof_subst`:
+  naturality of the identity function, of `λ x, refl x` and of `identityProof`.
+* `Operations.identityProof_generic`: `identityProof A` is the generic proof reindexed along `A`.
+-/
 
 noncomputable section
 open CategoryTheory Opposite SimplicialHoTT.ClanPresentation Model Model.UnstructuredUniverse
@@ -14,7 +35,9 @@ variable {C : Type u} [Category.{v} C] {U V W : UnstructuredUniverse C}
   {P : Cᵒᵖ ⥤ Type v} (A : Family U P) (B : Family V A.Tm)
   (S : U.PolymorphicSigma V W) {Γ Δ : C}
 
-/-- The two components determine a dependent pair after reindexing. -/
+/-- The two components determine a dependent pair after reindexing: reindexing the pair `⟨x, y⟩`
+of the Σ-family `A.sigma B S` along `σ` gives the pair `⟨x', y'⟩` of any two terms over the
+reindexed parameter that agree with the reindexed components. -/
 theorem pair_subst (σ : Δ ⟶ Γ) {p : P.obj (op Γ)} {q : P.obj (op Δ)} (hp : P.map σ.op p = q)
     (x : A.Term p) (x' : A.Term q) (y : B.Term ⟨p,x⟩) (y' : B.Term ⟨q,x'⟩)
     (hx : σ ≫ x.val = x'.val) (hy : σ ≫ y.val = y'.val) :
@@ -33,6 +56,7 @@ end Family
 namespace Operations
 variable (M : Operations.{v}) {Γ Δ : Kan.{v}} (A : M.Ty Γ) (σ : Δ ⟶ Γ)
 
+/-- Reindexed along `σ`, the identity function of `A` is the identity function of `σ ≫ A`. -/
 theorem identityTerm_subst :
     σ ≫ (M.identityTerm A).val = (M.identityTerm (σ ≫ A)).val := by
   rw [M.identityTerm_lam, M.identityTerm_lam, ← M.pi.lam_comp σ rfl]
@@ -40,6 +64,8 @@ theorem identityTerm_subst :
   · rw [substWk_disp_assoc]
   · exact M.U.substWk_var σ A _ rfl
 
+/-- Reindexed along `σ`, the term `λ x, refl x` of the section law of the identity function of
+`A` is the corresponding term for `σ ≫ A`. -/
 theorem lawRefl_subst :
     σ ≫ (M.lawRefl A).val = (M.lawRefl (σ ≫ A)).val := by
   have hr : M.U.substWk σ A ≫ M.D.idIntro.refl (M.U.var A) rfl =
@@ -52,6 +78,8 @@ theorem lawRefl_subst :
   congr 1
   rw [← Category.assoc, hr]
 
+/-- Reindexed along `σ`, the proof that the identity function of `A` is an equivalence is the
+corresponding proof for `σ ≫ A`. -/
 theorem identityProof_subst :
     σ ≫ (M.identityProof A).val = (M.identityProof (σ ≫ A)).val := by
   let i := M.identityTerm A
@@ -77,6 +105,8 @@ theorem identityProof_subst :
   refine M.inverse₂.pair_subst M.laws M.sigma σ hy i j u u' hi ?_
   exact M.leftLaw.pair_subst (M.rightLaw.pull M.leftLaw.proj) M.sigma σ hz r s r s hr hr
 
+/-- The proof that the identity function of `A` is an equivalence is the generic proof, at the
+identity of the Kan complex of codes, reindexed along `A`. -/
 theorem identityProof_generic :
     A ≫ (M.identityProof (𝟙 M.U.Ty)).val = (M.identityProof A).val := by
   rw [M.identityProof_subst, Category.comp_id]

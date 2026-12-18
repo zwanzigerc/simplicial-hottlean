@@ -4,9 +4,16 @@ import SimplicialHoTT.Univalence.WitnessComparison
 /-!
 # Substitution for the interpretation of equivalences
 
-First extract the five terms from the four nested dependent sums.
-Substitution of these terms induces the three squares for maps of
-context extensions and the two squares for their homotopies.
+The interpreted type of equivalences between two types, with its decoding as maps of context
+extensions with bi-inverse data (`Operations.readEquiv`), forms an `Interpretation`: its decoding
+is natural in all maps of Kan contexts (`Operations.interpretation`). The proof first extracts
+the five terms from the four nested dependent sums: the function, the two inverses and the two
+section laws. Substitution of these terms induces the three squares for maps of context
+extensions and the two squares for their homotopies.
+
+## Main definitions
+
+* `Operations.interpretation`: the interpreted type of equivalences, with its naturality.
 -/
 
 noncomputable section

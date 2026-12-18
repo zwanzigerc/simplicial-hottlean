@@ -1,6 +1,22 @@
 import SimplicialHoTT.Interpretation.JBridge
 
-/-! # Naturality of the recursor on classified paths of codes -/
+/-!
+# Naturality of the recursor on classified paths of codes
+
+Path induction on codes through a Russell path structure, `UniverseJ.RussellPaths.applyRec`, is
+natural in its context: precomposing the path `z` and the reflexivity branch `c` with a map `σ`
+precomposes the result with `σ` (`applyRec_subst`). The proof reduces to the substitution law
+`idRec_comp` of HoTTLean's identity eliminator, after checking that the constant type of codes, the
+identity family and the decoding of the motive context are stable under substitution
+(`A_subst`, `W_subst`, `decode_subst`). `FrontJ.run_subst` restates this for the recursor
+`FrontJ.run` on Kan contexts.
+
+## Main results
+
+* `UniverseJ.RussellPaths.applyRec_subst`: naturality of path induction on codes.
+* `FrontJ.run_subst`: naturality of `FrontJ.run`.
+-/
+
 noncomputable section
 open CategoryTheory Limits Model Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation
 open scoped SSet.modelCategoryQuillen

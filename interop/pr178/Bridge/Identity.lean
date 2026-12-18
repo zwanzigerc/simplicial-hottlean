@@ -3,10 +3,29 @@ import HoTTLean.Model.Structured.Interpretation
 /-!
 # Forgetting a structured identity operation
 
-The structured construction turns J into a choice of coherent lifts for a
-weak pullback. We show that the original eliminator is recovered, including
-its choice of fillers. This is needed to keep existing interpretations
-unchanged when passing through the structured interpreter.
+The pull request formulates identity elimination in the Garner–Awodey form, as a weak pullback of
+a naturality square of polynomial functors; a structured universe sequence requires its chosen
+lifts to commute with precomposition (`Id.IsCoherent`). The structured construction turns J into
+a choice of coherent lifts for a weak pullback. We show that the original eliminator is
+recovered, including its choice of fillers: the round trip from HoTTLean's unstructured identity
+types (`PolymorphicIdIntro`, `PolymorphicIdElim`) through the structured ones gives back the
+original introduction and elimination operations, for every pair of levels of a universe
+sequence. This is needed to keep existing interpretations unchanged when passing through the
+structured interpreter.
+
+## Main results
+
+* `PR178.idIntro_roundtrip`: the identity types and reflexivity are recovered.
+* `PR178.idElim_roundtrip`: the eliminator J is recovered, as a heterogeneous equality over the
+  equality of introduction records of `idIntro_roundtrip`.
+* `PR178.idSeq_roundtrip`: the identity operations of a universe sequence are recovered.
+
+## Implementation notes
+
+The file sets `backward.isDefEq.respectTransparency` and
+`backward.isDefEq.respectTransparency.types` to `false`: implicit arguments are unified, and the
+types of assigned metavariables checked, at default transparency, as Lean did before these
+options.
 -/
 
 noncomputable section
@@ -18,7 +37,10 @@ namespace SimplicialHoTT.PR178
 universe u v
 variable {C : Type u} [Category.{v} C] {R : MorphismProperty C} [ChosenTerminal C]
   [PiClan R] {U V W : StructuredUniverse R}
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false
+-- Checks the types of assigned metavariables at default transparency, as Lean did before this
+-- option.
 set_option backward.isDefEq.respectTransparency.types false
 
 section
