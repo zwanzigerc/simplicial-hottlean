@@ -1,0 +1,153 @@
+# Kan complexes as a Π-clan in HoTTLean PR #178
+
+This Lake project interprets the [simplicial model](../../README.md) with the
+structured interpreter of [HoTTLean PR #178](https://github.com/sinhp/HoTTLean/pull/178).
+The entry point is [Bridge.lean](Bridge.lean). The declarations below are in
+`SimplicialHoTT.PR178`.
+
+## Mathematical content
+
+* [Clan](Bridge/Clan.lean) constructs the native `CategoryTheory.PiClan` on
+  the full subcategory of Kan complexes. Its displays are **all** Kan
+  fibrations between them. For displays `p : X ⟶ Y` and `Q` over `X`,
+  `nativeHomEquiv` gives
+  `Hom_Y(T, Πₚ Q) ≃ Hom_X(p* T, Q)` for **every** arrow `T` over `Y`.
+  The equations `nativeHomEquiv_comp` and `nativeHomEquiv_right` give
+  naturality in both arguments. The proof works for any ambient Π-clan
+  presentation. `kanBeckChevalley` specializes the PR's base change
+  isomorphism to Kan displays along arbitrary substitutions.
+* [Tower](Bridge/Tower.lean) gives the chosen representable pullbacks of
+  the Yoneda image of the universe projection (`naturalModel`). The objects
+  representing extensions are contexts in the original category.
+  `level` equips each classifier with the display condition. At cutoff κ,
+  `classified_iff` identifies the classified maps with degreewise κ-small
+  Kan fibrations. `direct K n` supplies levels 0 through n. Forgetting the
+  structure recovers the existing tower, including its composite Russell
+  embeddings.
+* [Polynomial](Bridge/Polynomial.lean) gives a natural isomorphism
+  `polynomialIso` between the concrete simplicial polynomial and the PR's
+  intrinsic polynomial. For a code `A : Γ ⟶ Ty` and family `B : Γ.A ⟶ X`,
+  `polynomialIso_mk` identifies the two ways of packaging exactly this pair
+  into a map out of Γ.
+* [Π and Σ](Bridge/PiSigma.lean) use polynomial pullback squares at level
+  `max i j`. [Identity types](Bridge/Identity.lean) use Id at level i and
+  allow a J motive at any level j in the prefix. The PR's
+  [Garner–Awodey square][square]
+  has chosen weak pullback lifts that commute with precomposition.
+  Substitution stability of the existing J gives this coherence.
+  `piSeq_roundtrip`, `sigSeq_roundtrip` and `idSeq_roundtrip` show that
+  forgetting the structured operations recovers the original operations,
+  including the choice of J. These proofs work for arbitrary structured
+  universe sequences in a Π-clan with chosen terminal object.
+* [Lift](Bridge/Lift.lean) proves agreement on contexts, types and terms
+  and transports well-formed interpretations. [Interpretation](Bridge/Interpretation.lean)
+  proves soundness for all five judgments of the empty signature for
+  `n ≥ univMax`. [Frontend](Bridge/Frontend.lean) proves `frontend_sound`
+  for the existing signature with one bottom-level univalence axiom.
+  The total structured interpreter sends the expanded `Identity.toEquiv₀₀`
+  to the J-defined comparison (`toEquiv_agreement`) and the witness to the
+  original semantic term (`univalence_value`).
+
+[square]: https://github.com/sinhp/HoTTLean/blob/6d952d67be45b20aba6e4dfecdcbc6e520dc7178/HoTTLean/Model/Structured/StructuredUniverse.lean#L1130-L1155
+
+The hierarchy takes a strictly increasing sequence of inaccessible cardinals
+in one Lean universe as an input. The syntax uses levels 0 through 3.
+The frontend theorem covers the specified signature. The separate test
+compares the relevant definitions with the PR's `HoTTLeanTest.hott0`.
+
+The algebraic universe and type-former conditions follow
+[Hua and Xu, §§4–5](https://arxiv.org/pdf/2602.05689#page=15).
+They require neither a functorial choice of lifts in every fibration nor
+an algebraic weak factorization system. The underlying simplicial model
+uses the [vendored Kan–Quillen structure and presheaf dependent
+products](../../THIRD_PARTY.md). The bridge adds no PaperLib modules.
+
+## Reproduce the check
+
+The [driver](check.py) downloads nothing. It needs the dependencies of the
+[manifest](lake-manifest.json) in `.lake/packages` at their pinned revisions,
+and stops if one is missing or differs. The pinned commits of HoTTLean and
+Poly need not lie on a branch that Lake would clone. With elan, Python 3 and
+Git installed, fetch them once, then let Lake fetch the other dependencies
+and the Mathlib cache, from the repository root:
+
+```sh
+cd interop/pr178
+while read name url rev; do
+  git init -q .lake/packages/$name
+  git -C .lake/packages/$name remote add origin $url
+  git -C .lake/packages/$name fetch -q --depth=1 origin $rev
+  git -C .lake/packages/$name checkout -q --detach $rev
+done <<EOF
+hottlean https://github.com/sinhp/HoTTLean.git 6d952d67be45b20aba6e4dfecdcbc6e520dc7178
+Poly https://github.com/sosudo/Poly ba73d5149ac19b1186b6e58648217b52db6b8cdb
+EOF
+lake exe cache get
+```
+
+Then run the check in this directory:
+
+```sh
+python3 check.py --replay
+```
+
+`--replay` rechecks each audited module with its own imports in the kernel.
+Without it, the driver builds, reproduces the certificate, audits and runs the
+frontend tests. For interactive work run `python3 prepare.py` after editing
+the standalone model, then `lake build Bridge` in this directory.
+
+```lean
+import Bridge
+
+open SimplicialHoTT.PR178
+#check kanPiClan
+#check polynomialIso_mk
+#check idSeq_roundtrip
+#check toEquiv_agreement
+#print axioms frontend_sound
+#print axioms univalence_value
+```
+
+The driver regenerates the conversion certificate for byte comparison. The
+[audit](tests/Audit.lean) checks every declaration in the bridge, the staged
+model and the loaded vendored modules, including auxiliary declarations. It
+permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks
+that the frontend example is absent from the proof's imports. At the pinned
+revisions it covers 41,980 declarations in 283 modules: 157 declarations in
+the 9 bridge modules, the 140 staged modules of the model, and 134 vendored
+PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 283.
+
+In separate Lean runs, [ExactFrontend](../../tests/frontend/ExactFrontend.lean)
+compares the extracted values and types by definitional equality and
+[PinnedBridge](../../tests/frontend/PinnedBridge.lean) checks their independent
+conversion and typing proofs. The driver updates only the example's import
+path for these tests. Direct references to the PR's stored frontend record
+also depend on `EqTp.inv_Id` and `EqTp.inv_pi`. Neither enters the independent
+typing derivation or the structured soundness theorem.
+
+## Dependency boundary
+
+The [manifest](lake-manifest.json) pins Lean 4.34.1's Mathlib release,
+[HoTTLean at 6d952d67][hottlean] and [Poly at ba73d514][poly].
+The inherited path to `checkdecls` is relative to this project's packages
+directory. Both Git dependencies are compiled from their pinned sources.
+
+The standalone model vendors HoTTLean's syntax, unstructured universes,
+Russell embeddings and unstructured interpreter under upstream's module names
+([vendor/HoTTLean](../../vendor/HoTTLean)). This project declares no
+`HoTTLean` library, so every `HoTTLean` import resolves to the PR, and the
+driver stops if a HoTTLean module is built here. To avoid duplicate
+declarations, [prepare.py](prepare.py) stages a copy of the model under
+`.lake/model`. It replaces the model's port of the Hurewicz interface
+(`NaturalModel/Hurewicz.lean`) with an import of the PR's version and renames
+the concrete polynomial wrapper `Model.StructuredUniverse`
+(`NaturalModel/PolynomialCore.lean`) with its API to
+`Model.SimplicialUniverse`. The PR supplies `Model.StructuredUniverse`, the
+clan API, the syntax and both interpreters. prepare.py stops if the
+standalone sources already mention `SimplicialUniverse`, if the Hurewicz port
+is missing, or if the staged model imports a HoTTLean module that the PR does
+not have. It deletes staged copies of modules that are not in the model. The
+standalone project and the upstream sources remain unchanged.
+
+[hottlean]: https://github.com/sinhp/HoTTLean/tree/6d952d67be45b20aba6e4dfecdcbc6e520dc7178
+[poly]: https://github.com/sosudo/Poly/tree/ba73d5149ac19b1186b6e58648217b52db6b8cdb

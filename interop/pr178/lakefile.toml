@@ -1,0 +1,27 @@
+name = "simplicialPR178"
+version = "0.1.0"
+defaultTargets = ["Bridge"]
+
+[[require]]
+name = "hottlean"
+git = "https://github.com/sinhp/HoTTLean.git"
+rev = "6d952d67be45b20aba6e4dfecdcbc6e520dc7178"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "SimplicialHoTT"
+srcDir = ".lake/model"
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "../../vendor"
+
+[[lean_lib]]
+name = "KanQuillenCompat"
+srcDir = "../../vendor"
+
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "../../vendor"
