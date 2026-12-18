@@ -12,7 +12,8 @@ partial def exportExpr : Expr Lean.Name → String
   | .pair i j b t u => s!"(pair {i} {j} {exportExpr b} {exportExpr t} {exportExpr u})"
   | .Id i a t u => s!"(Id {i} {exportExpr a} {exportExpr t} {exportExpr u})"
   | .refl i t => s!"(refl {i} {exportExpr t})"
-  | .idRec i j t m r u h => s!"(idRec {i} {j} {exportExpr t} {exportExpr m} {exportExpr r} {exportExpr u} {exportExpr h})"
+  | .idRec i j t m r u h =>
+    s!"(idRec {i} {j} {exportExpr t} {exportExpr m} {exportExpr r} {exportExpr u} {exportExpr h})"
   | .univ i => s!"(univ {i})"
   | .el a => s!"(el {exportExpr a})"
   | .code a => s!"(code {exportExpr a})"

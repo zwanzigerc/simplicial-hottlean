@@ -68,8 +68,10 @@ theorem target_mem :
   rw [← Univalence.second_code K D] at hb
   rw [Univalence.target_eq]
   refine LowerEquiv.mem K D I (Γ := Γ₂) (a := (ρ) ≫ (D 0).first) (b := (ρ) ≫ (D 0).second) ?_ ?_
-  · exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, ha, (S).code_tp .., ((S).el_code ..).symm⟩
-  · exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, hb, (S).code_tp .., ((S).el_code ..).symm⟩
+  · exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, ha, (S).code_tp ..,
+      ((S).el_code ..).symm⟩
+  · exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, hb, (S).code_tp ..,
+      ((S).el_code ..).symm⟩
 
 section
 variable {raw : Expr χ}
@@ -108,7 +110,8 @@ variable [DecidableEq χ] (name : χ) (raw : Expr χ) (closed : (univalenceType 
 /-- The signature whose only axiom is the constant `name` of type `univalenceType raw` at level 1,
 univalence for the comparison `raw`. -/
 def theory (closed : (univalenceType raw).isClosed) : Axioms χ :=
-  fun c => if name = c then some ⟨(univalenceType raw, 1), closed, by change 1 ≤ 3; decide⟩ else none
+  fun c => if name = c then some ⟨(univalenceType raw, 1), closed, by change 1 ≤ 3; decide⟩ else
+      none
 
 /-- The interpretation of the constant `name` at level 1 by the closed univalence term
 `Cutoffs.uaTerm`; no other constant is interpreted. -/

@@ -51,7 +51,6 @@ local notation "h₃" => K.length_ok D
 local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
 local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
 
-
 theorem target_eq :
     (ρ) ≫ (L).targetCode (E) = ((L).operations (E)).equivCode
       ((ρ) ≫ (D 0).first) ((ρ) ≫ (D 0).second) :=

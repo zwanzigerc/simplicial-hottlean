@@ -44,7 +44,6 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C] [HasTerminal C]
   (M : ClanPresentation.PiClan R O) {X Y : O.FullSubcategory}
   (p : X ⟶ Y) (hp : arrows R O p)
 
-
 -- Checks the types of assigned metavariables at default transparency, as Lean did before this
 -- option.
 set_option backward.isDefEq.respectTransparency.types false in

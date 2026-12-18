@@ -58,7 +58,8 @@ private theorem d4 : WfCtx E g1 :=
   WfCtx.snoc d1 d3.wf_left
 private theorem d5 : E ∣ g1 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d4 (l := 0) (by decide))
-private theorem d6 : E ∣ g0 ⊢[1] (.pi 0 1 (.el (.bvar 0)) (.univ 0)) ≡ (.pi 0 1 (.el (.bvar 0)) (.univ 0)) :=
+private theorem d6 : E ∣ g0 ⊢[1] (.pi 0 1 (.el (.bvar 0)) (.univ 0)) ≡
+    (.pi 0 1 (.el (.bvar 0)) (.univ 0)) :=
   EqTp.cong_pi d3 d5
 private def g2 : Ctx Lean.Name := ((.pi 0 1 (.el (.bvar 0)) (.univ 0)), 1) :: g0
 private theorem d7 : WfCtx E g2 :=
@@ -147,7 +148,8 @@ private theorem d43 : E ∣ g8 ⊢[1] (.code e85) ≡ (.code e85) : (.univ 0) :=
 private theorem d44 : E ∣ g1 ⊢[1] piece3 ≡ piece3 : (.pi 0 1 (.el (.bvar 1)) (.univ 0)) :=
   EqTm.cong_lam d36 d43
 private def e86 : Expr Lean.Name := .pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))
-private theorem d45 : E ∣ g0 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d45 : E ∣ g0 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   EqTm.cong_lam d3 d44
 private def e87 : Expr Lean.Name := .lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)
 private theorem d46 : E ∣ [] ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
@@ -171,7 +173,9 @@ private theorem d53 : E ∣ g10 ⊢[1] (.bvar 3) ≡ (.bvar 3) : (.pi 0 1 (.el (
 private theorem d54 : E ∣ g10 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 4)) :=
   EqTm.refl_tm (WfTm.bvar d52 (Lookup.zero ..))
 private theorem d55 : E ∣ g10 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d52 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d52
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d56 : E ∣ g10 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d55
 private def g11 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g10
@@ -192,7 +196,8 @@ private theorem d63 : E ∣ g9 ⊢[1] (.code piece4) ≡ (.code piece4) : (.univ
   EqTm.cong_code (by decide) d62
 private theorem d64 : E ∣ g8 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d37 (l := 0) (by decide))
-private theorem d65 : E ∣ g1 ⊢[1] (.pi 0 1 (.el (.bvar 1)) (.univ 0)) ≡ (.pi 0 1 (.el (.bvar 1)) (.univ 0)) :=
+private theorem d65 : E ∣ g1 ⊢[1] (.pi 0 1 (.el (.bvar 1)) (.univ 0)) ≡
+    (.pi 0 1 (.el (.bvar 1)) (.univ 0)) :=
   EqTp.cong_pi d36 d64
 private theorem d66 : E ∣ g0 ⊢[1] e86 ≡ e86 :=
   EqTp.cong_pi d3 d65
@@ -207,18 +212,25 @@ private def g13 : Ctx Lean.Name := (piece4, 0) :: g9
 private theorem d70 : WfCtx E g13 :=
   WfCtx.snoc d47 d62.wf_left
 private theorem d71 : E ∣ g13 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d70 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d70
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d72 : E ∣ g13 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d71
 private def g14 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g13
 private theorem d73 : WfCtx E g14 :=
   WfCtx.snoc d70 d72.wf_left
 private theorem d74 : E ∣ g14 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d73 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d73
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d75 : E ∣ g14 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d73 (Lookup.zero ..))
 private theorem d76 : E ∣ g14 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d73 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d73
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d77 : E ∣ g14 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d76
 private def g15 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g14
@@ -250,21 +262,32 @@ private theorem d88 : E ∣ g13 ⊢[1] (.pi 0 1 piece2 (.univ 0)) ≡ e90 :=
 private def e91 : Expr Lean.Name := .pi 0 1 piece4 (.pi 0 1 piece2 (.univ 0))
 private theorem d89 : E ∣ g9 ⊢[1] e91 ≡ (.pi 0 1 (.el (.code piece4)) e90) :=
   EqTp.cong_pi d69 d88
-private theorem d90 : E ∣ g12 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d90 : E ∣ g12 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d67
 private theorem d91 : E ∣ g16 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d86 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d86
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d92 : E ∣ g16 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d91
 private def g17 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g16
 private theorem d93 : WfCtx E g17 :=
   WfCtx.snoc d86 d92.wf_left
 private theorem d94 : E ∣ g17 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d93 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d93
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d95 : E ∣ g17 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d93 (Lookup.zero ..))
 private theorem d96 : E ∣ g17 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d93 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d93
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d97 : E ∣ g17 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d96
 private def g18 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g17
@@ -302,7 +325,9 @@ private def e96 : Expr Lean.Name := .lam 0 1 piece4 (.lam 0 1 piece2 e94)
 private theorem d111 : E ∣ g9 ⊢[1] e96 ≡ (.lam 0 1 (.el (.code piece4)) e95) : e91 :=
   EqTm.cong_lam d69 d110
 private theorem d112 : E ∣ g9 ⊢[1] e96 ≡ piece5 : e91 :=
-  d111.trans_tm (((EqTm.app_lam d90.wf_left d63.wf_left).conv_eq d89.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d68 d49 d63).conv_eq d89.symm_tp))
+  d111.trans_tm
+      (((EqTm.app_lam d90.wf_left d63.wf_left).conv_eq d89.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d68 d49 d63).conv_eq d89.symm_tp))
 private theorem d113 : E ∣ g9 ⊢[0] (.bvar 1) ≡ (.bvar 1) : piece4 :=
   EqTm.refl_tm (WfTm.bvar d47 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d114 : E ∣ g13 ⊢[1] (.pi 0 1 piece2 (.univ 0)) ≡ (.pi 0 1 piece2 (.univ 0)) :=
@@ -311,44 +336,55 @@ private theorem d115 : E ∣ g13 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d70 (l := 0) (by decide))
 private theorem d116 : E ∣ g9 ⊢[1] (.pi 0 1 piece4 (.univ 0)) ≡ (.pi 0 1 piece4 (.univ 0)) :=
   EqTp.cong_pi d62 d115
-private theorem d117 : E ∣ g16 ⊢[0] (.Id 0 piece27 (.bvar 1) (.bvar 0)) ≡ (.Id 0 piece27 (.bvar 1) (.bvar 0)) :=
+private theorem d117 : E ∣ g16 ⊢[0] (.Id 0 piece27 (.bvar 1) (.bvar 0)) ≡
+    (.Id 0 piece27 (.bvar 1) (.bvar 0)) :=
   EqTp.cong_Id d103 d106 d107
 private theorem d118 : E ∣ g16 ⊢[1] e94 ≡ e94 : (.univ 0) :=
   EqTm.cong_code (by decide) d117
-private theorem d119 : E ∣ g13 ⊢[1] (.lam 0 1 piece2 e94) ≡ (.lam 0 1 piece2 e94) : (.pi 0 1 piece2 (.univ 0)) :=
+private theorem d119 : E ∣ g13 ⊢[1] (.lam 0 1 piece2 e94) ≡ (.lam 0 1 piece2 e94) :
+    (.pi 0 1 piece2 (.univ 0)) :=
   EqTm.cong_lam d83 d118
 private theorem d120 : E ∣ g13 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d70 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d121 : E ∣ g13 ⊢[0] (.bvar 0) ≡ (.bvar 0) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d70 (Lookup.zero ..))
-private theorem d122 : E ∣ g13 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 0)) ≡ (.Id 0 piece2 (.bvar 2) (.bvar 0)) :=
+private theorem d122 : E ∣ g13 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 0)) ≡
+    (.Id 0 piece2 (.bvar 2) (.bvar 0)) :=
   EqTp.cong_Id d83 d120 d121
 private def e97 : Expr Lean.Name := .code (.Id 0 piece2 (.bvar 2) (.bvar 0))
 private theorem d123 : E ∣ g13 ⊢[1] e97 ≡ e97 : (.univ 0) :=
   EqTm.cong_code (by decide) d122
-private theorem d124 : E ∣ g9 ⊢[1] (.lam 0 1 piece4 e97) ≡ (.lam 0 1 piece4 e97) : (.pi 0 1 piece4 (.univ 0)) :=
+private theorem d124 : E ∣ g9 ⊢[1] (.lam 0 1 piece4 e97) ≡ (.lam 0 1 piece4 e97) :
+    (.pi 0 1 piece4 (.univ 0)) :=
   EqTm.cong_lam d62 d123
 private def e98 : Expr Lean.Name := .app 0 1 (.pi 0 1 piece2 (.univ 0)) piece5 (.bvar 1)
 private theorem d125 : E ∣ g9 ⊢[1] (.lam 0 1 piece4 e97) ≡ e98 : (.pi 0 1 piece4 (.univ 0)) :=
-  d124.trans_tm (((EqTm.app_lam d119.wf_left d113.wf_left).conv_eq d116.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d114 d112 d113).conv_eq d116.symm_tp))
+  d124.trans_tm
+      (((EqTm.app_lam d119.wf_left d113.wf_left).conv_eq d116.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d114 d112 d113).conv_eq d116.symm_tp))
 private theorem d126 : E ∣ g9 ⊢[0] (.bvar 0) ≡ (.bvar 0) : piece4 :=
   EqTm.refl_tm (WfTm.bvar d47 (Lookup.zero ..))
 private theorem d127 : E ∣ g9 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d47 (l := 0) (by decide))
-private theorem d128 : E ∣ g9 ⊢[0] (.Id 0 piece4 (.bvar 1) (.bvar 0)) ≡ (.Id 0 piece4 (.bvar 1) (.bvar 0)) :=
+private theorem d128 : E ∣ g9 ⊢[0] (.Id 0 piece4 (.bvar 1) (.bvar 0)) ≡
+    (.Id 0 piece4 (.bvar 1) (.bvar 0)) :=
   EqTp.cong_Id d62 d113 d126
 private def e99 : Expr Lean.Name := .code (.Id 0 piece4 (.bvar 1) (.bvar 0))
 private theorem d129 : E ∣ g9 ⊢[1] e99 ≡ e99 : (.univ 0) :=
   EqTm.cong_code (by decide) d128
 private theorem d130 : E ∣ g9 ⊢[1] e99 ≡ piece6 : (.univ 0) :=
-  d129.trans_tm (((EqTm.app_lam d123.wf_left d126.wf_left).conv_eq d127.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d115 d125 d126).conv_eq d127.symm_tp))
+  d129.trans_tm
+      (((EqTm.app_lam d123.wf_left d126.wf_left).conv_eq d127.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d115 d125 d126).conv_eq d127.symm_tp))
 private theorem d131 : E ∣ g9 ⊢[0] (.Id 0 piece4 (.bvar 1) (.bvar 0)) ≡ (.el piece6) :=
   (EqTp.el_code (by decide) d128.wf_left).symm_tp.trans_tp (EqTp.cong_el d130)
 private def g19 : Ctx Lean.Name := ((.Id 0 piece4 (.bvar 1) (.bvar 0)), 0) :: g9
 private theorem d132 : WfCtx E g19 :=
   WfCtx.snoc d47 d128.wf_left
 private theorem d133 : E ∣ g19 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d132 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d132
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d134 : E ∣ g19 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d133
 private def g20 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g19
@@ -359,11 +395,16 @@ private theorem d136 : WfSb E g20 Expr.bvar [] :=
 private theorem d137 : E ∣ g20 ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
   wkTerm d46 d136
 private theorem d138 : E ∣ g20 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d135 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d135
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d139 : E ∣ g20 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d135 (Lookup.zero ..))
 private theorem d140 : E ∣ g20 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d135 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d135
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d141 : E ∣ g20 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d140
 private def g21 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g20
@@ -386,11 +427,18 @@ private def g23 : Ctx Lean.Name := ((.el e89), 0) :: g20
 private theorem d149 : WfCtx E g23 :=
   WfCtx.snoc d135 d148.wf_left
 private theorem d150 : E ∣ g23 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d149 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d149
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d151 : E ∣ g23 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d149 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d152 : E ∣ g23 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d149 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d149
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d153 : E ∣ g23 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d152
 private def g24 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g23
@@ -410,19 +458,30 @@ private theorem d159 : WfCtx E g25 :=
   WfCtx.snoc d149 d158.wf_left
 private theorem d160 : E ∣ g25 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d159 (l := 0) (by decide))
-private theorem d161 : E ∣ g23 ⊢[1] (.pi 0 1 (.el e100) (.univ 0)) ≡ (.pi 0 1 (.el e100) (.univ 0)) :=
+private theorem d161 : E ∣ g23 ⊢[1] (.pi 0 1 (.el e100) (.univ 0)) ≡
+    (.pi 0 1 (.el e100) (.univ 0)) :=
   EqTp.cong_pi d158 d160
 private def e101 : Expr Lean.Name := .pi 0 1 (.el e89) (.pi 0 1 (.el e100) (.univ 0))
 private theorem d162 : E ∣ g20 ⊢[1] e101 ≡ e101 :=
   EqTp.cong_pi d148 d161
-private theorem d163 : E ∣ g22 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d163 : E ∣ g22 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d146
 private theorem d164 : E ∣ g25 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d159 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d159
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d165 : E ∣ g25 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d159 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d166 : E ∣ g25 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d159 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d159
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d167 : E ∣ g25 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d166
 private def g26 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g25
@@ -444,21 +503,31 @@ private theorem d174 : E ∣ g25 ⊢[0] e103 ≡ e103 :=
   EqTp.cong_Id d171 d172 d173
 private theorem d175 : E ∣ g25 ⊢[1] (.code e103) ≡ (.code e103) : (.univ 0) :=
   EqTm.cong_code (by decide) d174
-private theorem d176 : E ∣ g23 ⊢[1] (.lam 0 1 (.el e100) (.code e103)) ≡ (.lam 0 1 (.el e100) (.code e103)) : (.pi 0 1 (.el e100) (.univ 0)) :=
+private theorem d176 : E ∣ g23 ⊢[1] (.lam 0 1 (.el e100) (.code e103)) ≡
+    (.lam 0 1 (.el e100) (.code e103)) : (.pi 0 1 (.el e100) (.univ 0)) :=
   EqTm.cong_lam d158 d175
 private def e104 : Expr Lean.Name := .lam 0 1 (.el e89) (.lam 0 1 (.el e100) (.code e103))
 private theorem d177 : E ∣ g20 ⊢[1] e104 ≡ e104 : e101 :=
   EqTm.cong_lam d148 d176
 private theorem d178 : E ∣ g20 ⊢[1] e104 ≡ piece7 : e101 :=
-  d177.trans_tm (((EqTm.app_lam d163.wf_left d145.wf_left).conv_eq d162.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d147 d137 d145).conv_eq d162.symm_tp))
+  d177.trans_tm
+      (((EqTm.app_lam d163.wf_left d145.wf_left).conv_eq d162.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d147 d137 d145).conv_eq d162.symm_tp))
 private theorem d179 : E ∣ g20 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d135 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d180 : E ∣ g21 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d142 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d142
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d181 : E ∣ g21 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d142 (Lookup.zero ..))
 private theorem d182 : E ∣ g21 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d142 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d142
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d183 : E ∣ g21 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d182
 private def g27 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g21
@@ -475,13 +544,24 @@ private theorem d188 : E ∣ g20 ⊢[0] piece8 ≡ piece8 : (.el e89) :=
 private theorem d189 : E ∣ g20 ⊢[1] (.pi 0 1 (.el e89) (.univ 0)) ≡ (.pi 0 1 (.el e89) (.univ 0)) :=
   EqTp.cong_pi d148 d156
 private theorem d190 : E ∣ g23 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d149 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d149
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d191 : E ∣ g24 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d154 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d154
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d192 : E ∣ g24 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d154 (Lookup.zero ..))
 private theorem d193 : E ∣ g24 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d154 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d154
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d194 : E ∣ g24 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d193
 private def g28 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g24
@@ -499,26 +579,34 @@ private theorem d199 : E ∣ g23 ⊢[0] e106 ≡ e106 : (.el e100) :=
   (EqTm.cong_app d198 d190 d151).conv_eq d158.symm_tp
 private theorem d200 : E ∣ g23 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el e100) :=
   EqTm.refl_tm (WfTm.bvar d149 (Lookup.zero ..))
-private theorem d201 : E ∣ g23 ⊢[0] (.Id 0 (.el e100) e106 (.bvar 0)) ≡ (.Id 0 (.el e100) e106 (.bvar 0)) :=
+private theorem d201 : E ∣ g23 ⊢[0] (.Id 0 (.el e100) e106 (.bvar 0)) ≡
+    (.Id 0 (.el e100) e106 (.bvar 0)) :=
   EqTp.cong_Id d158 d199 d200
 private def e107 : Expr Lean.Name := .code (.Id 0 (.el e100) e106 (.bvar 0))
 private theorem d202 : E ∣ g23 ⊢[1] e107 ≡ e107 : (.univ 0) :=
   EqTm.cong_code (by decide) d201
-private theorem d203 : E ∣ g20 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ (.lam 0 1 (.el e89) e107) : (.pi 0 1 (.el e89) (.univ 0)) :=
+private theorem d203 : E ∣ g20 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ (.lam 0 1 (.el e89) e107) :
+    (.pi 0 1 (.el e89) (.univ 0)) :=
   EqTm.cong_lam d148 d202
-private theorem d204 : E ∣ g20 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ piece9 : (.pi 0 1 (.el e89) (.univ 0)) :=
-  d203.trans_tm (((EqTm.app_lam d176.wf_left d188.wf_left).conv_eq d189.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d161 d178 d188).conv_eq d189.symm_tp))
+private theorem d204 : E ∣ g20 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ piece9 :
+    (.pi 0 1 (.el e89) (.univ 0)) :=
+  d203.trans_tm
+      (((EqTm.app_lam d176.wf_left d188.wf_left).conv_eq d189.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d161 d178 d188).conv_eq d189.symm_tp))
 private theorem d205 : E ∣ g20 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d135 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d206 : E ∣ g20 ⊢[0] piece10 ≡ piece10 : (.el e89) :=
   (EqTm.cong_app d187 d205 d139).conv_eq d148.symm_tp
-private theorem d207 : E ∣ g20 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡ (.Id 0 (.el e89) piece8 piece10) :=
+private theorem d207 : E ∣ g20 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡
+    (.Id 0 (.el e89) piece8 piece10) :=
   EqTp.cong_Id d148 d188 d206
 private def e108 : Expr Lean.Name := .code (.Id 0 (.el e89) piece8 piece10)
 private theorem d208 : E ∣ g20 ⊢[1] e108 ≡ e108 : (.univ 0) :=
   EqTm.cong_code (by decide) d207
 private theorem d209 : E ∣ g20 ⊢[1] e108 ≡ (.app 0 1 (.univ 0) piece9 piece10) : (.univ 0) :=
-  d208.trans_tm (((EqTm.app_lam d202.wf_left d206.wf_left).conv_eq d144.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d156 d204 d206).conv_eq d144.symm_tp))
+  d208.trans_tm
+      (((EqTm.app_lam d202.wf_left d206.wf_left).conv_eq d144.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d156 d204 d206).conv_eq d144.symm_tp))
 private def e109 : Expr Lean.Name := .el (.app 0 1 (.univ 0) piece9 piece10)
 private theorem d210 : E ∣ g20 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡ e109 :=
   (EqTp.el_code (by decide) d207.wf_left).symm_tp.trans_tp (EqTp.cong_el d209)
@@ -547,18 +635,31 @@ private def g29 : Ctx Lean.Name := (piece27, 0) :: g20
 private theorem d219 : WfCtx E g29 :=
   WfCtx.snoc d135 d218.wf_left
 private theorem d220 : E ∣ g29 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d219 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d219
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d221 : E ∣ g29 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d220
 private def g30 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g29
 private theorem d222 : WfCtx E g30 :=
   WfCtx.snoc d219 d221.wf_left
 private theorem d223 : E ∣ g30 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d222 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d222
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d224 : E ∣ g30 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d222 (Lookup.zero ..))
 private theorem d225 : E ∣ g30 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d222 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d222
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d226 : E ∣ g30 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d225
 private def g31 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g30
@@ -575,10 +676,13 @@ private theorem d231 : E ∣ g30 ⊢[0] (.el e105) ≡ (.el e105) :=
 private theorem d232 : E ∣ g29 ⊢[0] piece63 ≡ piece63 :=
   EqTp.cong_pi d221 d231
 private theorem d233 : E ∣ g29 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d219 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d219
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d234 : E ∣ g29 ⊢[0] (.bvar 0) ≡ (.bvar 0) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d219 (Lookup.zero ..))
-private theorem d235 : E ∣ g29 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 0)) ≡ (.Id 0 piece63 (.bvar 4) (.bvar 0)) :=
+private theorem d235 : E ∣ g29 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 0)) ≡
+    (.Id 0 piece63 (.bvar 4) (.bvar 0)) :=
   EqTp.cong_Id d232 d233 d234
 private def g32 : Ctx Lean.Name := ((.Id 0 piece63 (.bvar 4) (.bvar 0)), 0) :: g29
 private theorem d236 : WfCtx E g32 :=
@@ -588,11 +692,20 @@ private theorem d237 : WfSb E g32 Expr.bvar [] :=
 private theorem d238 : E ∣ g32 ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
   wkTerm d46 d237
 private theorem d239 : E ∣ g32 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d236 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d236
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d240 : E ∣ g32 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d236 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d241 : E ∣ g32 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d236 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d236
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d242 : E ∣ g32 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d241
 private def g33 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g32
@@ -615,11 +728,22 @@ private def g35 : Ctx Lean.Name := ((.el e102), 0) :: g32
 private theorem d250 : WfCtx E g35 :=
   WfCtx.snoc d236 d249.wf_left
 private theorem d251 : E ∣ g35 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d250 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d250
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d252 : E ∣ g35 ⊢[0] (.bvar 3) ≡ (.bvar 3) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d250 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d253 : E ∣ g35 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d250 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d250
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d254 : E ∣ g35 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d253
 private def g36 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g35
@@ -639,19 +763,36 @@ private theorem d260 : WfCtx E g37 :=
   WfCtx.snoc d250 d259.wf_left
 private theorem d261 : E ∣ g37 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d260 (l := 0) (by decide))
-private theorem d262 : E ∣ g35 ⊢[1] (.pi 0 1 (.el e115) (.univ 0)) ≡ (.pi 0 1 (.el e115) (.univ 0)) :=
+private theorem d262 : E ∣ g35 ⊢[1] (.pi 0 1 (.el e115) (.univ 0)) ≡
+    (.pi 0 1 (.el e115) (.univ 0)) :=
   EqTp.cong_pi d259 d261
 private def e116 : Expr Lean.Name := .pi 0 1 (.el e102) (.pi 0 1 (.el e115) (.univ 0))
 private theorem d263 : E ∣ g32 ⊢[1] e116 ≡ e116 :=
   EqTp.cong_pi d249 d262
-private theorem d264 : E ∣ g34 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d264 : E ∣ g34 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d247
 private theorem d265 : E ∣ g37 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d260 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d260
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d266 : E ∣ g37 ⊢[0] (.bvar 4) ≡ (.bvar 4) : (.el (.bvar 9)) :=
-  EqTm.refl_tm (WfTm.bvar d260 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d260
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d267 : E ∣ g37 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d260 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d260
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d268 : E ∣ g37 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d267
 private def g38 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g37
@@ -673,23 +814,40 @@ private theorem d275 : E ∣ g37 ⊢[0] e118 ≡ e118 :=
   EqTp.cong_Id d272 d273 d274
 private theorem d276 : E ∣ g37 ⊢[1] (.code e118) ≡ (.code e118) : (.univ 0) :=
   EqTm.cong_code (by decide) d275
-private theorem d277 : E ∣ g35 ⊢[1] (.lam 0 1 (.el e115) (.code e118)) ≡ (.lam 0 1 (.el e115) (.code e118)) : (.pi 0 1 (.el e115) (.univ 0)) :=
+private theorem d277 : E ∣ g35 ⊢[1] (.lam 0 1 (.el e115) (.code e118)) ≡
+    (.lam 0 1 (.el e115) (.code e118)) : (.pi 0 1 (.el e115) (.univ 0)) :=
   EqTm.cong_lam d259 d276
 private def e119 : Expr Lean.Name := .lam 0 1 (.el e102) (.lam 0 1 (.el e115) (.code e118))
 private theorem d278 : E ∣ g32 ⊢[1] e119 ≡ e119 : e116 :=
   EqTm.cong_lam d249 d277
 private theorem d279 : E ∣ g32 ⊢[1] e119 ≡ piece14 : e116 :=
-  d278.trans_tm (((EqTm.app_lam d264.wf_left d246.wf_left).conv_eq d263.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d248 d238 d246).conv_eq d263.symm_tp))
+  d278.trans_tm
+      (((EqTm.app_lam d264.wf_left d246.wf_left).conv_eq d263.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d248 d238 d246).conv_eq d263.symm_tp))
 private def e120 : Expr Lean.Name := .app 0 1 (.univ 0) (.bvar 7) (.bvar 0)
 private def e121 : Expr Lean.Name := .pi 0 0 (.el (.bvar 7)) (.el e120)
 private theorem d280 : E ∣ g32 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d236 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d236
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d281 : E ∣ g33 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d243 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d243
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d282 : E ∣ g33 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d243 (Lookup.zero ..))
 private theorem d283 : E ∣ g33 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d243 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d243
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d284 : E ∣ g33 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d283
 private def g39 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g33
@@ -703,18 +861,36 @@ private theorem d288 : E ∣ g33 ⊢[0] (.el e120) ≡ (.el e120) :=
   EqTp.cong_el d287
 private theorem d289 : E ∣ g32 ⊢[0] piece15 ≡ piece15 : (.el e102) :=
   (EqTm.cong_app d288 d280 d240).conv_eq d249.symm_tp
-private theorem d290 : E ∣ g32 ⊢[1] (.pi 0 1 (.el e102) (.univ 0)) ≡ (.pi 0 1 (.el e102) (.univ 0)) :=
+private theorem d290 : E ∣ g32 ⊢[1] (.pi 0 1 (.el e102) (.univ 0)) ≡
+    (.pi 0 1 (.el e102) (.univ 0)) :=
   EqTp.cong_pi d249 d257
 private def e122 : Expr Lean.Name := .app 0 1 (.univ 0) (.bvar 8) (.bvar 0)
 private def e123 : Expr Lean.Name := .pi 0 0 (.el (.bvar 8)) (.el e122)
 private theorem d291 : E ∣ g35 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d250 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d250
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d292 : E ∣ g36 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d255 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d255
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d293 : E ∣ g36 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d255 (Lookup.zero ..))
 private theorem d294 : E ∣ g36 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d255 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d255
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d295 : E ∣ g36 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d294
 private def g40 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g36
@@ -731,30 +907,39 @@ private theorem d300 : E ∣ g35 ⊢[0] e124 ≡ e124 : (.el e115) :=
   (EqTm.cong_app d299 d291 d252).conv_eq d259.symm_tp
 private theorem d301 : E ∣ g35 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el e115) :=
   EqTm.refl_tm (WfTm.bvar d250 (Lookup.zero ..))
-private theorem d302 : E ∣ g35 ⊢[0] (.Id 0 (.el e115) e124 (.bvar 0)) ≡ (.Id 0 (.el e115) e124 (.bvar 0)) :=
+private theorem d302 : E ∣ g35 ⊢[0] (.Id 0 (.el e115) e124 (.bvar 0)) ≡
+    (.Id 0 (.el e115) e124 (.bvar 0)) :=
   EqTp.cong_Id d259 d300 d301
 private def e125 : Expr Lean.Name := .code (.Id 0 (.el e115) e124 (.bvar 0))
 private theorem d303 : E ∣ g35 ⊢[1] e125 ≡ e125 : (.univ 0) :=
   EqTm.cong_code (by decide) d302
-private theorem d304 : E ∣ g32 ⊢[1] (.lam 0 1 (.el e102) e125) ≡ (.lam 0 1 (.el e102) e125) : (.pi 0 1 (.el e102) (.univ 0)) :=
+private theorem d304 : E ∣ g32 ⊢[1] (.lam 0 1 (.el e102) e125) ≡ (.lam 0 1 (.el e102) e125) :
+    (.pi 0 1 (.el e102) (.univ 0)) :=
   EqTm.cong_lam d249 d303
-private theorem d305 : E ∣ g32 ⊢[1] (.lam 0 1 (.el e102) e125) ≡ piece16 : (.pi 0 1 (.el e102) (.univ 0)) :=
-  d304.trans_tm (((EqTm.app_lam d277.wf_left d289.wf_left).conv_eq d290.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d262 d279 d289).conv_eq d290.symm_tp))
+private theorem d305 : E ∣ g32 ⊢[1] (.lam 0 1 (.el e102) e125) ≡ piece16 :
+    (.pi 0 1 (.el e102) (.univ 0)) :=
+  d304.trans_tm
+      (((EqTm.app_lam d277.wf_left d289.wf_left).conv_eq d290.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d262 d279 d289).conv_eq d290.symm_tp))
 private theorem d306 : E ∣ g32 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e121 :=
   EqTm.refl_tm (WfTm.bvar d236 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d307 : E ∣ g32 ⊢[0] piece17 ≡ piece17 : (.el e102) :=
   (EqTm.cong_app d288 d306 d240).conv_eq d249.symm_tp
-private theorem d308 : E ∣ g32 ⊢[0] (.Id 0 (.el e102) piece15 piece17) ≡ (.Id 0 (.el e102) piece15 piece17) :=
+private theorem d308 : E ∣ g32 ⊢[0] (.Id 0 (.el e102) piece15 piece17) ≡
+    (.Id 0 (.el e102) piece15 piece17) :=
   EqTp.cong_Id d249 d289 d307
 private def e126 : Expr Lean.Name := .code (.Id 0 (.el e102) piece15 piece17)
 private theorem d309 : E ∣ g32 ⊢[1] e126 ≡ e126 : (.univ 0) :=
   EqTm.cong_code (by decide) d308
 private def e127 : Expr Lean.Name := .app 0 1 (.univ 0) piece16 piece17
 private theorem d310 : E ∣ g32 ⊢[1] e126 ≡ e127 : (.univ 0) :=
-  d309.trans_tm (((EqTm.app_lam d303.wf_left d307.wf_left).conv_eq d245.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d257 d305 d307).conv_eq d245.symm_tp))
+  d309.trans_tm
+      (((EqTm.app_lam d303.wf_left d307.wf_left).conv_eq d245.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d257 d305 d307).conv_eq d245.symm_tp))
 private theorem d311 : E ∣ g32 ⊢[0] (.Id 0 (.el e102) piece15 piece17) ≡ (.el e127) :=
   (EqTp.el_code (by decide) d308.wf_left).symm_tp.trans_tp (EqTp.cong_el d310)
-private theorem d312 : E ∣ g20 ⊢[0] (.Id 0 (.el e89) piece8 piece8) ≡ (.Id 0 (.el e89) piece8 piece8) :=
+private theorem d312 : E ∣ g20 ⊢[0] (.Id 0 (.el e89) piece8 piece8) ≡
+    (.Id 0 (.el e89) piece8 piece8) :=
   EqTp.cong_Id d148 d188 d188
 private theorem d313 : E ∣ g1 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 1)) :=
   EqTm.refl_tm (WfTm.bvar d4 (Lookup.zero ..))
@@ -783,12 +968,14 @@ private theorem d322 : WfCtx E g42 :=
   WfCtx.snoc d37 d39.wf_left
 private theorem d323 : E ∣ g42 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d322 (l := 0) (by decide))
-private theorem d324 : E ∣ g8 ⊢[1] (.pi 0 1 (.el (.bvar 2)) (.univ 0)) ≡ (.pi 0 1 (.el (.bvar 2)) (.univ 0)) :=
+private theorem d324 : E ∣ g8 ⊢[1] (.pi 0 1 (.el (.bvar 2)) (.univ 0)) ≡
+    (.pi 0 1 (.el (.bvar 2)) (.univ 0)) :=
   EqTp.cong_pi d39 d323
 private def e131 : Expr Lean.Name := .pi 0 1 (.el (.bvar 1)) (.pi 0 1 (.el (.bvar 2)) (.univ 0))
 private theorem d325 : E ∣ g1 ⊢[1] e131 ≡ e131 :=
   EqTp.cong_pi d36 d324
-private theorem d326 : E ∣ g41 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d326 : E ∣ g41 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d320
 private theorem d327 : E ∣ g42 ⊢[1] (.bvar 3) ≡ (.bvar 3) : (.univ 0) :=
   EqTm.refl_tm (WfTm.bvar d322 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
@@ -806,19 +993,26 @@ private theorem d332 : E ∣ g42 ⊢[1] (.code e132) ≡ (.code e132) : (.univ 0
 private def e133 : Expr Lean.Name := .lam 0 1 (.el (.bvar 2)) (.code e132)
 private theorem d333 : E ∣ g8 ⊢[1] e133 ≡ e133 : (.pi 0 1 (.el (.bvar 2)) (.univ 0)) :=
   EqTm.cong_lam d39 d332
-private theorem d334 : E ∣ g1 ⊢[1] (.lam 0 1 (.el (.bvar 1)) e133) ≡ (.lam 0 1 (.el (.bvar 1)) e133) : e131 :=
+private theorem d334 : E ∣ g1 ⊢[1] (.lam 0 1 (.el (.bvar 1)) e133) ≡ (.lam 0 1 (.el (.bvar 1)) e133)
+    : e131 :=
   EqTm.cong_lam d36 d333
 private theorem d335 : E ∣ g1 ⊢[1] (.lam 0 1 (.el (.bvar 1)) e133) ≡ piece20 : e131 :=
-  d334.trans_tm (((EqTm.app_lam d326.wf_left d35.wf_left).conv_eq d325.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d321 d319 d35).conv_eq d325.symm_tp))
+  d334.trans_tm
+      (((EqTm.app_lam d326.wf_left d35.wf_left).conv_eq d325.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d321 d319 d35).conv_eq d325.symm_tp))
 private def e134 : Expr Lean.Name := .app 0 1 (.pi 0 1 (.el (.bvar 2)) (.univ 0)) piece20 (.bvar 0)
 private theorem d336 : E ∣ g1 ⊢[1] piece3 ≡ e134 : (.pi 0 1 (.el (.bvar 1)) (.univ 0)) :=
-  d44.trans_tm (((EqTm.app_lam d333.wf_left d313.wf_left).conv_eq d65.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d324 d335 d313).conv_eq d65.symm_tp))
+  d44.trans_tm
+      (((EqTm.app_lam d333.wf_left d313.wf_left).conv_eq d65.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d324 d335 d313).conv_eq d65.symm_tp))
 private theorem d337 : E ∣ g1 ⊢[0] e128 ≡ e128 :=
   EqTp.cong_Id d36 d313 d313
 private theorem d338 : E ∣ g1 ⊢[1] (.code e128) ≡ (.code e128) : (.univ 0) :=
   EqTm.cong_code (by decide) d337
 private theorem d339 : E ∣ g1 ⊢[1] (.code e128) ≡ piece21 : (.univ 0) :=
-  d338.trans_tm (((EqTm.app_lam d43.wf_left d313.wf_left).conv_eq d5.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d64 d336 d313).conv_eq d5.symm_tp))
+  d338.trans_tm
+      (((EqTm.app_lam d43.wf_left d313.wf_left).conv_eq d5.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d64 d336 d313).conv_eq d5.symm_tp))
 private theorem d340 : E ∣ g1 ⊢[0] e128 ≡ (.el piece21) :=
   (EqTp.el_code (by decide) d337.wf_left).symm_tp.trans_tp (EqTp.cong_el d339)
 private def e135 : Expr Lean.Name := .pi 0 0 (.el (.bvar 0)) (.el piece21)
@@ -839,7 +1033,9 @@ private def e137 : Expr Lean.Name := .lam 0 0 (.el e89) (.refl 0 (.bvar 0))
 private theorem d347 : E ∣ g20 ⊢[0] e137 ≡ e137 : (.pi 0 0 (.el e89) e136) :=
   EqTm.cong_lam d148 d346
 private theorem d348 : E ∣ g20 ⊢[0] e137 ≡ piece22 : (.pi 0 0 (.el e89) e136) :=
-  d347.trans_tm (((EqTm.app_lam d345.wf_left d145.wf_left).conv_eq d344.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d342 d317 d145).conv_eq d344.symm_tp))
+  d347.trans_tm
+      (((EqTm.app_lam d345.wf_left d145.wf_left).conv_eq d344.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d342 d317 d145).conv_eq d344.symm_tp))
 private theorem d349 : WfSb E g23 Expr.bvar [] :=
   trivialSb d149
 private theorem d350 : E ∣ g23 ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
@@ -854,19 +1050,32 @@ private theorem d353 : WfCtx E g44 :=
   WfCtx.snoc d159 d171.wf_left
 private theorem d354 : E ∣ g44 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d353 (l := 0) (by decide))
-private theorem d355 : E ∣ g25 ⊢[1] (.pi 0 1 (.el e102) (.univ 0)) ≡ (.pi 0 1 (.el e102) (.univ 0)) :=
+private theorem d355 : E ∣ g25 ⊢[1] (.pi 0 1 (.el e102) (.univ 0)) ≡
+    (.pi 0 1 (.el e102) (.univ 0)) :=
   EqTp.cong_pi d171 d354
 private def e138 : Expr Lean.Name := .pi 0 1 (.el e100) (.pi 0 1 (.el e102) (.univ 0))
 private theorem d356 : E ∣ g23 ⊢[1] e138 ≡ e138 :=
   EqTp.cong_pi d158 d355
-private theorem d357 : E ∣ g43 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d357 : E ∣ g43 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d351
 private theorem d358 : E ∣ g44 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d353 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d353
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d359 : E ∣ g44 ⊢[0] (.bvar 3) ≡ (.bvar 3) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d353 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d360 : E ∣ g44 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d353 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d353
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d361 : E ∣ g44 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d360
 private def g45 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g44
@@ -887,33 +1096,47 @@ private theorem d368 : E ∣ g44 ⊢[0] e139 ≡ e139 :=
   EqTp.cong_Id d365 d366 d367
 private theorem d369 : E ∣ g44 ⊢[1] (.code e139) ≡ (.code e139) : (.univ 0) :=
   EqTm.cong_code (by decide) d368
-private theorem d370 : E ∣ g25 ⊢[1] (.lam 0 1 (.el e102) (.code e139)) ≡ (.lam 0 1 (.el e102) (.code e139)) : (.pi 0 1 (.el e102) (.univ 0)) :=
+private theorem d370 : E ∣ g25 ⊢[1] (.lam 0 1 (.el e102) (.code e139)) ≡
+    (.lam 0 1 (.el e102) (.code e139)) : (.pi 0 1 (.el e102) (.univ 0)) :=
   EqTm.cong_lam d171 d369
 private def e140 : Expr Lean.Name := .lam 0 1 (.el e100) (.lam 0 1 (.el e102) (.code e139))
 private theorem d371 : E ∣ g23 ⊢[1] e140 ≡ e140 : e138 :=
   EqTm.cong_lam d158 d370
 private theorem d372 : E ∣ g23 ⊢[1] e140 ≡ piece18 : e138 :=
-  d371.trans_tm (((EqTm.app_lam d357.wf_left d157.wf_left).conv_eq d356.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d352 d350 d157).conv_eq d356.symm_tp))
-private theorem d373 : E ∣ g23 ⊢[1] (.lam 0 1 (.el e100) (.code e103)) ≡ piece19 : (.pi 0 1 (.el e100) (.univ 0)) :=
-  d176.trans_tm (((EqTm.app_lam d370.wf_left d200.wf_left).conv_eq d161.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d355 d372 d200).conv_eq d161.symm_tp))
+  d371.trans_tm
+      (((EqTm.app_lam d357.wf_left d157.wf_left).conv_eq d356.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d352 d350 d157).conv_eq d356.symm_tp))
+private theorem d373 : E ∣ g23 ⊢[1] (.lam 0 1 (.el e100) (.code e103)) ≡ piece19 :
+    (.pi 0 1 (.el e100) (.univ 0)) :=
+  d176.trans_tm
+      (((EqTm.app_lam d370.wf_left d200.wf_left).conv_eq d161.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d355 d372 d200).conv_eq d161.symm_tp))
 private theorem d374 : E ∣ g23 ⊢[1] (.code e136) ≡ (.code e136) : (.univ 0) :=
   EqTm.cong_code (by decide) d343
 private def e141 : Expr Lean.Name := .app 0 1 (.univ 0) piece19 (.bvar 0)
 private theorem d375 : E ∣ g23 ⊢[1] (.code e136) ≡ e141 : (.univ 0) :=
-  d374.trans_tm (((EqTm.app_lam d175.wf_left d200.wf_left).conv_eq d156.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d160 d373 d200).conv_eq d156.symm_tp))
+  d374.trans_tm
+      (((EqTm.app_lam d175.wf_left d200.wf_left).conv_eq d156.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d160 d373 d200).conv_eq d156.symm_tp))
 private theorem d376 : E ∣ g23 ⊢[0] e136 ≡ (.el e141) :=
   (EqTp.el_code (by decide) d343.wf_left).symm_tp.trans_tp (EqTp.cong_el d375)
-private theorem d377 : E ∣ g20 ⊢[0] (.refl 0 piece8) ≡ (.refl 0 piece8) : (.Id 0 (.el e89) piece8 piece8) :=
+private theorem d377 : E ∣ g20 ⊢[0] (.refl 0 piece8) ≡ (.refl 0 piece8) :
+    (.Id 0 (.el e89) piece8 piece8) :=
   EqTm.cong_refl d188
 private def e142 : Expr Lean.Name := .app 0 0 (.el e141) piece22 piece8
 private theorem d378 : E ∣ g20 ⊢[0] (.refl 0 piece8) ≡ e142 : (.Id 0 (.el e89) piece8 piece8) :=
-  d377.trans_tm (((EqTm.app_lam d346.wf_left d188.wf_left).conv_eq d312.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d376 d348 d188).conv_eq d312.symm_tp))
-private def e143 : Expr Lean.Name := .idRec 0 0 (.bvar 3) (.Id 0 (.el e102) piece15 piece17) (.refl 0 piece8) (.bvar 2) (.bvar 1)
+  d377.trans_tm
+      (((EqTm.app_lam d346.wf_left d188.wf_left).conv_eq d312.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d376 d348 d188).conv_eq d312.symm_tp))
+private def e143 : Expr Lean.Name := .idRec 0 0 (.bvar 3) (.Id 0 (.el e102) piece15 piece17)
+    (.refl 0 piece8) (.bvar 2) (.bvar 1)
 private theorem d379 : E ∣ g20 ⊢[0] e143 ≡ piece23 : (.Id 0 (.el e89) piece8 piece10) :=
   (EqTm.cong_idRec d179 d311 (d378.conv_eq d312) d205 d217).conv_eq d207.symm_tp
-private theorem d380 : E ∣ g19 ⊢[0] (.lam 0 0 (.el (.bvar 4)) e143) ≡ (.lam 0 0 (.el (.bvar 4)) piece23) : e110 :=
+private theorem d380 : E ∣ g19 ⊢[0] (.lam 0 0 (.el (.bvar 4)) e143) ≡
+    (.lam 0 0 (.el (.bvar 4)) piece23) : e110 :=
   EqTm.cong_lam d134 d379
-private def e144 : Expr Lean.Name := .lam 0 0 (.Id 0 piece4 (.bvar 1) (.bvar 0)) (.lam 0 0 (.el (.bvar 4)) e143)
+private def e144 : Expr Lean.Name := .lam 0 0 (.Id 0 piece4 (.bvar 1) (.bvar 0))
+    (.lam 0 0 (.el (.bvar 4)) e143)
 private def e145 : Expr Lean.Name := .lam 0 0 (.el piece6) (.lam 0 0 (.el (.bvar 4)) piece23)
 private theorem d381 : E ∣ g9 ⊢[0] e144 ≡ e145 : e111 :=
   EqTm.cong_lam d131 d380
@@ -925,7 +1148,8 @@ private theorem d383 : E ∣ g2 ⊢[0] e146 ≡ (.lam 0 0 piece0 piece24) : e112
 private def e147 : Expr Lean.Name := .lam 1 0 (.pi 0 1 (.el (.bvar 0)) (.univ 0)) e146
 private theorem d384 : E ∣ g0 ⊢[1] e147 ≡ piece25 : e114 :=
   EqTm.cong_lam d6 d383
-private theorem d385 : E ∣ [] ⊢[1] (.lam 1 1 (.univ 0) e147) ≡ happlyTerm : (.pi 1 1 (.univ 0) e114) :=
+private theorem d385 : E ∣ [] ⊢[1] (.lam 1 1 (.univ 0) e147) ≡ happlyTerm :
+    (.pi 1 1 (.univ 0) e114) :=
   EqTm.cong_lam d0 d384
 private theorem d386 : E ∣ g0 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d1 (l := 0) (by decide))
@@ -1018,7 +1242,9 @@ private def g53 : Ctx Lean.Name := ((.el (.bvar 2)), 0) :: g52
 private theorem d423 : WfCtx E g53 :=
   WfCtx.snoc d417 d422.wf_left
 private theorem d424 : E ∣ g53 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d423 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d423
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d425 : E ∣ g53 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d424
 private def e154 : Expr Lean.Name := .pi 0 0 (.el (.bvar 2)) (.el (.bvar 4))
@@ -1044,7 +1270,10 @@ private def g55 : Ctx Lean.Name := ((.el (.bvar 3)), 0) :: g54
 private theorem d434 : WfCtx E g55 :=
   WfCtx.snoc d429 d433.wf_left
 private theorem d435 : E ∣ g55 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d434 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d434
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d436 : E ∣ g55 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d435
 private theorem d437 : E ∣ g54 ⊢[0] e155 ≡ e155 :=
@@ -1063,13 +1292,17 @@ private theorem d442 : E ∣ g54 ⊢[0] (.el e83) ≡ (.el e83) :=
 private def e156 : Expr Lean.Name := .sigma 0 0 (.el (.code e154)) (.el e83)
 private theorem d443 : E ∣ g52 ⊢[0] (.sigma 0 0 e154 (.el e83)) ≡ e156 :=
   EqTp.cong_sigma d428 d442
-private theorem d444 : E ∣ g52 ⊢[1] (.code (.sigma 0 0 e154 (.el e83))) ≡ (.code e156) : (.univ 0) :=
+private theorem d444 : E ∣ g52 ⊢[1] (.code (.sigma 0 0 e154 (.el e83))) ≡ (.code e156) :
+    (.univ 0) :=
   EqTm.cong_code (by decide) d443
-private def e157 : Expr Lean.Name := .lam 1 1 (.pi 0 1 e151 (.univ 0)) (.code (.sigma 0 0 e154 (.el e83)))
+private def e157 : Expr Lean.Name := .lam 1 1 (.pi 0 1 e151 (.univ 0))
+    (.code (.sigma 0 0 e154 (.el e83)))
 private theorem d445 : E ∣ g48 ⊢[1] e157 ≡ (.lam 1 1 e152 (.code e156)) : e153 :=
   EqTm.cong_lam d415 d444
 private theorem d446 : E ∣ g48 ⊢[1] e157 ≡ piece33 : e153 :=
-  d445.trans_tm (((EqTm.app_lam d420.wf_left d407.wf_left).conv_eq d419.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d411 d400 d407).conv_eq d419.symm_tp))
+  d445.trans_tm
+      (((EqTm.app_lam d420.wf_left d407.wf_left).conv_eq d419.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d411 d400 d407).conv_eq d419.symm_tp))
 private theorem d447 : WfSb E g51 Expr.bvar [] :=
   trivialSb d413
 private theorem d448 : E ∣ g51 ⊢[1] piece32 ≡ piece32 : (.pi 1 1 (.univ 0) e150) :=
@@ -1082,7 +1315,9 @@ private def g57 : Ctx Lean.Name := ((.el (.bvar 2)), 0) :: g51
 private theorem d451 : WfCtx E g57 :=
   WfCtx.snoc d413 d450.wf_left
 private theorem d452 : E ∣ g57 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d451 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d451
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d453 : E ∣ g57 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d452
 private theorem d454 : E ∣ g51 ⊢[0] e154 ≡ e154 :=
@@ -1124,7 +1359,10 @@ private def g61 : Ctx Lean.Name := ((.el (.bvar 3)), 0) :: g60
 private theorem d469 : WfCtx E g61 :=
   WfCtx.snoc d463 d468.wf_left
 private theorem d470 : E ∣ g61 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d469 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d469
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d471 : E ∣ g61 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d470
 private theorem d472 : E ∣ g60 ⊢[0] e155 ≡ e155 :=
@@ -1142,14 +1380,20 @@ private theorem d476 : E ∣ g62 ⊢[1] (.bvar 1) ≡ (.bvar 1) : (.pi 0 1 e160 
 private theorem d477 : E ∣ g62 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e160 :=
   EqTm.refl_tm (WfTm.bvar d475 (Lookup.zero ..))
 private theorem d478 : E ∣ g62 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d475 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d475
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d479 : E ∣ g62 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d478
 private def g63 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g62
 private theorem d480 : WfCtx E g63 :=
   WfCtx.snoc d475 d479.wf_left
 private theorem d481 : E ∣ g63 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d480 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d480
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d482 : E ∣ g63 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d481
 private theorem d483 : E ∣ g62 ⊢[0] e160 ≡ e160 :=
@@ -1168,13 +1412,17 @@ private theorem d488 : E ∣ g62 ⊢[0] (.el e83) ≡ (.el e83) :=
 private def e161 : Expr Lean.Name := .sigma 0 0 (.el (.code e155)) (.el e83)
 private theorem d489 : E ∣ g60 ⊢[0] (.sigma 0 0 e155 (.el e83)) ≡ e161 :=
   EqTp.cong_sigma d474 d488
-private theorem d490 : E ∣ g60 ⊢[1] (.code (.sigma 0 0 e155 (.el e83))) ≡ (.code e161) : (.univ 0) :=
+private theorem d490 : E ∣ g60 ⊢[1] (.code (.sigma 0 0 e155 (.el e83))) ≡ (.code e161) :
+    (.univ 0) :=
   EqTm.cong_code (by decide) d489
-private def e162 : Expr Lean.Name := .lam 1 1 (.pi 0 1 e154 (.univ 0)) (.code (.sigma 0 0 e155 (.el e83)))
+private def e162 : Expr Lean.Name := .lam 1 1 (.pi 0 1 e154 (.univ 0))
+    (.code (.sigma 0 0 e155 (.el e83)))
 private theorem d491 : E ∣ g51 ⊢[1] e162 ≡ (.lam 1 1 e158 (.code e161)) : e159 :=
   EqTm.cong_lam d461 d490
 private theorem d492 : E ∣ g51 ⊢[1] e162 ≡ piece34 : e159 :=
-  d491.trans_tm (((EqTm.app_lam d466.wf_left d455.wf_left).conv_eq d465.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d457 d448 d455).conv_eq d465.symm_tp))
+  d491.trans_tm
+      (((EqTm.app_lam d466.wf_left d455.wf_left).conv_eq d465.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d457 d448 d455).conv_eq d465.symm_tp))
 private theorem d493 : WfSb E g59 Expr.bvar [] :=
   trivialSb d459
 private theorem d494 : E ∣ g59 ⊢[1] piece32 ≡ piece32 : (.pi 1 1 (.univ 0) e150) :=
@@ -1191,7 +1439,9 @@ private theorem d498 : WfSb E g65 Expr.bvar [] :=
 private theorem d499 : E ∣ g65 ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
   wkTerm d46 d498
 private theorem d500 : E ∣ g65 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d497 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d497
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private def g66 : Ctx Lean.Name := ((.univ 0), 1) :: g65
 private theorem d501 : WfSb E g66 Expr.bvar g0 :=
   extendSb d498 d0.wf_left
@@ -1203,7 +1453,10 @@ private def g67 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g65
 private theorem d504 : WfCtx E g67 :=
   WfCtx.snoc d497 d503.wf_left
 private theorem d505 : E ∣ g67 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d504 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d504
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d506 : E ∣ g67 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d505
 private def g68 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g67
@@ -1211,15 +1464,21 @@ private theorem d507 : WfCtx E g68 :=
   WfCtx.snoc d504 d506.wf_left
 private theorem d508 : E ∣ g68 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d507 (l := 0) (by decide))
-private theorem d509 : E ∣ g67 ⊢[1] (.pi 0 1 (.el (.bvar 5)) (.univ 0)) ≡ (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
+private theorem d509 : E ∣ g67 ⊢[1] (.pi 0 1 (.el (.bvar 5)) (.univ 0)) ≡
+    (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
   EqTp.cong_pi d506 d508
 private def e163 : Expr Lean.Name := .pi 0 1 (.el (.bvar 4)) (.pi 0 1 (.el (.bvar 5)) (.univ 0))
 private theorem d510 : E ∣ g65 ⊢[1] e163 ≡ e163 :=
   EqTp.cong_pi d503 d509
-private theorem d511 : E ∣ g66 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d511 : E ∣ g66 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d501
 private theorem d512 : E ∣ g68 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d507 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d507
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d513 : E ∣ g68 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d512
 private theorem d514 : E ∣ g68 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.el (.bvar 6)) :=
@@ -1234,10 +1493,13 @@ private theorem d517 : E ∣ g68 ⊢[1] (.code e164) ≡ (.code e164) : (.univ 0
 private def e165 : Expr Lean.Name := .lam 0 1 (.el (.bvar 5)) (.code e164)
 private theorem d518 : E ∣ g67 ⊢[1] e165 ≡ e165 : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
   EqTm.cong_lam d506 d517
-private theorem d519 : E ∣ g65 ⊢[1] (.lam 0 1 (.el (.bvar 4)) e165) ≡ (.lam 0 1 (.el (.bvar 4)) e165) : e163 :=
+private theorem d519 : E ∣ g65 ⊢[1] (.lam 0 1 (.el (.bvar 4)) e165) ≡
+    (.lam 0 1 (.el (.bvar 4)) e165) : e163 :=
   EqTm.cong_lam d503 d518
 private theorem d520 : E ∣ g65 ⊢[1] (.lam 0 1 (.el (.bvar 4)) e165) ≡ piece37 : e163 :=
-  d519.trans_tm (((EqTm.app_lam d511.wf_left d500.wf_left).conv_eq d510.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d502 d499 d500).conv_eq d510.symm_tp))
+  d519.trans_tm
+      (((EqTm.app_lam d511.wf_left d500.wf_left).conv_eq d510.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d502 d499 d500).conv_eq d510.symm_tp))
 private theorem d521 : E ∣ g65 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e155 :=
   EqTm.refl_tm (WfTm.bvar d497 (Lookup.succ _ (Lookup.zero ..)))
 private def e166 : Expr Lean.Name := .pi 0 0 (.el (.bvar 4)) (.el (.bvar 4))
@@ -1246,7 +1508,9 @@ private theorem d522 : E ∣ g65 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e166 :=
 private theorem d523 : E ∣ g65 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 4)) :=
   EqTm.refl_tm (WfTm.bvar d497 (Lookup.zero ..))
 private theorem d524 : E ∣ g67 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d504 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d504
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d525 : E ∣ g67 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d524
 private theorem d526 : E ∣ g65 ⊢[1] (.bvar 3) ≡ (.bvar 3) : (.univ 0) :=
@@ -1260,14 +1524,18 @@ private def g69 : Ctx Lean.Name := ((.el (.bvar 3)), 0) :: g65
 private theorem d529 : WfCtx E g69 :=
   WfCtx.snoc d497 d527.wf_left
 private theorem d530 : E ∣ g69 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d529 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d529
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d531 : E ∣ g69 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d530
 private theorem d532 : E ∣ g65 ⊢[0] piece38 ≡ piece38 : (.el (.bvar 4)) :=
   (EqTm.cong_app d531 d521 d528).conv_eq d503.symm_tp
 private theorem d533 : E ∣ g67 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d504 (l := 0) (by decide))
-private theorem d534 : E ∣ g65 ⊢[1] (.pi 0 1 (.el (.bvar 4)) (.univ 0)) ≡ (.pi 0 1 (.el (.bvar 4)) (.univ 0)) :=
+private theorem d534 : E ∣ g65 ⊢[1] (.pi 0 1 (.el (.bvar 4)) (.univ 0)) ≡
+    (.pi 0 1 (.el (.bvar 4)) (.univ 0)) :=
   EqTp.cong_pi d503 d533
 private theorem d535 : E ∣ g67 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e160 :=
   EqTm.refl_tm (WfTm.bvar d504 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
@@ -1277,7 +1545,10 @@ private theorem d536 : E ∣ g67 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e168 :=
 private theorem d537 : E ∣ g67 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d504 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d538 : E ∣ g68 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d507 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d507
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d539 : E ∣ g68 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d538
 private def e169 : Expr Lean.Name := .app 0 0 (.el (.bvar 5)) (.bvar 3) (.bvar 1)
@@ -1287,7 +1558,11 @@ private def g70 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g67
 private theorem d541 : WfCtx E g70 :=
   WfCtx.snoc d504 d525.wf_left
 private theorem d542 : E ∣ g70 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d541 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d541
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d543 : E ∣ g70 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d542
 private def e170 : Expr Lean.Name := .app 0 0 (.el (.bvar 6)) (.bvar 2) e169
@@ -1305,7 +1580,9 @@ private theorem d548 : E ∣ g65 ⊢[1] e172 ≡ e172 : (.pi 0 1 (.el (.bvar 4))
   EqTm.cong_lam d503 d547
 private def e173 : Expr Lean.Name := .app 0 1 (.pi 0 1 (.el (.bvar 5)) (.univ 0)) piece37 piece38
 private theorem d549 : E ∣ g65 ⊢[1] e172 ≡ e173 : (.pi 0 1 (.el (.bvar 4)) (.univ 0)) :=
-  d548.trans_tm (((EqTm.app_lam d518.wf_left d532.wf_left).conv_eq d534.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d509 d520 d532).conv_eq d534.symm_tp))
+  d548.trans_tm
+      (((EqTm.app_lam d518.wf_left d532.wf_left).conv_eq d534.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d509 d520 d532).conv_eq d534.symm_tp))
 private theorem d550 : E ∣ g65 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d497 (l := 0) (by decide))
 private def e174 : Expr Lean.Name := .Id 0 (.el (.bvar 4)) piece38 (.bvar 0)
@@ -1314,7 +1591,9 @@ private theorem d551 : E ∣ g65 ⊢[0] e174 ≡ e174 :=
 private theorem d552 : E ∣ g65 ⊢[1] (.code e174) ≡ (.code e174) : (.univ 0) :=
   EqTm.cong_code (by decide) d551
 private theorem d553 : E ∣ g65 ⊢[1] (.code e174) ≡ piece39 : (.univ 0) :=
-  d552.trans_tm (((EqTm.app_lam d547.wf_left d523.wf_left).conv_eq d550.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d533 d549 d523).conv_eq d550.symm_tp))
+  d552.trans_tm
+      (((EqTm.app_lam d547.wf_left d523.wf_left).conv_eq d550.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d533 d549 d523).conv_eq d550.symm_tp))
 private theorem d554 : E ∣ g65 ⊢[0] e174 ≡ (.el piece39) :=
   (EqTp.el_code (by decide) d551.wf_left).symm_tp.trans_tp (EqTp.cong_el d553)
 private def e175 : Expr Lean.Name := .pi 0 0 (.el (.bvar 3)) (.el piece39)
@@ -1328,7 +1607,8 @@ private theorem d557 : E ∣ g48 ⊢[1] (.lam 0 1 e151 e176) ≡ piece40 : (.pi 
 private def e177 : Expr Lean.Name := .lam 0 1 e148 (.lam 0 1 e151 e176)
 private theorem d558 : E ∣ g46 ⊢[1] e177 ≡ (.lam 0 1 e148 piece40) : piece36 :=
   EqTm.cong_lam d393 d557
-private theorem d559 : E ∣ g0 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ piece41 : (.pi 1 1 (.univ 0) piece36) :=
+private theorem d559 : E ∣ g0 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ piece41 :
+    (.pi 1 1 (.univ 0) piece36) :=
   EqTm.cong_lam d386 d558
 private def e178 : Expr Lean.Name := .lam 1 1 (.univ 0) (.lam 1 1 (.univ 0) e177)
 private def e179 : Expr Lean.Name := .pi 1 1 (.univ 0) (.pi 1 1 (.univ 0) piece36)
@@ -1337,7 +1617,9 @@ private theorem d560 : E ∣ [] ⊢[1] e178 ≡ (.lam 1 1 (.univ 0) piece41) : e
 private theorem d561 : E ∣ g59 ⊢[1] e178 ≡ (.lam 1 1 (.univ 0) piece41) : e179 :=
   wkTerm d560 d493
 private theorem d562 : E ∣ g59 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d459 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d459
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d563 : E ∣ g46 ⊢[1] piece36 ≡ piece36 :=
   EqTp.cong_pi d393 d416
 private theorem d564 : E ∣ g0 ⊢[1] (.pi 1 1 (.univ 0) piece36) ≡ (.pi 1 1 (.univ 0) piece36) :=
@@ -1350,7 +1632,10 @@ private theorem d566 : E ∣ g71 ⊢[1] (.pi 1 1 (.univ 0) piece36) ≡ (.pi 1 1
 private theorem d567 : WfCtx E g71 :=
   WfCtx.snoc d459 d460.wf_left
 private theorem d568 : E ∣ g71 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d567 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d567
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d569 : E ∣ g71 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d568
 private def g72 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g71
@@ -1374,7 +1659,12 @@ private def g74 : Ctx Lean.Name := ((.el (.bvar 1)), 0) :: g73
 private theorem d577 : WfCtx E g74 :=
   WfCtx.snoc d574 d576.wf_left
 private theorem d578 : E ∣ g74 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d577 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d577
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d579 : E ∣ g74 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d578
 private def e181 : Expr Lean.Name := .pi 0 0 (.el (.bvar 1)) (.el (.bvar 7))
@@ -1391,27 +1681,42 @@ private theorem d584 : E ∣ g71 ⊢[1] piece35 ≡ piece35 :=
   EqTp.cong_pi d573 d583
 private theorem d585 : E ∣ g59 ⊢[1] (.pi 1 1 (.univ 0) piece35) ≡ (.pi 1 1 (.univ 0) piece35) :=
   EqTp.cong_pi d460 d584
-private theorem d586 : E ∣ g51 ⊢[0] (.pi 0 0 (.el (.bvar 3)) e174) ≡ (.pi 0 0 (.el (.bvar 3)) e174) :=
+private theorem d586 : E ∣ g51 ⊢[0] (.pi 0 0 (.el (.bvar 3)) e174) ≡
+    (.pi 0 0 (.el (.bvar 3)) e174) :=
   EqTp.cong_pi d496 d551
 private theorem d587 : E ∣ g51 ⊢[1] e176 ≡ e176 : (.univ 0) :=
   EqTm.cong_code (by decide) d586
-private theorem d588 : E ∣ g48 ⊢[1] (.lam 0 1 e151 e176) ≡ (.lam 0 1 e151 e176) : (.pi 0 1 e151 (.univ 0)) :=
+private theorem d588 : E ∣ g48 ⊢[1] (.lam 0 1 e151 e176) ≡ (.lam 0 1 e151 e176) :
+    (.pi 0 1 e151 (.univ 0)) :=
   EqTm.cong_lam d406 d587
 private theorem d589 : E ∣ g46 ⊢[1] e177 ≡ e177 : piece36 :=
   EqTm.cong_lam d393 d588
-private theorem d590 : E ∣ g0 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ (.lam 1 1 (.univ 0) e177) : (.pi 1 1 (.univ 0) piece36) :=
+private theorem d590 : E ∣ g0 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ (.lam 1 1 (.univ 0) e177) :
+    (.pi 1 1 (.univ 0) piece36) :=
   EqTm.cong_lam d386 d589
-private theorem d591 : E ∣ g71 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ (.lam 1 1 (.univ 0) e177) : (.pi 1 1 (.univ 0) piece36) :=
+private theorem d591 : E ∣ g71 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ (.lam 1 1 (.univ 0) e177) :
+    (.pi 1 1 (.univ 0) piece36) :=
   wkTerm d590 d565
 private theorem d592 : E ∣ g75 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d581 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d581
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d593 : E ∣ g75 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d592
 private def g76 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g75
 private theorem d594 : WfCtx E g76 :=
   WfCtx.snoc d581 d593.wf_left
 private theorem d595 : E ∣ g76 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d594 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d594
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d596 : E ∣ g76 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d595
 private def e182 : Expr Lean.Name := .pi 0 0 (.el (.bvar 3)) (.el (.bvar 9))
@@ -1426,7 +1731,9 @@ private def g77 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g76
 private theorem d600 : WfCtx E g77 :=
   WfCtx.snoc d594 d596.wf_left
 private theorem d601 : E ∣ g77 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d600 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d600
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d602 : E ∣ g77 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d601
 private theorem d603 : E ∣ g76 ⊢[1] (.bvar 3) ≡ (.bvar 3) : (.univ 0) :=
@@ -1439,7 +1746,14 @@ private def g78 : Ctx Lean.Name := ((.el (.bvar 3)), 0) :: g76
 private theorem d606 : WfCtx E g78 :=
   WfCtx.snoc d594 d604.wf_left
 private theorem d607 : E ∣ g78 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d606 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d606
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d608 : E ∣ g78 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d607
 private def e184 : Expr Lean.Name := .app 0 0 (.el (.bvar 9)) (.bvar 1) e167
@@ -1448,20 +1762,26 @@ private theorem d609 : E ∣ g76 ⊢[0] e184 ≡ e184 : (.el (.bvar 8)) :=
 private def e185 : Expr Lean.Name := .Id 0 (.el (.bvar 8)) e184 (.bvar 0)
 private theorem d610 : E ∣ g76 ⊢[0] e185 ≡ e185 :=
   EqTp.cong_Id d596 d609 d599
-private theorem d611 : E ∣ g75 ⊢[0] (.pi 0 0 (.el (.bvar 7)) e185) ≡ (.pi 0 0 (.el (.bvar 7)) e185) :=
+private theorem d611 : E ∣ g75 ⊢[0] (.pi 0 0 (.el (.bvar 7)) e185) ≡
+    (.pi 0 0 (.el (.bvar 7)) e185) :=
   EqTp.cong_pi d593 d610
 private def e186 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 7)) e185)
 private theorem d612 : E ∣ g75 ⊢[1] e186 ≡ e186 : (.univ 0) :=
   EqTm.cong_code (by decide) d611
-private theorem d613 : E ∣ g73 ⊢[1] (.lam 0 1 e181 e186) ≡ (.lam 0 1 e181 e186) : (.pi 0 1 e181 (.univ 0)) :=
+private theorem d613 : E ∣ g73 ⊢[1] (.lam 0 1 e181 e186) ≡ (.lam 0 1 e181 e186) :
+    (.pi 0 1 e181 (.univ 0)) :=
   EqTm.cong_lam d580 d612
 private def e187 : Expr Lean.Name := .lam 0 1 e180 (.lam 0 1 e181 e186)
 private theorem d614 : E ∣ g71 ⊢[1] e187 ≡ e187 : piece35 :=
   EqTm.cong_lam d573 d613
-private theorem d615 : E ∣ g59 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ (.lam 1 1 (.univ 0) e187) : (.pi 1 1 (.univ 0) piece35) :=
+private theorem d615 : E ∣ g59 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ (.lam 1 1 (.univ 0) e187) :
+    (.pi 1 1 (.univ 0) piece35) :=
   EqTm.cong_lam d460 d614
-private theorem d616 : E ∣ g59 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ piece42 : (.pi 1 1 (.univ 0) piece35) :=
-  d615.trans_tm (((EqTm.app_lam d591.wf_left d562.wf_left).conv_eq d585.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d566 d561 d562).conv_eq d585.symm_tp))
+private theorem d616 : E ∣ g59 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ piece42 :
+    (.pi 1 1 (.univ 0) piece35) :=
+  d615.trans_tm
+      (((EqTm.app_lam d591.wf_left d562.wf_left).conv_eq d585.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d566 d561 d562).conv_eq d585.symm_tp))
 private theorem d617 : E ∣ g59 ⊢[1] (.bvar 3) ≡ (.bvar 3) : (.univ 0) :=
   EqTm.refl_tm (WfTm.bvar d459 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d618 : E ∣ g59 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
@@ -1470,7 +1790,9 @@ private def g79 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g59
 private theorem d619 : WfCtx E g79 :=
   WfCtx.snoc d459 d618.wf_left
 private theorem d620 : E ∣ g79 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d619 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d619
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d621 : E ∣ g79 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d620
 private theorem d622 : E ∣ g59 ⊢[0] e166 ≡ e166 :=
@@ -1479,14 +1801,20 @@ private def g80 : Ctx Lean.Name := (e166, 0) :: g59
 private theorem d623 : WfCtx E g80 :=
   WfCtx.snoc d459 d622.wf_left
 private theorem d624 : E ∣ g80 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d623 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d623
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d625 : E ∣ g80 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d624
 private def g81 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g80
 private theorem d626 : WfCtx E g81 :=
   WfCtx.snoc d623 d625.wf_left
 private theorem d627 : E ∣ g81 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d626 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d626
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d628 : E ∣ g81 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d627
 private theorem d629 : E ∣ g80 ⊢[0] e160 ≡ e160 :=
@@ -1502,14 +1830,23 @@ private def e188 : Expr Lean.Name := .pi 0 1 e166 (.pi 0 1 e160 (.univ 0))
 private theorem d633 : E ∣ g59 ⊢[1] e188 ≡ e188 :=
   EqTp.cong_pi d622 d632
 private theorem d634 : E ∣ g82 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d630 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d630
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d635 : E ∣ g82 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d634
 private def g83 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g82
 private theorem d636 : WfCtx E g83 :=
   WfCtx.snoc d630 d635.wf_left
 private theorem d637 : E ∣ g83 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d636 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d636
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d638 : E ∣ g83 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d637
 private def e189 : Expr Lean.Name := .pi 0 0 (.el (.bvar 6)) (.el (.bvar 8))
@@ -1524,11 +1861,20 @@ private def g84 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g83
 private theorem d642 : WfCtx E g84 :=
   WfCtx.snoc d636 d638.wf_left
 private theorem d643 : E ∣ g84 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d642 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d642
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d644 : E ∣ g84 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d643
 private theorem d645 : E ∣ g83 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d636 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d636
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d646 : E ∣ g83 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d645
 private def e191 : Expr Lean.Name := .app 0 0 (.el (.bvar 7)) (.bvar 2) (.bvar 0)
@@ -1538,7 +1884,13 @@ private def g85 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g83
 private theorem d648 : WfCtx E g85 :=
   WfCtx.snoc d636 d646.wf_left
 private theorem d649 : E ∣ g85 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d648 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d648
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d650 : E ∣ g85 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d649
 private def e192 : Expr Lean.Name := .app 0 0 (.el (.bvar 8)) (.bvar 1) e191
@@ -1547,19 +1899,23 @@ private theorem d651 : E ∣ g83 ⊢[0] e192 ≡ e192 : (.el (.bvar 7)) :=
 private def e193 : Expr Lean.Name := .Id 0 (.el (.bvar 7)) e192 (.bvar 0)
 private theorem d652 : E ∣ g83 ⊢[0] e193 ≡ e193 :=
   EqTp.cong_Id d638 d651 d641
-private theorem d653 : E ∣ g82 ⊢[0] (.pi 0 0 (.el (.bvar 6)) e193) ≡ (.pi 0 0 (.el (.bvar 6)) e193) :=
+private theorem d653 : E ∣ g82 ⊢[0] (.pi 0 0 (.el (.bvar 6)) e193) ≡
+    (.pi 0 0 (.el (.bvar 6)) e193) :=
   EqTp.cong_pi d635 d652
 private def e194 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 6)) e193)
 private theorem d654 : E ∣ g82 ⊢[1] e194 ≡ e194 : (.univ 0) :=
   EqTm.cong_code (by decide) d653
-private theorem d655 : E ∣ g80 ⊢[1] (.lam 0 1 e160 e194) ≡ (.lam 0 1 e160 e194) : (.pi 0 1 e160 (.univ 0)) :=
+private theorem d655 : E ∣ g80 ⊢[1] (.lam 0 1 e160 e194) ≡ (.lam 0 1 e160 e194) :
+    (.pi 0 1 e160 (.univ 0)) :=
   EqTm.cong_lam d629 d654
 private def e195 : Expr Lean.Name := .lam 0 1 e166 (.lam 0 1 e160 e194)
 private theorem d656 : E ∣ g59 ⊢[1] e195 ≡ e195 : e188 :=
   EqTm.cong_lam d622 d655
 private def e196 : Expr Lean.Name := .app 1 1 piece35 piece42 (.bvar 3)
 private theorem d657 : E ∣ g59 ⊢[1] e195 ≡ e196 : e188 :=
-  d656.trans_tm (((EqTm.app_lam d614.wf_left d617.wf_left).conv_eq d633.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d584 d616 d617).conv_eq d633.symm_tp))
+  d656.trans_tm
+      (((EqTm.app_lam d614.wf_left d617.wf_left).conv_eq d633.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d584 d616 d617).conv_eq d633.symm_tp))
 private theorem d658 : E ∣ g59 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e166 :=
   EqTm.refl_tm (WfTm.bvar d459 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d659 : E ∣ g59 ⊢[0] (.el (.bvar 3)) ≡ (.el (.bvar 3)) :=
@@ -1568,7 +1924,10 @@ private def g86 : Ctx Lean.Name := ((.el (.bvar 3)), 0) :: g59
 private theorem d660 : WfCtx E g86 :=
   WfCtx.snoc d459 d659.wf_left
 private theorem d661 : E ∣ g86 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d660 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d660
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d662 : E ∣ g86 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d661
 private theorem d663 : E ∣ g59 ⊢[0] e155 ≡ e155 :=
@@ -1581,14 +1940,21 @@ private theorem d665 : E ∣ g87 ⊢[1] (.univ 0) ≡ (.univ 0) :=
 private theorem d666 : E ∣ g59 ⊢[1] (.pi 0 1 e155 (.univ 0)) ≡ (.pi 0 1 e155 (.univ 0)) :=
   EqTp.cong_pi d663 d665
 private theorem d667 : E ∣ g87 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d664 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d664
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d668 : E ∣ g87 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d667
 private def g88 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g87
 private theorem d669 : WfCtx E g88 :=
   WfCtx.snoc d664 d668.wf_left
 private theorem d670 : E ∣ g88 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d669 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d669
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d671 : E ∣ g88 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d670
 private def e197 : Expr Lean.Name := .pi 0 0 (.el (.bvar 5)) (.el (.bvar 7))
@@ -1596,18 +1962,27 @@ private theorem d672 : E ∣ g88 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e197 :=
   EqTm.refl_tm (WfTm.bvar d669 (Lookup.succ _ (Lookup.zero ..)))
 private def e198 : Expr Lean.Name := .pi 0 0 (.el (.bvar 6)) (.el (.bvar 6))
 private theorem d673 : E ∣ g88 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e198 :=
-  EqTm.refl_tm (WfTm.bvar d669 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d669
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d674 : E ∣ g88 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d669 (Lookup.zero ..))
 private def g89 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g88
 private theorem d675 : WfCtx E g89 :=
   WfCtx.snoc d669 d671.wf_left
 private theorem d676 : E ∣ g89 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d675 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d675
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d677 : E ∣ g89 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d676
 private theorem d678 : E ∣ g88 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d669 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d669
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d679 : E ∣ g88 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d678
 private def e199 : Expr Lean.Name := .app 0 0 (.el (.bvar 6)) (.bvar 4) (.bvar 0)
@@ -1617,7 +1992,12 @@ private def g90 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g88
 private theorem d681 : WfCtx E g90 :=
   WfCtx.snoc d669 d679.wf_left
 private theorem d682 : E ∣ g90 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d681 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d681
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d683 : E ∣ g90 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d682
 private def e200 : Expr Lean.Name := .app 0 0 (.el (.bvar 7)) (.bvar 1) e199
@@ -1626,19 +2006,26 @@ private theorem d684 : E ∣ g88 ⊢[0] e200 ≡ e200 : (.el (.bvar 6)) :=
 private def e201 : Expr Lean.Name := .Id 0 (.el (.bvar 6)) e200 (.bvar 0)
 private theorem d685 : E ∣ g88 ⊢[0] e201 ≡ e201 :=
   EqTp.cong_Id d671 d684 d674
-private theorem d686 : E ∣ g87 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e201) ≡ (.pi 0 0 (.el (.bvar 5)) e201) :=
+private theorem d686 : E ∣ g87 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e201) ≡
+    (.pi 0 0 (.el (.bvar 5)) e201) :=
   EqTp.cong_pi d668 d685
 private def e202 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 5)) e201)
 private theorem d687 : E ∣ g87 ⊢[1] e202 ≡ e202 : (.univ 0) :=
   EqTm.cong_code (by decide) d686
-private theorem d688 : E ∣ g59 ⊢[1] (.lam 0 1 e155 e202) ≡ (.lam 0 1 e155 e202) : (.pi 0 1 e155 (.univ 0)) :=
+private theorem d688 : E ∣ g59 ⊢[1] (.lam 0 1 e155 e202) ≡ (.lam 0 1 e155 e202) :
+    (.pi 0 1 e155 (.univ 0)) :=
   EqTm.cong_lam d663 d687
 private theorem d689 : E ∣ g59 ⊢[1] (.lam 0 1 e155 e202) ≡ piece43 : (.pi 0 1 e155 (.univ 0)) :=
-  d688.trans_tm (((EqTm.app_lam d655.wf_left d658.wf_left).conv_eq d666.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d632 d657 d658).conv_eq d666.symm_tp))
+  d688.trans_tm
+      (((EqTm.app_lam d655.wf_left d658.wf_left).conv_eq d666.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d632 d657 d658).conv_eq d666.symm_tp))
 private theorem d690 : E ∣ g59 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e155 :=
   EqTm.refl_tm (WfTm.bvar d459 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d691 : E ∣ g79 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d619 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d619
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d692 : E ∣ g79 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d691
 private theorem d693 : E ∣ g79 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e160 :=
@@ -1651,7 +2038,10 @@ private def g91 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g79
 private theorem d696 : WfCtx E g91 :=
   WfCtx.snoc d619 d692.wf_left
 private theorem d697 : E ∣ g91 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d696 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d696
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d698 : E ∣ g91 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d697
 private def e203 : Expr Lean.Name := .app 0 0 (.el (.bvar 5)) (.bvar 3) (.bvar 0)
@@ -1661,7 +2051,11 @@ private def g92 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g79
 private theorem d700 : WfCtx E g92 :=
   WfCtx.snoc d619 d621.wf_left
 private theorem d701 : E ∣ g92 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d700 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d700
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d702 : E ∣ g92 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d701
 private def e204 : Expr Lean.Name := .app 0 0 (.el (.bvar 6)) (.bvar 2) e203
@@ -1670,14 +2064,17 @@ private theorem d703 : E ∣ g79 ⊢[0] e204 ≡ e204 : (.el (.bvar 5)) :=
 private def e205 : Expr Lean.Name := .Id 0 (.el (.bvar 5)) e204 (.bvar 0)
 private theorem d704 : E ∣ g79 ⊢[0] e205 ≡ e205 :=
   EqTp.cong_Id d692 d703 d695
-private theorem d705 : E ∣ g59 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e205) ≡ (.pi 0 0 (.el (.bvar 4)) e205) :=
+private theorem d705 : E ∣ g59 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e205) ≡
+    (.pi 0 0 (.el (.bvar 4)) e205) :=
   EqTp.cong_pi d618 d704
 private def e206 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 4)) e205)
 private theorem d706 : E ∣ g59 ⊢[1] e206 ≡ e206 : (.univ 0) :=
   EqTm.cong_code (by decide) d705
 private def e207 : Expr Lean.Name := .app 0 1 (.univ 0) piece43 (.bvar 1)
 private theorem d707 : E ∣ g59 ⊢[1] e206 ≡ e207 : (.univ 0) :=
-  d706.trans_tm (((EqTm.app_lam d687.wf_left d690.wf_left).conv_eq d460.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d665 d689 d690).conv_eq d460.symm_tp))
+  d706.trans_tm
+      (((EqTm.app_lam d687.wf_left d690.wf_left).conv_eq d460.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d665 d689 d690).conv_eq d460.symm_tp))
 private theorem d708 : E ∣ g71 ⊢[1] e150 ≡ e150 :=
   wkType d409 d565
 private theorem d709 : E ∣ g59 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e205) ≡ (.el e206) :=
@@ -1703,31 +2100,47 @@ private theorem d716 : E ∣ g59 ⊢[1] (.pi 1 1 e208 (.univ 0)) ≡ e209 :=
 private theorem d717 : E ∣ g71 ⊢[1] e149 ≡ e149 : e150 :=
   wkTerm d396 d565
 private theorem d718 : E ∣ g94 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d714 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d714
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d719 : E ∣ g94 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d718
 private def g95 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g94
 private theorem d720 : WfCtx E g95 :=
   WfCtx.snoc d714 d719.wf_left
 private theorem d721 : E ∣ g95 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d720 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d720
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d722 : E ∣ g95 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d721
 private theorem d723 : E ∣ g95 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e197 :=
   EqTm.refl_tm (WfTm.bvar d720 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d724 : E ∣ g95 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e198 :=
-  EqTm.refl_tm (WfTm.bvar d720 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d720
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d725 : E ∣ g95 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d720 (Lookup.zero ..))
 private def g96 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g95
 private theorem d726 : WfCtx E g96 :=
   WfCtx.snoc d720 d722.wf_left
 private theorem d727 : E ∣ g96 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d726 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d726
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d728 : E ∣ g96 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d727
 private theorem d729 : E ∣ g95 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d720 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d720
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d730 : E ∣ g95 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d729
 private theorem d731 : E ∣ g95 ⊢[0] e199 ≡ e199 : (.el (.bvar 5)) :=
@@ -1736,7 +2149,12 @@ private def g97 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g95
 private theorem d732 : WfCtx E g97 :=
   WfCtx.snoc d720 d730.wf_left
 private theorem d733 : E ∣ g97 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d732 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d732
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d734 : E ∣ g97 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d733
 private def e210 : Expr Lean.Name := .app 0 0 (.el (.bvar 7)) (.bvar 3) e199
@@ -1745,7 +2163,8 @@ private theorem d735 : E ∣ g95 ⊢[0] e210 ≡ e210 : (.el (.bvar 6)) :=
 private def e211 : Expr Lean.Name := .Id 0 (.el (.bvar 6)) e210 (.bvar 0)
 private theorem d736 : E ∣ g95 ⊢[0] e211 ≡ e211 :=
   EqTp.cong_Id d722 d735 d725
-private theorem d737 : E ∣ g94 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e211) ≡ (.pi 0 0 (.el (.bvar 5)) e211) :=
+private theorem d737 : E ∣ g94 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e211) ≡
+    (.pi 0 0 (.el (.bvar 5)) e211) :=
   EqTp.cong_pi d719 d736
 private def e212 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 5)) e211)
 private theorem d738 : E ∣ g94 ⊢[1] e212 ≡ e212 : (.univ 0) :=
@@ -1764,31 +2183,54 @@ private theorem d741 : E ∣ g98 ⊢[1] (.bvar 1) ≡ (.bvar 1) : e216 :=
 private theorem d742 : E ∣ g98 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.pi 0 0 (.el (.bvar 6)) e215) :=
   EqTm.refl_tm (WfTm.bvar d740 (Lookup.zero ..))
 private theorem d743 : E ∣ g98 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d740 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d740
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d744 : E ∣ g98 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d743
 private def g99 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g98
 private theorem d745 : WfCtx E g99 :=
   WfCtx.snoc d740 d744.wf_left
 private theorem d746 : E ∣ g99 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d745 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d745
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d747 : E ∣ g99 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d746
 private theorem d748 : E ∣ g99 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e189 :=
-  EqTm.refl_tm (WfTm.bvar d745 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d745
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d749 : E ∣ g99 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e190 :=
-  EqTm.refl_tm (WfTm.bvar d745 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d745
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d750 : E ∣ g99 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d745 (Lookup.zero ..))
 private def g100 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g99
 private theorem d751 : WfCtx E g100 :=
   WfCtx.snoc d745 d747.wf_left
 private theorem d752 : E ∣ g100 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d751 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d751
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d753 : E ∣ g100 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d752
 private theorem d754 : E ∣ g99 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d745 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d745
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d755 : E ∣ g99 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d754
 private theorem d756 : E ∣ g99 ⊢[0] e213 ≡ e213 : (.el (.bvar 6)) :=
@@ -1797,14 +2239,21 @@ private def g101 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g99
 private theorem d757 : WfCtx E g101 :=
   WfCtx.snoc d745 d755.wf_left
 private theorem d758 : E ∣ g101 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d757 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d757
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d759 : E ∣ g101 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d758
 private theorem d760 : E ∣ g99 ⊢[0] e214 ≡ e214 : (.el (.bvar 7)) :=
   (EqTm.cong_app d759 d748 d756).conv_eq d747.symm_tp
 private theorem d761 : E ∣ g99 ⊢[0] e215 ≡ e215 :=
   EqTp.cong_Id d747 d760 d750
-private theorem d762 : E ∣ g98 ⊢[0] (.pi 0 0 (.el (.bvar 6)) e215) ≡ (.pi 0 0 (.el (.bvar 6)) e215) :=
+private theorem d762 : E ∣ g98 ⊢[0] (.pi 0 0 (.el (.bvar 6)) e215) ≡
+    (.pi 0 0 (.el (.bvar 6)) e215) :=
   EqTp.cong_pi d744 d761
 private def g102 : Ctx Lean.Name := ((.pi 0 0 (.el (.bvar 6)) e215), 0) :: g98
 private theorem d763 : WfCtx E g102 :=
@@ -1824,10 +2273,14 @@ private def e218 : Expr Lean.Name := .code (.sigma 0 0 (.el e212) (.el e83))
 private theorem d769 : E ∣ g94 ⊢[1] (.code e217) ≡ e218 : (.univ 0) :=
   EqTm.cong_code (by decide) d768
 private def e219 : Expr Lean.Name := .lam 1 1 (.pi 0 1 (.el e206) (.univ 0)) e218
-private theorem d770 : E ∣ g59 ⊢[1] (.lam 1 1 e208 (.code e217)) ≡ e219 : (.pi 1 1 e208 (.univ 0)) :=
+private theorem d770 : E ∣ g59 ⊢[1] (.lam 1 1 e208 (.code e217)) ≡ e219 :
+    (.pi 1 1 e208 (.univ 0)) :=
   EqTm.cong_lam d712 d769
-private theorem d771 : E ∣ g59 ⊢[1] (.lam 1 1 e208 (.code e217)) ≡ piece44 : (.pi 1 1 e208 (.univ 0)) :=
-  d770.trans_tm (((EqTm.app_lam d717.wf_left d707.wf_left).conv_eq d716.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d708 d494 d707).conv_eq d716.symm_tp))
+private theorem d771 : E ∣ g59 ⊢[1] (.lam 1 1 e208 (.code e217)) ≡ piece44 :
+    (.pi 1 1 e208 (.univ 0)) :=
+  d770.trans_tm
+      (((EqTm.app_lam d717.wf_left d707.wf_left).conv_eq d716.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d708 d494 d707).conv_eq d716.symm_tp))
 private theorem d772 : E ∣ g59 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e205) ≡ (.el e207) :=
   (EqTp.el_code (by decide) d705.wf_left).symm_tp.trans_tp (EqTp.cong_el d707)
 private theorem d773 : WfSb E g93 Expr.bvar [] :=
@@ -1835,7 +2288,9 @@ private theorem d773 : WfSb E g93 Expr.bvar [] :=
 private theorem d774 : E ∣ g93 ⊢[1] e178 ≡ (.lam 1 1 (.univ 0) piece41) : e179 :=
   wkTerm d560 d773
 private theorem d775 : E ∣ g93 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d710 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d710
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private def g103 : Ctx Lean.Name := ((.univ 0), 1) :: g93
 private theorem d776 : WfSb E g103 Expr.bvar g0 :=
   extendSb d773 d0.wf_left
@@ -1844,7 +2299,10 @@ private theorem d777 : E ∣ g103 ⊢[1] (.pi 1 1 (.univ 0) piece36) ≡ (.pi 1 
 private theorem d778 : WfCtx E g103 :=
   WfCtx.snoc d710 d711.wf_left
 private theorem d779 : E ∣ g103 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d778 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d778
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d780 : E ∣ g103 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d779
 private def g104 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g103
@@ -1867,7 +2325,12 @@ private def g106 : Ctx Lean.Name := ((.el (.bvar 1)), 0) :: g105
 private theorem d788 : WfCtx E g106 :=
   WfCtx.snoc d785 d787.wf_left
 private theorem d789 : E ∣ g106 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d788 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d788
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d790 : E ∣ g106 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d789
 private theorem d791 : E ∣ g105 ⊢[0] e181 ≡ e181 :=
@@ -1883,17 +2346,29 @@ private theorem d795 : E ∣ g103 ⊢[1] piece35 ≡ piece35 :=
   EqTp.cong_pi d784 d794
 private theorem d796 : E ∣ g93 ⊢[1] (.pi 1 1 (.univ 0) piece35) ≡ (.pi 1 1 (.univ 0) piece35) :=
   EqTp.cong_pi d711 d795
-private theorem d797 : E ∣ g103 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ (.lam 1 1 (.univ 0) e177) : (.pi 1 1 (.univ 0) piece36) :=
+private theorem d797 : E ∣ g103 ⊢[1] (.lam 1 1 (.univ 0) e177) ≡ (.lam 1 1 (.univ 0) e177) :
+    (.pi 1 1 (.univ 0) piece36) :=
   wkTerm d590 d776
 private theorem d798 : E ∣ g107 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d792 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d792
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d799 : E ∣ g107 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d798
 private def g108 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g107
 private theorem d800 : WfCtx E g108 :=
   WfCtx.snoc d792 d799.wf_left
 private theorem d801 : E ∣ g108 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d800 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d800
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d802 : E ∣ g108 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d801
 private theorem d803 : E ∣ g108 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e182 :=
@@ -1906,7 +2381,9 @@ private def g109 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g108
 private theorem d806 : WfCtx E g109 :=
   WfCtx.snoc d800 d802.wf_left
 private theorem d807 : E ∣ g109 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d806 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d806
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d808 : E ∣ g109 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d807
 private theorem d809 : E ∣ g108 ⊢[1] (.bvar 3) ≡ (.bvar 3) : (.univ 0) :=
@@ -1919,34 +2396,54 @@ private def g110 : Ctx Lean.Name := ((.el (.bvar 3)), 0) :: g108
 private theorem d812 : WfCtx E g110 :=
   WfCtx.snoc d800 d810.wf_left
 private theorem d813 : E ∣ g110 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d812 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d812
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d814 : E ∣ g110 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d813
 private theorem d815 : E ∣ g108 ⊢[0] e184 ≡ e184 : (.el (.bvar 8)) :=
   (EqTm.cong_app d814 d803 d811).conv_eq d802.symm_tp
 private theorem d816 : E ∣ g108 ⊢[0] e185 ≡ e185 :=
   EqTp.cong_Id d802 d815 d805
-private theorem d817 : E ∣ g107 ⊢[0] (.pi 0 0 (.el (.bvar 7)) e185) ≡ (.pi 0 0 (.el (.bvar 7)) e185) :=
+private theorem d817 : E ∣ g107 ⊢[0] (.pi 0 0 (.el (.bvar 7)) e185) ≡
+    (.pi 0 0 (.el (.bvar 7)) e185) :=
   EqTp.cong_pi d799 d816
 private theorem d818 : E ∣ g107 ⊢[1] e186 ≡ e186 : (.univ 0) :=
   EqTm.cong_code (by decide) d817
-private theorem d819 : E ∣ g105 ⊢[1] (.lam 0 1 e181 e186) ≡ (.lam 0 1 e181 e186) : (.pi 0 1 e181 (.univ 0)) :=
+private theorem d819 : E ∣ g105 ⊢[1] (.lam 0 1 e181 e186) ≡ (.lam 0 1 e181 e186) :
+    (.pi 0 1 e181 (.univ 0)) :=
   EqTm.cong_lam d791 d818
 private theorem d820 : E ∣ g103 ⊢[1] e187 ≡ e187 : piece35 :=
   EqTm.cong_lam d784 d819
-private theorem d821 : E ∣ g93 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ (.lam 1 1 (.univ 0) e187) : (.pi 1 1 (.univ 0) piece35) :=
+private theorem d821 : E ∣ g93 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ (.lam 1 1 (.univ 0) e187) :
+    (.pi 1 1 (.univ 0) piece35) :=
   EqTm.cong_lam d711 d820
-private theorem d822 : E ∣ g93 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ piece42 : (.pi 1 1 (.univ 0) piece35) :=
-  d821.trans_tm (((EqTm.app_lam d797.wf_left d775.wf_left).conv_eq d796.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d777 d774 d775).conv_eq d796.symm_tp))
+private theorem d822 : E ∣ g93 ⊢[1] (.lam 1 1 (.univ 0) e187) ≡ piece42 :
+    (.pi 1 1 (.univ 0) piece35) :=
+  d821.trans_tm
+      (((EqTm.app_lam d797.wf_left d775.wf_left).conv_eq d796.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d777 d774 d775).conv_eq d796.symm_tp))
 private theorem d823 : E ∣ g93 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d710 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d710
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d824 : E ∣ g93 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d775
 private def g111 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g93
 private theorem d825 : WfCtx E g111 :=
   WfCtx.snoc d710 d824.wf_left
 private theorem d826 : E ∣ g111 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d825 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d825
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d827 : E ∣ g111 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d826
 private theorem d828 : E ∣ g93 ⊢[0] e160 ≡ e160 :=
@@ -1955,14 +2452,22 @@ private def g112 : Ctx Lean.Name := (e160, 0) :: g93
 private theorem d829 : WfCtx E g112 :=
   WfCtx.snoc d710 d828.wf_left
 private theorem d830 : E ∣ g112 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d829 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d829
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d831 : E ∣ g112 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d830
 private def g113 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g112
 private theorem d832 : WfCtx E g113 :=
   WfCtx.snoc d829 d831.wf_left
 private theorem d833 : E ∣ g113 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d832 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d832
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d834 : E ∣ g113 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d833
 private theorem d835 : E ∣ g112 ⊢[0] e198 ≡ e198 :=
@@ -1978,14 +2483,23 @@ private def e220 : Expr Lean.Name := .pi 0 1 e160 (.pi 0 1 e198 (.univ 0))
 private theorem d839 : E ∣ g93 ⊢[1] e220 ≡ e220 :=
   EqTp.cong_pi d828 d838
 private theorem d840 : E ∣ g114 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d836 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d836
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d841 : E ∣ g114 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d840
 private def g115 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g114
 private theorem d842 : WfCtx E g115 :=
   WfCtx.snoc d836 d841.wf_left
 private theorem d843 : E ∣ g115 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d842 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d842
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d844 : E ∣ g115 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d843
 private def e221 : Expr Lean.Name := .pi 0 0 (.el (.bvar 8)) (.el (.bvar 8))
@@ -2000,11 +2514,24 @@ private def g116 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g115
 private theorem d848 : WfCtx E g116 :=
   WfCtx.snoc d842 d844.wf_left
 private theorem d849 : E ∣ g116 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d848 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d848
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d850 : E ∣ g116 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d849
 private theorem d851 : E ∣ g115 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d842 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d842
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d852 : E ∣ g115 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d851
 private def e223 : Expr Lean.Name := .app 0 0 (.el (.bvar 9)) (.bvar 2) (.bvar 0)
@@ -2014,7 +2541,13 @@ private def g117 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g115
 private theorem d854 : WfCtx E g117 :=
   WfCtx.snoc d842 d852.wf_left
 private theorem d855 : E ∣ g117 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d854 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d854
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d856 : E ∣ g117 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d855
 private def e224 : Expr Lean.Name := .app 0 0 (.el (.bvar 8)) (.bvar 1) e223
@@ -2023,19 +2556,23 @@ private theorem d857 : E ∣ g115 ⊢[0] e224 ≡ e224 : (.el (.bvar 7)) :=
 private def e225 : Expr Lean.Name := .Id 0 (.el (.bvar 7)) e224 (.bvar 0)
 private theorem d858 : E ∣ g115 ⊢[0] e225 ≡ e225 :=
   EqTp.cong_Id d844 d857 d847
-private theorem d859 : E ∣ g114 ⊢[0] (.pi 0 0 (.el (.bvar 6)) e225) ≡ (.pi 0 0 (.el (.bvar 6)) e225) :=
+private theorem d859 : E ∣ g114 ⊢[0] (.pi 0 0 (.el (.bvar 6)) e225) ≡
+    (.pi 0 0 (.el (.bvar 6)) e225) :=
   EqTp.cong_pi d841 d858
 private def e226 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 6)) e225)
 private theorem d860 : E ∣ g114 ⊢[1] e226 ≡ e226 : (.univ 0) :=
   EqTm.cong_code (by decide) d859
-private theorem d861 : E ∣ g112 ⊢[1] (.lam 0 1 e198 e226) ≡ (.lam 0 1 e198 e226) : (.pi 0 1 e198 (.univ 0)) :=
+private theorem d861 : E ∣ g112 ⊢[1] (.lam 0 1 e198 e226) ≡ (.lam 0 1 e198 e226) :
+    (.pi 0 1 e198 (.univ 0)) :=
   EqTm.cong_lam d835 d860
 private def e227 : Expr Lean.Name := .lam 0 1 e160 (.lam 0 1 e198 e226)
 private theorem d862 : E ∣ g93 ⊢[1] e227 ≡ e227 : e220 :=
   EqTm.cong_lam d828 d861
 private def e228 : Expr Lean.Name := .app 1 1 piece35 piece42 (.bvar 5)
 private theorem d863 : E ∣ g93 ⊢[1] e227 ≡ e228 : e220 :=
-  d862.trans_tm (((EqTm.app_lam d820.wf_left d823.wf_left).conv_eq d839.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d795 d822 d823).conv_eq d839.symm_tp))
+  d862.trans_tm
+      (((EqTm.app_lam d820.wf_left d823.wf_left).conv_eq d839.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d795 d822 d823).conv_eq d839.symm_tp))
 private theorem d864 : E ∣ g93 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e160 :=
   EqTm.refl_tm (WfTm.bvar d710 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d865 : E ∣ g93 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
@@ -2044,7 +2581,10 @@ private def g118 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g93
 private theorem d866 : WfCtx E g118 :=
   WfCtx.snoc d710 d865.wf_left
 private theorem d867 : E ∣ g118 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d866 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d866
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d868 : E ∣ g118 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d867
 private theorem d869 : E ∣ g93 ⊢[0] e168 ≡ e168 :=
@@ -2057,14 +2597,21 @@ private theorem d871 : E ∣ g119 ⊢[1] (.univ 0) ≡ (.univ 0) :=
 private theorem d872 : E ∣ g93 ⊢[1] (.pi 0 1 e168 (.univ 0)) ≡ (.pi 0 1 e168 (.univ 0)) :=
   EqTp.cong_pi d869 d871
 private theorem d873 : E ∣ g119 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d870 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d870
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d874 : E ∣ g119 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d873
 private def g120 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g119
 private theorem d875 : WfCtx E g120 :=
   WfCtx.snoc d870 d874.wf_left
 private theorem d876 : E ∣ g120 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d875 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d875
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d877 : E ∣ g120 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d876
 private theorem d878 : E ∣ g120 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e190 :=
@@ -2077,11 +2624,22 @@ private def g121 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g120
 private theorem d881 : WfCtx E g121 :=
   WfCtx.snoc d875 d877.wf_left
 private theorem d882 : E ∣ g121 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d881 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d881
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d883 : E ∣ g121 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d882
 private theorem d884 : E ∣ g120 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d875 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d875
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d885 : E ∣ g120 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d884
 private def e229 : Expr Lean.Name := .app 0 0 (.el (.bvar 8)) (.bvar 3) (.bvar 0)
@@ -2091,7 +2649,12 @@ private def g122 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g120
 private theorem d887 : WfCtx E g122 :=
   WfCtx.snoc d875 d885.wf_left
 private theorem d888 : E ∣ g122 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d887 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d887
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d889 : E ∣ g122 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d888
 private def e230 : Expr Lean.Name := .app 0 0 (.el (.bvar 7)) (.bvar 1) e229
@@ -2100,23 +2663,32 @@ private theorem d890 : E ∣ g120 ⊢[0] e230 ≡ e230 : (.el (.bvar 6)) :=
 private def e231 : Expr Lean.Name := .Id 0 (.el (.bvar 6)) e230 (.bvar 0)
 private theorem d891 : E ∣ g120 ⊢[0] e231 ≡ e231 :=
   EqTp.cong_Id d877 d890 d880
-private theorem d892 : E ∣ g119 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e231) ≡ (.pi 0 0 (.el (.bvar 5)) e231) :=
+private theorem d892 : E ∣ g119 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e231) ≡
+    (.pi 0 0 (.el (.bvar 5)) e231) :=
   EqTp.cong_pi d874 d891
 private def e232 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 5)) e231)
 private theorem d893 : E ∣ g119 ⊢[1] e232 ≡ e232 : (.univ 0) :=
   EqTm.cong_code (by decide) d892
-private theorem d894 : E ∣ g93 ⊢[1] (.lam 0 1 e168 e232) ≡ (.lam 0 1 e168 e232) : (.pi 0 1 e168 (.univ 0)) :=
+private theorem d894 : E ∣ g93 ⊢[1] (.lam 0 1 e168 e232) ≡ (.lam 0 1 e168 e232) :
+    (.pi 0 1 e168 (.univ 0)) :=
   EqTm.cong_lam d869 d893
 private theorem d895 : E ∣ g93 ⊢[1] (.lam 0 1 e168 e232) ≡ piece45 : (.pi 0 1 e168 (.univ 0)) :=
-  d894.trans_tm (((EqTm.app_lam d861.wf_left d864.wf_left).conv_eq d872.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d838 d863 d864).conv_eq d872.symm_tp))
+  d894.trans_tm
+      (((EqTm.app_lam d861.wf_left d864.wf_left).conv_eq d872.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d838 d863 d864).conv_eq d872.symm_tp))
 private theorem d896 : E ∣ g93 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e168 :=
   EqTm.refl_tm (WfTm.bvar d710 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d897 : E ∣ g111 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d825 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d825
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d898 : E ∣ g111 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d897
 private theorem d899 : E ∣ g111 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e198 :=
-  EqTm.refl_tm (WfTm.bvar d825 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d825
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d900 : E ∣ g111 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e197 :=
   EqTm.refl_tm (WfTm.bvar d825 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d901 : E ∣ g111 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
@@ -2125,7 +2697,12 @@ private def g123 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g111
 private theorem d902 : WfCtx E g123 :=
   WfCtx.snoc d825 d898.wf_left
 private theorem d903 : E ∣ g123 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d902 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d902
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d904 : E ∣ g123 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d903
 private theorem d905 : E ∣ g111 ⊢[0] e191 ≡ e191 : (.el (.bvar 6)) :=
@@ -2134,7 +2711,11 @@ private def g124 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g111
 private theorem d906 : WfCtx E g124 :=
   WfCtx.snoc d825 d827.wf_left
 private theorem d907 : E ∣ g124 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d906 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d906
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d908 : E ∣ g124 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d907
 private def e233 : Expr Lean.Name := .app 0 0 (.el (.bvar 6)) (.bvar 4) e191
@@ -2143,14 +2724,17 @@ private theorem d909 : E ∣ g111 ⊢[0] e233 ≡ e233 : (.el (.bvar 5)) :=
 private def e234 : Expr Lean.Name := .Id 0 (.el (.bvar 5)) e233 (.bvar 0)
 private theorem d910 : E ∣ g111 ⊢[0] e234 ≡ e234 :=
   EqTp.cong_Id d898 d909 d901
-private theorem d911 : E ∣ g93 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e234) ≡ (.pi 0 0 (.el (.bvar 4)) e234) :=
+private theorem d911 : E ∣ g93 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e234) ≡
+    (.pi 0 0 (.el (.bvar 4)) e234) :=
   EqTp.cong_pi d824 d910
 private def e235 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 4)) e234)
 private theorem d912 : E ∣ g93 ⊢[1] e235 ≡ e235 : (.univ 0) :=
   EqTm.cong_code (by decide) d911
 private def e236 : Expr Lean.Name := .app 0 1 (.univ 0) piece45 (.bvar 3)
 private theorem d913 : E ∣ g93 ⊢[1] e235 ≡ e236 : (.univ 0) :=
-  d912.trans_tm (((EqTm.app_lam d893.wf_left d896.wf_left).conv_eq d711.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d871 d895 d896).conv_eq d711.symm_tp))
+  d912.trans_tm
+      (((EqTm.app_lam d893.wf_left d896.wf_left).conv_eq d711.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d871 d895 d896).conv_eq d711.symm_tp))
 private def e237 : Expr Lean.Name := .lam 0 1 (.pi 0 0 (.el (.bvar 4)) e205) e235
 private theorem d914 : E ∣ g59 ⊢[1] e237 ≡ piece46 : e208 :=
   EqTm.cong_lam d772 d913
@@ -2159,20 +2743,30 @@ private theorem d915 : E ∣ g94 ⊢[0] e217 ≡ e217 :=
 private theorem d916 : E ∣ g94 ⊢[1] (.code e217) ≡ (.code e217) : (.univ 0) :=
   EqTm.cong_code (by decide) d915
 private theorem d917 : E ∣ g118 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d866 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d866
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d918 : E ∣ g118 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d917
 private theorem d919 : E ∣ g118 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e197 :=
   EqTm.refl_tm (WfTm.bvar d866 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d920 : E ∣ g118 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e198 :=
-  EqTm.refl_tm (WfTm.bvar d866 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d866
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d921 : E ∣ g118 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d866 (Lookup.zero ..))
 private def g125 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g118
 private theorem d922 : WfCtx E g125 :=
   WfCtx.snoc d866 d918.wf_left
 private theorem d923 : E ∣ g125 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d922 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d922
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d924 : E ∣ g125 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d923
 private theorem d925 : E ∣ g118 ⊢[0] e199 ≡ e199 : (.el (.bvar 5)) :=
@@ -2181,31 +2775,47 @@ private def g126 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g118
 private theorem d926 : WfCtx E g126 :=
   WfCtx.snoc d866 d868.wf_left
 private theorem d927 : E ∣ g126 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d926 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d926
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d928 : E ∣ g126 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d927
 private theorem d929 : E ∣ g118 ⊢[0] e210 ≡ e210 : (.el (.bvar 6)) :=
   (EqTm.cong_app d928 d919 d925).conv_eq d918.symm_tp
 private theorem d930 : E ∣ g118 ⊢[0] e211 ≡ e211 :=
   EqTp.cong_Id d918 d929 d921
-private theorem d931 : E ∣ g93 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e211) ≡ (.pi 0 0 (.el (.bvar 5)) e211) :=
+private theorem d931 : E ∣ g93 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e211) ≡
+    (.pi 0 0 (.el (.bvar 5)) e211) :=
   EqTp.cong_pi d865 d930
 private def g127 : Ctx Lean.Name := ((.pi 0 0 (.el (.bvar 5)) e211), 0) :: g93
 private theorem d932 : WfCtx E g127 :=
   WfCtx.snoc d710 d931.wf_left
 private theorem d933 : E ∣ g127 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d932 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d932
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d934 : E ∣ g127 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d933
 private def g128 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g127
 private theorem d935 : WfCtx E g128 :=
   WfCtx.snoc d932 d934.wf_left
 private theorem d936 : E ∣ g128 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d935 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d935
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d937 : E ∣ g128 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d936
 private theorem d938 : E ∣ g128 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e190 :=
-  EqTm.refl_tm (WfTm.bvar d935 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d935
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d939 : E ∣ g128 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e189 :=
   EqTm.refl_tm (WfTm.bvar d935 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d940 : E ∣ g128 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
@@ -2214,11 +2824,22 @@ private def g129 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g128
 private theorem d941 : WfCtx E g129 :=
   WfCtx.snoc d935 d937.wf_left
 private theorem d942 : E ∣ g129 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d941 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d941
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d943 : E ∣ g129 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d942
 private theorem d944 : E ∣ g128 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d935 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d935
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d945 : E ∣ g128 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d944
 private theorem d946 : E ∣ g128 ⊢[0] e229 ≡ e229 : (.el (.bvar 7)) :=
@@ -2227,7 +2848,12 @@ private def g130 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g128
 private theorem d947 : WfCtx E g130 :=
   WfCtx.snoc d935 d945.wf_left
 private theorem d948 : E ∣ g130 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d947 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d947
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d949 : E ∣ g130 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d948
 private def e238 : Expr Lean.Name := .app 0 0 (.el (.bvar 7)) (.bvar 5) e229
@@ -2236,7 +2862,8 @@ private theorem d950 : E ∣ g128 ⊢[0] e238 ≡ e238 : (.el (.bvar 6)) :=
 private def e239 : Expr Lean.Name := .Id 0 (.el (.bvar 6)) e238 (.bvar 0)
 private theorem d951 : E ∣ g128 ⊢[0] e239 ≡ e239 :=
   EqTp.cong_Id d937 d950 d940
-private theorem d952 : E ∣ g127 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e239) ≡ (.pi 0 0 (.el (.bvar 5)) e239) :=
+private theorem d952 : E ∣ g127 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e239) ≡
+    (.pi 0 0 (.el (.bvar 5)) e239) :=
   EqTp.cong_pi d934 d951
 private def e240 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 5)) e239)
 private theorem d953 : E ∣ g127 ⊢[1] e240 ≡ e240 : (.univ 0) :=
@@ -2250,11 +2877,14 @@ private theorem d955 : E ∣ g93 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.pi 0 0 (.el 
 private theorem d956 : E ∣ g127 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d932 (l := 0) (by decide))
 private theorem d957 : E ∣ g93 ⊢[1] e235 ≡ (.app 0 1 (.univ 0) e241 (.bvar 0)) : (.univ 0) :=
-  d912.trans_tm (((EqTm.app_lam d953.wf_left d955.wf_left).conv_eq d711.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d956 d954 d955).conv_eq d711.symm_tp))
+  d912.trans_tm
+      (((EqTm.app_lam d953.wf_left d955.wf_left).conv_eq d711.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d956 d954 d955).conv_eq d711.symm_tp))
 private def e243 : Expr Lean.Name := .el (.app 0 1 (.univ 0) e241 (.bvar 0))
 private theorem d958 : E ∣ g93 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e234) ≡ e243 :=
   (EqTp.el_code (by decide) d911.wf_left).symm_tp.trans_tp (EqTp.cong_el d957)
-private def e244 : Expr Lean.Name := .sigma 0 0 (.pi 0 0 (.el (.bvar 4)) e205) (.pi 0 0 (.el (.bvar 4)) e234)
+private def e244 : Expr Lean.Name := .sigma 0 0 (.pi 0 0 (.el (.bvar 4)) e205)
+    (.pi 0 0 (.el (.bvar 4)) e234)
 private def e245 : Expr Lean.Name := .sigma 0 0 (.pi 0 0 (.el (.bvar 4)) e205) e243
 private theorem d959 : E ∣ g59 ⊢[0] e244 ≡ e245 :=
   EqTp.cong_sigma d705 d958
@@ -2262,12 +2892,16 @@ private theorem d960 : E ∣ g59 ⊢[1] (.code e244) ≡ (.code e245) : (.univ 0
   EqTm.cong_code (by decide) d959
 private def e246 : Expr Lean.Name := .app 1 1 (.univ 0) piece44 piece46
 private theorem d961 : E ∣ g59 ⊢[1] (.code e244) ≡ e246 : (.univ 0) :=
-  d960.trans_tm (((EqTm.app_lam d916.wf_left d914.wf_left).conv_eq d460.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d715 d771 d914).conv_eq d460.symm_tp))
-private theorem d962 : E ∣ g51 ⊢[1] (.lam 0 1 e154 (.code e244)) ≡ piece47 : (.pi 0 1 e154 (.univ 0)) :=
+  d960.trans_tm
+      (((EqTm.app_lam d916.wf_left d914.wf_left).conv_eq d460.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d715 d771 d914).conv_eq d460.symm_tp))
+private theorem d962 : E ∣ g51 ⊢[1] (.lam 0 1 e154 (.code e244)) ≡ piece47 :
+    (.pi 0 1 e154 (.univ 0)) :=
   EqTm.cong_lam d454 d961
 private theorem d963 : E ∣ g60 ⊢[0] (.sigma 0 0 e155 (.el e83)) ≡ (.sigma 0 0 e155 (.el e83)) :=
   EqTp.cong_sigma d472 d488
-private theorem d964 : E ∣ g60 ⊢[1] (.code (.sigma 0 0 e155 (.el e83))) ≡ (.code (.sigma 0 0 e155 (.el e83))) : (.univ 0) :=
+private theorem d964 : E ∣ g60 ⊢[1] (.code (.sigma 0 0 e155 (.el e83))) ≡
+    (.code (.sigma 0 0 e155 (.el e83))) : (.univ 0) :=
   EqTm.cong_code (by decide) d963
 private theorem d965 : E ∣ g88 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e197 :=
   EqTm.refl_tm (WfTm.bvar d669 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
@@ -2275,24 +2909,35 @@ private theorem d966 : E ∣ g88 ⊢[0] e210 ≡ e210 : (.el (.bvar 6)) :=
   (EqTm.cong_app d683 d965 d680).conv_eq d671.symm_tp
 private theorem d967 : E ∣ g88 ⊢[0] e211 ≡ e211 :=
   EqTp.cong_Id d671 d966 d674
-private theorem d968 : E ∣ g87 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e211) ≡ (.pi 0 0 (.el (.bvar 5)) e211) :=
+private theorem d968 : E ∣ g87 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e211) ≡
+    (.pi 0 0 (.el (.bvar 5)) e211) :=
   EqTp.cong_pi d668 d967
 private def g131 : Ctx Lean.Name := ((.pi 0 0 (.el (.bvar 5)) e211), 0) :: g87
 private theorem d969 : WfCtx E g131 :=
   WfCtx.snoc d664 d968.wf_left
 private theorem d970 : E ∣ g131 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d969 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d969
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d971 : E ∣ g131 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d970
 private def g132 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g131
 private theorem d972 : WfCtx E g132 :=
   WfCtx.snoc d969 d971.wf_left
 private theorem d973 : E ∣ g132 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d972 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d972
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d974 : E ∣ g132 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d973
 private theorem d975 : E ∣ g132 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e190 :=
-  EqTm.refl_tm (WfTm.bvar d972 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d972
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d976 : E ∣ g132 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e189 :=
   EqTm.refl_tm (WfTm.bvar d972 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d977 : E ∣ g132 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
@@ -2301,11 +2946,22 @@ private def g133 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g132
 private theorem d978 : WfCtx E g133 :=
   WfCtx.snoc d972 d974.wf_left
 private theorem d979 : E ∣ g133 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d978 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d978
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d980 : E ∣ g133 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d979
 private theorem d981 : E ∣ g132 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d972 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d972
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d982 : E ∣ g132 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d981
 private def e247 : Expr Lean.Name := .app 0 0 (.el (.bvar 8)) (.bvar 2) (.bvar 0)
@@ -2315,7 +2971,12 @@ private def g134 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g132
 private theorem d984 : WfCtx E g134 :=
   WfCtx.snoc d972 d982.wf_left
 private theorem d985 : E ∣ g134 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d984 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d984
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d986 : E ∣ g134 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d985
 private def e248 : Expr Lean.Name := .app 0 0 (.el (.bvar 7)) (.bvar 5) e247
@@ -2324,14 +2985,17 @@ private theorem d987 : E ∣ g132 ⊢[0] e248 ≡ e248 : (.el (.bvar 6)) :=
 private def e249 : Expr Lean.Name := .Id 0 (.el (.bvar 6)) e248 (.bvar 0)
 private theorem d988 : E ∣ g132 ⊢[0] e249 ≡ e249 :=
   EqTp.cong_Id d974 d987 d977
-private theorem d989 : E ∣ g131 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e249) ≡ (.pi 0 0 (.el (.bvar 5)) e249) :=
+private theorem d989 : E ∣ g131 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e249) ≡
+    (.pi 0 0 (.el (.bvar 5)) e249) :=
   EqTp.cong_pi d971 d988
-private def e250 : Expr Lean.Name := .sigma 0 0 (.pi 0 0 (.el (.bvar 5)) e211) (.pi 0 0 (.el (.bvar 5)) e249)
+private def e250 : Expr Lean.Name := .sigma 0 0 (.pi 0 0 (.el (.bvar 5)) e211)
+    (.pi 0 0 (.el (.bvar 5)) e249)
 private theorem d990 : E ∣ g87 ⊢[0] e250 ≡ e250 :=
   EqTp.cong_sigma d968 d989
 private theorem d991 : E ∣ g87 ⊢[1] (.code e250) ≡ (.code e250) : (.univ 0) :=
   EqTm.cong_code (by decide) d990
-private theorem d992 : E ∣ g59 ⊢[1] (.lam 0 1 e155 (.code e250)) ≡ (.lam 0 1 e155 (.code e250)) : (.pi 0 1 e155 (.univ 0)) :=
+private theorem d992 : E ∣ g59 ⊢[1] (.lam 0 1 e155 (.code e250)) ≡ (.lam 0 1 e155 (.code e250)) :
+    (.pi 0 1 e155 (.univ 0)) :=
   EqTm.cong_lam d663 d991
 private theorem d993 : E ∣ g59 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e155 :=
   EqTm.refl_tm (WfTm.bvar d459 (Lookup.zero ..))
@@ -2341,7 +3005,9 @@ private theorem d995 : E ∣ g59 ⊢[1] (.code e244) ≡ (.code e244) : (.univ 0
   EqTm.cong_code (by decide) d994
 private def e251 : Expr Lean.Name := .app 0 1 (.univ 0) (.lam 0 1 e155 (.code e250)) (.bvar 0)
 private theorem d996 : E ∣ g59 ⊢[1] (.code e244) ≡ e251 : (.univ 0) :=
-  d995.trans_tm (((EqTm.app_lam d991.wf_left d993.wf_left).conv_eq d460.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d665 d992 d993).conv_eq d460.symm_tp))
+  d995.trans_tm
+      (((EqTm.app_lam d991.wf_left d993.wf_left).conv_eq d460.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d665 d992 d993).conv_eq d460.symm_tp))
 private theorem d997 : E ∣ g59 ⊢[0] e244 ≡ (.el e251) :=
   (EqTp.el_code (by decide) d994.wf_left).symm_tp.trans_tp (EqTp.cong_el d996)
 private theorem d998 : E ∣ g51 ⊢[0] (.sigma 0 0 e154 e244) ≡ (.sigma 0 0 e154 (.el e251)) :=
@@ -2351,7 +3017,9 @@ private theorem d999 : E ∣ g51 ⊢[1] (.code (.sigma 0 0 e154 e244)) ≡ e252 
   EqTm.cong_code (by decide) d998
 private def e253 : Expr Lean.Name := .app 1 1 (.univ 0) piece34 piece47
 private theorem d1000 : E ∣ g51 ⊢[1] (.code (.sigma 0 0 e154 e244)) ≡ e253 : (.univ 0) :=
-  d999.trans_tm (((EqTm.app_lam d964.wf_left d962.wf_left).conv_eq d414.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d464 d492 d962).conv_eq d414.symm_tp))
+  d999.trans_tm
+      (((EqTm.app_lam d964.wf_left d962.wf_left).conv_eq d414.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d464 d492 d962).conv_eq d414.symm_tp))
 private def e254 : Expr Lean.Name := .lam 0 1 e151 (.code (.sigma 0 0 e154 e244))
 private theorem d1001 : E ∣ g48 ⊢[1] e254 ≡ piece48 : (.pi 0 1 e151 (.univ 0)) :=
   EqTm.cong_lam d406 d1000
@@ -2359,7 +3027,8 @@ private theorem d1002 : E ∣ g48 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d398 (l := 0) (by decide))
 private theorem d1003 : E ∣ g52 ⊢[0] (.sigma 0 0 e154 (.el e83)) ≡ (.sigma 0 0 e154 (.el e83)) :=
   EqTp.cong_sigma d426 d442
-private theorem d1004 : E ∣ g52 ⊢[1] (.code (.sigma 0 0 e154 (.el e83))) ≡ (.code (.sigma 0 0 e154 (.el e83))) : (.univ 0) :=
+private theorem d1004 : E ∣ g52 ⊢[1] (.code (.sigma 0 0 e154 (.el e83))) ≡
+    (.code (.sigma 0 0 e154 (.el e83))) : (.univ 0) :=
   EqTm.cong_code (by decide) d1003
 private theorem d1005 : E ∣ g88 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e197 :=
   EqTm.refl_tm (WfTm.bvar d669 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
@@ -2369,24 +3038,35 @@ private theorem d1006 : E ∣ g88 ⊢[0] e255 ≡ e255 : (.el (.bvar 6)) :=
 private def e256 : Expr Lean.Name := .Id 0 (.el (.bvar 6)) e255 (.bvar 0)
 private theorem d1007 : E ∣ g88 ⊢[0] e256 ≡ e256 :=
   EqTp.cong_Id d671 d1006 d674
-private theorem d1008 : E ∣ g87 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e256) ≡ (.pi 0 0 (.el (.bvar 5)) e256) :=
+private theorem d1008 : E ∣ g87 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e256) ≡
+    (.pi 0 0 (.el (.bvar 5)) e256) :=
   EqTp.cong_pi d668 d1007
 private def g135 : Ctx Lean.Name := ((.pi 0 0 (.el (.bvar 5)) e256), 0) :: g87
 private theorem d1009 : WfCtx E g135 :=
   WfCtx.snoc d664 d1008.wf_left
 private theorem d1010 : E ∣ g135 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1009 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1009
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1011 : E ∣ g135 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1010
 private def g136 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g135
 private theorem d1012 : WfCtx E g136 :=
   WfCtx.snoc d1009 d1011.wf_left
 private theorem d1013 : E ∣ g136 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1012 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1012
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1014 : E ∣ g136 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1013
 private theorem d1015 : E ∣ g136 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e190 :=
-  EqTm.refl_tm (WfTm.bvar d1012 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1012
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1016 : E ∣ g136 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e189 :=
   EqTm.refl_tm (WfTm.bvar d1012 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1017 : E ∣ g136 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
@@ -2395,11 +3075,22 @@ private def g137 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g136
 private theorem d1018 : WfCtx E g137 :=
   WfCtx.snoc d1012 d1014.wf_left
 private theorem d1019 : E ∣ g137 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1018 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1018
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1020 : E ∣ g137 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1019
 private theorem d1021 : E ∣ g136 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1012 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1012
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1022 : E ∣ g136 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1021
 private theorem d1023 : E ∣ g136 ⊢[0] e247 ≡ e247 : (.el (.bvar 7)) :=
@@ -2408,21 +3099,29 @@ private def g138 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g136
 private theorem d1024 : WfCtx E g138 :=
   WfCtx.snoc d1012 d1022.wf_left
 private theorem d1025 : E ∣ g138 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1024 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1024
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1026 : E ∣ g138 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1025
 private theorem d1027 : E ∣ g136 ⊢[0] e248 ≡ e248 : (.el (.bvar 6)) :=
   (EqTm.cong_app d1026 d1015 d1023).conv_eq d1014.symm_tp
 private theorem d1028 : E ∣ g136 ⊢[0] e249 ≡ e249 :=
   EqTp.cong_Id d1014 d1027 d1017
-private theorem d1029 : E ∣ g135 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e249) ≡ (.pi 0 0 (.el (.bvar 5)) e249) :=
+private theorem d1029 : E ∣ g135 ⊢[0] (.pi 0 0 (.el (.bvar 5)) e249) ≡
+    (.pi 0 0 (.el (.bvar 5)) e249) :=
   EqTp.cong_pi d1011 d1028
-private def e257 : Expr Lean.Name := .sigma 0 0 (.pi 0 0 (.el (.bvar 5)) e256) (.pi 0 0 (.el (.bvar 5)) e249)
+private def e257 : Expr Lean.Name := .sigma 0 0 (.pi 0 0 (.el (.bvar 5)) e256)
+    (.pi 0 0 (.el (.bvar 5)) e249)
 private theorem d1030 : E ∣ g87 ⊢[0] e257 ≡ e257 :=
   EqTp.cong_sigma d1008 d1029
 private theorem d1031 : E ∣ g59 ⊢[0] (.sigma 0 0 e155 e257) ≡ (.sigma 0 0 e155 e257) :=
   EqTp.cong_sigma d663 d1030
-private theorem d1032 : E ∣ g59 ⊢[1] (.code (.sigma 0 0 e155 e257)) ≡ (.code (.sigma 0 0 e155 e257)) : (.univ 0) :=
+private theorem d1032 : E ∣ g59 ⊢[1] (.code (.sigma 0 0 e155 e257)) ≡ (.code (.sigma 0 0 e155 e257))
+    : (.univ 0) :=
   EqTm.cong_code (by decide) d1031
 private def e258 : Expr Lean.Name := .lam 0 1 e154 (.code (.sigma 0 0 e155 e257))
 private theorem d1033 : E ∣ g51 ⊢[1] e258 ≡ e258 : (.pi 0 1 e154 (.univ 0)) :=
@@ -2431,10 +3130,14 @@ private theorem d1034 : E ∣ g51 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e154 :=
   EqTm.refl_tm (WfTm.bvar d413 (Lookup.zero ..))
 private theorem d1035 : E ∣ g51 ⊢[0] (.sigma 0 0 e154 e244) ≡ (.sigma 0 0 e154 e244) :=
   EqTp.cong_sigma d454 d994
-private theorem d1036 : E ∣ g51 ⊢[1] (.code (.sigma 0 0 e154 e244)) ≡ (.code (.sigma 0 0 e154 e244)) : (.univ 0) :=
+private theorem d1036 : E ∣ g51 ⊢[1] (.code (.sigma 0 0 e154 e244)) ≡ (.code (.sigma 0 0 e154 e244))
+    : (.univ 0) :=
   EqTm.cong_code (by decide) d1035
-private theorem d1037 : E ∣ g51 ⊢[1] (.code (.sigma 0 0 e154 e244)) ≡ (.app 0 1 (.univ 0) e258 (.bvar 0)) : (.univ 0) :=
-  d1036.trans_tm (((EqTm.app_lam d1032.wf_left d1034.wf_left).conv_eq d414.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d460 d1033 d1034).conv_eq d414.symm_tp))
+private theorem d1037 : E ∣ g51 ⊢[1] (.code (.sigma 0 0 e154 e244)) ≡
+    (.app 0 1 (.univ 0) e258 (.bvar 0)) : (.univ 0) :=
+  d1036.trans_tm
+      (((EqTm.app_lam d1032.wf_left d1034.wf_left).conv_eq d414.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d460 d1033 d1034).conv_eq d414.symm_tp))
 private def e259 : Expr Lean.Name := .el (.app 0 1 (.univ 0) e258 (.bvar 0))
 private theorem d1038 : E ∣ g51 ⊢[0] (.sigma 0 0 e154 e244) ≡ e259 :=
   (EqTp.el_code (by decide) d1035.wf_left).symm_tp.trans_tp (EqTp.cong_el d1037)
@@ -2445,16 +3148,21 @@ private theorem d1040 : E ∣ g48 ⊢[1] (.code e260) ≡ (.code (.sigma 0 0 e15
   EqTm.cong_code (by decide) d1039
 private def e261 : Expr Lean.Name := .app 1 1 (.univ 0) piece33 piece48
 private theorem d1041 : E ∣ g48 ⊢[1] (.code e260) ≡ e261 : (.univ 0) :=
-  d1040.trans_tm (((EqTm.app_lam d1004.wf_left d1001.wf_left).conv_eq d1002.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d418 d446 d1001).conv_eq d1002.symm_tp))
-private theorem d1042 : E ∣ g46 ⊢[1] (.lam 0 1 e148 (.code e260)) ≡ piece49 : (.pi 0 1 e148 (.univ 0)) :=
+  d1040.trans_tm
+      (((EqTm.app_lam d1004.wf_left d1001.wf_left).conv_eq d1002.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d418 d446 d1001).conv_eq d1002.symm_tp))
+private theorem d1042 : E ∣ g46 ⊢[1] (.lam 0 1 e148 (.code e260)) ≡ piece49 :
+    (.pi 0 1 e148 (.univ 0)) :=
   EqTm.cong_lam d393 d1041
 private def e262 : Expr Lean.Name := .lam 1 1 (.univ 0) (.lam 0 1 e148 (.code e260))
 private theorem d1043 : E ∣ g0 ⊢[1] e262 ≡ (.lam 1 1 (.univ 0) piece49) : piece30 :=
   EqTm.cong_lam d386 d1042
 private def e263 : Expr Lean.Name := .lam 1 1 (.univ 0) (.lam 1 1 (.univ 0) piece49)
-private theorem d1044 : E ∣ [] ⊢[1] (.lam 1 1 (.univ 0) e262) ≡ e263 : (.pi 1 1 (.univ 0) piece30) :=
+private theorem d1044 : E ∣ [] ⊢[1] (.lam 1 1 (.univ 0) e262) ≡ e263 :
+    (.pi 1 1 (.univ 0) piece30) :=
   EqTm.cong_lam d0 d1043
-private theorem d1045 : E ∣ g9 ⊢[1] (.lam 1 1 (.univ 0) e262) ≡ e263 : (.pi 1 1 (.univ 0) piece30) :=
+private theorem d1045 : E ∣ g9 ⊢[1] (.lam 1 1 (.univ 0) e262) ≡ e263 :
+    (.pi 1 1 (.univ 0) piece30) :=
   wkTerm d1044 d48
 private theorem d1046 : E ∣ g46 ⊢[1] (.pi 0 1 e148 (.univ 0)) ≡ (.pi 0 1 e148 (.univ 0)) :=
   EqTp.cong_pi d393 d1002
@@ -2465,18 +3173,25 @@ private theorem d1048 : E ∣ g12 ⊢[1] piece30 ≡ piece30 :=
 private theorem d1049 : WfCtx E g12 :=
   WfCtx.snoc d47 d127.wf_left
 private theorem d1050 : E ∣ g12 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1049 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1049
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1051 : E ∣ g12 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d1050
 private def g139 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g12
 private theorem d1052 : WfCtx E g139 :=
   WfCtx.snoc d1049 d1051.wf_left
 private theorem d1053 : E ∣ g139 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1052 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1052
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1054 : E ∣ g139 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d1052 (Lookup.zero ..))
 private theorem d1055 : E ∣ g139 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1052 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1052
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1056 : E ∣ g139 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1055
 private def g140 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g139
@@ -2496,7 +3211,8 @@ private theorem d1063 : E ∣ g12 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d1049 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1064 : E ∣ g12 ⊢[0] (.bvar 1) ≡ (.bvar 1) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d1049 (Lookup.succ _ (Lookup.zero ..)))
-private theorem d1065 : E ∣ g12 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 1)) ≡ (.Id 0 piece2 (.bvar 2) (.bvar 1)) :=
+private theorem d1065 : E ∣ g12 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 1)) ≡
+    (.Id 0 piece2 (.bvar 2) (.bvar 1)) :=
   EqTp.cong_Id d1062 d1063 d1064
 private def e264 : Expr Lean.Name := .code (.Id 0 piece2 (.bvar 2) (.bvar 1))
 private theorem d1066 : E ∣ g12 ⊢[1] e264 ≡ e264 : (.univ 0) :=
@@ -2531,7 +3247,8 @@ private theorem d1077 : E ∣ g48 ⊢[0] e260 ≡ e260 :=
   EqTp.cong_sigma d406 d1035
 private theorem d1078 : E ∣ g48 ⊢[1] (.code e260) ≡ (.code e260) : (.univ 0) :=
   EqTm.cong_code (by decide) d1077
-private theorem d1079 : E ∣ g46 ⊢[1] (.lam 0 1 e148 (.code e260)) ≡ (.lam 0 1 e148 (.code e260)) : (.pi 0 1 e148 (.univ 0)) :=
+private theorem d1079 : E ∣ g46 ⊢[1] (.lam 0 1 e148 (.code e260)) ≡ (.lam 0 1 e148 (.code e260)) :
+    (.pi 0 1 e148 (.univ 0)) :=
   EqTm.cong_lam d393 d1078
 private theorem d1080 : E ∣ g0 ⊢[1] e262 ≡ e262 : piece30 :=
   EqTm.cong_lam d386 d1079
@@ -2545,18 +3262,31 @@ private def g143 : Ctx Lean.Name := ((.el (.bvar 1)), 0) :: g142
 private theorem d1084 : WfCtx E g143 :=
   WfCtx.snoc d1073 d1083.wf_left
 private theorem d1085 : E ∣ g143 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1084 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1084
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1086 : E ∣ g143 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1085
 private def g144 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g143
 private theorem d1087 : WfCtx E g144 :=
   WfCtx.snoc d1084 d1086.wf_left
 private theorem d1088 : E ∣ g144 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1087 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1087
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1089 : E ∣ g144 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d1087 (Lookup.zero ..))
 private theorem d1090 : E ∣ g144 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1087 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1087
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1091 : E ∣ g144 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1090
 private def g145 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g144
@@ -2573,10 +3303,13 @@ private theorem d1096 : E ∣ g144 ⊢[0] (.el e105) ≡ (.el e105) :=
 private theorem d1097 : E ∣ g143 ⊢[0] piece63 ≡ piece63 :=
   EqTp.cong_pi d1086 d1096
 private theorem d1098 : E ∣ g143 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d1084 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1084
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1099 : E ∣ g143 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d1084 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
-private theorem d1100 : E ∣ g143 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡ (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
+private theorem d1100 : E ∣ g143 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡
+    (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
   EqTp.cong_Id d1097 d1098 d1099
 private def e269 : Expr Lean.Name := .code (.Id 0 piece63 (.bvar 4) (.bvar 3))
 private theorem d1101 : E ∣ g143 ⊢[1] e269 ≡ e269 : (.univ 0) :=
@@ -2600,18 +3333,34 @@ private def g147 : Ctx Lean.Name := ((.el (.bvar 2)), 0) :: g146
 private theorem d1108 : WfCtx E g147 :=
   WfCtx.snoc d1105 d1107.wf_left
 private theorem d1109 : E ∣ g147 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1108 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1108
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1110 : E ∣ g147 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1109
 private def g148 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g147
 private theorem d1111 : WfCtx E g148 :=
   WfCtx.snoc d1108 d1110.wf_left
 private theorem d1112 : E ∣ g148 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1111 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1111
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1113 : E ∣ g148 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d1111 (Lookup.zero ..))
 private theorem d1114 : E ∣ g148 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1111 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1111
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1115 : E ∣ g148 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1114
 private def g149 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g148
@@ -2628,10 +3377,16 @@ private theorem d1120 : E ∣ g148 ⊢[0] (.el e120) ≡ (.el e120) :=
 private theorem d1121 : E ∣ g147 ⊢[0] e121 ≡ e121 :=
   EqTp.cong_pi d1110 d1120
 private theorem d1122 : E ∣ g147 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d1108 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1108
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1123 : E ∣ g147 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d1108 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
-private theorem d1124 : E ∣ g147 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡ (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1108
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+private theorem d1124 : E ∣ g147 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡
+    (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
   EqTp.cong_Id d1121 d1122 d1123
 private def e272 : Expr Lean.Name := .code (.Id 0 e121 (.bvar 5) (.bvar 4))
 private theorem d1125 : E ∣ g147 ⊢[1] e272 ≡ e272 : (.univ 0) :=
@@ -2648,18 +3403,34 @@ private def g150 : Ctx Lean.Name := (e273, 0) :: g146
 private theorem d1129 : WfCtx E g150 :=
   WfCtx.snoc d1105 d1128.wf_left
 private theorem d1130 : E ∣ g150 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1129 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1129
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1131 : E ∣ g150 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1130
 private def g151 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g150
 private theorem d1132 : WfCtx E g151 :=
   WfCtx.snoc d1129 d1131.wf_left
 private theorem d1133 : E ∣ g151 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1132 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1132
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1134 : E ∣ g151 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d1132 (Lookup.zero ..))
 private theorem d1135 : E ∣ g151 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1132 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1132
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1136 : E ∣ g151 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1135
 private def g152 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g151
@@ -2676,10 +3447,16 @@ private theorem d1141 : E ∣ g151 ⊢[0] (.el e120) ≡ (.el e120) :=
 private theorem d1142 : E ∣ g150 ⊢[0] e121 ≡ e121 :=
   EqTp.cong_pi d1131 d1141
 private theorem d1143 : E ∣ g150 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d1129 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1129
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1144 : E ∣ g150 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d1129 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
-private theorem d1145 : E ∣ g150 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡ (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1129
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+private theorem d1145 : E ∣ g150 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡
+    (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
   EqTp.cong_Id d1142 d1143 d1144
 private theorem d1146 : E ∣ g150 ⊢[1] e272 ≡ e272 : (.univ 0) :=
   EqTm.cong_code (by decide) d1145
@@ -2689,18 +3466,37 @@ private def g153 : Ctx Lean.Name := ((.Id 0 e121 (.bvar 5) (.bvar 4)), 0) :: g15
 private theorem d1148 : WfCtx E g153 :=
   WfCtx.snoc d1129 d1145.wf_left
 private theorem d1149 : E ∣ g153 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1148 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1148
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1150 : E ∣ g153 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1149
 private def g154 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g153
 private theorem d1151 : WfCtx E g154 :=
   WfCtx.snoc d1148 d1150.wf_left
 private theorem d1152 : E ∣ g154 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1151 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1151
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1153 : E ∣ g154 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1151 (Lookup.zero ..))
 private theorem d1154 : E ∣ g154 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1151 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1151
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1155 : E ∣ g154 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1154
 private def g155 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g154
@@ -2717,10 +3513,18 @@ private theorem d1160 : E ∣ g154 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d1161 : E ∣ g153 ⊢[0] e123 ≡ e123 :=
   EqTp.cong_pi d1150 d1160
 private theorem d1162 : E ∣ g153 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1148 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1148
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1163 : E ∣ g153 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1148 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
-private theorem d1164 : E ∣ g153 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡ (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1148
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+private theorem d1164 : E ∣ g153 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡
+    (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
   EqTp.cong_Id d1161 d1162 d1163
 private def e275 : Expr Lean.Name := .code (.Id 0 e123 (.bvar 6) (.bvar 5))
 private theorem d1165 : E ∣ g153 ⊢[1] e275 ≡ e275 : (.univ 0) :=
@@ -2741,11 +3545,16 @@ private def g156 : Ctx Lean.Name := ((.Id 0 e123 (.bvar 6) (.bvar 5)), 0) :: g15
 private theorem d1170 : WfCtx E g156 :=
   WfCtx.snoc d1148 d1164.wf_left
 private theorem d1171 : E ∣ g156 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1170 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1170
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1172 : E ∣ g156 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1171
 private theorem d1173 : E ∣ g153 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1148 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1148
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1174 : E ∣ g153 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d1173
 private theorem d1175 : E ∣ g153 ⊢[0] e203 ≡ e203 : (.el (.bvar 4)) :=
@@ -2754,7 +3563,14 @@ private def g157 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g153
 private theorem d1176 : WfCtx E g157 :=
   WfCtx.snoc d1148 d1174.wf_left
 private theorem d1177 : E ∣ g157 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1176 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1176
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1178 : E ∣ g157 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1177
 private def g158 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g157
@@ -2762,11 +3578,26 @@ private theorem d1179 : WfCtx E g158 :=
   WfCtx.snoc d1176 d1178.wf_left
 private def e280 : Expr Lean.Name := .pi 0 1 (.el (.bvar 10)) (.univ 0)
 private theorem d1180 : E ∣ g158 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1179 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1179
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1181 : E ∣ g158 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1179 (Lookup.zero ..))
 private theorem d1182 : E ∣ g158 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1179 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1179
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1183 : E ∣ g158 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1182
 private def g159 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g158
@@ -2783,10 +3614,20 @@ private theorem d1188 : E ∣ g158 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d1189 : E ∣ g157 ⊢[0] e277 ≡ e277 :=
   EqTp.cong_pi d1178 d1188
 private theorem d1190 : E ∣ g157 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1176 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1176
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1191 : E ∣ g157 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1176 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
-private theorem d1192 : E ∣ g157 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡ (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1176
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+private theorem d1192 : E ∣ g157 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡
+    (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
   EqTp.cong_Id d1189 d1190 d1191
 private def e281 : Expr Lean.Name := .code (.Id 0 e277 (.bvar 7) (.bvar 6))
 private theorem d1193 : E ∣ g157 ⊢[1] e281 ≡ e281 : (.univ 0) :=
@@ -2814,19 +3655,26 @@ private def g160 : Ctx Lean.Name := (e285, 0) :: g150
 private theorem d1201 : WfCtx E g160 :=
   WfCtx.snoc d1129 d1200.wf_left
 private theorem d1202 : E ∣ g160 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1201 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1201
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1203 : E ∣ g160 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d1202
 private def g161 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g160
 private theorem d1204 : WfCtx E g161 :=
   WfCtx.snoc d1201 d1203.wf_left
 private theorem d1205 : E ∣ g161 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1204 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1204
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1206 : E ∣ g161 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1205
 private def e287 : Expr Lean.Name := .pi 0 0 (.Id 0 e277 (.bvar 7) (.bvar 6)) (.el (.bvar 6))
 private theorem d1207 : E ∣ g161 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e287 :=
-  EqTm.refl_tm (WfTm.bvar d1204 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1204
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private def e288 : Expr Lean.Name := .app 0 1 (.univ 0) (.bvar 10) (.bvar 0)
 private def e289 : Expr Lean.Name := .pi 0 0 (.el (.bvar 10)) (.el e288)
 private def e290 : Expr Lean.Name := .pi 0 0 (.el (.bvar 5)) (.Id 0 e289 (.bvar 8) (.bvar 7))
@@ -2838,7 +3686,15 @@ private def g162 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g161
 private theorem d1210 : WfCtx E g162 :=
   WfCtx.snoc d1204 d1206.wf_left
 private theorem d1211 : E ∣ g162 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1210 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1210
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1212 : E ∣ g162 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1211
 private def g163 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g162
@@ -2846,11 +3702,28 @@ private theorem d1213 : WfCtx E g163 :=
   WfCtx.snoc d1210 d1212.wf_left
 private def e291 : Expr Lean.Name := .pi 0 1 (.el (.bvar 11)) (.univ 0)
 private theorem d1214 : E ∣ g163 ⊢[1] (.bvar 10) ≡ (.bvar 10) : e291 :=
-  EqTm.refl_tm (WfTm.bvar d1213 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1213
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1215 : E ∣ g163 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 11)) :=
   EqTm.refl_tm (WfTm.bvar d1213 (Lookup.zero ..))
 private theorem d1216 : E ∣ g163 ⊢[1] (.bvar 11) ≡ (.bvar 11) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1213 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1213
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d1217 : E ∣ g163 ⊢[0] (.el (.bvar 11)) ≡ (.el (.bvar 11)) :=
   EqTp.cong_el d1216
 private def g164 : Ctx Lean.Name := ((.el (.bvar 11)), 0) :: g163
@@ -2867,10 +3740,22 @@ private theorem d1222 : E ∣ g163 ⊢[0] (.el e288) ≡ (.el e288) :=
 private theorem d1223 : E ∣ g162 ⊢[0] e289 ≡ e289 :=
   EqTp.cong_pi d1212 d1222
 private theorem d1224 : E ∣ g162 ⊢[0] (.bvar 8) ≡ (.bvar 8) : e289 :=
-  EqTm.refl_tm (WfTm.bvar d1210 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1210
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1225 : E ∣ g162 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e289 :=
-  EqTm.refl_tm (WfTm.bvar d1210 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
-private theorem d1226 : E ∣ g162 ⊢[0] (.Id 0 e289 (.bvar 8) (.bvar 7)) ≡ (.Id 0 e289 (.bvar 8) (.bvar 7)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1210
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+private theorem d1226 : E ∣ g162 ⊢[0] (.Id 0 e289 (.bvar 8) (.bvar 7)) ≡
+    (.Id 0 e289 (.bvar 8) (.bvar 7)) :=
   EqTp.cong_Id d1223 d1224 d1225
 private def e292 : Expr Lean.Name := .code (.Id 0 e289 (.bvar 8) (.bvar 7))
 private theorem d1227 : E ∣ g162 ⊢[1] e292 ≡ e292 : (.univ 0) :=
@@ -2878,18 +3763,40 @@ private theorem d1227 : E ∣ g162 ⊢[1] e292 ≡ e292 : (.univ 0) :=
 private theorem d1228 : E ∣ g162 ⊢[0] (.Id 0 e289 (.bvar 8) (.bvar 7)) ≡ (.el e292) :=
   (EqTp.el_code (by decide) d1226.wf_left).symm_tp.trans_tp (EqTp.cong_el d1227)
 private theorem d1229 : E ∣ g161 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1204 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1204
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1230 : E ∣ g161 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1229
 private def g165 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g161
 private theorem d1231 : WfCtx E g165 :=
   WfCtx.snoc d1204 d1230.wf_left
 private theorem d1232 : E ∣ g165 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1231 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1231
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1233 : E ∣ g165 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1231 (Lookup.zero ..))
 private theorem d1234 : E ∣ g165 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1231 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1231
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1235 : E ∣ g165 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1234
 private def g166 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g165
@@ -2906,10 +3813,20 @@ private theorem d1240 : E ∣ g165 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d1241 : E ∣ g161 ⊢[0] e277 ≡ e277 :=
   EqTp.cong_pi d1230 d1240
 private theorem d1242 : E ∣ g161 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1204 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1204
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1243 : E ∣ g161 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1204 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
-private theorem d1244 : E ∣ g161 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡ (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1204
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+private theorem d1244 : E ∣ g161 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡
+    (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
   EqTp.cong_Id d1241 d1242 d1243
 private def e293 : Expr Lean.Name := .app 0 0 (.Id 0 e289 (.bvar 8) (.bvar 7)) (.bvar 2) (.bvar 0)
 private def e294 : Expr Lean.Name := .app 0 0 (.el e292) (.bvar 2) (.bvar 0)
@@ -2919,7 +3836,11 @@ private def g167 : Ctx Lean.Name := ((.Id 0 e277 (.bvar 7) (.bvar 6)), 0) :: g16
 private theorem d1246 : WfCtx E g167 :=
   WfCtx.snoc d1204 d1244.wf_left
 private theorem d1247 : E ∣ g167 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1246 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1246
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1248 : E ∣ g167 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1247
 private def e295 : Expr Lean.Name := .app 0 0 (.el (.bvar 6)) (.bvar 4) e293
@@ -2930,7 +3851,8 @@ private def e297 : Expr Lean.Name := .Id 0 (.el (.bvar 5)) e295 (.bvar 0)
 private def e298 : Expr Lean.Name := .Id 0 (.el (.bvar 5)) e296 (.bvar 0)
 private theorem d1250 : E ∣ g161 ⊢[0] e297 ≡ e298 :=
   EqTp.cong_Id d1206 d1249 d1209
-private theorem d1251 : E ∣ g160 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e297) ≡ (.pi 0 0 (.el (.bvar 4)) e298) :=
+private theorem d1251 : E ∣ g160 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e297) ≡
+    (.pi 0 0 (.el (.bvar 4)) e298) :=
   EqTp.cong_pi d1203 d1250
 private def e299 : Expr Lean.Name := .sigma 0 0 e285 (.pi 0 0 (.el (.bvar 4)) e297)
 private def e300 : Expr Lean.Name := .sigma 0 0 e286 (.pi 0 0 (.el (.bvar 4)) e298)
@@ -2944,14 +3866,17 @@ private theorem d1254 : E ∣ g142 ⊢[0] e301 ≡ e302 :=
   EqTp.cong_sigma d1103 d1253
 private theorem d1255 : E ∣ g142 ⊢[1] (.code e301) ≡ (.code e302) : (.univ 0) :=
   EqTm.cong_code (by decide) d1254
-private theorem d1256 : E ∣ g12 ⊢[1] (.lam 0 1 e265 (.code e301)) ≡ (.lam 0 1 e266 (.code e302)) : (.pi 0 1 e265 (.univ 0)) :=
+private theorem d1256 : E ∣ g12 ⊢[1] (.lam 0 1 e265 (.code e301)) ≡ (.lam 0 1 e266 (.code e302)) :
+    (.pi 0 1 e265 (.univ 0)) :=
   EqTm.cong_lam d1071 d1255
 private def e303 : Expr Lean.Name := .lam 1 1 (.univ 0) (.lam 0 1 e265 (.code e301))
 private def e304 : Expr Lean.Name := .lam 1 1 (.univ 0) (.lam 0 1 e266 (.code e302))
 private theorem d1257 : E ∣ g9 ⊢[1] e303 ≡ e304 : e267 :=
   EqTm.cong_lam d127 d1256
 private theorem d1258 : E ∣ g9 ⊢[1] e303 ≡ piece50 : e267 :=
-  d1257.trans_tm (((EqTm.app_lam d1081.wf_left d130.wf_left).conv_eq d1076.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1048 d1045 d130).conv_eq d1076.symm_tp))
+  d1257.trans_tm
+      (((EqTm.app_lam d1081.wf_left d130.wf_left).conv_eq d1076.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1048 d1045 d130).conv_eq d1076.symm_tp))
 private theorem d1259 : WfSb E g10 Expr.bvar [] :=
   trivialSb d52
 private theorem d1260 : E ∣ g10 ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
@@ -2965,11 +3890,16 @@ private def g169 : Ctx Lean.Name := ((.el e88), 0) :: g10
 private theorem d1263 : WfCtx E g169 :=
   WfCtx.snoc d52 d61.wf_left
 private theorem d1264 : E ∣ g169 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1263 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1263
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1265 : E ∣ g169 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d1263 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d1266 : E ∣ g169 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1263 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1263
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1267 : E ∣ g169 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1266
 private def g170 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g169
@@ -2989,19 +3919,28 @@ private theorem d1273 : WfCtx E g171 :=
   WfCtx.snoc d1263 d1272.wf_left
 private theorem d1274 : E ∣ g171 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d1273 (l := 0) (by decide))
-private theorem d1275 : E ∣ g169 ⊢[1] (.pi 0 1 (.el e305) (.univ 0)) ≡ (.pi 0 1 (.el e305) (.univ 0)) :=
+private theorem d1275 : E ∣ g169 ⊢[1] (.pi 0 1 (.el e305) (.univ 0)) ≡
+    (.pi 0 1 (.el e305) (.univ 0)) :=
   EqTp.cong_pi d1272 d1274
 private def e306 : Expr Lean.Name := .pi 0 1 (.el e88) (.pi 0 1 (.el e305) (.univ 0))
 private theorem d1276 : E ∣ g10 ⊢[1] e306 ≡ e306 :=
   EqTp.cong_pi d61 d1275
-private theorem d1277 : E ∣ g168 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d1277 : E ∣ g168 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d1261
 private theorem d1278 : E ∣ g171 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1273 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1273
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1279 : E ∣ g171 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d1273 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1280 : E ∣ g171 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1273 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1273
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1281 : E ∣ g171 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1280
 private def g172 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g171
@@ -3023,21 +3962,29 @@ private theorem d1288 : E ∣ g171 ⊢[0] e308 ≡ e308 :=
   EqTp.cong_Id d1285 d1286 d1287
 private theorem d1289 : E ∣ g171 ⊢[1] (.code e308) ≡ (.code e308) : (.univ 0) :=
   EqTm.cong_code (by decide) d1288
-private theorem d1290 : E ∣ g169 ⊢[1] (.lam 0 1 (.el e305) (.code e308)) ≡ (.lam 0 1 (.el e305) (.code e308)) : (.pi 0 1 (.el e305) (.univ 0)) :=
+private theorem d1290 : E ∣ g169 ⊢[1] (.lam 0 1 (.el e305) (.code e308)) ≡
+    (.lam 0 1 (.el e305) (.code e308)) : (.pi 0 1 (.el e305) (.univ 0)) :=
   EqTm.cong_lam d1272 d1289
 private def e309 : Expr Lean.Name := .lam 0 1 (.el e88) (.lam 0 1 (.el e305) (.code e308))
 private theorem d1291 : E ∣ g10 ⊢[1] e309 ≡ e309 : e306 :=
   EqTm.cong_lam d61 d1290
 private theorem d1292 : E ∣ g10 ⊢[1] e309 ≡ piece51 : e306 :=
-  d1291.trans_tm (((EqTm.app_lam d1277.wf_left d60.wf_left).conv_eq d1276.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1262 d1260 d60).conv_eq d1276.symm_tp))
+  d1291.trans_tm
+      (((EqTm.app_lam d1277.wf_left d60.wf_left).conv_eq d1276.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1262 d1260 d60).conv_eq d1276.symm_tp))
 private theorem d1293 : E ∣ g10 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d52 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1294 : E ∣ g11 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d57 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d57
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1295 : E ∣ g11 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d57 (Lookup.zero ..))
 private theorem d1296 : E ∣ g11 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d57 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d57
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1297 : E ∣ g11 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1296
 private def g173 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g11
@@ -3051,16 +3998,24 @@ private theorem d1301 : E ∣ g11 ⊢[0] (.el e89) ≡ (.el e89) :=
   EqTp.cong_el d1300
 private theorem d1302 : E ∣ g10 ⊢[0] piece52 ≡ piece52 : (.el e88) :=
   (EqTm.cong_app d1301 d1293 d54).conv_eq d61.symm_tp
-private theorem d1303 : E ∣ g10 ⊢[1] (.pi 0 1 (.el e88) (.univ 0)) ≡ (.pi 0 1 (.el e88) (.univ 0)) :=
+private theorem d1303 : E ∣ g10 ⊢[1] (.pi 0 1 (.el e88) (.univ 0)) ≡
+    (.pi 0 1 (.el e88) (.univ 0)) :=
   EqTp.cong_pi d61 d1270
 private theorem d1304 : E ∣ g169 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d1263 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d1305 : E ∣ g170 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1268 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1268
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1306 : E ∣ g170 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d1268 (Lookup.zero ..))
 private theorem d1307 : E ∣ g170 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1268 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1268
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1308 : E ∣ g170 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1307
 private def g174 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g170
@@ -3077,27 +4032,35 @@ private theorem d1313 : E ∣ g169 ⊢[0] e310 ≡ e310 : (.el e305) :=
   (EqTm.cong_app d1312 d1304 d1265).conv_eq d1272.symm_tp
 private theorem d1314 : E ∣ g169 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el e305) :=
   EqTm.refl_tm (WfTm.bvar d1263 (Lookup.zero ..))
-private theorem d1315 : E ∣ g169 ⊢[0] (.Id 0 (.el e305) e310 (.bvar 0)) ≡ (.Id 0 (.el e305) e310 (.bvar 0)) :=
+private theorem d1315 : E ∣ g169 ⊢[0] (.Id 0 (.el e305) e310 (.bvar 0)) ≡
+    (.Id 0 (.el e305) e310 (.bvar 0)) :=
   EqTp.cong_Id d1272 d1313 d1314
 private def e311 : Expr Lean.Name := .code (.Id 0 (.el e305) e310 (.bvar 0))
 private theorem d1316 : E ∣ g169 ⊢[1] e311 ≡ e311 : (.univ 0) :=
   EqTm.cong_code (by decide) d1315
-private theorem d1317 : E ∣ g10 ⊢[1] (.lam 0 1 (.el e88) e311) ≡ (.lam 0 1 (.el e88) e311) : (.pi 0 1 (.el e88) (.univ 0)) :=
+private theorem d1317 : E ∣ g10 ⊢[1] (.lam 0 1 (.el e88) e311) ≡ (.lam 0 1 (.el e88) e311) :
+    (.pi 0 1 (.el e88) (.univ 0)) :=
   EqTm.cong_lam d61 d1316
-private theorem d1318 : E ∣ g10 ⊢[1] (.lam 0 1 (.el e88) e311) ≡ piece53 : (.pi 0 1 (.el e88) (.univ 0)) :=
-  d1317.trans_tm (((EqTm.app_lam d1290.wf_left d1302.wf_left).conv_eq d1303.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1275 d1292 d1302).conv_eq d1303.symm_tp))
+private theorem d1318 : E ∣ g10 ⊢[1] (.lam 0 1 (.el e88) e311) ≡ piece53 :
+    (.pi 0 1 (.el e88) (.univ 0)) :=
+  d1317.trans_tm
+      (((EqTm.app_lam d1290.wf_left d1302.wf_left).conv_eq d1303.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1275 d1292 d1302).conv_eq d1303.symm_tp))
 private theorem d1319 : E ∣ g10 ⊢[0] (.bvar 1) ≡ (.bvar 1) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d52 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d1320 : E ∣ g10 ⊢[0] piece54 ≡ piece54 : (.el e88) :=
   (EqTm.cong_app d1301 d1319 d54).conv_eq d61.symm_tp
-private theorem d1321 : E ∣ g10 ⊢[0] (.Id 0 (.el e88) piece52 piece54) ≡ (.Id 0 (.el e88) piece52 piece54) :=
+private theorem d1321 : E ∣ g10 ⊢[0] (.Id 0 (.el e88) piece52 piece54) ≡
+    (.Id 0 (.el e88) piece52 piece54) :=
   EqTp.cong_Id d61 d1302 d1320
 private def e312 : Expr Lean.Name := .code (.Id 0 (.el e88) piece52 piece54)
 private theorem d1322 : E ∣ g10 ⊢[1] e312 ≡ e312 : (.univ 0) :=
   EqTm.cong_code (by decide) d1321
 private def e313 : Expr Lean.Name := .app 0 1 (.univ 0) piece53 piece54
 private theorem d1323 : E ∣ g10 ⊢[1] e312 ≡ e313 : (.univ 0) :=
-  d1322.trans_tm (((EqTm.app_lam d1316.wf_left d1320.wf_left).conv_eq d59.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1270 d1318 d1320).conv_eq d59.symm_tp))
+  d1322.trans_tm
+      (((EqTm.app_lam d1316.wf_left d1320.wf_left).conv_eq d59.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1270 d1318 d1320).conv_eq d59.symm_tp))
 private theorem d1324 : E ∣ g10 ⊢[0] (.Id 0 (.el e88) piece52 piece54) ≡ (.el e313) :=
   (EqTp.el_code (by decide) d1321.wf_left).symm_tp.trans_tp (EqTp.cong_el d1323)
 private def e314 : Expr Lean.Name := .pi 0 0 (.el (.bvar 3)) (.Id 0 (.el e88) piece52 piece54)
@@ -3123,18 +4086,28 @@ private def g176 : Ctx Lean.Name := (piece2, 0) :: g12
 private theorem d1333 : WfCtx E g176 :=
   WfCtx.snoc d1049 d1062.wf_left
 private theorem d1334 : E ∣ g176 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1333 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1333
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1335 : E ∣ g176 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1334
 private def g177 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g176
 private theorem d1336 : WfCtx E g177 :=
   WfCtx.snoc d1333 d1335.wf_left
 private theorem d1337 : E ∣ g177 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1336 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1336
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1338 : E ∣ g177 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d1336 (Lookup.zero ..))
 private theorem d1339 : E ∣ g177 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1336 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1336
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1340 : E ∣ g177 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1339
 private def g178 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g177
@@ -3165,21 +4138,35 @@ private theorem d1351 : E ∣ g176 ⊢[1] (.pi 0 1 piece27 (.univ 0)) ≡ e316 :
 private def e317 : Expr Lean.Name := .pi 0 1 piece2 (.pi 0 1 piece27 (.univ 0))
 private theorem d1352 : E ∣ g12 ⊢[1] e317 ≡ (.pi 0 1 (.el (.code piece2)) e316) :=
   EqTp.cong_pi d1332 d1351
-private theorem d1353 : E ∣ g175 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d1353 : E ∣ g175 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d1330
 private theorem d1354 : E ∣ g179 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1349 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1349
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1355 : E ∣ g179 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1354
 private def g180 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g179
 private theorem d1356 : WfCtx E g180 :=
   WfCtx.snoc d1349 d1355.wf_left
 private theorem d1357 : E ∣ g180 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1356 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1356
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1358 : E ∣ g180 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d1356 (Lookup.zero ..))
 private theorem d1359 : E ∣ g180 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1356 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1356
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1360 : E ∣ g180 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1359
 private def g181 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g180
@@ -3210,44 +4197,55 @@ private def e319 : Expr Lean.Name := .code (.Id 0 piece63 (.bvar 1) (.bvar 0))
 private theorem d1372 : E ∣ g179 ⊢[1] e319 ≡ (.code e318) : (.univ 0) :=
   EqTm.cong_code (by decide) d1371
 private def e320 : Expr Lean.Name := .lam 0 1 (.el (.code piece27)) (.code e318)
-private theorem d1373 : E ∣ g176 ⊢[1] (.lam 0 1 piece27 e319) ≡ e320 : (.pi 0 1 piece27 (.univ 0)) :=
+private theorem d1373 : E ∣ g176 ⊢[1] (.lam 0 1 piece27 e319) ≡ e320 :
+    (.pi 0 1 piece27 (.univ 0)) :=
   EqTm.cong_lam d1348 d1372
 private def e321 : Expr Lean.Name := .lam 0 1 piece2 (.lam 0 1 piece27 e319)
 private def e322 : Expr Lean.Name := .lam 0 1 (.el (.code piece2)) e320
 private theorem d1374 : E ∣ g12 ⊢[1] e321 ≡ e322 : e317 :=
   EqTm.cong_lam d1332 d1373
 private theorem d1375 : E ∣ g12 ⊢[1] e321 ≡ piece28 : e317 :=
-  d1374.trans_tm (((EqTm.app_lam d1353.wf_left d1329.wf_left).conv_eq d1352.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1331 d1328 d1329).conv_eq d1352.symm_tp))
+  d1374.trans_tm
+      (((EqTm.app_lam d1353.wf_left d1329.wf_left).conv_eq d1352.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1331 d1328 d1329).conv_eq d1352.symm_tp))
 private theorem d1376 : E ∣ g176 ⊢[1] (.pi 0 1 piece27 (.univ 0)) ≡ (.pi 0 1 piece27 (.univ 0)) :=
   EqTp.cong_pi d1346 d1350
 private theorem d1377 : E ∣ g176 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d1333 (l := 0) (by decide))
 private theorem d1378 : E ∣ g12 ⊢[1] (.pi 0 1 piece2 (.univ 0)) ≡ (.pi 0 1 piece2 (.univ 0)) :=
   EqTp.cong_pi d1062 d1377
-private theorem d1379 : E ∣ g179 ⊢[0] (.Id 0 piece63 (.bvar 1) (.bvar 0)) ≡ (.Id 0 piece63 (.bvar 1) (.bvar 0)) :=
+private theorem d1379 : E ∣ g179 ⊢[0] (.Id 0 piece63 (.bvar 1) (.bvar 0)) ≡
+    (.Id 0 piece63 (.bvar 1) (.bvar 0)) :=
   EqTp.cong_Id d1366 d1369 d1370
 private theorem d1380 : E ∣ g179 ⊢[1] e319 ≡ e319 : (.univ 0) :=
   EqTm.cong_code (by decide) d1379
-private theorem d1381 : E ∣ g176 ⊢[1] (.lam 0 1 piece27 e319) ≡ (.lam 0 1 piece27 e319) : (.pi 0 1 piece27 (.univ 0)) :=
+private theorem d1381 : E ∣ g176 ⊢[1] (.lam 0 1 piece27 e319) ≡ (.lam 0 1 piece27 e319) :
+    (.pi 0 1 piece27 (.univ 0)) :=
   EqTm.cong_lam d1346 d1380
 private theorem d1382 : E ∣ g176 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d1333 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d1383 : E ∣ g176 ⊢[0] (.bvar 0) ≡ (.bvar 0) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d1333 (Lookup.zero ..))
-private theorem d1384 : E ∣ g176 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 0)) ≡ (.Id 0 piece27 (.bvar 3) (.bvar 0)) :=
+private theorem d1384 : E ∣ g176 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 0)) ≡
+    (.Id 0 piece27 (.bvar 3) (.bvar 0)) :=
   EqTp.cong_Id d1346 d1382 d1383
 private def e323 : Expr Lean.Name := .code (.Id 0 piece27 (.bvar 3) (.bvar 0))
 private theorem d1385 : E ∣ g176 ⊢[1] e323 ≡ e323 : (.univ 0) :=
   EqTm.cong_code (by decide) d1384
-private theorem d1386 : E ∣ g12 ⊢[1] (.lam 0 1 piece2 e323) ≡ (.lam 0 1 piece2 e323) : (.pi 0 1 piece2 (.univ 0)) :=
+private theorem d1386 : E ∣ g12 ⊢[1] (.lam 0 1 piece2 e323) ≡ (.lam 0 1 piece2 e323) :
+    (.pi 0 1 piece2 (.univ 0)) :=
   EqTm.cong_lam d1062 d1385
 private def e324 : Expr Lean.Name := .app 0 1 (.pi 0 1 piece27 (.univ 0)) piece28 (.bvar 2)
 private theorem d1387 : E ∣ g12 ⊢[1] (.lam 0 1 piece2 e323) ≡ e324 : (.pi 0 1 piece2 (.univ 0)) :=
-  d1386.trans_tm (((EqTm.app_lam d1381.wf_left d1063.wf_left).conv_eq d1378.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1376 d1375 d1063).conv_eq d1378.symm_tp))
+  d1386.trans_tm
+      (((EqTm.app_lam d1381.wf_left d1063.wf_left).conv_eq d1378.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1376 d1375 d1063).conv_eq d1378.symm_tp))
 private theorem d1388 : E ∣ g12 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d1049 (l := 0) (by decide))
 private theorem d1389 : E ∣ g12 ⊢[1] e264 ≡ piece29 : (.univ 0) :=
-  d1066.trans_tm (((EqTm.app_lam d1385.wf_left d1064.wf_left).conv_eq d1388.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1377 d1387 d1064).conv_eq d1388.symm_tp))
+  d1066.trans_tm
+      (((EqTm.app_lam d1385.wf_left d1064.wf_left).conv_eq d1388.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1377 d1387 d1064).conv_eq d1388.symm_tp))
 private theorem d1390 : E ∣ g12 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 1)) ≡ (.el piece29) :=
   (EqTp.el_code (by decide) d1065.wf_left).symm_tp.trans_tp (EqTp.cong_el d1389)
 private def e325 : Expr Lean.Name := .pi 0 0 (.el piece29) (.el (.bvar 1))
@@ -3279,7 +4277,8 @@ private theorem d1402 : E ∣ g161 ⊢[0] e295 ≡ e295 : (.el (.bvar 5)) :=
   (EqTm.cong_app d1248 d1207 d1401).conv_eq d1206.symm_tp
 private theorem d1403 : E ∣ g161 ⊢[0] e297 ≡ e297 :=
   EqTp.cong_Id d1206 d1402 d1209
-private theorem d1404 : E ∣ g160 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e297) ≡ (.pi 0 0 (.el (.bvar 4)) e297) :=
+private theorem d1404 : E ∣ g160 ⊢[0] (.pi 0 0 (.el (.bvar 4)) e297) ≡
+    (.pi 0 0 (.el (.bvar 4)) e297) :=
   EqTp.cong_pi d1203 d1403
 private theorem d1405 : E ∣ g150 ⊢[0] e299 ≡ e299 :=
   EqTp.cong_sigma d1200 d1404
@@ -3289,21 +4288,29 @@ private theorem d1407 : E ∣ g142 ⊢[0] e301 ≡ e301 :=
   EqTp.cong_sigma d1104 d1406
 private theorem d1408 : E ∣ g142 ⊢[1] (.code e301) ≡ (.code e301) : (.univ 0) :=
   EqTm.cong_code (by decide) d1407
-private theorem d1409 : E ∣ g12 ⊢[1] (.lam 0 1 e265 (.code e301)) ≡ (.lam 0 1 e265 (.code e301)) : (.pi 0 1 e265 (.univ 0)) :=
+private theorem d1409 : E ∣ g12 ⊢[1] (.lam 0 1 e265 (.code e301)) ≡ (.lam 0 1 e265 (.code e301)) :
+    (.pi 0 1 e265 (.univ 0)) :=
   EqTm.cong_lam d1072 d1408
 private theorem d1410 : E ∣ g182 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1398 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1398
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1411 : E ∣ g182 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d1410
 private def g183 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g182
 private theorem d1412 : WfCtx E g183 :=
   WfCtx.snoc d1398 d1411.wf_left
 private theorem d1413 : E ∣ g183 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1412 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1412
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1414 : E ∣ g183 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d1412 (Lookup.zero ..))
 private theorem d1415 : E ∣ g183 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1412 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1412
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1416 : E ∣ g183 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1415
 private def g184 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g183
@@ -3320,11 +4327,18 @@ private theorem d1421 : E ∣ g183 ⊢[0] (.el e89) ≡ (.el e89) :=
 private theorem d1422 : E ∣ g183 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d1412 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d1423 : E ∣ g184 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1417 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1417
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1424 : E ∣ g184 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d1417 (Lookup.zero ..))
 private theorem d1425 : E ∣ g184 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1417 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1417
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1426 : E ∣ g184 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1425
 private def g185 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g184
@@ -3342,7 +4356,8 @@ private theorem d1432 : E ∣ g183 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d1412 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1433 : E ∣ g183 ⊢[0] piece10 ≡ piece10 : (.el e89) :=
   (EqTm.cong_app d1430 d1432 d1414).conv_eq d1421.symm_tp
-private theorem d1434 : E ∣ g183 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡ (.Id 0 (.el e89) piece8 piece10) :=
+private theorem d1434 : E ∣ g183 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡
+    (.Id 0 (.el e89) piece8 piece10) :=
   EqTp.cong_Id d1421 d1431 d1433
 private theorem d1435 : E ∣ g182 ⊢[0] e110 ≡ e110 :=
   EqTp.cong_pi d1411 d1434
@@ -3354,18 +4369,28 @@ private def g186 : Ctx Lean.Name := (e110, 0) :: g182
 private theorem d1438 : WfCtx E g186 :=
   WfCtx.snoc d1398 d1435.wf_left
 private theorem d1439 : E ∣ g186 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1438 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1438
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1440 : E ∣ g186 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1439
 private def g187 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g186
 private theorem d1441 : WfCtx E g187 :=
   WfCtx.snoc d1438 d1440.wf_left
 private theorem d1442 : E ∣ g187 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1441 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1441
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1443 : E ∣ g187 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d1441 (Lookup.zero ..))
 private theorem d1444 : E ∣ g187 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1441 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1441
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1445 : E ∣ g187 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1444
 private def g188 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g187
@@ -3385,7 +4410,8 @@ private theorem d1452 : E ∣ g186 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d1438 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d1453 : E ∣ g186 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d1438 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
-private theorem d1454 : E ∣ g186 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 2)) ≡ (.Id 0 piece27 (.bvar 3) (.bvar 2)) :=
+private theorem d1454 : E ∣ g186 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 2)) ≡
+    (.Id 0 piece27 (.bvar 3) (.bvar 2)) :=
   EqTp.cong_Id d1451 d1452 d1453
 private def e327 : Expr Lean.Name := .pi 0 0 e110 (.Id 0 piece27 (.bvar 3) (.bvar 2))
 private def e328 : Expr Lean.Name := .pi 0 0 (.el (.code e110)) (.Id 0 piece27 (.bvar 3) (.bvar 2))
@@ -3397,18 +4423,28 @@ private def g189 : Ctx Lean.Name := (e327, 0) :: g182
 private theorem d1457 : WfCtx E g189 :=
   WfCtx.snoc d1398 d1456.wf_left
 private theorem d1458 : E ∣ g189 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1457 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1457
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1459 : E ∣ g189 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1458
 private def g190 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g189
 private theorem d1460 : WfCtx E g190 :=
   WfCtx.snoc d1457 d1459.wf_left
 private theorem d1461 : E ∣ g190 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1460 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1460
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1462 : E ∣ g190 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d1460 (Lookup.zero ..))
 private theorem d1463 : E ∣ g190 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1460 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1460
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1464 : E ∣ g190 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1463
 private def g191 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g190
@@ -3423,13 +4459,24 @@ private theorem d1468 : E ∣ g190 ⊢[1] e92 ≡ e92 : (.univ 0) :=
 private theorem d1469 : E ∣ g190 ⊢[0] (.el e92) ≡ (.el e92) :=
   EqTp.cong_el d1468
 private theorem d1470 : E ∣ g190 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d1460 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1460
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1471 : E ∣ g191 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1465 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1465
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1472 : E ∣ g191 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d1465 (Lookup.zero ..))
 private theorem d1473 : E ∣ g191 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1465 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1465
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1474 : E ∣ g191 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1473
 private def g192 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g191
@@ -3448,7 +4495,8 @@ private theorem d1480 : E ∣ g190 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece63 :=
 private def e329 : Expr Lean.Name := .app 0 0 (.el e105) (.bvar 3) (.bvar 0)
 private theorem d1481 : E ∣ g190 ⊢[0] e329 ≡ e329 : (.el e92) :=
   (EqTm.cong_app d1478 d1480 d1462).conv_eq d1469.symm_tp
-private theorem d1482 : E ∣ g190 ⊢[0] (.Id 0 (.el e92) piece59 e329) ≡ (.Id 0 (.el e92) piece59 e329) :=
+private theorem d1482 : E ∣ g190 ⊢[0] (.Id 0 (.el e92) piece59 e329) ≡
+    (.Id 0 (.el e92) piece59 e329) :=
   EqTp.cong_Id d1469 d1479 d1481
 private def e330 : Expr Lean.Name := .pi 0 0 (.el (.bvar 5)) (.Id 0 (.el e92) piece59 e329)
 private theorem d1483 : E ∣ g189 ⊢[0] e330 ≡ e330 :=
@@ -3461,18 +4509,31 @@ private def g193 : Ctx Lean.Name := (e330, 0) :: g189
 private theorem d1486 : WfCtx E g193 :=
   WfCtx.snoc d1457 d1483.wf_left
 private theorem d1487 : E ∣ g193 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1486 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1486
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1488 : E ∣ g193 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1487
 private def g194 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g193
 private theorem d1489 : WfCtx E g194 :=
   WfCtx.snoc d1486 d1488.wf_left
 private theorem d1490 : E ∣ g194 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1489 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1489
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1491 : E ∣ g194 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d1489 (Lookup.zero ..))
 private theorem d1492 : E ∣ g194 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1489 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1489
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1493 : E ∣ g194 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1492
 private def g195 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g194
@@ -3489,10 +4550,13 @@ private theorem d1498 : E ∣ g194 ⊢[0] (.el e105) ≡ (.el e105) :=
 private theorem d1499 : E ∣ g193 ⊢[0] piece63 ≡ piece63 :=
   EqTp.cong_pi d1488 d1498
 private theorem d1500 : E ∣ g193 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d1486 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1486
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1501 : E ∣ g193 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d1486 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
-private theorem d1502 : E ∣ g193 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡ (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
+private theorem d1502 : E ∣ g193 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡
+    (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
   EqTp.cong_Id d1499 d1500 d1501
 private def e331 : Expr Lean.Name := .pi 0 0 e330 (.Id 0 piece63 (.bvar 4) (.bvar 3))
 private def e332 : Expr Lean.Name := .pi 0 0 (.el (.code e330)) (.Id 0 piece63 (.bvar 4) (.bvar 3))
@@ -3504,18 +4568,31 @@ private def g196 : Ctx Lean.Name := (e331, 0) :: g189
 private theorem d1505 : WfCtx E g196 :=
   WfCtx.snoc d1457 d1504.wf_left
 private theorem d1506 : E ∣ g196 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1505 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1505
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1507 : E ∣ g196 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1506
 private def g197 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g196
 private theorem d1508 : WfCtx E g197 :=
   WfCtx.snoc d1505 d1507.wf_left
 private theorem d1509 : E ∣ g197 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1508 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1508
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1510 : E ∣ g197 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d1508 (Lookup.zero ..))
 private theorem d1511 : E ∣ g197 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1508 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1508
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1512 : E ∣ g197 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1511
 private def g198 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g197
@@ -3532,27 +4609,46 @@ private theorem d1517 : E ∣ g197 ⊢[0] (.el e105) ≡ (.el e105) :=
 private theorem d1518 : E ∣ g196 ⊢[0] piece63 ≡ piece63 :=
   EqTp.cong_pi d1507 d1517
 private theorem d1519 : E ∣ g196 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d1505 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1505
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1520 : E ∣ g196 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d1505 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
-private theorem d1521 : E ∣ g196 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡ (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
+private theorem d1521 : E ∣ g196 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡
+    (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
   EqTp.cong_Id d1518 d1519 d1520
 private def g199 : Ctx Lean.Name := ((.Id 0 piece63 (.bvar 4) (.bvar 3)), 0) :: g196
 private theorem d1522 : WfCtx E g199 :=
   WfCtx.snoc d1505 d1521.wf_left
 private theorem d1523 : E ∣ g199 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1522 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1522
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1524 : E ∣ g199 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1523
 private def g200 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g199
 private theorem d1525 : WfCtx E g200 :=
   WfCtx.snoc d1522 d1524.wf_left
 private theorem d1526 : E ∣ g200 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1525 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1525
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1527 : E ∣ g200 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d1525 (Lookup.zero ..))
 private theorem d1528 : E ∣ g200 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1525 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1525
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1529 : E ∣ g200 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1528
 private def g201 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g200
@@ -3569,10 +4665,16 @@ private theorem d1534 : E ∣ g200 ⊢[0] (.el e120) ≡ (.el e120) :=
 private theorem d1535 : E ∣ g199 ⊢[0] e121 ≡ e121 :=
   EqTp.cong_pi d1524 d1534
 private theorem d1536 : E ∣ g199 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d1522 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1522
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1537 : E ∣ g199 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d1522 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
-private theorem d1538 : E ∣ g199 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡ (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1522
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+private theorem d1538 : E ∣ g199 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡
+    (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
   EqTp.cong_Id d1535 d1536 d1537
 private def e333 : Expr Lean.Name := .app 0 0 (.el e122) (.bvar 6) (.bvar 0)
 private def e334 : Expr Lean.Name := .app 0 0 (.el e122) (.bvar 5) (.bvar 0)
@@ -3592,18 +4694,37 @@ private def g202 : Ctx Lean.Name := ((.Id 0 e121 (.bvar 5) (.bvar 4)), 0) :: g19
 private theorem d1542 : WfCtx E g202 :=
   WfCtx.snoc d1522 d1538.wf_left
 private theorem d1543 : E ∣ g202 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1542 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1542
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1544 : E ∣ g202 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1543
 private def g203 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g202
 private theorem d1545 : WfCtx E g203 :=
   WfCtx.snoc d1542 d1544.wf_left
 private theorem d1546 : E ∣ g203 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1545 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1545
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1547 : E ∣ g203 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1545 (Lookup.zero ..))
 private theorem d1548 : E ∣ g203 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1545 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1545
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1549 : E ∣ g203 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1548
 private def g204 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g203
@@ -3618,13 +4739,33 @@ private theorem d1553 : E ∣ g203 ⊢[1] e122 ≡ e122 : (.univ 0) :=
 private theorem d1554 : E ∣ g203 ⊢[0] (.el e122) ≡ (.el e122) :=
   EqTp.cong_el d1553
 private theorem d1555 : E ∣ g203 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1545 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1545
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1556 : E ∣ g204 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1550 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1550
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1557 : E ∣ g204 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1550 (Lookup.zero ..))
 private theorem d1558 : E ∣ g204 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1550 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1550
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1559 : E ∣ g204 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1558
 private def g205 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g204
@@ -3639,7 +4780,11 @@ private theorem d1563 : E ∣ g204 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d1564 : E ∣ g203 ⊢[0] e337 ≡ e337 : (.el e122) :=
   (EqTm.cong_app d1563 d1555 d1547).conv_eq d1554.symm_tp
 private theorem d1565 : E ∣ g203 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1545 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1545
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1566 : E ∣ g203 ⊢[0] e338 ≡ e338 : (.el e122) :=
   (EqTm.cong_app d1563 d1565 d1547).conv_eq d1554.symm_tp
 private theorem d1567 : E ∣ g203 ⊢[0] (.Id 0 (.el e122) e337 e338) ≡ (.Id 0 (.el e122) e337 e338) :=
@@ -3651,13 +4796,30 @@ private theorem d1569 : E ∣ g202 ⊢[1] (.code e339) ≡ (.code e339) : (.univ
 private theorem d1570 : E ∣ g202 ⊢[0] e339 ≡ (.el (.code e339)) :=
   (EqTp.el_code (by decide) d1568.wf_left).symm_tp.trans_tp (EqTp.cong_el d1569)
 private theorem d1571 : E ∣ g200 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1525 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1525
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1572 : E ∣ g201 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1530 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1530
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1573 : E ∣ g201 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1530 (Lookup.zero ..))
 private theorem d1574 : E ∣ g201 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1530 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1530
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1575 : E ∣ g201 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1574
 private def g206 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g201
@@ -3672,7 +4834,10 @@ private theorem d1579 : E ∣ g201 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d1580 : E ∣ g200 ⊢[0] e333 ≡ e333 : (.el e120) :=
   (EqTm.cong_app d1579 d1571 d1527).conv_eq d1534.symm_tp
 private theorem d1581 : E ∣ g200 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1525 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1525
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1582 : E ∣ g200 ⊢[0] e334 ≡ e334 : (.el e120) :=
   (EqTm.cong_app d1579 d1581 d1527).conv_eq d1534.symm_tp
 private theorem d1583 : E ∣ g200 ⊢[0] (.Id 0 (.el e120) e333 e334) ≡ (.Id 0 (.el e120) e333 e334) :=
@@ -3686,18 +4851,37 @@ private def g207 : Ctx Lean.Name := (e335, 0) :: g199
 private theorem d1586 : WfCtx E g207 :=
   WfCtx.snoc d1522 d1584.wf_left
 private theorem d1587 : E ∣ g207 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1586 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1586
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1588 : E ∣ g207 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1587
 private def g208 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g207
 private theorem d1589 : WfCtx E g208 :=
   WfCtx.snoc d1586 d1588.wf_left
 private theorem d1590 : E ∣ g208 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1589 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1589
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1591 : E ∣ g208 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1589 (Lookup.zero ..))
 private theorem d1592 : E ∣ g208 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1589 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1589
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1593 : E ∣ g208 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1592
 private def g209 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g208
@@ -3714,12 +4898,21 @@ private theorem d1598 : E ∣ g208 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d1599 : E ∣ g207 ⊢[0] e123 ≡ e123 :=
   EqTp.cong_pi d1588 d1598
 private theorem d1600 : E ∣ g207 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1586 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1586
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1601 : E ∣ g207 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1586 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
-private theorem d1602 : E ∣ g207 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡ (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1586
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+private theorem d1602 : E ∣ g207 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡
+    (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
   EqTp.cong_Id d1599 d1600 d1601
-private def e342 : Expr Lean.Name := .app 0 0 (.Id 0 e123 (.bvar 6) (.bvar 5)) (.bvar 2) (.app 0 0 e339 (.bvar 3) (.bvar 0))
+private def e342 : Expr Lean.Name := .app 0 0 (.Id 0 e123 (.bvar 6) (.bvar 5)) (.bvar 2)
+    (.app 0 0 e339 (.bvar 3) (.bvar 0))
 private def e343 : Expr Lean.Name := .app 0 0 (.Id 0 e123 (.bvar 6) (.bvar 5)) (.bvar 2) e341
 private theorem d1603 : E ∣ g199 ⊢[0] e342 ≡ e343 : (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
   (EqTm.cong_app d1602 d1539 d1585).conv_eq d1538.symm_tp
@@ -3731,7 +4924,8 @@ private def e346 : Expr Lean.Name := .pi 0 0 (.Id 0 piece63 (.bvar 4) (.bvar 3))
 private def e347 : Expr Lean.Name := .pi 0 0 (.Id 0 piece63 (.bvar 4) (.bvar 3)) e345
 private theorem d1605 : E ∣ g196 ⊢[0] e346 ≡ e347 :=
   EqTp.cong_pi d1521 d1604
-private theorem d1606 : E ∣ g199 ⊢[0] (.app 0 0 e339 (.bvar 3) (.bvar 0)) ≡ (.app 0 0 e339 (.bvar 3) (.bvar 0)) : e335 :=
+private theorem d1606 : E ∣ g199 ⊢[0] (.app 0 0 e339 (.bvar 3) (.bvar 0)) ≡
+    (.app 0 0 e339 (.bvar 3) (.bvar 0)) : e335 :=
   (EqTm.cong_app d1568 d1540 d1541).conv_eq d1584.symm_tp
 private theorem d1607 : E ∣ g199 ⊢[0] e342 ≡ e342 : (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
   (EqTm.cong_app d1602 d1539 d1606).conv_eq d1538.symm_tp
@@ -3743,18 +4937,34 @@ private def g210 : Ctx Lean.Name := (e346, 0) :: g196
 private theorem d1610 : WfCtx E g210 :=
   WfCtx.snoc d1505 d1609.wf_left
 private theorem d1611 : E ∣ g210 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1610 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1610
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1612 : E ∣ g210 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1611
 private def g211 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g210
 private theorem d1613 : WfCtx E g211 :=
   WfCtx.snoc d1610 d1612.wf_left
 private theorem d1614 : E ∣ g211 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1613
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1615 : E ∣ g211 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d1613 (Lookup.zero ..))
 private theorem d1616 : E ∣ g211 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1613
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1617 : E ∣ g211 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1616
 private def g212 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g211
@@ -3769,13 +4979,30 @@ private theorem d1621 : E ∣ g211 ⊢[1] e120 ≡ e120 : (.univ 0) :=
 private theorem d1622 : E ∣ g211 ⊢[0] (.el e120) ≡ (.el e120) :=
   EqTp.cong_el d1621
 private theorem d1623 : E ∣ g211 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1613
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1624 : E ∣ g212 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1618 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1618
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1625 : E ∣ g212 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1618 (Lookup.zero ..))
 private theorem d1626 : E ∣ g212 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1618 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1618
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1627 : E ∣ g212 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1626
 private def g213 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g212
@@ -3790,7 +5017,10 @@ private theorem d1631 : E ∣ g212 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d1632 : E ∣ g211 ⊢[0] e333 ≡ e333 : (.el e120) :=
   (EqTm.cong_app d1631 d1623 d1615).conv_eq d1622.symm_tp
 private theorem d1633 : E ∣ g211 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1613
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1634 : E ∣ g211 ⊢[0] e334 ≡ e334 : (.el e120) :=
   (EqTm.cong_app d1631 d1633 d1615).conv_eq d1622.symm_tp
 private theorem d1635 : E ∣ g211 ⊢[0] (.Id 0 (.el e120) e333 e334) ≡ (.Id 0 (.el e120) e333 e334) :=
@@ -3805,18 +5035,37 @@ private def g214 : Ctx Lean.Name := (e335, 0) :: g210
 private theorem d1639 : WfCtx E g214 :=
   WfCtx.snoc d1610 d1636.wf_left
 private theorem d1640 : E ∣ g214 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1639 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1639
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1641 : E ∣ g214 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1640
 private def g215 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g214
 private theorem d1642 : WfCtx E g215 :=
   WfCtx.snoc d1639 d1641.wf_left
 private theorem d1643 : E ∣ g215 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1642 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1642
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1644 : E ∣ g215 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1642 (Lookup.zero ..))
 private theorem d1645 : E ∣ g215 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1642 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1642
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1646 : E ∣ g215 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1645
 private def g216 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g215
@@ -3831,13 +5080,33 @@ private theorem d1650 : E ∣ g215 ⊢[1] e122 ≡ e122 : (.univ 0) :=
 private theorem d1651 : E ∣ g215 ⊢[0] (.el e122) ≡ (.el e122) :=
   EqTp.cong_el d1650
 private theorem d1652 : E ∣ g215 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1642 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1642
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1653 : E ∣ g216 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1647 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1647
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1654 : E ∣ g216 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1647 (Lookup.zero ..))
 private theorem d1655 : E ∣ g216 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1647 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1647
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1656 : E ∣ g216 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1655
 private def g217 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g216
@@ -3852,7 +5121,11 @@ private theorem d1660 : E ∣ g216 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d1661 : E ∣ g215 ⊢[0] e337 ≡ e337 : (.el e122) :=
   (EqTm.cong_app d1660 d1652 d1644).conv_eq d1651.symm_tp
 private theorem d1662 : E ∣ g215 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1642 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1642
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1663 : E ∣ g215 ⊢[0] e338 ≡ e338 : (.el e122) :=
   (EqTm.cong_app d1660 d1662 d1644).conv_eq d1651.symm_tp
 private theorem d1664 : E ∣ g215 ⊢[0] (.Id 0 (.el e122) e337 e338) ≡ (.Id 0 (.el e122) e337 e338) :=
@@ -3868,7 +5141,9 @@ private def e349 : Expr Lean.Name := .app 0 0 (.el e288) (.bvar 7) (.bvar 0)
 private def e350 : Expr Lean.Name := .pi 0 0 (.el (.bvar 9)) (.Id 0 (.el e276) e348 e349)
 private def e351 : Expr Lean.Name := .pi 0 0 (.Id 0 e123 (.bvar 6) (.bvar 5)) e350
 private theorem d1668 : E ∣ g214 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e351 :=
-  EqTm.refl_tm (WfTm.bvar d1639 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1639
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private def e352 : Expr Lean.Name := .pi 0 0 e339 (.Id 0 e277 (.bvar 7) (.bvar 6))
 private theorem d1669 : E ∣ g214 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e352 :=
   EqTm.refl_tm (WfTm.bvar d1639 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
@@ -3878,18 +5153,40 @@ private def g218 : Ctx Lean.Name := (e339, 0) :: g214
 private theorem d1671 : WfCtx E g218 :=
   WfCtx.snoc d1639 d1665.wf_left
 private theorem d1672 : E ∣ g218 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1671 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1671
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1673 : E ∣ g218 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1672
 private def g219 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g218
 private theorem d1674 : WfCtx E g219 :=
   WfCtx.snoc d1671 d1673.wf_left
 private theorem d1675 : E ∣ g219 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1674 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1674
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1676 : E ∣ g219 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1674 (Lookup.zero ..))
 private theorem d1677 : E ∣ g219 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1674 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1674
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1678 : E ∣ g219 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1677
 private def g220 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g219
@@ -3906,18 +5203,36 @@ private theorem d1683 : E ∣ g219 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d1684 : E ∣ g218 ⊢[0] e277 ≡ e277 :=
   EqTp.cong_pi d1673 d1683
 private theorem d1685 : E ∣ g218 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1671 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1671
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1686 : E ∣ g218 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d1671 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
-private theorem d1687 : E ∣ g218 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡ (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1671
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+private theorem d1687 : E ∣ g218 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡
+    (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
   EqTp.cong_Id d1684 d1685 d1686
 private theorem d1688 : E ∣ g214 ⊢[0] e123 ≡ e123 :=
   EqTp.cong_pi d1641 d1651
 private theorem d1689 : E ∣ g214 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1639 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1639
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1690 : E ∣ g214 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d1639 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
-private theorem d1691 : E ∣ g214 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡ (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d1639
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+private theorem d1691 : E ∣ g214 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡
+    (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
   EqTp.cong_Id d1688 d1689 d1690
 private def e353 : Expr Lean.Name := .app 0 0 (.Id 0 e277 (.bvar 7) (.bvar 6)) (.bvar 2) (.bvar 0)
 private theorem d1692 : E ∣ g214 ⊢[0] e353 ≡ e353 : (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
@@ -3926,18 +5241,40 @@ private def g221 : Ctx Lean.Name := ((.Id 0 e123 (.bvar 6) (.bvar 5)), 0) :: g21
 private theorem d1693 : WfCtx E g221 :=
   WfCtx.snoc d1639 d1691.wf_left
 private theorem d1694 : E ∣ g221 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1693 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1693
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1695 : E ∣ g221 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1694
 private def g222 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g221
 private theorem d1696 : WfCtx E g222 :=
   WfCtx.snoc d1693 d1695.wf_left
 private theorem d1697 : E ∣ g222 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1696 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1696
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1698 : E ∣ g222 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1696 (Lookup.zero ..))
 private theorem d1699 : E ∣ g222 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1696 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1696
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1700 : E ∣ g222 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1699
 private def g223 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g222
@@ -3952,13 +5289,36 @@ private theorem d1704 : E ∣ g222 ⊢[1] e276 ≡ e276 : (.univ 0) :=
 private theorem d1705 : E ∣ g222 ⊢[0] (.el e276) ≡ (.el e276) :=
   EqTp.cong_el d1704
 private theorem d1706 : E ∣ g222 ⊢[0] (.bvar 8) ≡ (.bvar 8) : e289 :=
-  EqTm.refl_tm (WfTm.bvar d1696 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1696
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1707 : E ∣ g223 ⊢[1] (.bvar 10) ≡ (.bvar 10) : e291 :=
-  EqTm.refl_tm (WfTm.bvar d1701 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1701
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1708 : E ∣ g223 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 11)) :=
   EqTm.refl_tm (WfTm.bvar d1701 (Lookup.zero ..))
 private theorem d1709 : E ∣ g223 ⊢[1] (.bvar 11) ≡ (.bvar 11) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1701 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1701
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d1710 : E ∣ g223 ⊢[0] (.el (.bvar 11)) ≡ (.el (.bvar 11)) :=
   EqTp.cong_el d1709
 private def g224 : Ctx Lean.Name := ((.el (.bvar 11)), 0) :: g223
@@ -3973,7 +5333,12 @@ private theorem d1714 : E ∣ g223 ⊢[0] (.el e288) ≡ (.el e288) :=
 private theorem d1715 : E ∣ g222 ⊢[0] e348 ≡ e348 : (.el e276) :=
   (EqTm.cong_app d1714 d1706 d1698).conv_eq d1705.symm_tp
 private theorem d1716 : E ∣ g222 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e289 :=
-  EqTm.refl_tm (WfTm.bvar d1696 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1696
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1717 : E ∣ g222 ⊢[0] e349 ≡ e349 : (.el e276) :=
   (EqTm.cong_app d1714 d1716 d1698).conv_eq d1705.symm_tp
 private theorem d1718 : E ∣ g222 ⊢[0] (.Id 0 (.el e276) e348 e349) ≡ (.Id 0 (.el e276) e348 e349) :=
@@ -4005,21 +5370,29 @@ private theorem d1727 : E ∣ g182 ⊢[0] e359 ≡ e360 :=
   EqTp.cong_sigma d1455 d1726
 private theorem d1728 : E ∣ g182 ⊢[1] (.code e359) ≡ (.code e360) : (.univ 0) :=
   EqTm.cong_code (by decide) d1727
-private theorem d1729 : E ∣ g9 ⊢[1] (.lam 0 1 e111 (.code e359)) ≡ (.lam 0 1 e326 (.code e360)) : (.pi 0 1 e111 (.univ 0)) :=
+private theorem d1729 : E ∣ g9 ⊢[1] (.lam 0 1 e111 (.code e359)) ≡ (.lam 0 1 e326 (.code e360)) :
+    (.pi 0 1 e111 (.univ 0)) :=
   EqTm.cong_lam d1396 d1728
-private theorem d1730 : E ∣ g9 ⊢[1] (.lam 0 1 e111 (.code e359)) ≡ piece56 : (.pi 0 1 e111 (.univ 0)) :=
-  d1729.trans_tm (((EqTm.app_lam d1409.wf_left d1326.wf_left).conv_eq d1400.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1392 d1258 d1326).conv_eq d1400.symm_tp))
-private theorem d1731 : E ∣ g9 ⊢[1] (.lam 1 1 (.univ 0) e147) ≡ happlyTerm : (.pi 1 1 (.univ 0) e114) :=
+private theorem d1730 : E ∣ g9 ⊢[1] (.lam 0 1 e111 (.code e359)) ≡ piece56 :
+    (.pi 0 1 e111 (.univ 0)) :=
+  d1729.trans_tm
+      (((EqTm.app_lam d1409.wf_left d1326.wf_left).conv_eq d1400.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1392 d1258 d1326).conv_eq d1400.symm_tp))
+private theorem d1731 : E ∣ g9 ⊢[1] (.lam 1 1 (.univ 0) e147) ≡ happlyTerm :
+    (.pi 1 1 (.univ 0) e114) :=
   wkTerm d385 d48
 private theorem d1732 : E ∣ g12 ⊢[1] e114 ≡ piece12 :=
   wkType d215 d67
-private theorem d1733 : E ∣ g9 ⊢[1] (.pi 0 1 (.el (.bvar 3)) (.univ 0)) ≡ (.pi 0 1 (.el (.bvar 3)) (.univ 0)) :=
+private theorem d1733 : E ∣ g9 ⊢[1] (.pi 0 1 (.el (.bvar 3)) (.univ 0)) ≡
+    (.pi 0 1 (.el (.bvar 3)) (.univ 0)) :=
   EqTp.cong_pi d51 d59
 private def g225 : Ctx Lean.Name := ((.pi 0 1 (.el (.bvar 3)) (.univ 0)), 1) :: g9
 private theorem d1734 : WfCtx E g225 :=
   WfCtx.snoc d47 d1733.wf_left
 private theorem d1735 : E ∣ g225 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1734 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1734
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1736 : E ∣ g225 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d1735
 private def g226 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g225
@@ -4030,7 +5403,10 @@ private theorem d1738 : E ∣ g226 ⊢[1] (.bvar 1) ≡ (.bvar 1) : (.pi 0 1 (.e
 private theorem d1739 : E ∣ g226 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d1737 (Lookup.zero ..))
 private theorem d1740 : E ∣ g226 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1737 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1737
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1741 : E ∣ g226 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1740
 private def g227 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g226
@@ -4050,7 +5426,10 @@ private def g228 : Ctx Lean.Name := (piece71, 0) :: g225
 private theorem d1748 : WfCtx E g228 :=
   WfCtx.snoc d1734 d1747.wf_left
 private theorem d1749 : E ∣ g228 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1748 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1748
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1750 : E ∣ g228 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d1749
 private def g229 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g228
@@ -4061,7 +5440,11 @@ private theorem d1752 : E ∣ g229 ⊢[1] (.bvar 2) ≡ (.bvar 2) : (.pi 0 1 (.e
 private theorem d1753 : E ∣ g229 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d1751 (Lookup.zero ..))
 private theorem d1754 : E ∣ g229 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1751 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1751
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1755 : E ∣ g229 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1754
 private def g230 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g229
@@ -4081,7 +5464,11 @@ private def g231 : Ctx Lean.Name := (piece72, 0) :: g228
 private theorem d1762 : WfCtx E g231 :=
   WfCtx.snoc d1748 d1761.wf_left
 private theorem d1763 : E ∣ g231 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1762 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1762
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1764 : E ∣ g231 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1763
 private def g232 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g231
@@ -4092,7 +5479,12 @@ private theorem d1766 : E ∣ g232 ⊢[1] (.bvar 3) ≡ (.bvar 3) : (.pi 0 1 (.e
 private theorem d1767 : E ∣ g232 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d1765 (Lookup.zero ..))
 private theorem d1768 : E ∣ g232 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1765 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1765
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1769 : E ∣ g232 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1768
 private def g233 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g232
@@ -4112,24 +5504,38 @@ private theorem d1776 : E ∣ g231 ⊢[0] (.bvar 1) ≡ (.bvar 1) : piece74 :=
   EqTm.refl_tm (WfTm.bvar d1762 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d1777 : E ∣ g231 ⊢[0] (.bvar 0) ≡ (.bvar 0) : piece74 :=
   EqTm.refl_tm (WfTm.bvar d1762 (Lookup.zero ..))
-private theorem d1778 : E ∣ g231 ⊢[0] (.Id 0 piece74 (.bvar 1) (.bvar 0)) ≡ (.Id 0 piece74 (.bvar 1) (.bvar 0)) :=
+private theorem d1778 : E ∣ g231 ⊢[0] (.Id 0 piece74 (.bvar 1) (.bvar 0)) ≡
+    (.Id 0 piece74 (.bvar 1) (.bvar 0)) :=
   EqTp.cong_Id d1775 d1776 d1777
 private def g234 : Ctx Lean.Name := ((.Id 0 piece74 (.bvar 1) (.bvar 0)), 0) :: g231
 private theorem d1779 : WfCtx E g234 :=
   WfCtx.snoc d1762 d1778.wf_left
 private theorem d1780 : E ∣ g234 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1779 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1779
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1781 : E ∣ g234 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1780
 private def g235 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g234
 private theorem d1782 : WfCtx E g235 :=
   WfCtx.snoc d1779 d1781.wf_left
 private theorem d1783 : E ∣ g235 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1782 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1782
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1784 : E ∣ g235 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d1782 (Lookup.zero ..))
 private theorem d1785 : E ∣ g235 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1782 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1782
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1786 : E ∣ g235 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1785
 private def g236 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g235
@@ -4146,11 +5552,21 @@ private theorem d1791 : E ∣ g235 ⊢[0] (.el e89) ≡ (.el e89) :=
 private theorem d1792 : E ∣ g235 ⊢[0] (.bvar 3) ≡ (.bvar 3) : (.pi 0 0 (.el (.bvar 8)) (.el e92)) :=
   EqTm.refl_tm (WfTm.bvar d1782 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d1793 : E ∣ g236 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1787 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1787
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1794 : E ∣ g236 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1787 (Lookup.zero ..))
 private theorem d1795 : E ∣ g236 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1787 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1787
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1796 : E ∣ g236 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1795
 private def g237 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g236
@@ -4168,7 +5584,8 @@ private theorem d1802 : E ∣ g235 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.pi 0 0 (.e
   EqTm.refl_tm (WfTm.bvar d1782 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1803 : E ∣ g235 ⊢[0] piece10 ≡ piece10 : (.el e89) :=
   (EqTm.cong_app d1800 d1802 d1784).conv_eq d1791.symm_tp
-private theorem d1804 : E ∣ g235 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡ (.Id 0 (.el e89) piece8 piece10) :=
+private theorem d1804 : E ∣ g235 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡
+    (.Id 0 (.el e89) piece8 piece10) :=
   EqTp.cong_Id d1791 d1801 d1803
 private def e361 : Expr Lean.Name := .pi 0 0 (.el (.bvar 7)) (.Id 0 (.el e89) piece8 piece10)
 private theorem d1805 : E ∣ g234 ⊢[0] e361 ≡ e361 :=
@@ -4186,11 +5603,13 @@ private theorem d1809 : E ∣ g9 ⊢[1] e364 ≡ e364 :=
   EqTp.cong_pi d1733 d1808
 private theorem d1810 : E ∣ g20 ⊢[0] e143 ≡ e143 : (.Id 0 (.el e89) piece8 piece10) :=
   (EqTm.cong_idRec d179 d308 (d377.conv_eq d312) d205 d217).conv_eq d207.symm_tp
-private theorem d1811 : E ∣ g19 ⊢[0] (.lam 0 0 (.el (.bvar 4)) e143) ≡ (.lam 0 0 (.el (.bvar 4)) e143) : e110 :=
+private theorem d1811 : E ∣ g19 ⊢[0] (.lam 0 0 (.el (.bvar 4)) e143) ≡
+    (.lam 0 0 (.el (.bvar 4)) e143) : e110 :=
   EqTm.cong_lam d134 d1810
 private theorem d1812 : E ∣ g9 ⊢[0] e144 ≡ e144 : e111 :=
   EqTm.cong_lam d128 d1811
-private theorem d1813 : E ∣ g5 ⊢[0] (.lam 0 0 piece1 e144) ≡ (.lam 0 0 piece1 e144) : (.pi 0 0 piece1 e111) :=
+private theorem d1813 : E ∣ g5 ⊢[0] (.lam 0 0 piece1 e144) ≡ (.lam 0 0 piece1 e144) :
+    (.pi 0 0 piece1 e111) :=
   EqTm.cong_lam d34 d1812
 private theorem d1814 : E ∣ g2 ⊢[0] e146 ≡ e146 : e112 :=
   EqTm.cong_lam d20 d1813
@@ -4201,24 +5620,44 @@ private theorem d1816 : E ∣ g12 ⊢[1] e147 ≡ e147 : e114 :=
 private def e365 : Expr Lean.Name := .Id 0 (.pi 0 0 (.el (.bvar 8)) (.el e92)) (.bvar 3) (.bvar 2)
 private theorem d1817 : E ∣ g235 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e365 :=
   EqTm.refl_tm (WfTm.bvar d1782 (Lookup.succ _ (Lookup.zero ..)))
-private theorem d1818 : E ∣ g235 ⊢[0] (.pi 0 0 (.el (.bvar 8)) (.el e92)) ≡ (.pi 0 0 (.el (.bvar 8)) (.el e92)) :=
+private theorem d1818 : E ∣ g235 ⊢[0] (.pi 0 0 (.el (.bvar 8)) (.el e92)) ≡
+    (.pi 0 0 (.el (.bvar 8)) (.el e92)) :=
   EqTp.cong_pi d1786 d1800
 private def g238 : Ctx Lean.Name := ((.pi 0 0 (.el (.bvar 8)) (.el e92)), 0) :: g235
 private theorem d1819 : WfCtx E g238 :=
   WfCtx.snoc d1782 d1818.wf_left
 private theorem d1820 : E ∣ g238 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1819 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1819
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1821 : E ∣ g238 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1820
 private def g239 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g238
 private theorem d1822 : WfCtx E g239 :=
   WfCtx.snoc d1819 d1821.wf_left
 private theorem d1823 : E ∣ g239 ⊢[1] (.bvar 6) ≡ (.bvar 6) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1822 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1822
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1824 : E ∣ g239 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1822 (Lookup.zero ..))
 private theorem d1825 : E ∣ g239 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1822 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1822
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1826 : E ∣ g239 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1825
 private def g240 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g239
@@ -4236,20 +5675,35 @@ private def e366 : Expr Lean.Name := .pi 0 0 (.el (.bvar 9)) (.el e105)
 private theorem d1832 : E ∣ g238 ⊢[0] e366 ≡ e366 :=
   EqTp.cong_pi d1821 d1831
 private theorem d1833 : E ∣ g238 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e366 :=
-  EqTm.refl_tm (WfTm.bvar d1819 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1819
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1834 : E ∣ g238 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e366 :=
   EqTm.refl_tm (WfTm.bvar d1819 (Lookup.zero ..))
-private theorem d1835 : E ∣ g238 ⊢[0] (.Id 0 e366 (.bvar 4) (.bvar 0)) ≡ (.Id 0 e366 (.bvar 4) (.bvar 0)) :=
+private theorem d1835 : E ∣ g238 ⊢[0] (.Id 0 e366 (.bvar 4) (.bvar 0)) ≡
+    (.Id 0 e366 (.bvar 4) (.bvar 0)) :=
   EqTp.cong_Id d1832 d1833 d1834
 private def g241 : Ctx Lean.Name := ((.Id 0 e366 (.bvar 4) (.bvar 0)), 0) :: g238
 private theorem d1836 : WfCtx E g241 :=
   WfCtx.snoc d1819 d1835.wf_left
 private theorem d1837 : E ∣ g241 ⊢[1] (.bvar 6) ≡ (.bvar 6) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1836 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1836
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1838 : E ∣ g241 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1836 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1839 : E ∣ g241 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1836 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1836
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1840 : E ∣ g241 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1839
 private def g242 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g241
@@ -4265,13 +5719,30 @@ private theorem d1845 : E ∣ g241 ⊢[0] (.el e102) ≡ (.el e102) :=
   EqTp.cong_el d1844
 private def e367 : Expr Lean.Name := .pi 0 0 (.el (.bvar 10)) (.el e120)
 private theorem d1846 : E ∣ g241 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e367 :=
-  EqTm.refl_tm (WfTm.bvar d1836 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1836
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1847 : E ∣ g242 ⊢[1] (.bvar 7) ≡ (.bvar 7) : e291 :=
-  EqTm.refl_tm (WfTm.bvar d1841 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1841
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1848 : E ∣ g242 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 11)) :=
   EqTm.refl_tm (WfTm.bvar d1841 (Lookup.zero ..))
 private theorem d1849 : E ∣ g242 ⊢[1] (.bvar 11) ≡ (.bvar 11) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1841 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1841
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d1850 : E ∣ g242 ⊢[0] (.el (.bvar 11)) ≡ (.el (.bvar 11)) :=
   EqTp.cong_el d1849
 private def g243 : Ctx Lean.Name := ((.el (.bvar 11)), 0) :: g242
@@ -4289,20 +5760,26 @@ private theorem d1856 : E ∣ g241 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e367 :=
   EqTm.refl_tm (WfTm.bvar d1836 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d1857 : E ∣ g241 ⊢[0] piece17 ≡ piece17 : (.el e102) :=
   (EqTm.cong_app d1854 d1856 d1838).conv_eq d1845.symm_tp
-private theorem d1858 : E ∣ g241 ⊢[0] (.Id 0 (.el e102) piece15 piece17) ≡ (.Id 0 (.el e102) piece15 piece17) :=
+private theorem d1858 : E ∣ g241 ⊢[0] (.Id 0 (.el e102) piece15 piece17) ≡
+    (.Id 0 (.el e102) piece15 piece17) :=
   EqTp.cong_Id d1845 d1855 d1857
-private theorem d1859 : E ∣ g235 ⊢[0] (.Id 0 (.el e89) piece8 piece8) ≡ (.Id 0 (.el e89) piece8 piece8) :=
+private theorem d1859 : E ∣ g235 ⊢[0] (.Id 0 (.el e89) piece8 piece8) ≡
+    (.Id 0 (.el e89) piece8 piece8) :=
   EqTp.cong_Id d1791 d1801 d1801
-private theorem d1860 : E ∣ g235 ⊢[0] (.refl 0 piece8) ≡ (.refl 0 piece8) : (.Id 0 (.el e89) piece8 piece8) :=
+private theorem d1860 : E ∣ g235 ⊢[0] (.refl 0 piece8) ≡ (.refl 0 piece8) :
+    (.Id 0 (.el e89) piece8 piece8) :=
   EqTm.cong_refl d1801
 private theorem d1861 : E ∣ g235 ⊢[0] e143 ≡ e143 : (.Id 0 (.el e89) piece8 piece10) :=
   (EqTm.cong_idRec d1792 d1858 (d1860.conv_eq d1859) d1802 d1817).conv_eq d1804.symm_tp
-private theorem d1862 : E ∣ g234 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e143) ≡ (.lam 0 0 (.el (.bvar 7)) e143) : e361 :=
+private theorem d1862 : E ∣ g234 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e143) ≡
+    (.lam 0 0 (.el (.bvar 7)) e143) : e361 :=
   EqTm.cong_lam d1781 d1861
-private def e368 : Expr Lean.Name := .lam 0 0 (.Id 0 piece74 (.bvar 1) (.bvar 0)) (.lam 0 0 (.el (.bvar 7)) e143)
+private def e368 : Expr Lean.Name := .lam 0 0 (.Id 0 piece74 (.bvar 1) (.bvar 0))
+    (.lam 0 0 (.el (.bvar 7)) e143)
 private theorem d1863 : E ∣ g231 ⊢[0] e368 ≡ e368 : e362 :=
   EqTm.cong_lam d1778 d1862
-private theorem d1864 : E ∣ g228 ⊢[0] (.lam 0 0 piece72 e368) ≡ (.lam 0 0 piece72 e368) : (.pi 0 0 piece72 e362) :=
+private theorem d1864 : E ∣ g228 ⊢[0] (.lam 0 0 piece72 e368) ≡ (.lam 0 0 piece72 e368) :
+    (.pi 0 0 piece72 e362) :=
   EqTm.cong_lam d1761 d1863
 private def e369 : Expr Lean.Name := .lam 0 0 piece71 (.lam 0 0 piece72 e368)
 private theorem d1865 : E ∣ g225 ⊢[0] e369 ≡ e369 : e363 :=
@@ -4312,7 +5789,9 @@ private theorem d1866 : E ∣ g9 ⊢[1] e370 ≡ e370 : e364 :=
   EqTm.cong_lam d1733 d1865
 private def e371 : Expr Lean.Name := .app 1 1 piece12 happlyTerm (.bvar 3)
 private theorem d1867 : E ∣ g9 ⊢[1] e370 ≡ e371 : e364 :=
-  d1866.trans_tm (((EqTm.app_lam d1816.wf_left d50.wf_left).conv_eq d1809.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1732 d1731 d50).conv_eq d1809.symm_tp))
+  d1866.trans_tm
+      (((EqTm.app_lam d1816.wf_left d50.wf_left).conv_eq d1809.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1732 d1731 d50).conv_eq d1809.symm_tp))
 private theorem d1868 : E ∣ g9 ⊢[1] (.bvar 2) ≡ (.bvar 2) : (.pi 0 1 (.el (.bvar 3)) (.univ 0)) :=
   EqTm.refl_tm (WfTm.bvar d47 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1869 : WfSb E g231 Expr.bvar [] :=
@@ -4332,18 +5811,31 @@ private def g245 : Ctx Lean.Name := (piece74, 0) :: g231
 private theorem d1875 : WfCtx E g245 :=
   WfCtx.snoc d1762 d1775.wf_left
 private theorem d1876 : E ∣ g245 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1875 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1875
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1877 : E ∣ g245 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1876
 private def g246 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g245
 private theorem d1878 : WfCtx E g246 :=
   WfCtx.snoc d1875 d1877.wf_left
 private theorem d1879 : E ∣ g246 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1878 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1878
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1880 : E ∣ g246 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d1878 (Lookup.zero ..))
 private theorem d1881 : E ∣ g246 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1878 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1878
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1882 : E ∣ g246 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1881
 private def g247 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g246
@@ -4375,21 +5867,38 @@ private def e373 : Expr Lean.Name := .pi 0 1 piece74 (.pi 0 1 piece73 (.univ 0))
 private def e374 : Expr Lean.Name := .pi 0 1 (.el (.code piece74)) e372
 private theorem d1894 : E ∣ g231 ⊢[1] e373 ≡ e374 :=
   EqTp.cong_pi d1874 d1893
-private theorem d1895 : E ∣ g244 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d1895 : E ∣ g244 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d1872
 private theorem d1896 : E ∣ g248 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1891 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1891
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d1897 : E ∣ g248 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d1896
 private def g249 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g248
 private theorem d1898 : WfCtx E g249 :=
   WfCtx.snoc d1891 d1897.wf_left
 private theorem d1899 : E ∣ g249 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1898 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1898
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1900 : E ∣ g249 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1898 (Lookup.zero ..))
 private theorem d1901 : E ∣ g249 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1898 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1898
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1902 : E ∣ g249 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1901
 private def g250 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g249
@@ -4403,7 +5912,8 @@ private theorem d1906 : E ∣ g249 ⊢[1] e92 ≡ e92 : (.univ 0) :=
   (EqTm.cong_app d1904 d1899 d1900).conv_eq d1905.symm_tp
 private theorem d1907 : E ∣ g249 ⊢[0] (.el e92) ≡ (.el e92) :=
   EqTp.cong_el d1906
-private theorem d1908 : E ∣ g248 ⊢[0] (.pi 0 0 (.el (.bvar 8)) (.el e92)) ≡ (.pi 0 0 (.el (.bvar 8)) (.el e92)) :=
+private theorem d1908 : E ∣ g248 ⊢[0] (.pi 0 0 (.el (.bvar 8)) (.el e92)) ≡
+    (.pi 0 0 (.el (.bvar 8)) (.el e92)) :=
   EqTp.cong_pi d1897 d1907
 private def e375 : Expr Lean.Name := .code (.pi 0 0 (.el (.bvar 8)) (.el e92))
 private theorem d1909 : E ∣ g248 ⊢[1] e375 ≡ e375 : (.univ 0) :=
@@ -4421,14 +5931,17 @@ private theorem d1913 : E ∣ g248 ⊢[0] e376 ≡ e377 :=
 private theorem d1914 : E ∣ g248 ⊢[1] (.code e376) ≡ (.code e377) : (.univ 0) :=
   EqTm.cong_code (by decide) d1913
 private def e378 : Expr Lean.Name := .lam 0 1 (.el (.code piece73)) (.code e377)
-private theorem d1915 : E ∣ g245 ⊢[1] (.lam 0 1 piece73 (.code e376)) ≡ e378 : (.pi 0 1 piece73 (.univ 0)) :=
+private theorem d1915 : E ∣ g245 ⊢[1] (.lam 0 1 piece73 (.code e376)) ≡ e378 :
+    (.pi 0 1 piece73 (.univ 0)) :=
   EqTm.cong_lam d1890 d1914
 private def e379 : Expr Lean.Name := .lam 0 1 piece74 (.lam 0 1 piece73 (.code e376))
 private def e380 : Expr Lean.Name := .lam 0 1 (.el (.code piece74)) e378
 private theorem d1916 : E ∣ g231 ⊢[1] e379 ≡ e380 : e373 :=
   EqTm.cong_lam d1874 d1915
 private theorem d1917 : E ∣ g231 ⊢[1] e379 ≡ piece75 : e373 :=
-  d1916.trans_tm (((EqTm.app_lam d1895.wf_left d1871.wf_left).conv_eq d1894.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1873 d1870 d1871).conv_eq d1894.symm_tp))
+  d1916.trans_tm
+      (((EqTm.app_lam d1895.wf_left d1871.wf_left).conv_eq d1894.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1873 d1870 d1871).conv_eq d1894.symm_tp))
 private theorem d1918 : E ∣ g245 ⊢[1] (.pi 0 1 piece73 (.univ 0)) ≡ (.pi 0 1 piece73 (.univ 0)) :=
   EqTp.cong_pi d1888 d1892
 private theorem d1919 : E ∣ g245 ⊢[1] (.univ 0) ≡ (.univ 0) :=
@@ -4439,29 +5952,37 @@ private theorem d1921 : E ∣ g248 ⊢[0] e376 ≡ e376 :=
   EqTp.cong_Id d1908 d1911 d1912
 private theorem d1922 : E ∣ g248 ⊢[1] (.code e376) ≡ (.code e376) : (.univ 0) :=
   EqTm.cong_code (by decide) d1921
-private theorem d1923 : E ∣ g245 ⊢[1] (.lam 0 1 piece73 (.code e376)) ≡ (.lam 0 1 piece73 (.code e376)) : (.pi 0 1 piece73 (.univ 0)) :=
+private theorem d1923 : E ∣ g245 ⊢[1] (.lam 0 1 piece73 (.code e376)) ≡
+    (.lam 0 1 piece73 (.code e376)) : (.pi 0 1 piece73 (.univ 0)) :=
   EqTm.cong_lam d1888 d1922
 private theorem d1924 : E ∣ g245 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece73 :=
   EqTm.refl_tm (WfTm.bvar d1875 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1925 : E ∣ g245 ⊢[0] (.bvar 0) ≡ (.bvar 0) : piece73 :=
   EqTm.refl_tm (WfTm.bvar d1875 (Lookup.zero ..))
-private theorem d1926 : E ∣ g245 ⊢[0] (.Id 0 piece73 (.bvar 2) (.bvar 0)) ≡ (.Id 0 piece73 (.bvar 2) (.bvar 0)) :=
+private theorem d1926 : E ∣ g245 ⊢[0] (.Id 0 piece73 (.bvar 2) (.bvar 0)) ≡
+    (.Id 0 piece73 (.bvar 2) (.bvar 0)) :=
   EqTp.cong_Id d1888 d1924 d1925
 private def e381 : Expr Lean.Name := .code (.Id 0 piece73 (.bvar 2) (.bvar 0))
 private theorem d1927 : E ∣ g245 ⊢[1] e381 ≡ e381 : (.univ 0) :=
   EqTm.cong_code (by decide) d1926
-private theorem d1928 : E ∣ g231 ⊢[1] (.lam 0 1 piece74 e381) ≡ (.lam 0 1 piece74 e381) : (.pi 0 1 piece74 (.univ 0)) :=
+private theorem d1928 : E ∣ g231 ⊢[1] (.lam 0 1 piece74 e381) ≡ (.lam 0 1 piece74 e381) :
+    (.pi 0 1 piece74 (.univ 0)) :=
   EqTm.cong_lam d1775 d1927
 private def e382 : Expr Lean.Name := .app 0 1 (.pi 0 1 piece73 (.univ 0)) piece75 (.bvar 1)
-private theorem d1929 : E ∣ g231 ⊢[1] (.lam 0 1 piece74 e381) ≡ e382 : (.pi 0 1 piece74 (.univ 0)) :=
-  d1928.trans_tm (((EqTm.app_lam d1923.wf_left d1776.wf_left).conv_eq d1920.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1918 d1917 d1776).conv_eq d1920.symm_tp))
+private theorem d1929 : E ∣ g231 ⊢[1] (.lam 0 1 piece74 e381) ≡ e382 :
+    (.pi 0 1 piece74 (.univ 0)) :=
+  d1928.trans_tm
+      (((EqTm.app_lam d1923.wf_left d1776.wf_left).conv_eq d1920.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1918 d1917 d1776).conv_eq d1920.symm_tp))
 private theorem d1930 : E ∣ g231 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d1762 (l := 0) (by decide))
 private def e383 : Expr Lean.Name := .code (.Id 0 piece74 (.bvar 1) (.bvar 0))
 private theorem d1931 : E ∣ g231 ⊢[1] e383 ≡ e383 : (.univ 0) :=
   EqTm.cong_code (by decide) d1778
 private theorem d1932 : E ∣ g231 ⊢[1] e383 ≡ piece76 : (.univ 0) :=
-  d1931.trans_tm (((EqTm.app_lam d1927.wf_left d1777.wf_left).conv_eq d1930.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1919 d1929 d1777).conv_eq d1930.symm_tp))
+  d1931.trans_tm
+      (((EqTm.app_lam d1927.wf_left d1777.wf_left).conv_eq d1930.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1919 d1929 d1777).conv_eq d1930.symm_tp))
 private theorem d1933 : E ∣ g231 ⊢[0] (.Id 0 piece74 (.bvar 1) (.bvar 0)) ≡ (.el piece76) :=
   (EqTp.el_code (by decide) d1778.wf_left).symm_tp.trans_tp (EqTp.cong_el d1932)
 private theorem d1934 : WfSb E g235 Expr.bvar [] :=
@@ -4477,11 +5998,21 @@ private def g252 : Ctx Lean.Name := ((.el e89), 0) :: g235
 private theorem d1938 : WfCtx E g252 :=
   WfCtx.snoc d1782 d1791.wf_left
 private theorem d1939 : E ∣ g252 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1938 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1938
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d1940 : E ∣ g252 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d1938 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d1941 : E ∣ g252 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1938 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1938
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d1942 : E ∣ g252 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d1941
 private def g253 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g252
@@ -4500,18 +6031,32 @@ private theorem d1948 : WfCtx E g254 :=
   WfCtx.snoc d1938 d1947.wf_left
 private theorem d1949 : E ∣ g254 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d1948 (l := 0) (by decide))
-private theorem d1950 : E ∣ g252 ⊢[1] (.pi 0 1 (.el e100) (.univ 0)) ≡ (.pi 0 1 (.el e100) (.univ 0)) :=
+private theorem d1950 : E ∣ g252 ⊢[1] (.pi 0 1 (.el e100) (.univ 0)) ≡
+    (.pi 0 1 (.el e100) (.univ 0)) :=
   EqTp.cong_pi d1947 d1949
 private theorem d1951 : E ∣ g235 ⊢[1] e101 ≡ e101 :=
   EqTp.cong_pi d1791 d1950
-private theorem d1952 : E ∣ g251 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d1952 : E ∣ g251 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d1936
 private theorem d1953 : E ∣ g254 ⊢[1] (.bvar 6) ≡ (.bvar 6) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1948 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1948
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1954 : E ∣ g254 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1948 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d1955 : E ∣ g254 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1948 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1948
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1956 : E ∣ g254 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1955
 private def g255 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g254
@@ -4531,22 +6076,40 @@ private theorem d1963 : E ∣ g254 ⊢[0] e103 ≡ e103 :=
   EqTp.cong_Id d1960 d1961 d1962
 private theorem d1964 : E ∣ g254 ⊢[1] (.code e103) ≡ (.code e103) : (.univ 0) :=
   EqTm.cong_code (by decide) d1963
-private theorem d1965 : E ∣ g252 ⊢[1] (.lam 0 1 (.el e100) (.code e103)) ≡ (.lam 0 1 (.el e100) (.code e103)) : (.pi 0 1 (.el e100) (.univ 0)) :=
+private theorem d1965 : E ∣ g252 ⊢[1] (.lam 0 1 (.el e100) (.code e103)) ≡
+    (.lam 0 1 (.el e100) (.code e103)) : (.pi 0 1 (.el e100) (.univ 0)) :=
   EqTm.cong_lam d1947 d1964
 private theorem d1966 : E ∣ g235 ⊢[1] e104 ≡ e104 : e101 :=
   EqTm.cong_lam d1791 d1965
 private theorem d1967 : E ∣ g235 ⊢[1] e104 ≡ piece7 : e101 :=
-  d1966.trans_tm (((EqTm.app_lam d1952.wf_left d1790.wf_left).conv_eq d1951.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1937 d1935 d1790).conv_eq d1951.symm_tp))
-private theorem d1968 : E ∣ g235 ⊢[1] (.pi 0 1 (.el e89) (.univ 0)) ≡ (.pi 0 1 (.el e89) (.univ 0)) :=
+  d1966.trans_tm
+      (((EqTm.app_lam d1952.wf_left d1790.wf_left).conv_eq d1951.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1937 d1935 d1790).conv_eq d1951.symm_tp))
+private theorem d1968 : E ∣ g235 ⊢[1] (.pi 0 1 (.el e89) (.univ 0)) ≡
+    (.pi 0 1 (.el e89) (.univ 0)) :=
   EqTp.cong_pi d1791 d1945
 private theorem d1969 : E ∣ g252 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e366 :=
-  EqTm.refl_tm (WfTm.bvar d1938 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1938
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d1970 : E ∣ g253 ⊢[1] (.bvar 6) ≡ (.bvar 6) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d1943 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1943
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1971 : E ∣ g253 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d1943 (Lookup.zero ..))
 private theorem d1972 : E ∣ g253 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1943 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1943
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d1973 : E ∣ g253 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d1972
 private def g256 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g253
@@ -4562,18 +6125,25 @@ private theorem d1978 : E ∣ g252 ⊢[0] e106 ≡ e106 : (.el e100) :=
   (EqTm.cong_app d1977 d1969 d1940).conv_eq d1947.symm_tp
 private theorem d1979 : E ∣ g252 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el e100) :=
   EqTm.refl_tm (WfTm.bvar d1938 (Lookup.zero ..))
-private theorem d1980 : E ∣ g252 ⊢[0] (.Id 0 (.el e100) e106 (.bvar 0)) ≡ (.Id 0 (.el e100) e106 (.bvar 0)) :=
+private theorem d1980 : E ∣ g252 ⊢[0] (.Id 0 (.el e100) e106 (.bvar 0)) ≡
+    (.Id 0 (.el e100) e106 (.bvar 0)) :=
   EqTp.cong_Id d1947 d1978 d1979
 private theorem d1981 : E ∣ g252 ⊢[1] e107 ≡ e107 : (.univ 0) :=
   EqTm.cong_code (by decide) d1980
-private theorem d1982 : E ∣ g235 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ (.lam 0 1 (.el e89) e107) : (.pi 0 1 (.el e89) (.univ 0)) :=
+private theorem d1982 : E ∣ g235 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ (.lam 0 1 (.el e89) e107) :
+    (.pi 0 1 (.el e89) (.univ 0)) :=
   EqTm.cong_lam d1791 d1981
-private theorem d1983 : E ∣ g235 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ piece9 : (.pi 0 1 (.el e89) (.univ 0)) :=
-  d1982.trans_tm (((EqTm.app_lam d1965.wf_left d1801.wf_left).conv_eq d1968.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1950 d1967 d1801).conv_eq d1968.symm_tp))
+private theorem d1983 : E ∣ g235 ⊢[1] (.lam 0 1 (.el e89) e107) ≡ piece9 :
+    (.pi 0 1 (.el e89) (.univ 0)) :=
+  d1982.trans_tm
+      (((EqTm.app_lam d1965.wf_left d1801.wf_left).conv_eq d1968.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1950 d1967 d1801).conv_eq d1968.symm_tp))
 private theorem d1984 : E ∣ g235 ⊢[1] e108 ≡ e108 : (.univ 0) :=
   EqTm.cong_code (by decide) d1804
 private theorem d1985 : E ∣ g235 ⊢[1] e108 ≡ (.app 0 1 (.univ 0) piece9 piece10) : (.univ 0) :=
-  d1984.trans_tm (((EqTm.app_lam d1981.wf_left d1803.wf_left).conv_eq d1789.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1945 d1983 d1803).conv_eq d1789.symm_tp))
+  d1984.trans_tm
+      (((EqTm.app_lam d1981.wf_left d1803.wf_left).conv_eq d1789.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1945 d1983 d1803).conv_eq d1789.symm_tp))
 private theorem d1986 : E ∣ g235 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡ e109 :=
   (EqTp.el_code (by decide) d1804.wf_left).symm_tp.trans_tp (EqTp.cong_el d1985)
 private theorem d1987 : E ∣ g234 ⊢[0] e361 ≡ (.pi 0 0 (.el (.bvar 7)) e109) :=
@@ -4589,18 +6159,31 @@ private def g257 : Ctx Lean.Name := ((.Id 0 piece27 (.bvar 1) (.bvar 0)), 0) :: 
 private theorem d1991 : WfCtx E g257 :=
   WfCtx.snoc d86 d117.wf_left
 private theorem d1992 : E ∣ g257 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1991 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1991
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1993 : E ∣ g257 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d1992
 private def g258 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g257
 private theorem d1994 : WfCtx E g258 :=
   WfCtx.snoc d1991 d1993.wf_left
 private theorem d1995 : E ∣ g258 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1994 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1994
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d1996 : E ∣ g258 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d1994 (Lookup.zero ..))
 private theorem d1997 : E ∣ g258 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1994 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1994
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d1998 : E ∣ g258 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d1997
 private def g259 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g258
@@ -4617,11 +6200,22 @@ private theorem d2003 : E ∣ g258 ⊢[0] (.el e105) ≡ (.el e105) :=
 private theorem d2004 : E ∣ g258 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e121 :=
   EqTm.refl_tm (WfTm.bvar d1994 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d2005 : E ∣ g259 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d1999 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1999
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2006 : E ∣ g259 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d1999 (Lookup.zero ..))
 private theorem d2007 : E ∣ g259 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d1999 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d1999
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2008 : E ∣ g259 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2007
 private def g260 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g259
@@ -4639,7 +6233,8 @@ private theorem d2014 : E ∣ g258 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e121 :=
   EqTm.refl_tm (WfTm.bvar d1994 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2015 : E ∣ g258 ⊢[0] piece69 ≡ piece69 : (.el e105) :=
   (EqTm.cong_app d2012 d2014 d1996).conv_eq d2003.symm_tp
-private theorem d2016 : E ∣ g258 ⊢[0] (.Id 0 (.el e105) piece67 piece69) ≡ (.Id 0 (.el e105) piece67 piece69) :=
+private theorem d2016 : E ∣ g258 ⊢[0] (.Id 0 (.el e105) piece67 piece69) ≡
+    (.Id 0 (.el e105) piece67 piece69) :=
   EqTp.cong_Id d2003 d2013 d2015
 private def e385 : Expr Lean.Name := .pi 0 0 (.el (.bvar 6)) (.Id 0 (.el e105) piece67 piece69)
 private theorem d2017 : E ∣ g257 ⊢[0] e385 ≡ e385 :=
@@ -4660,18 +6255,37 @@ private def g261 : Ctx Lean.Name := (e121, 0) :: g258
 private theorem d2023 : WfCtx E g261 :=
   WfCtx.snoc d1994 d2022.wf_left
 private theorem d2024 : E ∣ g261 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2023 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2023
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2025 : E ∣ g261 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2024
 private def g262 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g261
 private theorem d2026 : WfCtx E g262 :=
   WfCtx.snoc d2023 d2025.wf_left
 private theorem d2027 : E ∣ g262 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2026 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2026
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2028 : E ∣ g262 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2026 (Lookup.zero ..))
 private theorem d2029 : E ∣ g262 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2026 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2026
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2030 : E ∣ g262 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2029
 private def g263 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g262
@@ -4688,20 +6302,36 @@ private theorem d2035 : E ∣ g262 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d2036 : E ∣ g261 ⊢[0] e123 ≡ e123 :=
   EqTp.cong_pi d2025 d2035
 private theorem d2037 : E ∣ g261 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2023 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2023
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2038 : E ∣ g261 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e123 :=
   EqTm.refl_tm (WfTm.bvar d2023 (Lookup.zero ..))
-private theorem d2039 : E ∣ g261 ⊢[0] (.Id 0 e123 (.bvar 4) (.bvar 0)) ≡ (.Id 0 e123 (.bvar 4) (.bvar 0)) :=
+private theorem d2039 : E ∣ g261 ⊢[0] (.Id 0 e123 (.bvar 4) (.bvar 0)) ≡
+    (.Id 0 e123 (.bvar 4) (.bvar 0)) :=
   EqTp.cong_Id d2036 d2037 d2038
 private def g264 : Ctx Lean.Name := ((.Id 0 e123 (.bvar 4) (.bvar 0)), 0) :: g261
 private theorem d2040 : WfCtx E g264 :=
   WfCtx.snoc d2023 d2039.wf_left
 private theorem d2041 : E ∣ g264 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2040 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2040
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2042 : E ∣ g264 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2040 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2043 : E ∣ g264 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2040 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2040
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2044 : E ∣ g264 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2043
 private def g265 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g264
@@ -4717,13 +6347,31 @@ private theorem d2048 : E ∣ g264 ⊢[1] e388 ≡ e388 : (.univ 0) :=
 private theorem d2049 : E ∣ g264 ⊢[0] (.el e388) ≡ (.el e388) :=
   EqTp.cong_el d2048
 private theorem d2050 : E ∣ g264 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2040 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2040
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2051 : E ∣ g265 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2045 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2045
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2052 : E ∣ g265 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2045 (Lookup.zero ..))
 private theorem d2053 : E ∣ g265 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2045 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2045
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2054 : E ∣ g265 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2053
 private def g266 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g265
@@ -4745,25 +6393,33 @@ private theorem d2061 : E ∣ g264 ⊢[0] e390 ≡ e390 : (.el e388) :=
   (EqTm.cong_app d2058 d2060 d2042).conv_eq d2049.symm_tp
 private theorem d2062 : E ∣ g264 ⊢[0] (.Id 0 (.el e388) e389 e390) ≡ (.Id 0 (.el e388) e389 e390) :=
   EqTp.cong_Id d2049 d2059 d2061
-private theorem d2063 : E ∣ g258 ⊢[0] (.Id 0 (.el e105) piece67 piece67) ≡ (.Id 0 (.el e105) piece67 piece67) :=
+private theorem d2063 : E ∣ g258 ⊢[0] (.Id 0 (.el e105) piece67 piece67) ≡
+    (.Id 0 (.el e105) piece67 piece67) :=
   EqTp.cong_Id d2003 d2013 d2013
-private theorem d2064 : E ∣ g258 ⊢[0] (.refl 0 piece67) ≡ (.refl 0 piece67) : (.Id 0 (.el e105) piece67 piece67) :=
+private theorem d2064 : E ∣ g258 ⊢[0] (.refl 0 piece67) ≡ (.refl 0 piece67) :
+    (.Id 0 (.el e105) piece67 piece67) :=
   EqTm.cong_refl d2013
-private def e391 : Expr Lean.Name := .idRec 0 0 (.bvar 3) (.Id 0 (.el e388) e389 e390) (.refl 0 piece67) (.bvar 2) (.bvar 1)
+private def e391 : Expr Lean.Name := .idRec 0 0 (.bvar 3) (.Id 0 (.el e388) e389 e390)
+    (.refl 0 piece67) (.bvar 2) (.bvar 1)
 private theorem d2065 : E ∣ g258 ⊢[0] e391 ≡ e391 : (.Id 0 (.el e105) piece67 piece69) :=
   (EqTm.cong_idRec d2004 d2062 (d2064.conv_eq d2063) d2014 d2021).conv_eq d2016.symm_tp
-private theorem d2066 : E ∣ g257 ⊢[0] (.lam 0 0 (.el (.bvar 6)) e391) ≡ (.lam 0 0 (.el (.bvar 6)) e391) : e385 :=
+private theorem d2066 : E ∣ g257 ⊢[0] (.lam 0 0 (.el (.bvar 6)) e391) ≡
+    (.lam 0 0 (.el (.bvar 6)) e391) : e385 :=
   EqTm.cong_lam d1993 d2065
-private def e392 : Expr Lean.Name := .lam 0 0 (.Id 0 piece27 (.bvar 1) (.bvar 0)) (.lam 0 0 (.el (.bvar 6)) e391)
+private def e392 : Expr Lean.Name := .lam 0 0 (.Id 0 piece27 (.bvar 1) (.bvar 0))
+    (.lam 0 0 (.el (.bvar 6)) e391)
 private theorem d2067 : E ∣ g16 ⊢[0] e392 ≡ e392 : e386 :=
   EqTm.cong_lam d117 d2066
-private theorem d2068 : E ∣ g13 ⊢[0] (.lam 0 0 piece2 e392) ≡ (.lam 0 0 piece2 e392) : (.pi 0 0 piece2 e386) :=
+private theorem d2068 : E ∣ g13 ⊢[0] (.lam 0 0 piece2 e392) ≡ (.lam 0 0 piece2 e392) :
+    (.pi 0 0 piece2 e386) :=
   EqTm.cong_lam d83 d2067
 private def e393 : Expr Lean.Name := .lam 0 0 piece4 (.lam 0 0 piece2 e392)
 private theorem d2069 : E ∣ g9 ⊢[0] e393 ≡ e393 : e387 :=
   EqTm.cong_lam d62 d2068
 private theorem d2070 : E ∣ g9 ⊢[0] e393 ≡ piece78 : e387 :=
-  d2069.trans_tm (((EqTm.app_lam d1865.wf_left d1868.wf_left).conv_eq d2020.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1990 d1867 d1868).conv_eq d2020.symm_tp))
+  d2069.trans_tm
+      (((EqTm.app_lam d1865.wf_left d1868.wf_left).conv_eq d2020.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1990 d1867 d1868).conv_eq d2020.symm_tp))
 private theorem d2071 : WfSb E g16 Expr.bvar [] :=
   trivialSb d86
 private theorem d2072 : E ∣ g16 ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
@@ -4777,18 +6433,31 @@ private def g268 : Ctx Lean.Name := (piece27, 0) :: g16
 private theorem d2075 : WfCtx E g268 :=
   WfCtx.snoc d86 d103.wf_left
 private theorem d2076 : E ∣ g268 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2075 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2075
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2077 : E ∣ g268 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d2076
 private def g269 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g268
 private theorem d2078 : WfCtx E g269 :=
   WfCtx.snoc d2075 d2077.wf_left
 private theorem d2079 : E ∣ g269 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2078 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2078
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2080 : E ∣ g269 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d2078 (Lookup.zero ..))
 private theorem d2081 : E ∣ g269 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2078 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2078
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2082 : E ∣ g269 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2081
 private def g270 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g269
@@ -4820,21 +6489,38 @@ private def e395 : Expr Lean.Name := .pi 0 1 piece27 (.pi 0 1 piece63 (.univ 0))
 private def e396 : Expr Lean.Name := .pi 0 1 (.el (.code piece27)) e394
 private theorem d2094 : E ∣ g16 ⊢[1] e395 ≡ e396 :=
   EqTp.cong_pi d105 d2093
-private theorem d2095 : E ∣ g267 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d2095 : E ∣ g267 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d2073
 private theorem d2096 : E ∣ g271 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2091 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2091
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2097 : E ∣ g271 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2096
 private def g272 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g271
 private theorem d2098 : WfCtx E g272 :=
   WfCtx.snoc d2091 d2097.wf_left
 private theorem d2099 : E ∣ g272 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2098 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2098
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2100 : E ∣ g272 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2098 (Lookup.zero ..))
 private theorem d2101 : E ∣ g272 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2098 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2098
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2102 : E ∣ g272 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2101
 private def g273 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g272
@@ -4865,42 +6551,53 @@ private def e398 : Expr Lean.Name := .code (.Id 0 e121 (.bvar 1) (.bvar 0))
 private theorem d2114 : E ∣ g271 ⊢[1] e398 ≡ (.code e397) : (.univ 0) :=
   EqTm.cong_code (by decide) d2113
 private def e399 : Expr Lean.Name := .lam 0 1 (.el (.code piece63)) (.code e397)
-private theorem d2115 : E ∣ g268 ⊢[1] (.lam 0 1 piece63 e398) ≡ e399 : (.pi 0 1 piece63 (.univ 0)) :=
+private theorem d2115 : E ∣ g268 ⊢[1] (.lam 0 1 piece63 e398) ≡ e399 :
+    (.pi 0 1 piece63 (.univ 0)) :=
   EqTm.cong_lam d2090 d2114
 private def e400 : Expr Lean.Name := .lam 0 1 piece27 (.lam 0 1 piece63 e398)
 private def e401 : Expr Lean.Name := .lam 0 1 (.el (.code piece27)) e399
 private theorem d2116 : E ∣ g16 ⊢[1] e400 ≡ e401 : e395 :=
   EqTm.cong_lam d105 d2115
 private theorem d2117 : E ∣ g16 ⊢[1] e400 ≡ piece64 : e395 :=
-  d2116.trans_tm (((EqTm.app_lam d2095.wf_left d104.wf_left).conv_eq d2094.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2074 d2072 d104).conv_eq d2094.symm_tp))
+  d2116.trans_tm
+      (((EqTm.app_lam d2095.wf_left d104.wf_left).conv_eq d2094.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2074 d2072 d104).conv_eq d2094.symm_tp))
 private theorem d2118 : E ∣ g268 ⊢[1] (.pi 0 1 piece63 (.univ 0)) ≡ (.pi 0 1 piece63 (.univ 0)) :=
   EqTp.cong_pi d2088 d2092
 private theorem d2119 : E ∣ g268 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d2075 (l := 0) (by decide))
 private theorem d2120 : E ∣ g16 ⊢[1] (.pi 0 1 piece27 (.univ 0)) ≡ (.pi 0 1 piece27 (.univ 0)) :=
   EqTp.cong_pi d103 d2119
-private theorem d2121 : E ∣ g271 ⊢[0] (.Id 0 e121 (.bvar 1) (.bvar 0)) ≡ (.Id 0 e121 (.bvar 1) (.bvar 0)) :=
+private theorem d2121 : E ∣ g271 ⊢[0] (.Id 0 e121 (.bvar 1) (.bvar 0)) ≡
+    (.Id 0 e121 (.bvar 1) (.bvar 0)) :=
   EqTp.cong_Id d2108 d2111 d2112
 private theorem d2122 : E ∣ g271 ⊢[1] e398 ≡ e398 : (.univ 0) :=
   EqTm.cong_code (by decide) d2121
-private theorem d2123 : E ∣ g268 ⊢[1] (.lam 0 1 piece63 e398) ≡ (.lam 0 1 piece63 e398) : (.pi 0 1 piece63 (.univ 0)) :=
+private theorem d2123 : E ∣ g268 ⊢[1] (.lam 0 1 piece63 e398) ≡ (.lam 0 1 piece63 e398) :
+    (.pi 0 1 piece63 (.univ 0)) :=
   EqTm.cong_lam d2088 d2122
 private theorem d2124 : E ∣ g268 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d2075 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2125 : E ∣ g268 ⊢[0] (.bvar 0) ≡ (.bvar 0) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d2075 (Lookup.zero ..))
-private theorem d2126 : E ∣ g268 ⊢[0] (.Id 0 piece63 (.bvar 2) (.bvar 0)) ≡ (.Id 0 piece63 (.bvar 2) (.bvar 0)) :=
+private theorem d2126 : E ∣ g268 ⊢[0] (.Id 0 piece63 (.bvar 2) (.bvar 0)) ≡
+    (.Id 0 piece63 (.bvar 2) (.bvar 0)) :=
   EqTp.cong_Id d2088 d2124 d2125
 private def e402 : Expr Lean.Name := .code (.Id 0 piece63 (.bvar 2) (.bvar 0))
 private theorem d2127 : E ∣ g268 ⊢[1] e402 ≡ e402 : (.univ 0) :=
   EqTm.cong_code (by decide) d2126
-private theorem d2128 : E ∣ g16 ⊢[1] (.lam 0 1 piece27 e402) ≡ (.lam 0 1 piece27 e402) : (.pi 0 1 piece27 (.univ 0)) :=
+private theorem d2128 : E ∣ g16 ⊢[1] (.lam 0 1 piece27 e402) ≡ (.lam 0 1 piece27 e402) :
+    (.pi 0 1 piece27 (.univ 0)) :=
   EqTm.cong_lam d103 d2127
 private def e403 : Expr Lean.Name := .app 0 1 (.pi 0 1 piece63 (.univ 0)) piece64 (.bvar 1)
 private theorem d2129 : E ∣ g16 ⊢[1] (.lam 0 1 piece27 e402) ≡ e403 : (.pi 0 1 piece27 (.univ 0)) :=
-  d2128.trans_tm (((EqTm.app_lam d2123.wf_left d106.wf_left).conv_eq d2120.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2118 d2117 d106).conv_eq d2120.symm_tp))
+  d2128.trans_tm
+      (((EqTm.app_lam d2123.wf_left d106.wf_left).conv_eq d2120.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2118 d2117 d106).conv_eq d2120.symm_tp))
 private theorem d2130 : E ∣ g16 ⊢[1] e94 ≡ piece65 : (.univ 0) :=
-  d118.trans_tm (((EqTm.app_lam d2127.wf_left d107.wf_left).conv_eq d87.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2119 d2129 d107).conv_eq d87.symm_tp))
+  d118.trans_tm
+      (((EqTm.app_lam d2127.wf_left d107.wf_left).conv_eq d87.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2119 d2129 d107).conv_eq d87.symm_tp))
 private theorem d2131 : E ∣ g16 ⊢[0] (.Id 0 piece27 (.bvar 1) (.bvar 0)) ≡ (.el piece65) :=
   (EqTp.el_code (by decide) d117.wf_left).symm_tp.trans_tp (EqTp.cong_el d2130)
 private theorem d2132 : WfSb E g258 Expr.bvar [] :=
@@ -4916,11 +6613,22 @@ private def g275 : Ctx Lean.Name := ((.el e105), 0) :: g258
 private theorem d2136 : WfCtx E g275 :=
   WfCtx.snoc d1994 d2003.wf_left
 private theorem d2137 : E ∣ g275 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2136 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2136
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2138 : E ∣ g275 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2136 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d2139 : E ∣ g275 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2136 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2136
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2140 : E ∣ g275 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2139
 private def g276 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g275
@@ -4940,19 +6648,34 @@ private theorem d2146 : WfCtx E g277 :=
   WfCtx.snoc d2136 d2145.wf_left
 private theorem d2147 : E ∣ g277 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d2146 (l := 0) (by decide))
-private theorem d2148 : E ∣ g275 ⊢[1] (.pi 0 1 (.el e404) (.univ 0)) ≡ (.pi 0 1 (.el e404) (.univ 0)) :=
+private theorem d2148 : E ∣ g275 ⊢[1] (.pi 0 1 (.el e404) (.univ 0)) ≡
+    (.pi 0 1 (.el e404) (.univ 0)) :=
   EqTp.cong_pi d2145 d2147
 private def e405 : Expr Lean.Name := .pi 0 1 (.el e105) (.pi 0 1 (.el e404) (.univ 0))
 private theorem d2149 : E ∣ g258 ⊢[1] e405 ≡ e405 :=
   EqTp.cong_pi d2003 d2148
-private theorem d2150 : E ∣ g274 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d2150 : E ∣ g274 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d2134
 private theorem d2151 : E ∣ g277 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2146 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2146
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2152 : E ∣ g277 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2146 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2153 : E ∣ g277 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2146 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2146
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2154 : E ∣ g277 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2153
 private def g278 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g277
@@ -4973,23 +6696,42 @@ private theorem d2161 : E ∣ g277 ⊢[0] e406 ≡ e406 :=
   EqTp.cong_Id d2158 d2159 d2160
 private theorem d2162 : E ∣ g277 ⊢[1] (.code e406) ≡ (.code e406) : (.univ 0) :=
   EqTm.cong_code (by decide) d2161
-private theorem d2163 : E ∣ g275 ⊢[1] (.lam 0 1 (.el e404) (.code e406)) ≡ (.lam 0 1 (.el e404) (.code e406)) : (.pi 0 1 (.el e404) (.univ 0)) :=
+private theorem d2163 : E ∣ g275 ⊢[1] (.lam 0 1 (.el e404) (.code e406)) ≡
+    (.lam 0 1 (.el e404) (.code e406)) : (.pi 0 1 (.el e404) (.univ 0)) :=
   EqTm.cong_lam d2145 d2162
 private def e407 : Expr Lean.Name := .lam 0 1 (.el e105) (.lam 0 1 (.el e404) (.code e406))
 private theorem d2164 : E ∣ g258 ⊢[1] e407 ≡ e407 : e405 :=
   EqTm.cong_lam d2003 d2163
 private theorem d2165 : E ∣ g258 ⊢[1] e407 ≡ piece66 : e405 :=
-  d2164.trans_tm (((EqTm.app_lam d2150.wf_left d2002.wf_left).conv_eq d2149.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2135 d2133 d2002).conv_eq d2149.symm_tp))
-private theorem d2166 : E ∣ g258 ⊢[1] (.pi 0 1 (.el e105) (.univ 0)) ≡ (.pi 0 1 (.el e105) (.univ 0)) :=
+  d2164.trans_tm
+      (((EqTm.app_lam d2150.wf_left d2002.wf_left).conv_eq d2149.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2135 d2133 d2002).conv_eq d2149.symm_tp))
+private theorem d2166 : E ∣ g258 ⊢[1] (.pi 0 1 (.el e105) (.univ 0)) ≡
+    (.pi 0 1 (.el e105) (.univ 0)) :=
   EqTp.cong_pi d2003 d2143
 private theorem d2167 : E ∣ g275 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2136 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2136
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2168 : E ∣ g276 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2141 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2141
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2169 : E ∣ g276 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2141 (Lookup.zero ..))
 private theorem d2170 : E ∣ g276 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2141 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2141
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2171 : E ∣ g276 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2170
 private def g279 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g276
@@ -5006,21 +6748,28 @@ private theorem d2176 : E ∣ g275 ⊢[0] e408 ≡ e408 : (.el e404) :=
   (EqTm.cong_app d2175 d2167 d2138).conv_eq d2145.symm_tp
 private theorem d2177 : E ∣ g275 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el e404) :=
   EqTm.refl_tm (WfTm.bvar d2136 (Lookup.zero ..))
-private theorem d2178 : E ∣ g275 ⊢[0] (.Id 0 (.el e404) e408 (.bvar 0)) ≡ (.Id 0 (.el e404) e408 (.bvar 0)) :=
+private theorem d2178 : E ∣ g275 ⊢[0] (.Id 0 (.el e404) e408 (.bvar 0)) ≡
+    (.Id 0 (.el e404) e408 (.bvar 0)) :=
   EqTp.cong_Id d2145 d2176 d2177
 private def e409 : Expr Lean.Name := .code (.Id 0 (.el e404) e408 (.bvar 0))
 private theorem d2179 : E ∣ g275 ⊢[1] e409 ≡ e409 : (.univ 0) :=
   EqTm.cong_code (by decide) d2178
-private theorem d2180 : E ∣ g258 ⊢[1] (.lam 0 1 (.el e105) e409) ≡ (.lam 0 1 (.el e105) e409) : (.pi 0 1 (.el e105) (.univ 0)) :=
+private theorem d2180 : E ∣ g258 ⊢[1] (.lam 0 1 (.el e105) e409) ≡ (.lam 0 1 (.el e105) e409) :
+    (.pi 0 1 (.el e105) (.univ 0)) :=
   EqTm.cong_lam d2003 d2179
-private theorem d2181 : E ∣ g258 ⊢[1] (.lam 0 1 (.el e105) e409) ≡ piece68 : (.pi 0 1 (.el e105) (.univ 0)) :=
-  d2180.trans_tm (((EqTm.app_lam d2163.wf_left d2013.wf_left).conv_eq d2166.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2148 d2165 d2013).conv_eq d2166.symm_tp))
+private theorem d2181 : E ∣ g258 ⊢[1] (.lam 0 1 (.el e105) e409) ≡ piece68 :
+    (.pi 0 1 (.el e105) (.univ 0)) :=
+  d2180.trans_tm
+      (((EqTm.app_lam d2163.wf_left d2013.wf_left).conv_eq d2166.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2148 d2165 d2013).conv_eq d2166.symm_tp))
 private def e410 : Expr Lean.Name := .code (.Id 0 (.el e105) piece67 piece69)
 private theorem d2182 : E ∣ g258 ⊢[1] e410 ≡ e410 : (.univ 0) :=
   EqTm.cong_code (by decide) d2016
 private def e411 : Expr Lean.Name := .app 0 1 (.univ 0) piece68 piece69
 private theorem d2183 : E ∣ g258 ⊢[1] e410 ≡ e411 : (.univ 0) :=
-  d2182.trans_tm (((EqTm.app_lam d2179.wf_left d2015.wf_left).conv_eq d2001.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2143 d2181 d2015).conv_eq d2001.symm_tp))
+  d2182.trans_tm
+      (((EqTm.app_lam d2179.wf_left d2015.wf_left).conv_eq d2001.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2143 d2181 d2015).conv_eq d2001.symm_tp))
 private theorem d2184 : E ∣ g258 ⊢[0] (.Id 0 (.el e105) piece67 piece69) ≡ (.el e411) :=
   (EqTp.el_code (by decide) d2016.wf_left).symm_tp.trans_tp (EqTp.cong_el d2183)
 private def e412 : Expr Lean.Name := .pi 0 0 (.el (.bvar 6)) (.el e411)
@@ -5034,18 +6783,28 @@ private def g280 : Ctx Lean.Name := ((.Id 0 piece2 (.bvar 2) (.bvar 0)), 0) :: g
 private theorem d2188 : WfCtx E g280 :=
   WfCtx.snoc d70 d122.wf_left
 private theorem d2189 : E ∣ g280 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2188 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2188
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2190 : E ∣ g280 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d2189
 private def g281 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g280
 private theorem d2191 : WfCtx E g281 :=
   WfCtx.snoc d2188 d2190.wf_left
 private theorem d2192 : E ∣ g281 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2191 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2191
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2193 : E ∣ g281 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d2191 (Lookup.zero ..))
 private theorem d2194 : E ∣ g281 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2191 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2191
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2195 : E ∣ g281 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d2194
 private def g282 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g281
@@ -5060,13 +6819,24 @@ private theorem d2199 : E ∣ g281 ⊢[1] e92 ≡ e92 : (.univ 0) :=
 private theorem d2200 : E ∣ g281 ⊢[0] (.el e92) ≡ (.el e92) :=
   EqTp.cong_el d2199
 private theorem d2201 : E ∣ g281 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d2191 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2191
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2202 : E ∣ g282 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2196 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2196
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2203 : E ∣ g282 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d2196 (Lookup.zero ..))
 private theorem d2204 : E ∣ g282 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2196 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2196
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2205 : E ∣ g282 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2204
 private def g283 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g282
@@ -5084,7 +6854,8 @@ private theorem d2211 : E ∣ g281 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d2191 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2212 : E ∣ g281 ⊢[0] piece61 ≡ piece61 : (.el e92) :=
   (EqTm.cong_app d2209 d2211 d2193).conv_eq d2200.symm_tp
-private theorem d2213 : E ∣ g281 ⊢[0] (.Id 0 (.el e92) piece59 piece61) ≡ (.Id 0 (.el e92) piece59 piece61) :=
+private theorem d2213 : E ∣ g281 ⊢[0] (.Id 0 (.el e92) piece59 piece61) ≡
+    (.Id 0 (.el e92) piece59 piece61) :=
   EqTp.cong_Id d2200 d2210 d2212
 private def e413 : Expr Lean.Name := .pi 0 0 (.el (.bvar 5)) (.Id 0 (.el e92) piece59 piece61)
 private theorem d2214 : E ∣ g280 ⊢[0] e413 ≡ e413 :=
@@ -5102,18 +6873,34 @@ private def g284 : Ctx Lean.Name := (piece63, 0) :: g281
 private theorem d2219 : WfCtx E g284 :=
   WfCtx.snoc d2191 d2218.wf_left
 private theorem d2220 : E ∣ g284 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2219 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2219
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2221 : E ∣ g284 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2220
 private def g285 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g284
 private theorem d2222 : WfCtx E g285 :=
   WfCtx.snoc d2219 d2221.wf_left
 private theorem d2223 : E ∣ g285 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2222 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2222
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2224 : E ∣ g285 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2222 (Lookup.zero ..))
 private theorem d2225 : E ∣ g285 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2222 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2222
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2226 : E ∣ g285 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2225
 private def g286 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g285
@@ -5130,20 +6917,35 @@ private theorem d2231 : E ∣ g285 ⊢[0] (.el e120) ≡ (.el e120) :=
 private theorem d2232 : E ∣ g284 ⊢[0] e121 ≡ e121 :=
   EqTp.cong_pi d2221 d2231
 private theorem d2233 : E ∣ g284 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2219 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2219
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2234 : E ∣ g284 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e121 :=
   EqTm.refl_tm (WfTm.bvar d2219 (Lookup.zero ..))
-private theorem d2235 : E ∣ g284 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 0)) ≡ (.Id 0 e121 (.bvar 5) (.bvar 0)) :=
+private theorem d2235 : E ∣ g284 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 0)) ≡
+    (.Id 0 e121 (.bvar 5) (.bvar 0)) :=
   EqTp.cong_Id d2232 d2233 d2234
 private def g287 : Ctx Lean.Name := ((.Id 0 e121 (.bvar 5) (.bvar 0)), 0) :: g284
 private theorem d2236 : WfCtx E g287 :=
   WfCtx.snoc d2219 d2235.wf_left
 private theorem d2237 : E ∣ g287 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2236 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2236
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2238 : E ∣ g287 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2236 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2239 : E ∣ g287 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2236 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2236
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2240 : E ∣ g287 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2239
 private def g288 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g287
@@ -5159,13 +6961,30 @@ private theorem d2244 : E ∣ g287 ⊢[1] e415 ≡ e415 : (.univ 0) :=
 private theorem d2245 : E ∣ g287 ⊢[0] (.el e415) ≡ (.el e415) :=
   EqTp.cong_el d2244
 private theorem d2246 : E ∣ g287 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2236 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2236
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2247 : E ∣ g288 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2241 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2241
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2248 : E ∣ g288 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2241 (Lookup.zero ..))
 private theorem d2249 : E ∣ g288 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2241 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2241
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2250 : E ∣ g288 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2249
 private def g289 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g288
@@ -5187,23 +7006,31 @@ private theorem d2257 : E ∣ g287 ⊢[0] e417 ≡ e417 : (.el e415) :=
   (EqTm.cong_app d2254 d2256 d2238).conv_eq d2245.symm_tp
 private theorem d2258 : E ∣ g287 ⊢[0] (.Id 0 (.el e415) e416 e417) ≡ (.Id 0 (.el e415) e416 e417) :=
   EqTp.cong_Id d2245 d2255 d2257
-private theorem d2259 : E ∣ g281 ⊢[0] (.Id 0 (.el e92) piece59 piece59) ≡ (.Id 0 (.el e92) piece59 piece59) :=
+private theorem d2259 : E ∣ g281 ⊢[0] (.Id 0 (.el e92) piece59 piece59) ≡
+    (.Id 0 (.el e92) piece59 piece59) :=
   EqTp.cong_Id d2200 d2210 d2210
-private theorem d2260 : E ∣ g281 ⊢[0] (.refl 0 piece59) ≡ (.refl 0 piece59) : (.Id 0 (.el e92) piece59 piece59) :=
+private theorem d2260 : E ∣ g281 ⊢[0] (.refl 0 piece59) ≡ (.refl 0 piece59) :
+    (.Id 0 (.el e92) piece59 piece59) :=
   EqTm.cong_refl d2210
-private def e418 : Expr Lean.Name := .idRec 0 0 (.bvar 4) (.Id 0 (.el e415) e416 e417) (.refl 0 piece59) (.bvar 2) (.bvar 1)
+private def e418 : Expr Lean.Name := .idRec 0 0 (.bvar 4) (.Id 0 (.el e415) e416 e417)
+    (.refl 0 piece59) (.bvar 2) (.bvar 1)
 private theorem d2261 : E ∣ g281 ⊢[0] e418 ≡ e418 : (.Id 0 (.el e92) piece59 piece61) :=
   (EqTm.cong_idRec d2201 d2258 (d2260.conv_eq d2259) d2211 d2217).conv_eq d2213.symm_tp
-private theorem d2262 : E ∣ g280 ⊢[0] (.lam 0 0 (.el (.bvar 5)) e418) ≡ (.lam 0 0 (.el (.bvar 5)) e418) : e413 :=
+private theorem d2262 : E ∣ g280 ⊢[0] (.lam 0 0 (.el (.bvar 5)) e418) ≡
+    (.lam 0 0 (.el (.bvar 5)) e418) : e413 :=
   EqTm.cong_lam d2190 d2261
-private def e419 : Expr Lean.Name := .lam 0 0 (.Id 0 piece2 (.bvar 2) (.bvar 0)) (.lam 0 0 (.el (.bvar 5)) e418)
+private def e419 : Expr Lean.Name := .lam 0 0 (.Id 0 piece2 (.bvar 2) (.bvar 0))
+    (.lam 0 0 (.el (.bvar 5)) e418)
 private theorem d2263 : E ∣ g13 ⊢[0] e419 ≡ e419 : e414 :=
   EqTm.cong_lam d122 d2262
-private theorem d2264 : E ∣ g9 ⊢[0] (.lam 0 0 piece4 e419) ≡ (.lam 0 0 piece4 e419) : (.pi 0 0 piece4 e414) :=
+private theorem d2264 : E ∣ g9 ⊢[0] (.lam 0 0 piece4 e419) ≡ (.lam 0 0 piece4 e419) :
+    (.pi 0 0 piece4 e414) :=
   EqTm.cong_lam d62 d2263
 private def e420 : Expr Lean.Name := .app 0 0 (.pi 0 0 piece2 piece70) piece78 (.bvar 1)
 private theorem d2265 : E ∣ g9 ⊢[0] (.lam 0 0 piece4 e419) ≡ e420 : (.pi 0 0 piece4 e414) :=
-  d2264.trans_tm (((EqTm.app_lam d2068.wf_left d113.wf_left).conv_eq d2216.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2187 d2070 d113).conv_eq d2216.symm_tp))
+  d2264.trans_tm
+      (((EqTm.app_lam d2068.wf_left d113.wf_left).conv_eq d2216.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2187 d2070 d113).conv_eq d2216.symm_tp))
 private theorem d2266 : WfSb E g13 Expr.bvar [] :=
   trivialSb d70
 private theorem d2267 : E ∣ g13 ⊢[1] e87 ≡ e87 : (.pi 1 1 (.univ 0) e86) :=
@@ -5217,7 +7044,8 @@ private theorem d2270 : E ∣ g16 ⊢[1] (.pi 0 1 piece27 (.univ 0)) ≡ e316 :=
   EqTp.cong_pi d105 d2119
 private theorem d2271 : E ∣ g13 ⊢[1] e317 ≡ (.pi 0 1 (.el (.code piece2)) e316) :=
   EqTp.cong_pi d85 d2270
-private theorem d2272 : E ∣ g290 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d2272 : E ∣ g290 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d2268
 private theorem d2273 : E ∣ g268 ⊢[0] (.bvar 1) ≡ (.bvar 1) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d2075 (Lookup.succ _ (Lookup.zero ..)))
@@ -5230,25 +7058,35 @@ private theorem d2276 : E ∣ g16 ⊢[1] (.lam 0 1 piece27 e319) ≡ e320 : (.pi
 private theorem d2277 : E ∣ g13 ⊢[1] e321 ≡ e322 : e317 :=
   EqTm.cong_lam d85 d2276
 private theorem d2278 : E ∣ g13 ⊢[1] e321 ≡ piece28 : e317 :=
-  d2277.trans_tm (((EqTm.app_lam d2272.wf_left d84.wf_left).conv_eq d2271.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2269 d2267 d84).conv_eq d2271.symm_tp))
-private theorem d2279 : E ∣ g268 ⊢[0] (.Id 0 piece63 (.bvar 1) (.bvar 0)) ≡ (.Id 0 piece63 (.bvar 1) (.bvar 0)) :=
+  d2277.trans_tm
+      (((EqTm.app_lam d2272.wf_left d84.wf_left).conv_eq d2271.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2269 d2267 d84).conv_eq d2271.symm_tp))
+private theorem d2279 : E ∣ g268 ⊢[0] (.Id 0 piece63 (.bvar 1) (.bvar 0)) ≡
+    (.Id 0 piece63 (.bvar 1) (.bvar 0)) :=
   EqTp.cong_Id d2088 d2273 d2125
 private theorem d2280 : E ∣ g268 ⊢[1] e319 ≡ e319 : (.univ 0) :=
   EqTm.cong_code (by decide) d2279
-private theorem d2281 : E ∣ g16 ⊢[1] (.lam 0 1 piece27 e319) ≡ (.lam 0 1 piece27 e319) : (.pi 0 1 piece27 (.univ 0)) :=
+private theorem d2281 : E ∣ g16 ⊢[1] (.lam 0 1 piece27 e319) ≡ (.lam 0 1 piece27 e319) :
+    (.pi 0 1 piece27 (.univ 0)) :=
   EqTm.cong_lam d103 d2280
 private theorem d2282 : E ∣ g16 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d86 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
-private theorem d2283 : E ∣ g16 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 0)) ≡ (.Id 0 piece27 (.bvar 3) (.bvar 0)) :=
+private theorem d2283 : E ∣ g16 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 0)) ≡
+    (.Id 0 piece27 (.bvar 3) (.bvar 0)) :=
   EqTp.cong_Id d103 d2282 d107
 private theorem d2284 : E ∣ g16 ⊢[1] e323 ≡ e323 : (.univ 0) :=
   EqTm.cong_code (by decide) d2283
-private theorem d2285 : E ∣ g13 ⊢[1] (.lam 0 1 piece2 e323) ≡ (.lam 0 1 piece2 e323) : (.pi 0 1 piece2 (.univ 0)) :=
+private theorem d2285 : E ∣ g13 ⊢[1] (.lam 0 1 piece2 e323) ≡ (.lam 0 1 piece2 e323) :
+    (.pi 0 1 piece2 (.univ 0)) :=
   EqTm.cong_lam d83 d2284
 private theorem d2286 : E ∣ g13 ⊢[1] (.lam 0 1 piece2 e323) ≡ e324 : (.pi 0 1 piece2 (.univ 0)) :=
-  d2285.trans_tm (((EqTm.app_lam d2281.wf_left d120.wf_left).conv_eq d114.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2120 d2278 d120).conv_eq d114.symm_tp))
+  d2285.trans_tm
+      (((EqTm.app_lam d2281.wf_left d120.wf_left).conv_eq d114.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2120 d2278 d120).conv_eq d114.symm_tp))
 private theorem d2287 : E ∣ g13 ⊢[1] e97 ≡ piece57 : (.univ 0) :=
-  d123.trans_tm (((EqTm.app_lam d2284.wf_left d121.wf_left).conv_eq d115.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d87 d2286 d121).conv_eq d115.symm_tp))
+  d123.trans_tm
+      (((EqTm.app_lam d2284.wf_left d121.wf_left).conv_eq d115.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d87 d2286 d121).conv_eq d115.symm_tp))
 private theorem d2288 : E ∣ g13 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 0)) ≡ (.el piece57) :=
   (EqTp.el_code (by decide) d122.wf_left).symm_tp.trans_tp (EqTp.cong_el d2287)
 private theorem d2289 : WfSb E g281 Expr.bvar [] :=
@@ -5264,11 +7102,20 @@ private def g292 : Ctx Lean.Name := ((.el e92), 0) :: g281
 private theorem d2293 : WfCtx E g292 :=
   WfCtx.snoc d2191 d2200.wf_left
 private theorem d2294 : E ∣ g292 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2293 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2293
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2295 : E ∣ g292 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d2293 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d2296 : E ∣ g292 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2293 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2293
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2297 : E ∣ g292 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2296
 private def g293 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g292
@@ -5288,19 +7135,32 @@ private theorem d2303 : WfCtx E g294 :=
   WfCtx.snoc d2293 d2302.wf_left
 private theorem d2304 : E ∣ g294 ⊢[1] (.univ 0) ≡ (.univ 0) :=
   EqTp.refl_tp (WfTp.univ d2303 (l := 0) (by decide))
-private theorem d2305 : E ∣ g292 ⊢[1] (.pi 0 1 (.el e421) (.univ 0)) ≡ (.pi 0 1 (.el e421) (.univ 0)) :=
+private theorem d2305 : E ∣ g292 ⊢[1] (.pi 0 1 (.el e421) (.univ 0)) ≡
+    (.pi 0 1 (.el e421) (.univ 0)) :=
   EqTp.cong_pi d2302 d2304
 private def e422 : Expr Lean.Name := .pi 0 1 (.el e92) (.pi 0 1 (.el e421) (.univ 0))
 private theorem d2306 : E ∣ g281 ⊢[1] e422 ≡ e422 :=
   EqTp.cong_pi d2200 d2305
-private theorem d2307 : E ∣ g291 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡ (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
+private theorem d2307 : E ∣ g291 ⊢[1] (.lam 0 1 (.el (.bvar 0)) piece3) ≡
+    (.lam 0 1 (.el (.bvar 0)) piece3) : e86 :=
   wkTerm d45 d2291
 private theorem d2308 : E ∣ g294 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2303 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2303
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2309 : E ∣ g294 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2303 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2310 : E ∣ g294 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2303 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2303
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2311 : E ∣ g294 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2310
 private def g295 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g294
@@ -5321,23 +7181,41 @@ private theorem d2318 : E ∣ g294 ⊢[0] e423 ≡ e423 :=
   EqTp.cong_Id d2315 d2316 d2317
 private theorem d2319 : E ∣ g294 ⊢[1] (.code e423) ≡ (.code e423) : (.univ 0) :=
   EqTm.cong_code (by decide) d2318
-private theorem d2320 : E ∣ g292 ⊢[1] (.lam 0 1 (.el e421) (.code e423)) ≡ (.lam 0 1 (.el e421) (.code e423)) : (.pi 0 1 (.el e421) (.univ 0)) :=
+private theorem d2320 : E ∣ g292 ⊢[1] (.lam 0 1 (.el e421) (.code e423)) ≡
+    (.lam 0 1 (.el e421) (.code e423)) : (.pi 0 1 (.el e421) (.univ 0)) :=
   EqTm.cong_lam d2302 d2319
 private def e424 : Expr Lean.Name := .lam 0 1 (.el e92) (.lam 0 1 (.el e421) (.code e423))
 private theorem d2321 : E ∣ g281 ⊢[1] e424 ≡ e424 : e422 :=
   EqTm.cong_lam d2200 d2320
 private theorem d2322 : E ∣ g281 ⊢[1] e424 ≡ piece58 : e422 :=
-  d2321.trans_tm (((EqTm.app_lam d2307.wf_left d2199.wf_left).conv_eq d2306.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2292 d2290 d2199).conv_eq d2306.symm_tp))
-private theorem d2323 : E ∣ g281 ⊢[1] (.pi 0 1 (.el e92) (.univ 0)) ≡ (.pi 0 1 (.el e92) (.univ 0)) :=
+  d2321.trans_tm
+      (((EqTm.app_lam d2307.wf_left d2199.wf_left).conv_eq d2306.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2292 d2290 d2199).conv_eq d2306.symm_tp))
+private theorem d2323 : E ∣ g281 ⊢[1] (.pi 0 1 (.el e92) (.univ 0)) ≡
+    (.pi 0 1 (.el e92) (.univ 0)) :=
   EqTp.cong_pi d2200 d2300
 private theorem d2324 : E ∣ g292 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2293 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2293
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2325 : E ∣ g293 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2298 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2298
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2326 : E ∣ g293 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2298 (Lookup.zero ..))
 private theorem d2327 : E ∣ g293 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2298 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2298
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2328 : E ∣ g293 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2327
 private def g296 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g293
@@ -5354,21 +7232,28 @@ private theorem d2333 : E ∣ g292 ⊢[0] e425 ≡ e425 : (.el e421) :=
   (EqTm.cong_app d2332 d2324 d2295).conv_eq d2302.symm_tp
 private theorem d2334 : E ∣ g292 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el e421) :=
   EqTm.refl_tm (WfTm.bvar d2293 (Lookup.zero ..))
-private theorem d2335 : E ∣ g292 ⊢[0] (.Id 0 (.el e421) e425 (.bvar 0)) ≡ (.Id 0 (.el e421) e425 (.bvar 0)) :=
+private theorem d2335 : E ∣ g292 ⊢[0] (.Id 0 (.el e421) e425 (.bvar 0)) ≡
+    (.Id 0 (.el e421) e425 (.bvar 0)) :=
   EqTp.cong_Id d2302 d2333 d2334
 private def e426 : Expr Lean.Name := .code (.Id 0 (.el e421) e425 (.bvar 0))
 private theorem d2336 : E ∣ g292 ⊢[1] e426 ≡ e426 : (.univ 0) :=
   EqTm.cong_code (by decide) d2335
-private theorem d2337 : E ∣ g281 ⊢[1] (.lam 0 1 (.el e92) e426) ≡ (.lam 0 1 (.el e92) e426) : (.pi 0 1 (.el e92) (.univ 0)) :=
+private theorem d2337 : E ∣ g281 ⊢[1] (.lam 0 1 (.el e92) e426) ≡ (.lam 0 1 (.el e92) e426) :
+    (.pi 0 1 (.el e92) (.univ 0)) :=
   EqTm.cong_lam d2200 d2336
-private theorem d2338 : E ∣ g281 ⊢[1] (.lam 0 1 (.el e92) e426) ≡ piece60 : (.pi 0 1 (.el e92) (.univ 0)) :=
-  d2337.trans_tm (((EqTm.app_lam d2320.wf_left d2210.wf_left).conv_eq d2323.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2305 d2322 d2210).conv_eq d2323.symm_tp))
+private theorem d2338 : E ∣ g281 ⊢[1] (.lam 0 1 (.el e92) e426) ≡ piece60 :
+    (.pi 0 1 (.el e92) (.univ 0)) :=
+  d2337.trans_tm
+      (((EqTm.app_lam d2320.wf_left d2210.wf_left).conv_eq d2323.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2305 d2322 d2210).conv_eq d2323.symm_tp))
 private def e427 : Expr Lean.Name := .code (.Id 0 (.el e92) piece59 piece61)
 private theorem d2339 : E ∣ g281 ⊢[1] e427 ≡ e427 : (.univ 0) :=
   EqTm.cong_code (by decide) d2213
 private def e428 : Expr Lean.Name := .app 0 1 (.univ 0) piece60 piece61
 private theorem d2340 : E ∣ g281 ⊢[1] e427 ≡ e428 : (.univ 0) :=
-  d2339.trans_tm (((EqTm.app_lam d2336.wf_left d2212.wf_left).conv_eq d2198.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2300 d2338 d2212).conv_eq d2198.symm_tp))
+  d2339.trans_tm
+      (((EqTm.app_lam d2336.wf_left d2212.wf_left).conv_eq d2198.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2300 d2338 d2212).conv_eq d2198.symm_tp))
 private theorem d2341 : E ∣ g281 ⊢[0] (.Id 0 (.el e92) piece59 piece61) ≡ (.el e428) :=
   (EqTp.el_code (by decide) d2213.wf_left).symm_tp.trans_tp (EqTp.cong_el d2340)
 private def e429 : Expr Lean.Name := .pi 0 0 (.el (.bvar 5)) (.el e428)
@@ -5377,8 +7262,11 @@ private theorem d2342 : E ∣ g280 ⊢[0] e413 ≡ e429 :=
 private theorem d2343 : E ∣ g13 ⊢[0] e414 ≡ piece62 :=
   EqTp.cong_pi d2288 d2342
 private theorem d2344 : E ∣ g9 ⊢[0] e144 ≡ piece79 : e111 :=
-  d1812.trans_tm (((EqTm.app_lam d2263.wf_left d126.wf_left).conv_eq d1397.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2343 d2265 d126).conv_eq d1397.symm_tp))
-private theorem d2345 : E ∣ g214 ⊢[0] (.app 0 0 e350 (.bvar 4) e353) ≡ (.app 0 0 e350 (.bvar 4) e353) : e339 :=
+  d1812.trans_tm
+      (((EqTm.app_lam d2263.wf_left d126.wf_left).conv_eq d1397.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2343 d2265 d126).conv_eq d1397.symm_tp))
+private theorem d2345 : E ∣ g214 ⊢[0] (.app 0 0 e350 (.bvar 4) e353) ≡
+    (.app 0 0 e350 (.bvar 4) e353) : e339 :=
   (EqTm.cong_app d1719 d1668 d1692).conv_eq d1665.symm_tp
 private theorem d2346 : E ∣ g214 ⊢[0] e355 ≡ e355 :=
   EqTp.cong_Id d1665 d2345 d1670
@@ -5398,18 +7286,25 @@ private def g297 : Ctx Lean.Name := (e314, 0) :: g9
 private theorem d2353 : WfCtx E g297 :=
   WfCtx.snoc d47 d2352.wf_left
 private theorem d2354 : E ∣ g297 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2353 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2353
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2355 : E ∣ g297 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d2354
 private def g298 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g297
 private theorem d2356 : WfCtx E g298 :=
   WfCtx.snoc d2353 d2355.wf_left
 private theorem d2357 : E ∣ g298 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2356 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2356
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2358 : E ∣ g298 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d2356 (Lookup.zero ..))
 private theorem d2359 : E ∣ g298 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2356 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2356
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2360 : E ∣ g298 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d2359
 private def g299 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g298
@@ -5429,7 +7324,8 @@ private theorem d2367 : E ∣ g297 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d2353 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2368 : E ∣ g297 ⊢[0] (.bvar 1) ≡ (.bvar 1) : piece2 :=
   EqTm.refl_tm (WfTm.bvar d2353 (Lookup.succ _ (Lookup.zero ..)))
-private theorem d2369 : E ∣ g297 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 1)) ≡ (.Id 0 piece2 (.bvar 2) (.bvar 1)) :=
+private theorem d2369 : E ∣ g297 ⊢[0] (.Id 0 piece2 (.bvar 2) (.bvar 1)) ≡
+    (.Id 0 piece2 (.bvar 2) (.bvar 1)) :=
   EqTp.cong_Id d2366 d2367 d2368
 private def e430 : Expr Lean.Name := .pi 0 0 e314 (.Id 0 piece2 (.bvar 2) (.bvar 1))
 private theorem d2370 : E ∣ g9 ⊢[0] e430 ≡ e430 :=
@@ -5438,18 +7334,25 @@ private def g300 : Ctx Lean.Name := (e430, 0) :: g9
 private theorem d2371 : WfCtx E g300 :=
   WfCtx.snoc d47 d2370.wf_left
 private theorem d2372 : E ∣ g300 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2371 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2371
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2373 : E ∣ g300 ⊢[0] (.el (.bvar 4)) ≡ (.el (.bvar 4)) :=
   EqTp.cong_el d2372
 private def g301 : Ctx Lean.Name := ((.el (.bvar 4)), 0) :: g300
 private theorem d2374 : WfCtx E g301 :=
   WfCtx.snoc d2371 d2373.wf_left
 private theorem d2375 : E ∣ g301 ⊢[1] (.bvar 4) ≡ (.bvar 4) : (.pi 0 1 (.el (.bvar 5)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2374 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2374
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2376 : E ∣ g301 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d2374 (Lookup.zero ..))
 private theorem d2377 : E ∣ g301 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2374 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2374
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2378 : E ∣ g301 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d2377
 private def g302 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g301
@@ -5466,11 +7369,18 @@ private theorem d2383 : E ∣ g301 ⊢[0] (.el e89) ≡ (.el e89) :=
 private theorem d2384 : E ∣ g301 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d2374 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d2385 : E ∣ g302 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2379 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2379
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2386 : E ∣ g302 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d2379 (Lookup.zero ..))
 private theorem d2387 : E ∣ g302 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2379 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2379
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2388 : E ∣ g302 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d2387
 private def g303 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g302
@@ -5488,7 +7398,8 @@ private theorem d2394 : E ∣ g301 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d2374 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2395 : E ∣ g301 ⊢[0] piece10 ≡ piece10 : (.el e89) :=
   (EqTm.cong_app d2392 d2394 d2376).conv_eq d2383.symm_tp
-private theorem d2396 : E ∣ g301 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡ (.Id 0 (.el e89) piece8 piece10) :=
+private theorem d2396 : E ∣ g301 ⊢[0] (.Id 0 (.el e89) piece8 piece10) ≡
+    (.Id 0 (.el e89) piece8 piece10) :=
   EqTp.cong_Id d2383 d2393 d2395
 private theorem d2397 : E ∣ g300 ⊢[0] e110 ≡ e110 :=
   EqTp.cong_pi d2373 d2396
@@ -5496,18 +7407,28 @@ private def g304 : Ctx Lean.Name := (e110, 0) :: g300
 private theorem d2398 : WfCtx E g304 :=
   WfCtx.snoc d2371 d2397.wf_left
 private theorem d2399 : E ∣ g304 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2398 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2398
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2400 : E ∣ g304 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d2399
 private def g305 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g304
 private theorem d2401 : WfCtx E g305 :=
   WfCtx.snoc d2398 d2400.wf_left
 private theorem d2402 : E ∣ g305 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2401 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2401
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2403 : E ∣ g305 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d2401 (Lookup.zero ..))
 private theorem d2404 : E ∣ g305 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2401 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2401
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2405 : E ∣ g305 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d2404
 private def g306 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g305
@@ -5527,7 +7448,8 @@ private theorem d2412 : E ∣ g304 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d2398 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d2413 : E ∣ g304 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d2398 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
-private theorem d2414 : E ∣ g304 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 2)) ≡ (.Id 0 piece27 (.bvar 3) (.bvar 2)) :=
+private theorem d2414 : E ∣ g304 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 2)) ≡
+    (.Id 0 piece27 (.bvar 3) (.bvar 2)) :=
   EqTp.cong_Id d2411 d2412 d2413
 private theorem d2415 : E ∣ g300 ⊢[0] e327 ≡ e327 :=
   EqTp.cong_pi d2397 d2414
@@ -5535,18 +7457,28 @@ private def g307 : Ctx Lean.Name := (e327, 0) :: g300
 private theorem d2416 : WfCtx E g307 :=
   WfCtx.snoc d2371 d2415.wf_left
 private theorem d2417 : E ∣ g307 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2416 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2416
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2418 : E ∣ g307 ⊢[0] (.el (.bvar 5)) ≡ (.el (.bvar 5)) :=
   EqTp.cong_el d2417
 private def g308 : Ctx Lean.Name := ((.el (.bvar 5)), 0) :: g307
 private theorem d2419 : WfCtx E g308 :=
   WfCtx.snoc d2416 d2418.wf_left
 private theorem d2420 : E ∣ g308 ⊢[1] (.bvar 5) ≡ (.bvar 5) : (.pi 0 1 (.el (.bvar 6)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2419 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2419
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2421 : E ∣ g308 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d2419 (Lookup.zero ..))
 private theorem d2422 : E ∣ g308 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2419 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2419
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2423 : E ∣ g308 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d2422
 private def g309 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g308
@@ -5566,24 +7498,38 @@ private theorem d2430 : E ∣ g307 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d2416 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
 private theorem d2431 : E ∣ g307 ⊢[0] (.bvar 2) ≡ (.bvar 2) : piece27 :=
   EqTm.refl_tm (WfTm.bvar d2416 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
-private theorem d2432 : E ∣ g307 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 2)) ≡ (.Id 0 piece27 (.bvar 3) (.bvar 2)) :=
+private theorem d2432 : E ∣ g307 ⊢[0] (.Id 0 piece27 (.bvar 3) (.bvar 2)) ≡
+    (.Id 0 piece27 (.bvar 3) (.bvar 2)) :=
   EqTp.cong_Id d2429 d2430 d2431
 private def g310 : Ctx Lean.Name := ((.Id 0 piece27 (.bvar 3) (.bvar 2)), 0) :: g307
 private theorem d2433 : WfCtx E g310 :=
   WfCtx.snoc d2416 d2432.wf_left
 private theorem d2434 : E ∣ g310 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2433 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2433
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2435 : E ∣ g310 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d2434
 private def g311 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g310
 private theorem d2436 : WfCtx E g311 :=
   WfCtx.snoc d2433 d2435.wf_left
 private theorem d2437 : E ∣ g311 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2436 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2436
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2438 : E ∣ g311 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d2436 (Lookup.zero ..))
 private theorem d2439 : E ∣ g311 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2436 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2436
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2440 : E ∣ g311 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2439
 private def g312 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g311
@@ -5600,10 +7546,13 @@ private theorem d2445 : E ∣ g311 ⊢[0] (.el e105) ≡ (.el e105) :=
 private theorem d2446 : E ∣ g310 ⊢[0] piece63 ≡ piece63 :=
   EqTp.cong_pi d2435 d2445
 private theorem d2447 : E ∣ g310 ⊢[0] (.bvar 4) ≡ (.bvar 4) : piece63 :=
-  EqTm.refl_tm (WfTm.bvar d2433 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2433
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2448 : E ∣ g310 ⊢[0] (.bvar 3) ≡ (.bvar 3) : piece63 :=
   EqTm.refl_tm (WfTm.bvar d2433 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))
-private theorem d2449 : E ∣ g310 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡ (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
+private theorem d2449 : E ∣ g310 ⊢[0] (.Id 0 piece63 (.bvar 4) (.bvar 3)) ≡
+    (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
   EqTp.cong_Id d2446 d2447 d2448
 private def e431 : Expr Lean.Name := .app 0 0 (.el e120) (.bvar 5) (.bvar 0)
 private def e432 : Expr Lean.Name := .app 0 0 (.el e120) (.bvar 4) (.bvar 0)
@@ -5615,31 +7564,62 @@ private def g313 : Ctx Lean.Name := ((.Id 0 piece63 (.bvar 4) (.bvar 3)), 0) :: 
 private theorem d2451 : WfCtx E g313 :=
   WfCtx.snoc d2433 d2449.wf_left
 private theorem d2452 : E ∣ g313 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2451 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2451
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2453 : E ∣ g313 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2452
 private def g314 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g313
 private theorem d2454 : WfCtx E g314 :=
   WfCtx.snoc d2451 d2453.wf_left
 private theorem d2455 : E ∣ g314 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2454 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2454
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2456 : E ∣ g314 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2454 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2454
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2457 : E ∣ g314 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
   EqTm.refl_tm (WfTm.bvar d2454 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d2458 : E ∣ g314 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2454 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2454
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2459 : E ∣ g314 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2458
 private def g315 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g314
 private theorem d2460 : WfCtx E g315 :=
   WfCtx.snoc d2454 d2459.wf_left
 private theorem d2461 : E ∣ g315 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2460 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2460
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2462 : E ∣ g315 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2460 (Lookup.zero ..))
 private theorem d2463 : E ∣ g315 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2460 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2460
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2464 : E ∣ g315 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2463
 private def g316 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g315
@@ -5659,18 +7639,40 @@ private def g317 : Ctx Lean.Name := (e123, 0) :: g314
 private theorem d2471 : WfCtx E g317 :=
   WfCtx.snoc d2454 d2470.wf_left
 private theorem d2472 : E ∣ g317 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2471 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2471
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2473 : E ∣ g317 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2472
 private def g318 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g317
 private theorem d2474 : WfCtx E g318 :=
   WfCtx.snoc d2471 d2473.wf_left
 private theorem d2475 : E ∣ g318 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2474 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2474
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2476 : E ∣ g318 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2474 (Lookup.zero ..))
 private theorem d2477 : E ∣ g318 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2474 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2474
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2478 : E ∣ g318 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2477
 private def g319 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g318
@@ -5687,20 +7689,41 @@ private theorem d2483 : E ∣ g318 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d2484 : E ∣ g317 ⊢[0] e277 ≡ e277 :=
   EqTp.cong_pi d2473 d2483
 private theorem d2485 : E ∣ g317 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2471 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2471
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2486 : E ∣ g317 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e277 :=
   EqTm.refl_tm (WfTm.bvar d2471 (Lookup.zero ..))
-private theorem d2487 : E ∣ g317 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 0)) ≡ (.Id 0 e277 (.bvar 7) (.bvar 0)) :=
+private theorem d2487 : E ∣ g317 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 0)) ≡
+    (.Id 0 e277 (.bvar 7) (.bvar 0)) :=
   EqTp.cong_Id d2484 d2485 d2486
 private def g320 : Ctx Lean.Name := ((.Id 0 e277 (.bvar 7) (.bvar 0)), 0) :: g317
 private theorem d2488 : WfCtx E g320 :=
   WfCtx.snoc d2471 d2487.wf_left
 private theorem d2489 : E ∣ g320 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2488 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2488
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2490 : E ∣ g320 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2488 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2491 : E ∣ g320 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2488 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2488
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2492 : E ∣ g320 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2491
 private def g321 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g320
@@ -5716,13 +7739,36 @@ private theorem d2496 : E ∣ g320 ⊢[1] e435 ≡ e435 : (.univ 0) :=
 private theorem d2497 : E ∣ g320 ⊢[0] (.el e435) ≡ (.el e435) :=
   EqTp.cong_el d2496
 private theorem d2498 : E ∣ g320 ⊢[0] (.bvar 8) ≡ (.bvar 8) : e289 :=
-  EqTm.refl_tm (WfTm.bvar d2488 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2488
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2499 : E ∣ g321 ⊢[1] (.bvar 10) ≡ (.bvar 10) : e291 :=
-  EqTm.refl_tm (WfTm.bvar d2493 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2493
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2500 : E ∣ g321 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 11)) :=
   EqTm.refl_tm (WfTm.bvar d2493 (Lookup.zero ..))
 private theorem d2501 : E ∣ g321 ⊢[1] (.bvar 11) ≡ (.bvar 11) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2493 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2493
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d2502 : E ∣ g321 ⊢[0] (.el (.bvar 11)) ≡ (.el (.bvar 11)) :=
   EqTp.cong_el d2501
 private def g322 : Ctx Lean.Name := ((.el (.bvar 11)), 0) :: g321
@@ -5745,7 +7791,12 @@ private theorem d2509 : E ∣ g320 ⊢[0] e437 ≡ e437 : (.el e435) :=
 private theorem d2510 : E ∣ g320 ⊢[0] (.Id 0 (.el e435) e436 e437) ≡ (.Id 0 (.el e435) e436 e437) :=
   EqTp.cong_Id d2497 d2507 d2509
 private theorem d2511 : E ∣ g314 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2454 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2454
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2512 : E ∣ g314 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2454 (Lookup.zero ..))
 private theorem d2513 : E ∣ g314 ⊢[1] (.univ 0) ≡ (.univ 0) :=
@@ -5758,18 +7809,22 @@ private theorem d2516 : E ∣ g314 ⊢[0] e333 ≡ e333 : (.el e120) :=
   (EqTm.cong_app d2469 d2455 d2512).conv_eq d2515.symm_tp
 private theorem d2517 : E ∣ g314 ⊢[0] (.Id 0 (.el e120) e333 e333) ≡ (.Id 0 (.el e120) e333 e333) :=
   EqTp.cong_Id d2515 d2516 d2516
-private theorem d2518 : E ∣ g314 ⊢[0] (.refl 0 e333) ≡ (.refl 0 e333) : (.Id 0 (.el e120) e333 e333) :=
+private theorem d2518 : E ∣ g314 ⊢[0] (.refl 0 e333) ≡ (.refl 0 e333) :
+    (.Id 0 (.el e120) e333 e333) :=
   EqTm.cong_refl d2516
 private theorem d2519 : E ∣ g314 ⊢[0] e334 ≡ e334 : (.el e120) :=
   (EqTm.cong_app d2469 d2456 d2512).conv_eq d2515.symm_tp
 private theorem d2520 : E ∣ g314 ⊢[0] (.Id 0 (.el e120) e333 e334) ≡ (.Id 0 (.el e120) e333 e334) :=
   EqTp.cong_Id d2515 d2516 d2519
-private def e438 : Expr Lean.Name := .idRec 0 0 (.bvar 6) (.Id 0 (.el e435) e436 e437) (.refl 0 e333) (.bvar 5) (.bvar 1)
+private def e438 : Expr Lean.Name := .idRec 0 0 (.bvar 6) (.Id 0 (.el e435) e436 e437)
+    (.refl 0 e333) (.bvar 5) (.bvar 1)
 private theorem d2521 : E ∣ g314 ⊢[0] e438 ≡ e438 : (.Id 0 (.el e120) e333 e334) :=
   (EqTm.cong_idRec d2455 d2510 (d2518.conv_eq d2517) d2456 d2457).conv_eq d2520.symm_tp
-private theorem d2522 : E ∣ g313 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e438) ≡ (.lam 0 0 (.el (.bvar 7)) e438) : e335 :=
+private theorem d2522 : E ∣ g313 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e438) ≡
+    (.lam 0 0 (.el (.bvar 7)) e438) : e335 :=
   EqTm.cong_lam d2453 d2521
-private def e439 : Expr Lean.Name := .lam 0 0 (.Id 0 piece63 (.bvar 4) (.bvar 3)) (.lam 0 0 (.el (.bvar 7)) e438)
+private def e439 : Expr Lean.Name := .lam 0 0 (.Id 0 piece63 (.bvar 4) (.bvar 3))
+    (.lam 0 0 (.el (.bvar 7)) e438)
 private def e440 : Expr Lean.Name := .pi 0 0 (.Id 0 piece63 (.bvar 4) (.bvar 3)) e335
 private theorem d2523 : E ∣ g310 ⊢[0] e439 ≡ e439 : e440 :=
   EqTm.cong_lam d2449 d2522
@@ -5778,13 +7833,27 @@ private theorem d2524 : E ∣ g310 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.Id 0 piece
 private theorem d2525 : E ∣ g313 ⊢[0] e335 ≡ e335 :=
   EqTp.cong_pi d2453 d2520
 private theorem d2526 : E ∣ g311 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2436 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2436
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2527 : E ∣ g312 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2441 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2441
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2528 : E ∣ g312 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2441 (Lookup.zero ..))
 private theorem d2529 : E ∣ g312 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2441 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2441
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2530 : E ∣ g312 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2529
 private def g323 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g312
@@ -5799,7 +7868,9 @@ private theorem d2534 : E ∣ g312 ⊢[0] (.el e120) ≡ (.el e120) :=
 private theorem d2535 : E ∣ g311 ⊢[0] e431 ≡ e431 : (.el e105) :=
   (EqTm.cong_app d2534 d2526 d2438).conv_eq d2445.symm_tp
 private theorem d2536 : E ∣ g311 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2436 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2436
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2537 : E ∣ g311 ⊢[0] e432 ≡ e432 : (.el e105) :=
   (EqTm.cong_app d2534 d2536 d2438).conv_eq d2445.symm_tp
 private theorem d2538 : E ∣ g311 ⊢[0] (.Id 0 (.el e105) e431 e432) ≡ (.Id 0 (.el e105) e431 e432) :=
@@ -5814,18 +7885,37 @@ private def g324 : Ctx Lean.Name := (e121, 0) :: g311
 private theorem d2542 : WfCtx E g324 :=
   WfCtx.snoc d2436 d2541.wf_left
 private theorem d2543 : E ∣ g324 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2542 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2542
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2544 : E ∣ g324 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2543
 private def g325 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g324
 private theorem d2545 : WfCtx E g325 :=
   WfCtx.snoc d2542 d2544.wf_left
 private theorem d2546 : E ∣ g325 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2545 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2545
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2547 : E ∣ g325 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2545 (Lookup.zero ..))
 private theorem d2548 : E ∣ g325 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2545 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2545
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2549 : E ∣ g325 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2548
 private def g326 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g325
@@ -5842,20 +7932,38 @@ private theorem d2554 : E ∣ g325 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d2555 : E ∣ g324 ⊢[0] e123 ≡ e123 :=
   EqTp.cong_pi d2544 d2554
 private theorem d2556 : E ∣ g324 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2542 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2542
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2557 : E ∣ g324 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e123 :=
   EqTm.refl_tm (WfTm.bvar d2542 (Lookup.zero ..))
-private theorem d2558 : E ∣ g324 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 0)) ≡ (.Id 0 e123 (.bvar 6) (.bvar 0)) :=
+private theorem d2558 : E ∣ g324 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 0)) ≡
+    (.Id 0 e123 (.bvar 6) (.bvar 0)) :=
   EqTp.cong_Id d2555 d2556 d2557
 private def g327 : Ctx Lean.Name := ((.Id 0 e123 (.bvar 6) (.bvar 0)), 0) :: g324
 private theorem d2559 : WfCtx E g327 :=
   WfCtx.snoc d2542 d2558.wf_left
 private theorem d2560 : E ∣ g327 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2559 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2559
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2561 : E ∣ g327 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2559 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2562 : E ∣ g327 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2559 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2559
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2563 : E ∣ g327 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2562
 private def g328 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g327
@@ -5870,13 +7978,33 @@ private theorem d2567 : E ∣ g327 ⊢[1] e388 ≡ e388 : (.univ 0) :=
 private theorem d2568 : E ∣ g327 ⊢[0] (.el e388) ≡ (.el e388) :=
   EqTp.cong_el d2567
 private theorem d2569 : E ∣ g327 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2559 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2559
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2570 : E ∣ g328 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2564 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2564
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2571 : E ∣ g328 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2564 (Lookup.zero ..))
 private theorem d2572 : E ∣ g328 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2564 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2564
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2573 : E ∣ g328 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2572
 private def g329 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g328
@@ -5899,31 +8027,53 @@ private theorem d2581 : E ∣ g327 ⊢[0] (.Id 0 (.el e388) e441 e390) ≡ (.Id 
   EqTp.cong_Id d2568 d2578 d2580
 private theorem d2582 : E ∣ g311 ⊢[0] (.Id 0 (.el e105) e431 e431) ≡ (.Id 0 (.el e105) e431 e431) :=
   EqTp.cong_Id d2445 d2535 d2535
-private theorem d2583 : E ∣ g311 ⊢[0] (.refl 0 e431) ≡ (.refl 0 e431) : (.Id 0 (.el e105) e431 e431) :=
+private theorem d2583 : E ∣ g311 ⊢[0] (.refl 0 e431) ≡ (.refl 0 e431) :
+    (.Id 0 (.el e105) e431 e431) :=
   EqTm.cong_refl d2535
-private def e442 : Expr Lean.Name := .idRec 0 0 (.bvar 5) (.Id 0 (.el e388) e441 e390) (.refl 0 e431) (.bvar 4) (.bvar 1)
+private def e442 : Expr Lean.Name := .idRec 0 0 (.bvar 5) (.Id 0 (.el e388) e441 e390)
+    (.refl 0 e431) (.bvar 4) (.bvar 1)
 private theorem d2584 : E ∣ g311 ⊢[0] e442 ≡ e442 : (.Id 0 (.el e105) e431 e432) :=
   (EqTm.cong_idRec d2526 d2581 (d2583.conv_eq d2582) d2536 d2540).conv_eq d2538.symm_tp
-private theorem d2585 : E ∣ g310 ⊢[0] (.lam 0 0 (.el (.bvar 6)) e442) ≡ (.lam 0 0 (.el (.bvar 6)) e442) : e433 :=
+private theorem d2585 : E ∣ g310 ⊢[0] (.lam 0 0 (.el (.bvar 6)) e442) ≡
+    (.lam 0 0 (.el (.bvar 6)) e442) : e433 :=
   EqTm.cong_lam d2435 d2584
-private theorem d2586 : E ∣ g310 ⊢[0] (.lam 0 0 (.el (.bvar 6)) e442) ≡ (.app 0 0 e335 e439 (.bvar 0)) : e433 :=
-  d2585.trans_tm (((EqTm.app_lam d2522.wf_left d2524.wf_left).conv_eq d2539.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2525 d2523 d2524).conv_eq d2539.symm_tp))
+private theorem d2586 : E ∣ g310 ⊢[0] (.lam 0 0 (.el (.bvar 6)) e442) ≡
+    (.app 0 0 e335 e439 (.bvar 0)) : e433 :=
+  d2585.trans_tm
+      (((EqTm.app_lam d2522.wf_left d2524.wf_left).conv_eq d2539.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2525 d2523 d2524).conv_eq d2539.symm_tp))
 private def g330 : Ctx Lean.Name := (e433, 0) :: g310
 private theorem d2587 : WfCtx E g330 :=
   WfCtx.snoc d2433 d2539.wf_left
 private theorem d2588 : E ∣ g330 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2587 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2587
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2589 : E ∣ g330 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2588
 private def g331 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g330
 private theorem d2590 : WfCtx E g331 :=
   WfCtx.snoc d2587 d2589.wf_left
 private theorem d2591 : E ∣ g331 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2590 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2590
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2592 : E ∣ g331 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2590 (Lookup.zero ..))
 private theorem d2593 : E ∣ g331 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2590 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2590
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2594 : E ∣ g331 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2593
 private def g332 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g331
@@ -5940,13 +8090,21 @@ private theorem d2599 : E ∣ g331 ⊢[0] (.el e120) ≡ (.el e120) :=
 private theorem d2600 : E ∣ g330 ⊢[0] e121 ≡ e121 :=
   EqTp.cong_pi d2589 d2599
 private theorem d2601 : E ∣ g330 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2587 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2587
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2602 : E ∣ g330 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2587 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
-private theorem d2603 : E ∣ g330 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡ (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d2587
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+private theorem d2603 : E ∣ g330 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡
+    (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
   EqTp.cong_Id d2600 d2601 d2602
-private def e443 : Expr Lean.Name := .app 0 0 (.Id 0 e121 (.bvar 5) (.bvar 4)) (.bvar 2) (.lam 0 0 (.el (.bvar 6)) e442)
-private def e444 : Expr Lean.Name := .app 0 0 (.Id 0 e121 (.bvar 5) (.bvar 4)) (.bvar 2) (.app 0 0 e335 e439 (.bvar 0))
+private def e443 : Expr Lean.Name := .app 0 0 (.Id 0 e121 (.bvar 5) (.bvar 4)) (.bvar 2)
+    (.lam 0 0 (.el (.bvar 6)) e442)
+private def e444 : Expr Lean.Name := .app 0 0 (.Id 0 e121 (.bvar 5) (.bvar 4)) (.bvar 2)
+    (.app 0 0 e335 e439 (.bvar 0))
 private theorem d2604 : E ∣ g310 ⊢[0] e443 ≡ e444 : (.Id 0 piece63 (.bvar 4) (.bvar 3)) :=
   (EqTm.cong_app d2603 d2450 d2586).conv_eq d2449.symm_tp
 private def e445 : Expr Lean.Name := .Id 0 (.Id 0 piece63 (.bvar 4) (.bvar 3)) e443 (.bvar 0)
@@ -5967,18 +8125,31 @@ private def g333 : Ctx Lean.Name := (e447, 0) :: g307
 private theorem d2610 : WfCtx E g333 :=
   WfCtx.snoc d2416 d2609.wf_left
 private theorem d2611 : E ∣ g333 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2610 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2610
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2612 : E ∣ g333 ⊢[0] (.el (.bvar 6)) ≡ (.el (.bvar 6)) :=
   EqTp.cong_el d2611
 private def g334 : Ctx Lean.Name := ((.el (.bvar 6)), 0) :: g333
 private theorem d2613 : WfCtx E g334 :=
   WfCtx.snoc d2610 d2612.wf_left
 private theorem d2614 : E ∣ g334 ⊢[1] (.bvar 6) ≡ (.bvar 6) : (.pi 0 1 (.el (.bvar 7)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2613
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2615 : E ∣ g334 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 7)) :=
   EqTm.refl_tm (WfTm.bvar d2613 (Lookup.zero ..))
 private theorem d2616 : E ∣ g334 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2613
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2617 : E ∣ g334 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2616
 private def g335 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g334
@@ -5993,13 +8164,27 @@ private theorem d2621 : E ∣ g334 ⊢[1] e105 ≡ e105 : (.univ 0) :=
 private theorem d2622 : E ∣ g334 ⊢[0] (.el e105) ≡ (.el e105) :=
   EqTp.cong_el d2621
 private theorem d2623 : E ∣ g334 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2613
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2624 : E ∣ g335 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2618 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2618
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2625 : E ∣ g335 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2618 (Lookup.zero ..))
 private theorem d2626 : E ∣ g335 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2618 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2618
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2627 : E ∣ g335 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2626
 private def g336 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g335
@@ -6014,7 +8199,9 @@ private theorem d2631 : E ∣ g335 ⊢[0] (.el e120) ≡ (.el e120) :=
 private theorem d2632 : E ∣ g334 ⊢[0] e431 ≡ e431 : (.el e105) :=
   (EqTm.cong_app d2631 d2623 d2615).conv_eq d2622.symm_tp
 private theorem d2633 : E ∣ g334 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2613 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2613
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
 private theorem d2634 : E ∣ g334 ⊢[0] e432 ≡ e432 : (.el e105) :=
   (EqTm.cong_app d2631 d2633 d2615).conv_eq d2622.symm_tp
 private theorem d2635 : E ∣ g334 ⊢[0] (.Id 0 (.el e105) e431 e432) ≡ (.Id 0 (.el e105) e431 e432) :=
@@ -6025,18 +8212,34 @@ private def g337 : Ctx Lean.Name := (e433, 0) :: g333
 private theorem d2637 : WfCtx E g337 :=
   WfCtx.snoc d2610 d2636.wf_left
 private theorem d2638 : E ∣ g337 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2637 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2637
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2639 : E ∣ g337 ⊢[0] (.el (.bvar 7)) ≡ (.el (.bvar 7)) :=
   EqTp.cong_el d2638
 private def g338 : Ctx Lean.Name := ((.el (.bvar 7)), 0) :: g337
 private theorem d2640 : WfCtx E g338 :=
   WfCtx.snoc d2637 d2639.wf_left
 private theorem d2641 : E ∣ g338 ⊢[1] (.bvar 7) ≡ (.bvar 7) : (.pi 0 1 (.el (.bvar 8)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2640 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2640
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2642 : E ∣ g338 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 8)) :=
   EqTm.refl_tm (WfTm.bvar d2640 (Lookup.zero ..))
 private theorem d2643 : E ∣ g338 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2640 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2640
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2644 : E ∣ g338 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2643
 private def g339 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g338
@@ -6051,13 +8254,30 @@ private theorem d2648 : E ∣ g338 ⊢[1] e120 ≡ e120 : (.univ 0) :=
 private theorem d2649 : E ∣ g338 ⊢[0] (.el e120) ≡ (.el e120) :=
   EqTp.cong_el d2648
 private theorem d2650 : E ∣ g338 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2640 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2640
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2651 : E ∣ g339 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2645 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2645
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2652 : E ∣ g339 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2645 (Lookup.zero ..))
 private theorem d2653 : E ∣ g339 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2645 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2645
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2654 : E ∣ g339 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2653
 private def g340 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g339
@@ -6072,7 +8292,10 @@ private theorem d2658 : E ∣ g339 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d2659 : E ∣ g338 ⊢[0] e333 ≡ e333 : (.el e120) :=
   (EqTm.cong_app d2658 d2650 d2642).conv_eq d2649.symm_tp
 private theorem d2660 : E ∣ g338 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2640 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2640
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2661 : E ∣ g338 ⊢[0] e334 ≡ e334 : (.el e120) :=
   (EqTm.cong_app d2658 d2660 d2642).conv_eq d2649.symm_tp
 private theorem d2662 : E ∣ g338 ⊢[0] (.Id 0 (.el e120) e333 e334) ≡ (.Id 0 (.el e120) e333 e334) :=
@@ -6082,40 +8305,83 @@ private theorem d2663 : E ∣ g337 ⊢[0] e335 ≡ e335 :=
 private theorem d2664 : E ∣ g337 ⊢[0] e121 ≡ e121 :=
   EqTp.cong_pi d2639 d2649
 private theorem d2665 : E ∣ g337 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2637 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2637
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
 private theorem d2666 : E ∣ g337 ⊢[0] (.bvar 4) ≡ (.bvar 4) : e121 :=
-  EqTm.refl_tm (WfTm.bvar d2637 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
-private theorem d2667 : E ∣ g337 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡ (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d2637
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))
+private theorem d2667 : E ∣ g337 ⊢[0] (.Id 0 e121 (.bvar 5) (.bvar 4)) ≡
+    (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
   EqTp.cong_Id d2664 d2665 d2666
 private def g341 : Ctx Lean.Name := ((.Id 0 e121 (.bvar 5) (.bvar 4)), 0) :: g337
 private theorem d2668 : WfCtx E g341 :=
   WfCtx.snoc d2637 d2667.wf_left
 private theorem d2669 : E ∣ g341 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2668 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2668
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2670 : E ∣ g341 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2669
 private def g342 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g341
 private theorem d2671 : WfCtx E g342 :=
   WfCtx.snoc d2668 d2670.wf_left
 private theorem d2672 : E ∣ g342 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2671 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2671
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2673 : E ∣ g342 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2671 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2671
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2674 : E ∣ g342 ⊢[0] (.bvar 1) ≡ (.bvar 1) : (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
   EqTm.refl_tm (WfTm.bvar d2671 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d2675 : E ∣ g342 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2671 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2671
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2676 : E ∣ g342 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2675
 private def g343 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g342
 private theorem d2677 : WfCtx E g343 :=
   WfCtx.snoc d2671 d2676.wf_left
 private theorem d2678 : E ∣ g343 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2677 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2677
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2679 : E ∣ g343 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2677 (Lookup.zero ..))
 private theorem d2680 : E ∣ g343 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2677 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2677
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2681 : E ∣ g343 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2680
 private def g344 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g343
@@ -6135,18 +8401,43 @@ private def g345 : Ctx Lean.Name := (e277, 0) :: g342
 private theorem d2688 : WfCtx E g345 :=
   WfCtx.snoc d2671 d2687.wf_left
 private theorem d2689 : E ∣ g345 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2688 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2688
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2690 : E ∣ g345 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2689
 private def g346 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g345
 private theorem d2691 : WfCtx E g346 :=
   WfCtx.snoc d2688 d2690.wf_left
 private theorem d2692 : E ∣ g346 ⊢[1] (.bvar 10) ≡ (.bvar 10) : e291 :=
-  EqTm.refl_tm (WfTm.bvar d2691 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2691
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2693 : E ∣ g346 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 11)) :=
   EqTm.refl_tm (WfTm.bvar d2691 (Lookup.zero ..))
 private theorem d2694 : E ∣ g346 ⊢[1] (.bvar 11) ≡ (.bvar 11) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2691 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2691
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d2695 : E ∣ g346 ⊢[0] (.el (.bvar 11)) ≡ (.el (.bvar 11)) :=
   EqTp.cong_el d2694
 private def g347 : Ctx Lean.Name := ((.el (.bvar 11)), 0) :: g346
@@ -6163,20 +8454,44 @@ private theorem d2700 : E ∣ g346 ⊢[0] (.el e288) ≡ (.el e288) :=
 private theorem d2701 : E ∣ g345 ⊢[0] e289 ≡ e289 :=
   EqTp.cong_pi d2690 d2700
 private theorem d2702 : E ∣ g345 ⊢[0] (.bvar 8) ≡ (.bvar 8) : e289 :=
-  EqTm.refl_tm (WfTm.bvar d2688 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2688
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2703 : E ∣ g345 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e289 :=
   EqTm.refl_tm (WfTm.bvar d2688 (Lookup.zero ..))
-private theorem d2704 : E ∣ g345 ⊢[0] (.Id 0 e289 (.bvar 8) (.bvar 0)) ≡ (.Id 0 e289 (.bvar 8) (.bvar 0)) :=
+private theorem d2704 : E ∣ g345 ⊢[0] (.Id 0 e289 (.bvar 8) (.bvar 0)) ≡
+    (.Id 0 e289 (.bvar 8) (.bvar 0)) :=
   EqTp.cong_Id d2701 d2702 d2703
 private def g348 : Ctx Lean.Name := ((.Id 0 e289 (.bvar 8) (.bvar 0)), 0) :: g345
 private theorem d2705 : WfCtx E g348 :=
   WfCtx.snoc d2688 d2704.wf_left
 private theorem d2706 : E ∣ g348 ⊢[1] (.bvar 10) ≡ (.bvar 10) : e291 :=
-  EqTm.refl_tm (WfTm.bvar d2705 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2705
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2707 : E ∣ g348 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 11)) :=
   EqTm.refl_tm (WfTm.bvar d2705 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2708 : E ∣ g348 ⊢[1] (.bvar 11) ≡ (.bvar 11) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2705 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2705
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d2709 : E ∣ g348 ⊢[0] (.el (.bvar 11)) ≡ (.el (.bvar 11)) :=
   EqTp.cong_el d2708
 private def g349 : Ctx Lean.Name := ((.el (.bvar 11)), 0) :: g348
@@ -6194,14 +8509,40 @@ private theorem d2714 : E ∣ g348 ⊢[0] (.el e449) ≡ (.el e449) :=
 private def e450 : Expr Lean.Name := .app 0 1 (.univ 0) (.bvar 11) (.bvar 0)
 private def e451 : Expr Lean.Name := .pi 0 0 (.el (.bvar 11)) (.el e450)
 private theorem d2715 : E ∣ g348 ⊢[0] (.bvar 9) ≡ (.bvar 9) : e451 :=
-  EqTm.refl_tm (WfTm.bvar d2705 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2705
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private def e452 : Expr Lean.Name := .pi 0 1 (.el (.bvar 12)) (.univ 0)
 private theorem d2716 : E ∣ g349 ⊢[1] (.bvar 11) ≡ (.bvar 11) : e452 :=
-  EqTm.refl_tm (WfTm.bvar d2710 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2710
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d2717 : E ∣ g349 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 12)) :=
   EqTm.refl_tm (WfTm.bvar d2710 (Lookup.zero ..))
 private theorem d2718 : E ∣ g349 ⊢[1] (.bvar 12) ≡ (.bvar 12) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2710 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2710
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))))
 private theorem d2719 : E ∣ g349 ⊢[0] (.el (.bvar 12)) ≡ (.el (.bvar 12)) :=
   EqTp.cong_el d2718
 private def g350 : Ctx Lean.Name := ((.el (.bvar 12)), 0) :: g349
@@ -6224,7 +8565,13 @@ private theorem d2726 : E ∣ g348 ⊢[0] e454 ≡ e454 : (.el e449) :=
 private theorem d2727 : E ∣ g348 ⊢[0] (.Id 0 (.el e449) e453 e454) ≡ (.Id 0 (.el e449) e453 e454) :=
   EqTp.cong_Id d2714 d2724 d2726
 private theorem d2728 : E ∣ g342 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2671 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2671
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2729 : E ∣ g342 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2671 (Lookup.zero ..))
 private theorem d2730 : E ∣ g342 ⊢[1] (.univ 0) ≡ (.univ 0) :=
@@ -6237,18 +8584,22 @@ private theorem d2733 : E ∣ g342 ⊢[0] e337 ≡ e337 : (.el e122) :=
   (EqTm.cong_app d2686 d2672 d2729).conv_eq d2732.symm_tp
 private theorem d2734 : E ∣ g342 ⊢[0] (.Id 0 (.el e122) e337 e337) ≡ (.Id 0 (.el e122) e337 e337) :=
   EqTp.cong_Id d2732 d2733 d2733
-private theorem d2735 : E ∣ g342 ⊢[0] (.refl 0 e337) ≡ (.refl 0 e337) : (.Id 0 (.el e122) e337 e337) :=
+private theorem d2735 : E ∣ g342 ⊢[0] (.refl 0 e337) ≡ (.refl 0 e337) :
+    (.Id 0 (.el e122) e337 e337) :=
   EqTm.cong_refl d2733
 private theorem d2736 : E ∣ g342 ⊢[0] e338 ≡ e338 : (.el e122) :=
   (EqTm.cong_app d2686 d2673 d2729).conv_eq d2732.symm_tp
 private theorem d2737 : E ∣ g342 ⊢[0] (.Id 0 (.el e122) e337 e338) ≡ (.Id 0 (.el e122) e337 e338) :=
   EqTp.cong_Id d2732 d2733 d2736
-private def e455 : Expr Lean.Name := .idRec 0 0 (.bvar 7) (.Id 0 (.el e449) e453 e454) (.refl 0 e337) (.bvar 6) (.bvar 1)
+private def e455 : Expr Lean.Name := .idRec 0 0 (.bvar 7) (.Id 0 (.el e449) e453 e454)
+    (.refl 0 e337) (.bvar 6) (.bvar 1)
 private theorem d2738 : E ∣ g342 ⊢[0] e455 ≡ e455 : (.Id 0 (.el e122) e337 e338) :=
   (EqTm.cong_idRec d2672 d2727 (d2735.conv_eq d2734) d2673 d2674).conv_eq d2737.symm_tp
-private theorem d2739 : E ∣ g341 ⊢[0] (.lam 0 0 (.el (.bvar 8)) e455) ≡ (.lam 0 0 (.el (.bvar 8)) e455) : e339 :=
+private theorem d2739 : E ∣ g341 ⊢[0] (.lam 0 0 (.el (.bvar 8)) e455) ≡
+    (.lam 0 0 (.el (.bvar 8)) e455) : e339 :=
   EqTm.cong_lam d2670 d2738
-private def e456 : Expr Lean.Name := .lam 0 0 (.Id 0 e121 (.bvar 5) (.bvar 4)) (.lam 0 0 (.el (.bvar 8)) e455)
+private def e456 : Expr Lean.Name := .lam 0 0 (.Id 0 e121 (.bvar 5) (.bvar 4))
+    (.lam 0 0 (.el (.bvar 8)) e455)
 private theorem d2740 : E ∣ g337 ⊢[0] e456 ≡ e456 : e340 :=
   EqTm.cong_lam d2667 d2739
 private theorem d2741 : E ∣ g337 ⊢[0] (.bvar 2) ≡ (.bvar 2) : e336 :=
@@ -6259,18 +8610,37 @@ private def g351 : Ctx Lean.Name := (e335, 0) :: g337
 private theorem d2743 : WfCtx E g351 :=
   WfCtx.snoc d2637 d2663.wf_left
 private theorem d2744 : E ∣ g351 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2743 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2743
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2745 : E ∣ g351 ⊢[0] (.el (.bvar 8)) ≡ (.el (.bvar 8)) :=
   EqTp.cong_el d2744
 private def g352 : Ctx Lean.Name := ((.el (.bvar 8)), 0) :: g351
 private theorem d2746 : WfCtx E g352 :=
   WfCtx.snoc d2743 d2745.wf_left
 private theorem d2747 : E ∣ g352 ⊢[1] (.bvar 8) ≡ (.bvar 8) : (.pi 0 1 (.el (.bvar 9)) (.univ 0)) :=
-  EqTm.refl_tm (WfTm.bvar d2746 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2746
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2748 : E ∣ g352 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 9)) :=
   EqTm.refl_tm (WfTm.bvar d2746 (Lookup.zero ..))
 private theorem d2749 : E ∣ g352 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2746 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2746
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2750 : E ∣ g352 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2749
 private def g353 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g352
@@ -6287,10 +8657,18 @@ private theorem d2755 : E ∣ g352 ⊢[0] (.el e122) ≡ (.el e122) :=
 private theorem d2756 : E ∣ g351 ⊢[0] e123 ≡ e123 :=
   EqTp.cong_pi d2745 d2755
 private theorem d2757 : E ∣ g351 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2743 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2743
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2758 : E ∣ g351 ⊢[0] (.bvar 5) ≡ (.bvar 5) : e123 :=
-  EqTm.refl_tm (WfTm.bvar d2743 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
-private theorem d2759 : E ∣ g351 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡ (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d2743
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))
+private theorem d2759 : E ∣ g351 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡
+    (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
   EqTp.cong_Id d2756 d2757 d2758
 private def e457 : Expr Lean.Name := .app 0 0 (.Id 0 e123 (.bvar 6) (.bvar 5)) (.bvar 2) (.bvar 0)
 private theorem d2760 : E ∣ g337 ⊢[0] e457 ≡ e457 : (.Id 0 e121 (.bvar 5) (.bvar 4)) :=
@@ -6302,13 +8680,33 @@ private theorem d2762 : E ∣ g338 ⊢[0] (.bvar 3) ≡ (.bvar 3) : e352 :=
 private theorem d2763 : E ∣ g338 ⊢[0] (.bvar 1) ≡ (.bvar 1) : e339 :=
   EqTm.refl_tm (WfTm.bvar d2640 (Lookup.succ _ (Lookup.zero ..)))
 private theorem d2764 : E ∣ g339 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2645 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2645
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2765 : E ∣ g340 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2655 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2655
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2766 : E ∣ g340 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2655 (Lookup.zero ..))
 private theorem d2767 : E ∣ g340 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2655 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2655
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2768 : E ∣ g340 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2767
 private def g354 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g340
@@ -6323,7 +8721,11 @@ private theorem d2772 : E ∣ g340 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d2773 : E ∣ g339 ⊢[0] e337 ≡ e337 : (.el e122) :=
   (EqTm.cong_app d2772 d2764 d2652).conv_eq d2658.symm_tp
 private theorem d2774 : E ∣ g339 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2645 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2645
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
 private theorem d2775 : E ∣ g339 ⊢[0] e338 ≡ e338 : (.el e122) :=
   (EqTm.cong_app d2772 d2774 d2652).conv_eq d2658.symm_tp
 private theorem d2776 : E ∣ g339 ⊢[0] (.Id 0 (.el e122) e337 e338) ≡ (.Id 0 (.el e122) e337 e338) :=
@@ -6334,18 +8736,40 @@ private def g355 : Ctx Lean.Name := (e339, 0) :: g338
 private theorem d2778 : WfCtx E g355 :=
   WfCtx.snoc d2640 d2777.wf_left
 private theorem d2779 : E ∣ g355 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2778 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2778
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2780 : E ∣ g355 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2779
 private def g356 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g355
 private theorem d2781 : WfCtx E g356 :=
   WfCtx.snoc d2778 d2780.wf_left
 private theorem d2782 : E ∣ g356 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2781 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2781
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2783 : E ∣ g356 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2781 (Lookup.zero ..))
 private theorem d2784 : E ∣ g356 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2781 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2781
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2785 : E ∣ g356 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2784
 private def g357 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g356
@@ -6362,14 +8786,25 @@ private theorem d2790 : E ∣ g356 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d2791 : E ∣ g355 ⊢[0] e277 ≡ e277 :=
   EqTp.cong_pi d2780 d2790
 private theorem d2792 : E ∣ g355 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2778 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2778
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2793 : E ∣ g355 ⊢[0] (.bvar 6) ≡ (.bvar 6) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2778 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
-private theorem d2794 : E ∣ g355 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡ (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
+  EqTm.refl_tm
+      (WfTm.bvar d2778
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))
+private theorem d2794 : E ∣ g355 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 6)) ≡
+    (.Id 0 e277 (.bvar 7) (.bvar 6)) :=
   EqTp.cong_Id d2791 d2792 d2793
 private theorem d2795 : E ∣ g338 ⊢[0] e123 ≡ e123 :=
   EqTp.cong_pi d2644 d2658
-private theorem d2796 : E ∣ g338 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡ (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
+private theorem d2796 : E ∣ g338 ⊢[0] (.Id 0 e123 (.bvar 6) (.bvar 5)) ≡
+    (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
   EqTp.cong_Id d2795 d2650 d2660
 private def e458 : Expr Lean.Name := .app 0 0 (.Id 0 e277 (.bvar 7) (.bvar 6)) (.bvar 3) (.bvar 1)
 private theorem d2797 : E ∣ g338 ⊢[0] e458 ≡ e458 : (.Id 0 e123 (.bvar 6) (.bvar 5)) :=
@@ -6378,18 +8813,40 @@ private def g358 : Ctx Lean.Name := (e123, 0) :: g338
 private theorem d2798 : WfCtx E g358 :=
   WfCtx.snoc d2640 d2795.wf_left
 private theorem d2799 : E ∣ g358 ⊢[1] (.bvar 9) ≡ (.bvar 9) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2798 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2798
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2800 : E ∣ g358 ⊢[0] (.el (.bvar 9)) ≡ (.el (.bvar 9)) :=
   EqTp.cong_el d2799
 private def g359 : Ctx Lean.Name := ((.el (.bvar 9)), 0) :: g358
 private theorem d2801 : WfCtx E g359 :=
   WfCtx.snoc d2798 d2800.wf_left
 private theorem d2802 : E ∣ g359 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2801 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2801
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2803 : E ∣ g359 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2801 (Lookup.zero ..))
 private theorem d2804 : E ∣ g359 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2801 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2801
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2805 : E ∣ g359 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2804
 private def g360 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g359
@@ -6406,20 +8863,41 @@ private theorem d2810 : E ∣ g359 ⊢[0] (.el e276) ≡ (.el e276) :=
 private theorem d2811 : E ∣ g358 ⊢[0] e277 ≡ e277 :=
   EqTp.cong_pi d2800 d2810
 private theorem d2812 : E ∣ g358 ⊢[0] (.bvar 7) ≡ (.bvar 7) : e277 :=
-  EqTm.refl_tm (WfTm.bvar d2798 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2798
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))
 private theorem d2813 : E ∣ g358 ⊢[0] (.bvar 0) ≡ (.bvar 0) : e277 :=
   EqTm.refl_tm (WfTm.bvar d2798 (Lookup.zero ..))
-private theorem d2814 : E ∣ g358 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 0)) ≡ (.Id 0 e277 (.bvar 7) (.bvar 0)) :=
+private theorem d2814 : E ∣ g358 ⊢[0] (.Id 0 e277 (.bvar 7) (.bvar 0)) ≡
+    (.Id 0 e277 (.bvar 7) (.bvar 0)) :=
   EqTp.cong_Id d2811 d2812 d2813
 private def g361 : Ctx Lean.Name := ((.Id 0 e277 (.bvar 7) (.bvar 0)), 0) :: g358
 private theorem d2815 : WfCtx E g361 :=
   WfCtx.snoc d2798 d2814.wf_left
 private theorem d2816 : E ∣ g361 ⊢[1] (.bvar 9) ≡ (.bvar 9) : e280 :=
-  EqTm.refl_tm (WfTm.bvar d2815 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2815
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))
 private theorem d2817 : E ∣ g361 ⊢[0] (.bvar 2) ≡ (.bvar 2) : (.el (.bvar 10)) :=
   EqTm.refl_tm (WfTm.bvar d2815 (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))
 private theorem d2818 : E ∣ g361 ⊢[1] (.bvar 10) ≡ (.bvar 10) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2815 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2815
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2819 : E ∣ g361 ⊢[0] (.el (.bvar 10)) ≡ (.el (.bvar 10)) :=
   EqTp.cong_el d2818
 private def g362 : Ctx Lean.Name := ((.el (.bvar 10)), 0) :: g361
@@ -6434,13 +8912,36 @@ private theorem d2823 : E ∣ g361 ⊢[1] e435 ≡ e435 : (.univ 0) :=
 private theorem d2824 : E ∣ g361 ⊢[0] (.el e435) ≡ (.el e435) :=
   EqTp.cong_el d2823
 private theorem d2825 : E ∣ g361 ⊢[0] (.bvar 8) ≡ (.bvar 8) : e289 :=
-  EqTm.refl_tm (WfTm.bvar d2815 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2815
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))
 private theorem d2826 : E ∣ g362 ⊢[1] (.bvar 10) ≡ (.bvar 10) : e291 :=
-  EqTm.refl_tm (WfTm.bvar d2820 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2820
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..))))))))))))
 private theorem d2827 : E ∣ g362 ⊢[0] (.bvar 0) ≡ (.bvar 0) : (.el (.bvar 11)) :=
   EqTm.refl_tm (WfTm.bvar d2820 (Lookup.zero ..))
 private theorem d2828 : E ∣ g362 ⊢[1] (.bvar 11) ≡ (.bvar 11) : (.univ 0) :=
-  EqTm.refl_tm (WfTm.bvar d2820 (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
+  EqTm.refl_tm
+      (WfTm.bvar d2820
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _
+      (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.succ _ (Lookup.zero ..)))))))))))))
 private theorem d2829 : E ∣ g362 ⊢[0] (.el (.bvar 11)) ≡ (.el (.bvar 11)) :=
   EqTp.cong_el d2828
 private def g363 : Ctx Lean.Name := ((.el (.bvar 11)), 0) :: g362
@@ -6462,15 +8963,21 @@ private theorem d2837 : E ∣ g361 ⊢[0] (.Id 0 (.el e435) e436 e437) ≡ (.Id 
   EqTp.cong_Id d2824 d2834 d2836
 private theorem d2838 : E ∣ g338 ⊢[0] (.Id 0 (.el e120) e333 e333) ≡ (.Id 0 (.el e120) e333 e333) :=
   EqTp.cong_Id d2649 d2659 d2659
-private theorem d2839 : E ∣ g338 ⊢[0] (.refl 0 e333) ≡ (.refl 0 e333) : (.Id 0 (.el e120) e333 e333) :=
+private theorem d2839 : E ∣ g338 ⊢[0] (.refl 0 e333) ≡ (.refl 0 e333) :
+    (.Id 0 (.el e120) e333 e333) :=
   EqTm.cong_refl d2659
-private def e459 : Expr Lean.Name := .idRec 0 0 (.bvar 6) (.Id 0 (.el e435) e436 e437) (.refl 0 e333) (.bvar 5) e458
+private def e459 : Expr Lean.Name := .idRec 0 0 (.bvar 6) (.Id 0 (.el e435) e436 e437)
+    (.refl 0 e333) (.bvar 5) e458
 private theorem d2840 : E ∣ g338 ⊢[0] e459 ≡ e459 : (.Id 0 (.el e120) e333 e334) :=
   (EqTm.cong_idRec d2650 d2837 (d2839.conv_eq d2838) d2660 d2797).conv_eq d2662.symm_tp
-private theorem d2841 : E ∣ g337 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e459) ≡ (.lam 0 0 (.el (.bvar 7)) e459) : e335 :=
+private theorem d2841 : E ∣ g337 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e459) ≡
+    (.lam 0 0 (.el (.bvar 7)) e459) : e335 :=
   EqTm.cong_lam d2639 d2840
-private theorem d2842 : E ∣ g337 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e459) ≡ (.app 0 0 e339 e456 e457) : e335 :=
-  d2841.trans_tm (((EqTm.app_lam d2739.wf_left d2760.wf_left).conv_eq d2663.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d2761 d2740 d2760).conv_eq d2663.symm_tp))
+private theorem d2842 : E ∣ g337 ⊢[0] (.lam 0 0 (.el (.bvar 7)) e459) ≡ (.app 0 0 e339 e456 e457) :
+    e335 :=
+  d2841.trans_tm
+      (((EqTm.app_lam d2739.wf_left d2760.wf_left).conv_eq d2663.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d2761 d2740 d2760).conv_eq d2663.symm_tp))
 private def e460 : Expr Lean.Name := .Id 0 e335 (.lam 0 0 (.el (.bvar 7)) e459) (.bvar 0)
 private def e461 : Expr Lean.Name := .Id 0 e335 (.app 0 0 e339 e456 e457) (.bvar 0)
 private theorem d2843 : E ∣ g337 ⊢[0] e460 ≡ e461 :=
@@ -6491,7 +8998,9 @@ private theorem d2848 : E ∣ g9 ⊢[1] (.code e464) ≡ (.code e465) : (.univ 0
   EqTm.cong_code (by decide) d2847
 private def e466 : Expr Lean.Name := .app 0 1 (.univ 0) piece56 piece79
 private theorem d2849 : E ∣ g9 ⊢[1] (.code e464) ≡ e466 : (.univ 0) :=
-  d2848.trans_tm (((EqTm.app_lam d2351.wf_left d2344.wf_left).conv_eq d127.symm_tp).symm_tm.trans_tm ((EqTm.cong_app d1399 d1730 d2344).conv_eq d127.symm_tp))
+  d2848.trans_tm
+      (((EqTm.app_lam d2351.wf_left d2344.wf_left).conv_eq d127.symm_tp).symm_tm.trans_tm
+      ((EqTm.cong_app d1399 d1730 d2344).conv_eq d127.symm_tp))
 private theorem d2850 : E ∣ g337 ⊢[0] e460 ≡ e460 :=
   EqTp.cong_Id d2663 d2841 d2742
 private theorem d2851 : E ∣ g333 ⊢[0] (.pi 0 0 e433 e460) ≡ (.pi 0 0 e433 e460) :=

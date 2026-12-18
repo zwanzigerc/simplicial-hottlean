@@ -79,7 +79,8 @@ theorem transportProof_eq :
   have hc : ((M).src ≫ ((M).identityProof (𝟙 (M).U.Ty)).val) ≫ (M).U.tp =
       𝟙 _ ≫ (M).src ≫ (M).diag ≫ (M).transportMotive := by
     simpa only [Category.id_comp] using proof_branch K D (𝟙 (M).pathCtx)
-  change z ≫ run K D (𝟙 _) (M).transportMotive ((M).src ≫ ((M).identityProof (𝟙 (M).U.Ty)).val) hc = _
+  change z ≫ run K D (𝟙 _) (M).transportMotive ((M).src ≫ ((M).identityProof (𝟙 (M).U.Ty)).val) hc =
+      _
   rw [← run_subst]
   congr 1
 

@@ -176,7 +176,8 @@ theorem toWitness_apply (r : Δ ⟶ M.U.ext (I.code A B)) (σ : Δ ⟶ Γ)
     r.hom ≫ I.toWitness W A B = (I.compare W _ _ t).val := by
   let d := M.U.disp (I.code A B)
   let s : M.Tm (I.code (r ≫ d ≫ A) (r ≫ d ≫ B)) :=
-    ⟨r ≫ (I.generic A B).val, by rw [Category.assoc, (I.generic A B).property, I.subst (d ≫ A) (d ≫ B) r]⟩
+    ⟨r ≫ (I.generic A B).val, by rw
+        [Category.assoc, (I.generic A B).property, I.subst (d ≫ A) (d ≫ B) r]⟩
   exact (I.compare_natural W _ _ r (I.generic A B) s rfl).symm.trans
     (I.compare_congr W _ _ ((Category.assoc r d A).symm.trans (congrArg (· ≫ A) hr))
       ((Category.assoc r d B).symm.trans (congrArg (· ≫ B) hr)) s t ht)

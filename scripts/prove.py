@@ -17,6 +17,10 @@ from pathlib import Path
 from functools import lru_cache
 import re, sys, subprocess, tempfile
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'funext'))
+from leanwrap import wrap  # noqa: E402
+
 
 def parse(x):
     """Read a constructor tree emitted by the small Lean printer."""
@@ -434,7 +438,7 @@ theorem value_eq : noAxioms Lean.Name ∣ [] ⊢[1] raw ≡ normal : normalType 
 
 end SimplicialHoTT.Expanded""")
 target = ROOT / 'FrontendAgreement.lean'
-text = '\n'.join(src) + '\n'
+text = wrap('\n'.join(src)) + '\n'
 if sys.argv[1:] == ['--write']:
     target.write_text(text)
 elif sys.argv[1:]:

@@ -102,7 +102,8 @@ abbrev W := I.weakenId (R.α x) (R.typed x)
 
 theorem params_code : R.params x ≫ R.code = R.W x := by
   rw [params, R.code_comp]
-  simp only [W, PolymorphicIdIntro.weakenId, α, Category.assoc, other_a, A, terminal.comp_from_assoc]
+  simp only
+      [W, PolymorphicIdIntro.weakenId, α, Category.assoc, other_a, A, terminal.comp_from_assoc]
 
 /-- The path of codes represented by the motive context `T.(y : u).(h : Id(x, y))` of identity
 elimination at `x`: the variable `h`, read as a path from `x` to `y`. -/

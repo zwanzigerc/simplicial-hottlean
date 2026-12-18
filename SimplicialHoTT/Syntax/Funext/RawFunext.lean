@@ -49,7 +49,8 @@ def piece4 : Expr Lean.Name :=
 /-- A subexpression of `happlyType`, `happlyTerm` and `funextType`, shared to keep the trees small.
 -/
 def piece5 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece4)
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece4)
 
 /-- A subexpression of `happlyType`, `happlyTerm` and `funextType`, shared to keep the trees small.
 -/
@@ -58,7 +59,9 @@ def piece6 : Expr Lean.Name :=
 
 /-- A subexpression of `happlyType` and `funextType`, shared to keep the trees small. -/
 def piece7 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.app 0 1 (.univ 0) (.bvar 4) (.bvar 0))
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3))
+      (.app 0 1 (.univ 0) (.bvar 4) (.bvar 0))
 
 /-- A subexpression of `happlyType`, `happlyTerm` and `funextType`, shared to keep the trees small.
 -/
@@ -88,7 +91,9 @@ def happlyType : Expr Lean.Name :=
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece14 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.app 0 1 (.univ 0) (.bvar 6) (.bvar 2))
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3))
+      (.app 0 1 (.univ 0) (.bvar 6) (.bvar 2))
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece15 : Expr Lean.Name :=
@@ -104,7 +109,9 @@ def piece17 : Expr Lean.Name :=
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece18 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.app 0 1 (.univ 0) (.bvar 5) (.bvar 1))
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3))
+      (.app 0 1 (.univ 0) (.bvar 5) (.bvar 1))
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece19 : Expr Lean.Name :=
@@ -112,7 +119,8 @@ def piece19 : Expr Lean.Name :=
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece20 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.bvar 1)
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.bvar 1)
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece21 : Expr Lean.Name :=
@@ -120,11 +128,14 @@ def piece21 : Expr Lean.Name :=
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece22 : Expr Lean.Name :=
-  .app 1 0 (.pi 0 0 (.el (.bvar 0)) (.el piece21)) (.lam 1 0 (.univ 0) (.lam 0 0 (.el (.bvar 0)) (.refl 0 (.bvar 0)))) (.app 0 1 (.univ 0) (.bvar 4) (.bvar 0))
+  .app 1 0 (.pi 0 0 (.el (.bvar 0)) (.el piece21))
+      (.lam 1 0 (.univ 0) (.lam 0 0 (.el (.bvar 0)) (.refl 0 (.bvar 0))))
+      (.app 0 1 (.univ 0) (.bvar 4) (.bvar 0))
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece23 : Expr Lean.Name :=
-  .idRec 0 0 (.bvar 3) (.el (.app 0 1 (.univ 0) piece16 piece17)) (.app 0 0 (.el (.app 0 1 (.univ 0) piece19 (.bvar 0))) piece22 piece8) (.bvar 2) (.bvar 1)
+  .idRec 0 0 (.bvar 3) (.el (.app 0 1 (.univ 0) piece16 piece17))
+      (.app 0 0 (.el (.app 0 1 (.univ 0) piece19 (.bvar 0))) piece22 piece8) (.bvar 2) (.bvar 1)
 
 /-- A subexpression of `happlyTerm`, shared to keep the trees small. -/
 def piece24 : Expr Lean.Name :=
@@ -144,7 +155,8 @@ def piece27 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece28 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece2)
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece2)
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece29 : Expr Lean.Name :=
@@ -164,23 +176,28 @@ def piece32 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece33 : Expr Lean.Name :=
-  .app 1 1 (.pi 1 1 (.pi 0 1 (.el (.bvar 0)) (.univ 0)) (.univ 0)) piece32 (.code (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 3))))
+  .app 1 1 (.pi 1 1 (.pi 0 1 (.el (.bvar 0)) (.univ 0)) (.univ 0)) piece32
+      (.code (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 3))))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece34 : Expr Lean.Name :=
-  .app 1 1 (.pi 1 1 (.pi 0 1 (.el (.bvar 0)) (.univ 0)) (.univ 0)) piece32 (.code (.pi 0 0 (.el (.bvar 2)) (.el (.bvar 4))))
+  .app 1 1 (.pi 1 1 (.pi 0 1 (.el (.bvar 0)) (.univ 0)) (.univ 0)) piece32
+      (.code (.pi 0 0 (.el (.bvar 2)) (.el (.bvar 4))))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece35 : Expr Lean.Name :=
-  .pi 0 1 (.pi 0 0 (.el (.bvar 5)) (.el (.bvar 1))) (.pi 0 1 (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 7))) (.univ 0))
+  .pi 0 1 (.pi 0 0 (.el (.bvar 5)) (.el (.bvar 1)))
+      (.pi 0 1 (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 7))) (.univ 0))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece36 : Expr Lean.Name :=
-  .pi 0 1 (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 1))) (.pi 0 1 (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 3))) (.univ 0))
+  .pi 0 1 (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 1)))
+      (.pi 0 1 (.pi 0 0 (.el (.bvar 1)) (.el (.bvar 3))) (.univ 0))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece37 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.bvar 4)
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.bvar 4)
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece38 : Expr Lean.Name :=
@@ -204,15 +221,18 @@ def piece42 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece43 : Expr Lean.Name :=
-  .app 0 1 (.pi 0 1 (.pi 0 0 (.el (.bvar 4)) (.el (.bvar 6))) (.univ 0)) (.app 1 1 piece35 piece42 (.bvar 3)) (.bvar 2)
+  .app 0 1 (.pi 0 1 (.pi 0 0 (.el (.bvar 4)) (.el (.bvar 6))) (.univ 0))
+      (.app 1 1 piece35 piece42 (.bvar 3)) (.bvar 2)
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece44 : Expr Lean.Name :=
-  .app 1 1 (.pi 1 1 (.pi 0 1 (.el (.bvar 0)) (.univ 0)) (.univ 0)) piece32 (.app 0 1 (.univ 0) piece43 (.bvar 1))
+  .app 1 1 (.pi 1 1 (.pi 0 1 (.el (.bvar 0)) (.univ 0)) (.univ 0)) piece32
+      (.app 0 1 (.univ 0) piece43 (.bvar 1))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece45 : Expr Lean.Name :=
-  .app 0 1 (.pi 0 1 (.pi 0 0 (.el (.bvar 6)) (.el (.bvar 6))) (.univ 0)) (.app 1 1 piece35 piece42 (.bvar 5)) (.bvar 1)
+  .app 0 1 (.pi 0 1 (.pi 0 0 (.el (.bvar 6)) (.el (.bvar 6))) (.univ 0))
+      (.app 1 1 piece35 piece42 (.bvar 5)) (.bvar 1)
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece46 : Expr Lean.Name :=
@@ -236,7 +256,9 @@ def piece50 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece51 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.app 0 1 (.univ 0) (.bvar 3) (.bvar 0))
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3))
+      (.app 0 1 (.univ 0) (.bvar 3) (.bvar 0))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece52 : Expr Lean.Name :=
@@ -264,7 +286,9 @@ def piece57 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece58 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.app 0 1 (.univ 0) (.bvar 5) (.bvar 0))
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3))
+      (.app 0 1 (.univ 0) (.bvar 5) (.bvar 0))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece59 : Expr Lean.Name :=
@@ -288,7 +312,8 @@ def piece63 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece64 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece27)
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece27)
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece65 : Expr Lean.Name :=
@@ -296,7 +321,9 @@ def piece65 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece66 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.app 0 1 (.univ 0) (.bvar 6) (.bvar 0))
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3))
+      (.app 0 1 (.univ 0) (.bvar 6) (.bvar 0))
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece67 : Expr Lean.Name :=
@@ -332,7 +359,8 @@ def piece74 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece75 : Expr Lean.Name :=
-  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0))) (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece74)
+  .app 1 1 (.pi 0 1 (.el (.bvar 0)) (.pi 0 1 (.el (.bvar 1)) (.univ 0)))
+      (.lam 1 1 (.univ 0) (.lam 0 1 (.el (.bvar 0)) piece3)) (.code piece74)
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece76 : Expr Lean.Name :=
@@ -344,7 +372,8 @@ def piece77 : Expr Lean.Name :=
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece78 : Expr Lean.Name :=
-  .app 1 0 (.pi 0 0 piece71 (.pi 0 0 piece72 piece77)) (.app 1 1 piece12 happlyTerm (.bvar 3)) (.bvar 2)
+  .app 1 0 (.pi 0 0 piece71 (.pi 0 0 piece72 piece77)) (.app 1 1 piece12 happlyTerm (.bvar 3))
+      (.bvar 2)
 
 /-- A subexpression of `funextType`, shared to keep the trees small. -/
 def piece79 : Expr Lean.Name :=

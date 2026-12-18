@@ -8,6 +8,7 @@ import sys, json
 from pathlib import Path
 from formation import helpers, syntax
 from extract import parse
+from leanwrap import wrap
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = Path(sys.argv[1])
@@ -72,7 +73,7 @@ theorem witness_wf : signature ∣ [] ⊢[1] witness : normalized :=
 
 end SimplicialHoTT.Funext.Input""")
     print("UA",s['count'],len(s['terms']),len(s['contexts']),flush=True)
-    (ROOT/'UnivalenceInput.lean').write_text('\n'.join(s['src'])+'\n')
+    (ROOT/'UnivalenceInput.lean').write_text(wrap('\n'.join(s['src']))+'\n')
     return norm
 
 
@@ -337,7 +338,7 @@ theorem value_wf : Input.signature ∣ [] ⊢[1] value : funextType :=
 
 end SimplicialHoTT.Funext.Derivation""")
     report('final')
-    (ROOT/'DerivedFunext.lean').write_text('\n'.join(s['src'])+'\n')
+    (ROOT/'DerivedFunext.lean').write_text(wrap('\n'.join(s['src']))+'\n')
 
 if __name__ == '__main__':
     ua=ua_conversion()

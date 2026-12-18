@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 from extract import parse
+from leanwrap import wrap
 
 
 def helpers(project):
@@ -64,8 +65,8 @@ private theorem trivialSb""" + intro]}
 
 def syntax(raw):
     result = {}
-    for match in re.finditer(r"^def (\w+) : Expr Lean.Name :=\n  (.+)$", raw, re.M):
-        name, body = match.groups()
+    for match in re.finditer(r"^def (\w+) : Expr Lean.Name :=\n((?:  .*\n?)+)", raw, re.M):
+        name, body = match.group(1), " ".join(match.group(2).split())
 
         def tree(t):
             if isinstance(t, str):
@@ -121,7 +122,7 @@ theorem funext_type_wf :
 end SimplicialHoTT.Funext
 """)
     print(f"{state['count']} deductions, {len(state['terms'])} expressions, {len(state['contexts'])} contexts.")
-    return "\n".join(state["src"])
+    return wrap("\n".join(state["src"]))
 
 
 if __name__ == "__main__":

@@ -145,7 +145,8 @@ theorem classify_code {n : SimplexCategory} (c : Code κ L (op n)) :
   refine (SSet.yonedaEquiv (n := n) (X := universeSet κ L)).injective ?_
   refine Eq.trans ?_ ((SSet.yonedaEquiv (n := n) (X := universeSet κ L)).apply_symm_apply c).symm
   apply Subtype.ext
-  change c.1.reindex ((SSet.yonedaEquiv (X := SSet.stdSimplex.obj n) (n := n)).symm (vertex (op n))) = c.1
+  change c.1.reindex ((SSet.yonedaEquiv (X := SSet.stdSimplex.obj n) (n := n)).symm (vertex (op n)))
+      = c.1
   unfold vertex
   rw [SSet.yonedaEquiv_symm_stdSimplex_id, Family.reindex_id]
 

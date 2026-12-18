@@ -61,14 +61,14 @@ private lemma branch_tp :
   congrArg (fun t => t.hom)
     ((M.identityProof (𝟙 M.U.Ty)).property.trans M.transportMotive_refl.symm)
 
-
 private def start := UniverseJ.p₀ M.D.ambient.Ty ≫ (M.identityProof (𝟙 M.U.Ty)).val.hom
 
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
 private lemma start_tp :
     M.start ≫ M.D.ambient.tp =
-      𝟙 _ ≫ UniverseJ.p₀ M.D.ambient.Ty ≫ UniverseJ.refl M.D.ambient.Ty ≫ M.transportMotive.hom := by
+      𝟙 _ ≫ UniverseJ.p₀ M.D.ambient.Ty ≫ UniverseJ.refl M.D.ambient.Ty ≫ M.transportMotive.hom :=
+          by
   rw [start, Category.assoc, M.branch_tp, Category.id_comp]
 
 /-- The interpretation of `isEquiv₀₀_transport₀`. -/
@@ -89,7 +89,6 @@ theorem transportProof_refl :
 /-- The interpreted pair in the body of `Identity.toEquiv₀₀`. -/
 def toEquivTerm : M.Tm (M.equivCode M.src M.tgt) :=
   (M.split M.src M.tgt).symm ⟨M.transportTerm, M.transportProof⟩
-
 
 private lemma pair_subst {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
     {u : M.pairs.obj (op Γ)} {v : M.pairs.obj (op Δ)} (hu : M.pairs.map σ.op u = v)
@@ -113,7 +112,6 @@ theorem toEquivTerm_refl :
   M.pair_subst M.diag (u := (M.src,M.tgt)) (v := (𝟙 _,𝟙 _))
     (Prod.ext M.diag_src M.diag_tgt) M.transportTerm (M.identityTerm _)
     M.transportProof (M.identityProof _) M.transportTerm_refl M.transportProof_refl
-
 
 variable (W : WitnessSemantics M.D.ambient.tp)
 

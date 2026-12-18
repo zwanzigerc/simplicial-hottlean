@@ -52,7 +52,8 @@ theorem ambient_codes : IsPullback e.asTm.hom (terminal.from D.base) F.p e.U.hom
   let sq := F.model.disp_pullback e.U
   let i := sq.isoIsPullback _ _ e.U_pb
   refine (KanPolynomial.ambient F.universeOf e.U).of_iso (fibrantContexts.ι.mapIso i)
-    (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ (by simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]; rfl) (by simp)
+    (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_
+        (by simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]; rfl) (by simp)
   · rw [Iso.refl_hom, Category.comp_id]
     exact congrArg (fun f => f.hom) (sq.isoIsPullback_hom_fst _ _ e.U_pb).symm
   · exact terminalIsTerminal.hom_ext _ _

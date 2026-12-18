@@ -39,7 +39,6 @@ namespace SimplicialHoTT.Labelled
 universe u
 variable {B X Y T S R : SSet.{u}} {p : X ⟶ B} {q : Y ⟶ B} {f : X ⟶ Y}
 
-
 namespace TestFamily
 
 /-- The test family of `p : X ⟶ B` over a parameter `a : T ⟶ B`: the pullback of `p` along `a`,
@@ -78,7 +77,8 @@ def proj (p : X ⟶ B) (a : T ⟶ B) : obj p a ⟶ T where
 theorem square (p : X ⟶ B) (a : T ⟶ B) : IsPullback (orig p a) (proj p a) p a := by
   apply IsPullback.of_forall_isPullback_app
   intro n
-  refine (Types.isPullback_iff ..).mpr ⟨by apply ConcreteCategory.hom_ext; intro z; exact z.2.symm, ?_, ?_⟩
+  refine (Types.isPullback_iff ..).mpr ⟨by apply ConcreteCategory.hom_ext; intro z; exact z.2.symm,
+      ?_, ?_⟩
   · rintro x y ⟨h, e⟩
     apply Subtype.ext
     apply Prod.ext

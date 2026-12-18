@@ -52,7 +52,6 @@ universe v
 
 variable {T X Y Z W : SSet.{v}} (j : T ⟶ X) [Mono j] (f : Y ⟶ T)
 
-
 /-- The total space of the dependent product of `f : Y ⟶ T` along `j : T ⟶ X`. When `j` is a
 monomorphism, its projection to `X` extends `f` from `T` to `X`. -/
 def obj : SSet.{v} := ((ssetPi j).obj (Over.mk f)).left

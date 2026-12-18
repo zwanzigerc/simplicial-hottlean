@@ -30,7 +30,6 @@ open scoped Simplicial SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe u v w
 
-
 section Transport
 
 variable {B X Y X' Y' : SSet.{w}} {p : X ⟶ B} {q : Y ⟶ B} {f : X ⟶ Y}

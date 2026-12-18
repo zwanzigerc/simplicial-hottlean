@@ -11,7 +11,9 @@ open Lean
 run_cmd do
   let env ← getEnv
   let allow := SimplicialHoTTTest.standardAxioms
-  for mod in #[`SimplicialHoTT.Syntax.Funext.RawFunext, `SimplicialHoTT.Syntax.Funext.Formation, `SimplicialHoTT.Syntax.Funext.UnivalenceInput, `SimplicialHoTT.Syntax.Funext.DerivedFunext] do
+  for mod in
+      #[`SimplicialHoTT.Syntax.Funext.RawFunext, `SimplicialHoTT.Syntax.Funext.Formation,
+      `SimplicialHoTT.Syntax.Funext.UnivalenceInput, `SimplicialHoTT.Syntax.Funext.DerivedFunext] do
     let some i := env.getModuleIdx? mod | throwError "Missing module {mod}"
     let names := env.header.moduleData[i.toNat]!.constNames
     let audit : CollectAxioms.M Unit := names.forM CollectAxioms.collect

@@ -56,7 +56,6 @@ local notation "V" => Classifier.model (D 1)
 local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length (Cutoffs.seq K D))
 local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
 
-
 /-- The path of lower codes `z` over `Γ` interprets the expressions `x`, `y` and `p`: HoTTLean's
 interpreter evaluates `x` and `y` to the codes of the two endpoints of `z`, as upper terms of type
 `U₀`, and `p` to the upper identity term coded from `z`. -/

@@ -60,7 +60,6 @@ theorem sectionValue_apply :
   rw [M.generic_apply]
   exact ObjectProperty.hom_ext _ (M.composite_apply A B f g)
 
-
 /-- Abstraction of the result of the first recursor. -/
 theorem transportTerm_lam :
     M.transportTerm.val =

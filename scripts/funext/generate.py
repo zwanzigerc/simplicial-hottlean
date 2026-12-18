@@ -48,7 +48,8 @@ def main():
     settle(FUNEXT / "Formation.lean", formation(ROOT, raw).encode(), write)
     with tempfile.TemporaryDirectory(prefix="funext-certificate-") as tmp:
         gen = Path(tmp)
-        for f in ("certificate.py", "formation.py", "extract.py", "dag.json", "ua.tree"):
+        for f in ("certificate.py", "formation.py", "extract.py", "leanwrap.py", "dag.json",
+                  "ua.tree"):
             shutil.copyfile(HERE / f, gen / f)
         shutil.copyfile(FUNEXT / "RawFunext.lean", gen / "RawFunext.lean")
         subprocess.run([sys.executable, "-B", "certificate.py", str(ROOT), "dag.json"], cwd=gen, check=True)

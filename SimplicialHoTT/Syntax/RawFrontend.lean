@@ -220,7 +220,8 @@ def part58 : Expr Lean.Name :=
   .pi 0 1 (.pi 0 0 (.el (.bvar 5)) (.el (.bvar 6))) (.univ 0)
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part59 : Expr Lean.Name :=
-  .app 1 0 (.pi 0 0 (.el (.bvar 5)) (.el (.bvar 6))) (.app 1 1 part53 part54 (.bvar 4)) (.refl 1 (.bvar 4))
+  .app 1 0 (.pi 0 0 (.el (.bvar 5)) (.el (.bvar 6))) (.app 1 1 part53 part54 (.bvar 4))
+      (.refl 1 (.bvar 4))
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part60 : Expr Lean.Name :=
   .app 0 1 part58 (.app 1 1 part21 part22 (.bvar 4)) part59
@@ -253,7 +254,8 @@ def part69 : Expr Lean.Name :=
   .app 1 1 (.pi 1 1 (.univ 0) part36) transportTerm (.bvar 5)
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part70 : Expr Lean.Name :=
-  .app 1 0 (.pi 0 0 (.el (.bvar 6)) (.el (.bvar 7))) (.app 1 1 part68 part69 (.bvar 5)) (.refl 1 (.bvar 5))
+  .app 1 0 (.pi 0 0 (.el (.bvar 6)) (.el (.bvar 7))) (.app 1 1 part68 part69 (.bvar 5))
+      (.refl 1 (.bvar 5))
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part71 : Expr Lean.Name :=
   .lam 0 1 (.el (.app 0 1 (.univ 0) part60 (.bvar 1))) (.app 0 1 (.univ 0) part66 part70)
@@ -283,7 +285,8 @@ def part79 : Expr Lean.Name :=
   .app 1 1 (.pi 1 1 (.univ 0) part36) transportTerm (.bvar 3)
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part80 : Expr Lean.Name :=
-  .app 1 0 (.pi 0 0 (.el (.bvar 4)) (.el (.bvar 5))) (.app 1 1 part78 part79 (.bvar 3)) (.refl 1 (.bvar 3))
+  .app 1 0 (.pi 0 0 (.el (.bvar 4)) (.el (.bvar 5))) (.app 1 1 part78 part79 (.bvar 3))
+      (.refl 1 (.bvar 3))
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part81 : Expr Lean.Name :=
   .app 0 1 part73 (.app 1 1 part75 part76 (.bvar 3)) part80
@@ -319,7 +322,8 @@ def part91 : Expr Lean.Name :=
   .lam 1 0 (.univ 0) (.lam 0 0 (.el (.bvar 0)) (.refl 0 (.bvar 0)))
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part92 : Expr Lean.Name :=
-  .app 0 0 (.el (.bvar 4)) (.lam 0 0 (.el (.bvar 3)) (.bvar 0)) (.app 0 0 (.el (.bvar 4)) part80 (.bvar 0))
+  .app 0 0 (.el (.bvar 4)) (.lam 0 0 (.el (.bvar 3)) (.bvar 0))
+      (.app 0 0 (.el (.bvar 4)) part80 (.bvar 0))
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part93 : Expr Lean.Name :=
   .app 0 0 (.el (.app 0 1 (.univ 0) part87 (.bvar 0))) (.app 1 0 part90 part91 (.bvar 3)) part92
@@ -328,10 +332,12 @@ def part94 : Expr Lean.Name :=
   .app 0 0 (.el (.bvar 4)) (.lam 0 0 (.el (.bvar 3)) (.bvar 0)) (.bvar 0)
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part95 : Expr Lean.Name :=
-  .app 0 0 (.el (.app 0 1 (.univ 0) part87 (.bvar 0))) (.app 1 0 part90 part91 (.bvar 3)) (.app 0 0 (.el (.bvar 4)) part80 part94)
+  .app 0 0 (.el (.app 0 1 (.univ 0) part87 (.bvar 0))) (.app 1 0 part90 part91 (.bvar 3))
+      (.app 0 0 (.el (.bvar 4)) part80 part94)
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part96 : Expr Lean.Name :=
-  .pair 0 0 (.el (.app 0 1 (.univ 0) part86 part80)) (.lam 0 0 (.el (.bvar 2)) part93) (.lam 0 0 (.el (.bvar 2)) part95)
+  .pair 0 0 (.el (.app 0 1 (.univ 0) part86 part80)) (.lam 0 0 (.el (.bvar 2)) part93)
+      (.lam 0 0 (.el (.bvar 2)) part95)
 /-- A subexpression of `proofTerm`, shared to keep the trees small. -/
 def part97 : Expr Lean.Name :=
   .pair 0 0 (.el part85) (.lam 0 0 (.el (.bvar 2)) (.bvar 0)) part96

@@ -92,7 +92,6 @@ theorem Classifier.witnesses_small {κ : Cardinal.{v}} (D : Classifier κ)
     (hκ : κ.IsInaccessible) (b : Bridge (D.ops hκ)) : KanBelow κ b.witnesses.pair :=
   (D.classify _).mpr ⟨_, _, b.classifies⟩
 
-
 namespace Levels
 
 variable (L : Levels.{v}) (e : L.low.model.UHom L.high.model)

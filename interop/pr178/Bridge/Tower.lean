@@ -49,7 +49,6 @@ def naturalModel {C : Type u} [Category.{v} C] (U : UnstructuredUniverse C) :
   disp_pullback A := by
     simpa only [Functor.map_preimage] using (U.disp_pullback (yoneda.preimage A)).map yoneda
 
-
 /-- The native structured universe has the original extensions and projections. -/
 def level {κ : Cardinal.{v}} (D : Classifier κ) : StructuredUniverse KanDisplay.{v} where
   toUnstructuredUniverse := D.model

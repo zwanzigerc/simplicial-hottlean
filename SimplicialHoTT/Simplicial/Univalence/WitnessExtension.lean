@@ -44,12 +44,16 @@ private theorem extendData [Fibration p] [Fibration q] [Mono x] [Mono y]
   let H : SliceHomotopy (x ≫ p) p (l ≫ d.leftInv ≫ x) x :=
     ⟨.mk' (d.left.homotopy.h ≫ x) (by rw [← Category.assoc, d.left.homotopy.h₀, Category.assoc])
       (by rw [← Category.assoc, d.left.homotopy.h₁, Category.id_comp]),
-      by rw [SSet.Homotopy.mk'_h, Category.assoc, hx.w, ← Category.assoc, d.left.over, Category.assoc]⟩
+      by rw
+          [SSet.Homotopy.mk'_h, Category.assoc, hx.w, ← Category.assoc, d.left.over,
+          Category.assoc]⟩
   let K : SliceHomotopy (y ≫ q) q ((d.rightInv ≫ x) ≫ f) y :=
     ⟨.mk' (d.right.homotopy.h ≫ y)
       (by rw [← Category.assoc, d.right.homotopy.h₀, Category.assoc, Category.assoc, hl.w])
       (by rw [← Category.assoc, d.right.homotopy.h₁, Category.id_comp]),
-      by rw [SSet.Homotopy.mk'_h, Category.assoc, hy.w, ← Category.assoc, d.right.over, Category.assoc]⟩
+      by rw
+          [SSet.Homotopy.mk'_h, Category.assoc, hy.w, ← Category.assoc, d.right.over,
+          Category.assoc]⟩
   obtain ⟨L, hL, C, eL, eC⟩ := extend_left p q f over x y l hl (d.leftInv ≫ x)
     (by rw [Category.assoc, hx.w, ← Category.assoc, d.leftInv_over, hy.w]) H
   obtain ⟨R, hR, D, eR, eD⟩ := extend_right p q f over y (d.rightInv ≫ x)

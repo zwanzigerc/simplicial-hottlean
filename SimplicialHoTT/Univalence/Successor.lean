@@ -60,5 +60,4 @@ def successor (hκ : κ.IsInaccessible) (hμ : μ.IsInaccessible) (lt : κ < μ)
 
 end Classifier
 
-
 end SimplicialHoTT

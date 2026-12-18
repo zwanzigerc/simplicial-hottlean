@@ -369,7 +369,8 @@ theorem extend_right {B X Y Y' : SSet.{u}} (p : X ⟶ B) (q : Y ⟶ B) (f : X �
     ∃ (G : Y ⟶ X) (_ : G ≫ p = q) (K : SliceHomotopy q q (G ≫ f) (𝟙 Y)),
       y ≫ G = g ∧ (y ▷ Δ[1]) ≫ K.homotopy.h = H.homotopy.h := by
   have : Fibration (f ≫ q) := by rw [over]; infer_instance
-  have : HasLiftingProperty y (target q f) := target_rlp q f y (MorphismProperty.monomorphisms.infer_property _)
+  have : HasLiftingProperty y (target q f) := target_rlp q f y
+      (MorphismProperty.monomorphisms.infer_property _)
   let a := mk g H.homotopy.h H.homotopy.h₀
     (show H.homotopy.h ≫ q = fst _ _ ≫ g ≫ f ≫ q by rw [over, hg, H.over])
   have sq : CommSq a y (target q f) (𝟙 Y) :=

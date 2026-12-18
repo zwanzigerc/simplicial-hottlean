@@ -38,7 +38,6 @@ namespace SimplicialHoTT.LowerEquiv
 open MixedPredicate
 universe v
 
-
 section
 variable (N : Operations.{v}) {Γ : Kan.{v}} (a b : N.Ty Γ)
 
@@ -54,7 +53,8 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
     {Γ : (K.seq D).CObj} {A B f g h : Expr χ} {a b : (D 0).Ty Γ.1}
 
 local notation "M" => Levels.operations (Cutoffs.lowerPair K D) (Cutoffs.embedding K D)
-local notation "zeroOk" => Nat.zero_lt_succ (Model.UnstructuredUniverse.UHomSeq.length (Cutoffs.seq K D))
+local notation "zeroOk" =>
+  Nat.zero_lt_succ (Model.UnstructuredUniverse.UHomSeq.length (Cutoffs.seq K D))
 
 theorem arrow_mem (ha : a ∈ I.ofType Γ 0 A zeroOk) (hb : b ∈ I.ofType Γ 0 B zeroOk) :
     (M).arr a b ∈ I.ofType Γ 0 (arrow 0 0 A B) zeroOk := by

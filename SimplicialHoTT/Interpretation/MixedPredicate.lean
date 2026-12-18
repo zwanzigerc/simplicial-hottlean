@@ -52,7 +52,6 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 
 local notation "s" => K.seq D
 
-
 /-- The variable of the extension of `Γ` by a type `a` of level `i` interprets `.bvar 0`. -/
 theorem var_mem {i : ℕ} (hi : i < (K.seq D).length + 1) (a : (D i).Ty Γ.1) :
     (D i).model.var a ∈ I.ofTerm (Γ.snoc hi a) i (.bvar 0) hi := by

@@ -38,7 +38,6 @@ namespace SimplicialHoTT.Labelled
 universe u
 variable {B X Y T S R : SSet.{u}} {p : X ⟶ B} {q : Y ⟶ B} {f : X ⟶ Y}
 
-
 namespace InverseData
 
 /-- A map to the witness space over a fixed parameter classifies actual

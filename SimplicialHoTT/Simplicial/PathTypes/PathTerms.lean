@@ -110,7 +110,8 @@ theorem pathTerms_refl :
     (D.pathTerms a a ha ha ⟨D.idIntro.refl a ha, D.idIntro.refl_tp a ha⟩).val =
       fst Γ.obj Δ[1] ≫ a.hom :=
   D.pathType.unpath_path (A := A.hom) a.hom a.hom (cylinder.π.app Γ.obj ≫ a.hom)
-    (by rw [Category.assoc, show a.hom ≫ (displayOf D.p).tp = A.hom from congrArg (fun k => k.hom) ha])
+    (by rw
+        [Category.assoc, show a.hom ≫ (displayOf D.p).tp = A.hom from congrArg (fun k => k.hom) ha])
     (by simp) (by simp)
 
 /-- Decoding commutes with substitution: the homotopy of a substituted term is the reindexed

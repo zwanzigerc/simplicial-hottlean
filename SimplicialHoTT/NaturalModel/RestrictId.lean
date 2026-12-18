@@ -85,10 +85,12 @@ def introOn (i : PolymorphicIdIntro U U) :
     PolymorphicIdIntro H.restrict H.restrict where
   Id {_ A} a b ha hb := ObjectProperty.homMk (i.Id (A := O.ι.map A) (O.ι.map a) (O.ι.map b)
     (congrArg O.ι.map ha) (congrArg O.ι.map hb))
-  refl {_ A} a ha := ObjectProperty.homMk (i.refl (A := O.ι.map A) (O.ι.map a) (congrArg O.ι.map ha))
+  refl {_ A} a ha := ObjectProperty.homMk
+      (i.refl (A := O.ι.map A) (O.ι.map a) (congrArg O.ι.map ha))
   Id_comp σ _ a b ha hb := O.ι.map_injective (i.Id_comp (O.ι.map σ) (O.ι.map a) (O.ι.map b)
     (congrArg O.ι.map ha) (congrArg O.ι.map hb))
-  refl_comp σ _ a ha := O.ι.map_injective (i.refl_comp (O.ι.map σ) (O.ι.map a) (congrArg O.ι.map ha))
+  refl_comp σ _ a ha := O.ι.map_injective
+      (i.refl_comp (O.ι.map σ) (O.ι.map a) (congrArg O.ι.map ha))
   refl_tp a ha := O.ι.map_injective (i.refl_tp (O.ι.map a) (congrArg O.ι.map ha))
 
 variable (i : PolymorphicIdIntro U U) {A : Γ ⟶ H.restrict.Ty}
@@ -121,9 +123,11 @@ Strict stability and the computation equation are inherited by restriction.
 The motive may take values in a second closed universe. -/
 def elimOn (e : PolymorphicIdElim i V) : PolymorphicIdElim (H.introOn i) K.restrict where
   jElim a ha T c hc := ObjectProperty.homMk
-    (e.jElim (O.ι.map a) (congrArg O.ι.map ha) (O.ι.map T) (O.ι.map c) (H.hom_typed K i a ha T c hc))
+    (e.jElim (O.ι.map a) (congrArg O.ι.map ha) (O.ι.map T) (O.ι.map c)
+        (H.hom_typed K i a ha T c hc))
   jElim_tp a ha T c hc := O.ι.map_injective
-    (e.jElim_tp (O.ι.map a) (congrArg O.ι.map ha) (O.ι.map T) (O.ι.map c) (H.hom_typed K i a ha T c hc))
+    (e.jElim_tp (O.ι.map a) (congrArg O.ι.map ha) (O.ι.map T) (O.ι.map c)
+        (H.hom_typed K i a ha T c hc))
   reflSubst_jElim a ha T c hc := by
     apply O.ι.map_injective
     change O.ι.map ((H.introOn i).reflInst a ha) ≫

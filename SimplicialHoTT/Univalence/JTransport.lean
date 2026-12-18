@@ -111,7 +111,8 @@ theorem diag_tgt : M.diag ≫ M.tgt = 𝟙 M.U.Ty :=
 /-- The function that transports an element along the generic path of codes. -/
 def transportTerm : M.Tm (M.arr M.src M.tgt) :=
   (M.readMap M.src M.tgt).symm
-    ⟨UniverseJ.codeTransport M.D.ambient M.recursor, UniverseJ.codeTransport_over M.D.ambient M.recursor⟩
+    ⟨UniverseJ.codeTransport M.D.ambient M.recursor, UniverseJ.codeTransport_over M.D.ambient
+        M.recursor⟩
 
 theorem read_transport :
     (M.readMap M.src M.tgt M.transportTerm).val =

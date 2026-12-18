@@ -245,8 +245,10 @@ def homEquiv (hY : O Y) (p : X ⟶ Y) (hp : R p)
       (T ⟶ (M.inclusion hY).obj ((M.products p hp).push.obj Q)) where
   toFun f := ObjectProperty.homMk ((M.products p hp).transpose T.obj Q f.hom)
   invFun f := ObjectProperty.homMk (((M.products p hp).transpose T.obj Q).symm f.hom)
-  left_inv f := ObjectProperty.hom_ext _ (((M.products p hp).transpose T.obj Q).symm_apply_apply f.hom)
-  right_inv f := ObjectProperty.hom_ext _ (((M.products p hp).transpose T.obj Q).apply_symm_apply f.hom)
+  left_inv f := ObjectProperty.hom_ext _
+      (((M.products p hp).transpose T.obj Q).symm_apply_apply f.hom)
+  right_inv f := ObjectProperty.hom_ext _
+      (((M.products p hp).transpose T.obj Q).apply_symm_apply f.hom)
 
 theorem homEquiv_left (hY : O Y) (p : X ⟶ Y) (hp : R p)
     {S T : (contextsOver O Y).FullSubcategory} (f : S ⟶ T)

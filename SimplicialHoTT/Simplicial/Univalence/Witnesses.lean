@@ -126,7 +126,8 @@ private lemma secondCode (g : M.parameters a b) : g.val ≫ M.pair ≫ prod.snd 
   rw [← Category.assoc, g.property, prod.lift_snd]
 
 private lemma mapOverTest (g : M.parameters a b) :
-    (M.decode (testSquare M.sourcePB (M.firstCode g)) (testSquare M.targetPB (M.secondCode g)) g).val =
+    (M.decode (testSquare M.sourcePB (M.firstCode g)) (testSquare M.targetPB (M.secondCode g))
+        g).val =
       Labelled.TestFamily.map M.generic.property g.val := by
   apply (square _ _).hom_ext
   · rw [map_orig]
@@ -134,9 +135,11 @@ private lemma mapOverTest (g : M.parameters a b) :
       (orig _ _) (orig _ _) rfl (square _ _).w rfl (square _ _).w (Category.comp_id _)
   · exact (M.decode _ _ g).property.trans (map_proj _ _).symm
 
-private lemma mapOverIso (hx : IsPullback t r p a) (hy : IsPullback s q p b) (g : M.parameters a b) :
+private lemma mapOverIso (hx : IsPullback t r p a) (hy : IsPullback s q p b) (g : M.parameters a b)
+    :
     (testIso M.sourcePB (M.firstCode g) hx).hom ≫ (M.decode hx hy g).val =
-      Labelled.TestFamily.map M.generic.property g.val ≫ (testIso M.targetPB (M.secondCode g) hy).hom := by
+      Labelled.TestFamily.map M.generic.property g.val ≫
+          (testIso M.targetPB (M.secondCode g) hy).hom := by
   rw [← M.mapOverTest g]
   exact (M.natural _ _ hx hy g g (𝟙 B) _ _ (testIso_top _ _ _)
     (by rw [testIso_base, Category.comp_id]) (testIso_top _ _ _)

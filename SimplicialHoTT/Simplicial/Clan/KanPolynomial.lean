@@ -42,7 +42,6 @@ universe v
 variable (M : StructuredUniverse KanDisplay.{v}) {Γ Δ : Kan.{v}}
   {X Y : Kan.{v}}
 
-
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
 /-- The chosen context extension `M.ext A` is a pullback of `M.tp` along `A` in simplicial sets. -/
@@ -121,7 +120,6 @@ def intoConstant (A : Γ ⟶ M.Ty) (X : Kan.{v}) :
     · simp only [ObjectProperty.homMk_hom, Over.homMk_left, pullback.lift_fst,
         Iso.inv_hom_id_assoc, pr]
     · exact (pullback.lift_snd ..).trans (Over.w f).symm
-
 
 /-- Maps from the context extension `M.ext A` to `X` correspond to maps from `A` to `push M X` over
 `M.Ty`: compose `intoConstant` with the adjunction between pullback along `M.tp` and `ssetPi`. -/

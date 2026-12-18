@@ -125,7 +125,6 @@ def readFields : M.Fields A B f ≃ BiInverse (M.p A) (M.p B) (M.readMap A B f).
       Equiv.sigmaCongr (M.readSection A (M.composite A B f g)) fun _ =>
         M.readSection B (M.composite B A h f)) (M.biData A B (M.readMap A B f))
 
-
 /-- Terms of `isEquiv₀₀ f` correspond to bi-inverse data, over the context, for the map of
 context extensions decoded from `f`. -/
 def readIsEquiv : M.Tm (M.isEquivCode A B f) ≃

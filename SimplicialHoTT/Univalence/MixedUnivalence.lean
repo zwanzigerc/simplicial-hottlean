@@ -102,5 +102,4 @@ def univalenceAt :=
 
 end Cutoffs
 
-
 end SimplicialHoTT

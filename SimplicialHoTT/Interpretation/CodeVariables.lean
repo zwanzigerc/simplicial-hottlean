@@ -39,22 +39,26 @@ local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
 -- declarations of this module need it, so it is set for the whole module.
 set_option backward.isDefEq.respectTransparency false
 
-theorem first_code : (S).code (i := 0) (by change 0 < 3; decide) ((ρ) ≫ (D 0).first) = (S).firstCode h₃ := by
+theorem first_code : (S).code (i := 0) (by change 0 < 3; decide) ((ρ) ≫ (D 0).first) = (S).firstCode
+    h₃ := by
   change ((ρ) ≫ (L).low.first) ≫ (E).asTm = _
   rw [Levels.readPair_first, Category.assoc, Levels.codeVar_asTm]
   rfl
 
-theorem second_code : (S).code (i := 0) (by change 0 < 3; decide) ((ρ) ≫ (D 0).second) = (S).secondCode h₃ := by
+theorem second_code : (S).code (i := 0) (by change 0 < 3; decide) ((ρ) ≫ (D 0).second) =
+    (S).secondCode h₃ := by
   change ((ρ) ≫ (L).low.second) ≫ (E).asTm = _
   rw [Levels.readPair_second, Levels.codeVar_asTm]
   rfl
 
-theorem first_el : (ρ) ≫ (D 0).first ∈ I.ofType (Γ₂) 0 (.el (.bvar 1)) (by change 0 < 4; decide) := by
+theorem first_el : (ρ) ≫ (D 0).first ∈ I.ofType (Γ₂) 0 (.el (.bvar 1)) (by change 0 < 4; decide) :=
+    by
   have ha := FamilySyntax.first_mem (S) h₃ I
   rw [← first_code K D] at ha
   exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, ha, (S).code_tp .., ((S).el_code ..).symm⟩
 
-theorem second_el : (ρ) ≫ (D 0).second ∈ I.ofType (Γ₂) 0 (.el (.bvar 0)) (by change 0 < 4; decide) := by
+theorem second_el : (ρ) ≫ (D 0).second ∈ I.ofType (Γ₂) 0 (.el (.bvar 0))
+    (by change 0 < 4; decide) := by
   have hb := FamilySyntax.second_mem (S) h₃ I
   rw [← second_code K D] at hb
   exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, hb, (S).code_tp .., ((S).el_code ..).symm⟩

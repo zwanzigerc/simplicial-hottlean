@@ -7,9 +7,9 @@ import SimplicialHoTTTest.StandardAxioms
 
 Until December 2026 the library modules printed the axioms of most of these results with
 `#print axioms`; the others are the main results that README.md lists. Here each is checked
-against the allowlist `SimplicialHoTTTest.standardAxioms`, grouped by the module that states it. The audit of `scripts/check.py` checks every declaration of
-the package in the same way; these checks name the results and run whenever the test library is
-built.
+against the allowlist `SimplicialHoTTTest.standardAxioms`, grouped by the module that states it.
+The audit of `scripts/check.py` checks every declaration of the package in the same way; these
+checks name the results and run whenever the test library is built.
 -/
 
 -- SimplicialHoTT.Clan.ClanUniverses

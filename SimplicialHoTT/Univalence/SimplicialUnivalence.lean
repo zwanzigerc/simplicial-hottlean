@@ -79,7 +79,6 @@ def witnessInverse : BiInverse M.codePaths.p B.witnesses.pair B.toEquiv := by
   have := M.codePaths_good
   exact (B.criterion M.codePaths B.toEquiv B.toEquiv_over B.toEquiv_refl).some
 
-
 /-- Univalence for the J-defined comparison: full data for the actual map into the interpreted sum
 over the pair of codes. These are bi-inverse data over the pairs of codes, with both inverses and
 both homotopies, for the map `comparison` from paths of codes to the total space of the

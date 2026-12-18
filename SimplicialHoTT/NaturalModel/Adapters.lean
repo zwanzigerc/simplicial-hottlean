@@ -134,7 +134,6 @@ theorem comp_mkLam {Δ Γ : Ctx} (σ : Δ ⟶ Γ)
     (σ) ≫ P.mkLam A t = P.mkLam σA ((U0.substWk σ A _ eq) ≫ t) := by
   simp [mkLam, ← Category.assoc, PtpEquiv.mk_comp_left (eq := eq)]
 
-
 /-- The inverse of λ-abstraction: the family of `U1`-terms over `A` whose abstraction is a term
 `f` of `Π_A B`.
 ```

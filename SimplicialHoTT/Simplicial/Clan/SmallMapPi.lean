@@ -90,7 +90,8 @@ theorem bounded_pi_map (p : X ⟶ Y) (P : Over X ⥤ Over Y) (adj : Over.pullbac
 underlying map is a small Kan fibration to a map whose underlying map is a small Kan fibration:
 closure under dependent product on maps, without any smallness or fibrancy hypotheses on the two
 structure maps to `X`. -/
-theorem smallKan_pi_map (p : X ⟶ Y) {U V : Over X} (g : U ⟶ V) (hp : SmallKan p) (hg : SmallKan g.left) :
+theorem smallKan_pi_map (p : X ⟶ Y) {U V : Over X} (g : U ⟶ V) (hp : SmallKan p)
+    (hg : SmallKan g.left) :
     SmallKan ((ssetPi p).map g).left :=
   ⟨ssetPi_map_fibration p g hp.1 hg.1, bounded_pi_map p _ (ssetPiAdjunction p) g hp hg.2⟩
 

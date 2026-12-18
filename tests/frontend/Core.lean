@@ -4,7 +4,6 @@ noncomputable section
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192
 
-
 /-!
 # Function extensionality from univalence
 
@@ -100,7 +99,8 @@ def totalContr (univalence : UA) {A : Type} {B : A → Type} (f : (a : A) → B 
   retract (fun k : (a : A) → Σ b : B a, Identity (f a) b =>
       (⟨fun a => (k a).1, fun a => (k a).2⟩ : Total f))
     (fun z a => ⟨z.1 a,z.2 a⟩) (fun _ => .rfl₀)
-    (weakFunext univalence A (fun a => Σ b : B a, Identity (f a) b) (fun a => singleton (B a) (f a)))
+    (weakFunext univalence A (fun a => Σ b : B a, Identity (f a) b)
+        (fun a => singleton (B a) (f a)))
 
 def cancel {X : Type} {x y : X} (p : Identity x y) :
     Identity (p.symm₀.trans₀ p) (.rfl₀ : Identity y y) :=

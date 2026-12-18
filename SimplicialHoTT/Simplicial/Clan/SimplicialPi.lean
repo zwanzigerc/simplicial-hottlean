@@ -133,8 +133,6 @@ theorem ssetPi_horn_pullback {n : ℕ} (i : Fin (n + 2)) {E : SSet.{v}} (p : E �
   rw [w]
   exact (weakEquivalences _).comp_mem _ _ (weakEquivalence_of_anodyneExtensions _ hmin) hj
 
-
-
 /-- Reindexing a horn in the slice is pullback of that horn along the
 projection from the corresponding simplex of the total space. -/
 private theorem ssetPi_slice_horn (hp : Fibration p) {n : ℕ} (i : Fin (n + 2))

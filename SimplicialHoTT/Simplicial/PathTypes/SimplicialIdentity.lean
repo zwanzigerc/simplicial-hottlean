@@ -85,7 +85,8 @@ theorem path_square :
   let h := D.universeOf.disp_pullback χ
   let e := h.isoIsPullback _ _ sq
   refine (KanPolynomial.ambient D.universeOf χ).of_iso
-    (fibrantContexts.ι.mapIso e) (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ (by simp [ambient]) (by simp)
+    (fibrantContexts.ι.mapIso e) (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ (by simp [ambient])
+        (by simp)
   · rw [Iso.refl_hom, Category.comp_id]
     exact congrArg (fun f => f.hom) (h.isoIsPullback_hom_fst _ _ sq).symm
   · rw [Iso.refl_hom, Category.comp_id]

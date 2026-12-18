@@ -80,6 +80,7 @@ anodyne extension along a Kan fibration is anodyne. -/
 theorem anodyne_pullback {A B E : SSet.{v}} (j : A ⟶ B) (p : E ⟶ B)
     (hj : anodyneExtensions j) [Fibration p] : anodyneExtensions (pullback.snd j p) :=
   anodyne_pullback_of_pi j p hj (ClanPresentation.ssetPi p)
-    (ClanPresentation.ssetPiAdjunction p) (fun U => ClanPresentation.ssetPi_fibration p U inferInstance)
+    (ClanPresentation.ssetPiAdjunction p)
+        (fun U => ClanPresentation.ssetPi_fibration p U inferInstance)
 
 end SimplicialHoTT

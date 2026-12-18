@@ -5,6 +5,8 @@
 import re
 import sys
 
+from leanwrap import wrap
+
 
 def parse(text):
     tokens = iter(re.findall(r"\(|\)|[^()\s]+", text.replace("Expr.", ".")))
@@ -124,7 +126,7 @@ namespace SimplicialHoTT.Funext
     for name, tree in zip(names, trees):
         emit(tree, name)
     src.append("end SimplicialHoTT.Funext\n")
-    return document("\n".join(src), RAW_FUNEXT)
+    return wrap(document("\n".join(src), RAW_FUNEXT))
 
 
 if __name__ == "__main__":

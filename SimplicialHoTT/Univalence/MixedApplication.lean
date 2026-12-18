@@ -38,7 +38,6 @@ def applyAt (a : D.Tm (σ ≫ A)) : F.Tm (σ ≫ B) :=
   ⟨P.app _ t.val t.property a.val a.property,
     (P.app_tp _ _ t.property _ a.property).trans (D.model.sec_disp_assoc _ _ a.property _)⟩
 
-
 /-- Application to a generalized element evaluates the decoded map there. -/
 theorem applyAt_eq (a : D.Tm (σ ≫ A)) (z : Δ.obj ⟶ D.X A)
     (hx : z ≫ D.x A = a.val.hom) (hp : z ≫ D.pairMap A = σ.hom) :

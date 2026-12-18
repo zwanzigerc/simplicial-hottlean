@@ -4,12 +4,12 @@ import SimplicialHoTT.Simplicial.Homotopy.RightExtension
 # Uniform normal lifting for ordinary Kan fibrations
 
 For an ordinary Kan fibration `p : X ⟶ Y`, this module constructs path lifts that satisfy the
-lifting conditions of Awodey and Hua's path types: `p` is a Hurewicz fibration (Awodey–Hua, Definition 2.4) with a
-normal lifting operation, which sends constant paths to constant paths (Definition 2.5), and the
-chosen lifts are stable under reindexing of the context. Use the existing relative mapping path
-with terminal base (`problems p`) to represent all lifting problems, and solve one problem
-relative to constant paths (`exists_generic`). Every chosen lift `pathLift` restricts that one
-generic lift. The interval is on the right, in the convention of Mathlib's SSet.
+lifting conditions of Awodey and Hua's path types: `p` is a Hurewicz fibration (Awodey–Hua,
+Definition 2.4) with a normal lifting operation, which sends constant paths to constant paths
+(Definition 2.5), and the chosen lifts are stable under reindexing of the context. Use the existing
+relative mapping path with terminal base (`problems p`) to represent all lifting problems, and solve
+one problem relative to constant paths (`exists_generic`). Every chosen lift `pathLift` restricts
+that one generic lift. The interval is on the right, in the convention of Mathlib's SSet.
 
 These lifts give the normal cleavage of `SimplicialHoTT.Simplicial.PathTypes.SimplicialCylinder`,
 from which HoTTLean's `PathType.polymorphicIdElim` obtains J's substitution and computation rules

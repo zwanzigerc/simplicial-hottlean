@@ -38,7 +38,6 @@ open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v
 
-
 namespace Operations
 variable (M : Operations.{v}) {Γ : Kan.{v}} (A : M.Ty Γ)
 
@@ -77,7 +76,8 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
     {Γ : (K.seq D).CObj} {A f : Expr χ} {a : (D 0).Ty Γ.1}
 
 local notation "M" => Levels.operations (Cutoffs.lowerPair K D) (Cutoffs.embedding K D)
-local notation "zeroOk" => Nat.zero_lt_succ (Model.UnstructuredUniverse.UHomSeq.length (Cutoffs.seq K D))
+local notation "zeroOk" =>
+  Nat.zero_lt_succ (Model.UnstructuredUniverse.UHomSeq.length (Cutoffs.seq K D))
 
 /-- If `a` interprets `A`, the identity function of `a` interprets `ident A`. -/
 theorem ident_mem (ha : a ∈ I.ofType Γ 0 A zeroOk) :

@@ -41,7 +41,6 @@ local notation "V" => Classifier.model (D 1)
 local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length (Cutoffs.seq K D))
 local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
 
-
 section
 variable {C : Type*} [Category.{v} C] [ChosenTerminal C]
     {s : UHomSeq C} [s.PiSeq] [s.SigSeq] [s.IdSeq]

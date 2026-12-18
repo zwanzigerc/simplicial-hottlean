@@ -63,7 +63,8 @@ theorem bounded_endpoints (hp : Bounded p) : Bounded (endpoints p) := by
 
 /-- If `p` is a small Kan fibration, so is the endpoint map of its vertical paths: the ordinary
 family of vertical paths is again classified at the same level. -/
-theorem small_endpoints (hp : ClanPresentation.SmallKan p) : ClanPresentation.SmallKan (endpoints p) := by
+theorem small_endpoints (hp : ClanPresentation.SmallKan p) : ClanPresentation.SmallKan
+    (endpoints p) := by
   have := hp.1
   exact ⟨endpoints_fibration p, bounded_endpoints p hp.2⟩
 

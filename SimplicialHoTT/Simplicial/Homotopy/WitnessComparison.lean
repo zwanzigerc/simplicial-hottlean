@@ -39,7 +39,6 @@ namespace SimplicialHoTT.Labelled
 universe u
 variable {B X Y T S R : SSet.{u}} {p : X ⟶ B} {q : Y ⟶ B} {f : X ⟶ Y}
 
-
 namespace InverseData
 
 variable (w : f ≫ q = p) [Fibration p] [Fibration q] [WeakEquivalence f]
