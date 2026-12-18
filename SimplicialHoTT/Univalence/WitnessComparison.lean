@@ -306,8 +306,8 @@ private theorem generic_square :
     IsPullback (I.toWitness W (first M) (second M)) (M.p I.equivCode)
       W.pair (𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty)) := by
   have h := I.toWitness_isPullback W (first M) (second M)
-  have e : prod.lift (first M).hom (second M).hom = 𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty) :=
-    by apply prod.hom_ext <;> simp [first, second] <;> rfl
+  have e : prod.lift (first M).hom (second M).hom = 𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty) := by
+    apply prod.hom_ext <;> simp [first, second] <;> rfl
   erw [e] at h
   exact h
 

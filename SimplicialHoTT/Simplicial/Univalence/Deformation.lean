@@ -214,7 +214,7 @@ private theorem glue_deform {i : A ⟶ B} {j : T ⟶ X} [Mono j] {r : T ⟶ A} {
   have hs' : s ≫ a ≫ c ≫ q ≫ p = m ≫ q ≫ p := by
     rw [← Category.assoc c, hw, ← Category.assoc a, ha.w, ← Category.assoc m,
       hm.w, Category.assoc, Category.assoc, h.w, ← Category.assoc f, ← Category.assoc s, hs,
-          Category.assoc]
+      Category.assoc]
   obtain ⟨E, hcE, hmE, hb, wE⟩ := deform_union hac hl (q ≫ p) s sq.fac_left hs'
   have he : IsPullback m (s ≫ f) (E ≫ q) j := by
     refine IsPullback.of_bot ?_ ?_ h

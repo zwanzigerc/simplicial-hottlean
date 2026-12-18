@@ -101,11 +101,11 @@ def problem (x : T ⟶ X) (H : T ⊗ Δ[1] ⟶ Y) (h : ι₀ ≫ H = x ≫ p) :
 def constant : X ⟶ problems p :=
   problem p (𝟙 X) (fst X Δ[1] ≫ p) (by simp)
 
-lemma constant_source : constant p ≫ source (terminal.from Y) p = 𝟙 X :=
-  by unfold constant problem; rw [mk_source]
+lemma constant_source : constant p ≫ source (terminal.from Y) p = 𝟙 X := by
+  unfold constant problem; rw [mk_source]
 
-lemma constant_trace : constant p ▷ Δ[1] ≫ trace (terminal.from Y) p = fst X Δ[1] ≫ p :=
-  by unfold constant problem; rw [mk_trace]
+lemma constant_trace : constant p ▷ Δ[1] ≫ trace (terminal.from Y) p = fst X Δ[1] ≫ p := by
+  unfold constant problem; rw [mk_trace]
 
 /-- One lift over the object of all problems, fixed on the constant ones. -/
 theorem exists_generic [Fibration p] :

@@ -67,8 +67,8 @@ private def start := UniverseJ.p₀ M.D.ambient.Ty ≫ (M.identityProof (𝟙 M.
 set_option backward.isDefEq.respectTransparency false in
 private lemma start_tp :
     M.start ≫ M.D.ambient.tp =
-      𝟙 _ ≫ UniverseJ.p₀ M.D.ambient.Ty ≫ UniverseJ.refl M.D.ambient.Ty ≫ M.transportMotive.hom :=
-          by
+      𝟙 _ ≫ UniverseJ.p₀ M.D.ambient.Ty ≫ UniverseJ.refl M.D.ambient.Ty ≫
+        M.transportMotive.hom := by
   rw [start, Category.assoc, M.branch_tp, Category.id_comp]
 
 /-- The interpretation of `isEquiv₀₀_transport₀`. -/

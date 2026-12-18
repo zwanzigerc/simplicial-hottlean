@@ -1,7 +1,7 @@
 # Changed from the function extensionality scripts this package started from: module names in
 # generated imports, no `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean), no
-# elaboration options, and Mathlib-style module docstrings and docstrings for the generated
-# definitions.
+# elaboration options, Mathlib-style module docstrings and docstrings for the generated
+# definitions, and output wrapped at 100 characters (leanwrap.py).
 """Generate ordinary HoTTLean deductions, with all conversions checked by Lean."""
 from functools import lru_cache
 import sys, json

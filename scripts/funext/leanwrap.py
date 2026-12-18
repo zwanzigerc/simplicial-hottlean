@@ -4,11 +4,17 @@ A line longer than the limit is split at spaces. Each break is placed at the spa
 depth that keeps the line within the limit (the last such space among equals), so that whole
 subterms stay together; continuation lines are indented four spaces more than the line they
 continue, and `:=` stays at the end of the text before it. Lines with comments or string literals,
-and block comments and docstrings, are left alone (the generators keep those short). The generated
-files are term-mode Lean, where a term may continue on any more deeply indented line.
+and block comments and docstrings, are left alone (the generators keep those short). The long lines
+of the generated files are term-mode Lean (statements and proof terms of deductions), where a term
+may continue on any more deeply indented line. Lines with a tactic block, `have`, `fun` or another
+construct that fixes a column are left alone too (none of the generated long lines has one).
 """
 
+import re
+
 WIDTH = 100
+# Constructs that fix a column; lines containing one are left alone.
+COLUMN = re.compile(r"\b(by|have|fun|let|show|match|do|calc)\b|=>|;|\|")
 
 
 def _units(text):
@@ -25,7 +31,8 @@ def _units(text):
 
 
 def wrap_line(line, width=WIDTH):
-    if len(line) <= width or "--" in line or '"' in line or "/-" in line or "-/" in line:
+    if (len(line) <= width or "--" in line or '"' in line or "/-" in line or "-/" in line
+            or COLUMN.search(line)):
         return [line]
     indent = len(line) - len(line.lstrip(" "))
     units = _units(line.strip())
