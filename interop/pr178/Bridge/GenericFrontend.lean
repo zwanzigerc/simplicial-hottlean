@@ -90,8 +90,4 @@ theorem univalence_value : witnessValue K D b = K.uaTerm D b := by
     isTerminal.hom_ext _ _]
   exact (Category.id_comp _).symm
 
-#print axioms frontend_wf
-#print axioms frontend_sound
-#print axioms toEquiv_agreement
-#print axioms univalence_value
 end SimplicialHoTT.PR178.Generic

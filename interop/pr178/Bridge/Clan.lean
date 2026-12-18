@@ -224,10 +224,4 @@ def kanBeckChevalley {X' Y' X Y : Kan.{v}} {h : X' ⟶ X} {k : Y' ⟶ Y}
     MorphismProperty.IsStableUnderPushforwards.of_isPushforward p' hp'
   MorphismProperty.pushforwardPullbackIso (R := KanDisplay) h p' p k sq
 
-#print axioms sliceEquivalence
-#print axioms nativeHomEquiv_right
-#print axioms nativeIsPushforward
-#print axioms nativePiClan
-#print axioms kanPiClan
-#print axioms kanBeckChevalley
 end SimplicialHoTT.PR178

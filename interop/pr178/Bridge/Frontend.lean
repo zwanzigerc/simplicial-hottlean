@@ -63,8 +63,4 @@ def witnessValue : (𝟭_ Kan.{v}) ⟶ ((D) 1).model.Tm :=
 theorem univalence_value : witnessValue K = K.uaTerm D b :=
   Generic.univalence_value K D b
 
-#print axioms frontend_wf
-#print axioms frontend_sound
-#print axioms toEquiv_agreement
-#print axioms univalence_value
 end SimplicialHoTT.PR178

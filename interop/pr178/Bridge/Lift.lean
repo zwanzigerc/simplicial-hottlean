@@ -63,9 +63,4 @@ theorem lift_term (Γ : s.CObj) (l : ℕ) (t : Expr χ) (hl : l < s.length + 1) 
   rw [piSeq_roundtrip s P, sigSeq_roundtrip s S, idSeq_roundtrip s J]
   rfl
 
-#print axioms lift_wf
-#print axioms lift_ctx
-#print axioms lift_type
-#print axioms lift_term
-
 end SimplicialHoTT.PR178

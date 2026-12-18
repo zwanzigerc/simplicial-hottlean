@@ -190,8 +190,4 @@ theorem idSeq_roundtrip (s : UHomSeq R) (I : s.toUnstructured.IdSeq) :
     exact idElim_roundtrip (U := s[i]) (V := s[i]) (W := s[j])
       (@UnstructuredUniverse.UHomSeq.IdSeq.idElim _ _ _ _ I i j hi hj)
 
-#print axioms idIntro_roundtrip
-#print axioms idElim_roundtrip
-#print axioms idSeq_roundtrip
 end SimplicialHoTT.PR178
-

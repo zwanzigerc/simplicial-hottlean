@@ -1,5 +1,6 @@
 import test.hott0
 import SimplicialHoTT.Syntax.FrontendAgreement
+import SimplicialHoTTTest.StandardAxioms
 import Lean.Util.CollectAxioms
 
 /-!
@@ -31,7 +32,7 @@ theorem using_fields : Axioms.empty Lean.Name ∣ [] ⊢[1] HoTT0.Identity.toEqu
 
 open Lean in
 run_cmd do
-  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let allowed := SimplicialHoTTTest.standardAxioms
   for n in #[``type_eq, ``value_eq, ``extracted_wf] do
     for ax in ← collectAxioms n do
       unless allowed.contains ax do

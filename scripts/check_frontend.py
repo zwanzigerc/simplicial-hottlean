@@ -134,6 +134,7 @@ def check(checkout, build, download, size):
     source = "".join(line for line in source.splitlines(keepends=True)
                      if not line.startswith("set_option backward.isDefEq."))
     local("SimplicialHoTT.Syntax.FrontendAgreement", source)
+    local("SimplicialHoTTTest.StandardAxioms")
     lean(TESTS / "PinnedBridge.lean")
 
     # Function extensionality: the exact types of the example's happly and funext₀₀, and the derived
@@ -148,7 +149,6 @@ def check(checkout, build, download, size):
     print("Reproduced the function extensionality expressions.", flush=True)
     for module in ("RawFunext", "Formation", "UnivalenceInput", "DerivedFunext"):
         local(f"SimplicialHoTT.Syntax.Funext.{module}")
-    local("SimplicialHoTTTest.StandardAxioms")
     lean(TESTS / "ExactFunext.lean")
     lean(TESTS / "AuditCleanPinned.lean")
     print("Function extensionality types agree, and the certificate uses only the standard axioms.",
@@ -162,6 +162,7 @@ def check(checkout, build, download, size):
         compile_file(upstream[INTERPRETER], *UPSTREAM_OPTIONS)
         lean(TESTS / "SizeAudit.lean")
         local("SimplicialHoTTTest.SameUniverse")
+        lean(TESTS / "SameUniverseAxioms.lean")
         local("SimplicialHoTT.Syntax.Judgments")
     print("Pinned frontend checks passed.", flush=True)
 

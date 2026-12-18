@@ -1,4 +1,5 @@
-# Changed only in the module names written into generated import lines.
+# Changed in the module names written into generated import lines, and without the packet's
+# `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean).
 """Generate ordinary HoTTLean deductions, with all conversions checked by Lean."""
 from functools import lru_cache
 import sys, json

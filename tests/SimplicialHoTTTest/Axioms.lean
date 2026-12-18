@@ -5,9 +5,9 @@ import SimplicialHoTTTest.StandardAxioms
 /-!
 # The axioms of the named results
 
-Until December 2026 the library modules printed the axioms of these results with
-`#print axioms`. Here each is checked against the allowlist `SimplicialHoTTTest.standardAxioms`,
-grouped by the module that states it. The audit of `scripts/check.py` checks every declaration of
+Until December 2026 the library modules printed the axioms of most of these results with
+`#print axioms`; the others are the main results that README.md lists. Here each is checked
+against the allowlist `SimplicialHoTTTest.standardAxioms`, grouped by the module that states it. The audit of `scripts/check.py` checks every declaration of
 the package in the same way; these checks name the results and run whenever the test library is
 built.
 -/
@@ -76,6 +76,10 @@ built.
   SimplicialHoTT.Levels.closedUnivalence_tp
   SimplicialHoTT.Levels.closedUnivalence_apply
 
+-- SimplicialHoTT.Interpretation.FrontendUnivalence
+#assert_standard_axioms
+  SimplicialHoTT.Expanded.frontend_sound
+
 -- SimplicialHoTT.Interpretation.InterpretFunext
 #assert_standard_axioms
   SimplicialHoTT.Funext.interpretedType
@@ -83,6 +87,10 @@ built.
   SimplicialHoTT.Funext.interpret
   SimplicialHoTT.Funext.interpret_mem
   SimplicialHoTT.Funext.interpret_tp
+
+-- SimplicialHoTT.Interpretation.InterpretedFrontend
+#assert_standard_axioms
+  SimplicialHoTT.Expanded.agreement
 
 -- SimplicialHoTT.Interpretation.JApplications
 #assert_standard_axioms
@@ -132,6 +140,10 @@ built.
   SimplicialHoTT.SimplicialLifts.restrictToHorns_forget
   SimplicialHoTT.SimplicialLifts.restrictToHorns_filler
 
+-- SimplicialHoTT.Simplicial.Clan.Frobenius
+#assert_standard_axioms
+  SimplicialHoTT.anodyne_pullback
+
 -- SimplicialHoTT.Simplicial.Clan.Kan
 #assert_standard_axioms
   SimplicialHoTT.ClanPresentation.kan
@@ -155,6 +167,10 @@ built.
   SimplicialHoTT.ClanPresentation.bounded_pi_map
   SimplicialHoTT.ClanPresentation.ssetPi_map_fibration
   SimplicialHoTT.ClanPresentation.smallKan_pi_map
+
+-- SimplicialHoTT.Simplicial.Homotopy.Whitehead
+#assert_standard_axioms
+  SimplicialHoTT.Labelled.nonempty_biInverse_iff_weakEquivalence
 
 -- SimplicialHoTT.Simplicial.PathTypes.NormalLift
 #assert_standard_axioms
@@ -198,6 +214,10 @@ built.
 #assert_standard_axioms
   SimplicialHoTT.WitnessObject.pair_fibration
 
+-- SimplicialHoTT.Simplicial.Univalence.Univalence
+#assert_standard_axioms
+  SimplicialHoTT.WitnessObject.refl_weak
+
 -- SimplicialHoTT.Simplicial.Univalence.UniverseKan
 #assert_standard_axioms
   SimplicialHoTT.Direct.universe_kan
@@ -205,6 +225,14 @@ built.
 -- SimplicialHoTT.Simplicial.Univalence.Witnesses
 #assert_standard_axioms
   SimplicialHoTT.WitnessObject.ofDisplay
+
+-- SimplicialHoTT.Simplicial.Universe.Classification
+#assert_standard_axioms
+  SimplicialHoTT.Labelled.universal_iff
+
+-- SimplicialHoTT.Simplicial.Universe.Realignment
+#assert_standard_axioms
+  SimplicialHoTT.Labelled.realign
 
 -- SimplicialHoTT.Syntax.FrontendAgreement
 #assert_standard_axioms
@@ -278,6 +306,10 @@ built.
 -- SimplicialHoTT.Univalence.MixedUnivalence
 #assert_standard_axioms
   SimplicialHoTT.Levels.univalenceTerm_decode
+
+-- SimplicialHoTT.Univalence.SimplicialUnivalence
+#assert_standard_axioms
+  SimplicialHoTT.Bridge.univalence
 
 -- SimplicialHoTT.Univalence.TermEquations
 #assert_standard_axioms

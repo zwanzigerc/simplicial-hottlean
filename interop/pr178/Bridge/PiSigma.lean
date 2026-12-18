@@ -104,7 +104,4 @@ theorem sigSeq_roundtrip (S : UnstructuredUniverse.UHomSeq.SigSeq s.toUnstructur
   funext i j hi hj
   exact sig_roundtrip (U := s[i]) (V := s[j]) (W := s[max i j]'(max_lt hi hj)) (p i j hi hj)
 
-#print axioms piSeq_roundtrip
-#print axioms sigSeq_roundtrip
-
 end SimplicialHoTT.PR178

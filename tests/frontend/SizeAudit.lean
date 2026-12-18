@@ -1,4 +1,5 @@
 import HoTTLean.Model.Unstructured.Interpretation
+import SimplicialHoTTTest.StandardAxioms
 import Lean.Util.CollectAxioms
 
 /-! Audit the original and the generalized interpreter in separate Lean processes. -/
@@ -8,7 +9,7 @@ open Lean
 #print axioms Model.UnstructuredUniverse.Interpretation.ofType_ofTerm_sound
 
 run_cmd do
-  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let allowed := SimplicialHoTTTest.standardAxioms
   let env ← getEnv
   let some i := env.getModuleIdx? `HoTTLean.Model.Unstructured.Interpretation
     | throwError "Interpreter is missing"

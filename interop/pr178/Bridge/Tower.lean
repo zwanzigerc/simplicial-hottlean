@@ -91,11 +91,4 @@ theorem direct_forget :
     (direct K n).toUnstructured = (Direct.tower K).truncate n :=
   forget_sequence K _ n
 
-#print axioms naturalModel
-#print axioms classified_iff
-#print axioms forget_embedding
-#print axioms piSeq
-#print axioms sigSeq
-#print axioms coherent
-#print axioms direct_forget
 end SimplicialHoTT.PR178

@@ -54,6 +54,4 @@ theorem core_sound (χ : Type w) (n : ℕ) (hn : univMax ≤ n) :
     Sound (Interpretation.empty χ (direct K n)) (fun _ => none) :=
   Generic.core_sound K _ χ n hn
 
-#print axioms Generic.core_sound
-#print axioms core_sound
 end SimplicialHoTT.PR178

@@ -11,8 +11,9 @@ interpreted univalence witness, and function extensionality derived from univale
 Every test is at universe level `0`. The family of classifiers `D` is discharged by
 `Direct.classifiers K`, the labelled universes of `κ`-small Kan fibrations at the cutoffs `κ`,
 and the bridge `b` by `Direct.bridgeAt (K.inaccessible 0)`, the space of bi-inverse
-equivalences between the fibres of the universal labelled family at the first cutoff; the
-library constructs no other classifiers or bridges. `Direct.frontend K` abbreviates
+equivalences between the fibres of the universal labelled family at the first cutoff. The
+library constructs no other classifier, and no other bridge of the type of `b`, that is, for the
+operations of the first classifier. `Direct.frontend K` abbreviates
 `Expanded.interpretation K (Direct.classifiers K) (Direct.bridgeAt (K.inaccessible 0))
 Expanded.name`. Conjunctions and data are used through their components and fields, equations
 by rewriting or chaining them, and memberships through the uniqueness of the values of

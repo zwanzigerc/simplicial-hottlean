@@ -1,4 +1,5 @@
-# Changed only in the module names written into generated import lines.
+# Changed in the module names written into generated import lines, and without the packet's
+# `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean).
 """Generate independent formation checks with the project's deduction generator.
 
 This local adapter selects the shared proof routines without running the

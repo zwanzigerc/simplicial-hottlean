@@ -121,9 +121,12 @@ The driver regenerates the conversion certificate for byte comparison. The
 model and the loaded vendored modules, including auxiliary declarations. It
 permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks
 that the frontend example is absent from the proof's imports. At the pinned
-revisions it covers 42,000 declarations in 284 modules: 177 declarations in
-the 10 bridge modules, the 140 staged modules of the model, and 134 vendored
-PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 284.
+revisions it covers 41,988 declarations in 283 modules: 177 declarations in
+the 10 bridge modules, the 139 staged modules of the model, and 134 vendored
+PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 283.
+The audit takes its allowlist from the test library
+([StandardAxioms](../../tests/SimplicialHoTTTest/StandardAxioms.lean)), the
+only test module the bridge builds; the other tests are not staged.
 
 In separate Lean runs, [ExactFrontend](../../tests/frontend/ExactFrontend.lean)
 compares the extracted values and types by definitional equality and

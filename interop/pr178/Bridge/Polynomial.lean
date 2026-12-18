@@ -92,6 +92,4 @@ theorem polynomialIso_mk {Γ X : Kan.{v}} (A : Γ ⟶ (M).Ty) (B : (M).ext A ⟶
       StructuredUniverse.PtpEquiv.mk (N) A B :=
   Polynomial.encode_mk D A B
 
-#print axioms polynomialIso
-#print axioms polynomialIso_mk
 end SimplicialHoTT.PR178
