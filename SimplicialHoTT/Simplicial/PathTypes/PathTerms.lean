@@ -123,8 +123,4 @@ theorem pathTerms_subst (σ : Δ ⟶ Γ) (t : Γ ⟶ D.closed.restrict.Tm)
     σ.hom ▷ Δ[1] ≫ (D.pathTerms a b ha hb ⟨t,ht⟩).val :=
   D.display.pathTerms_subst a b ha hb σ t ht
 
-#print axioms pathTerms
-#print axioms pathTerms_refl
-#print axioms pathTerms_subst
-
 end SimplicialHoTT.Presentation

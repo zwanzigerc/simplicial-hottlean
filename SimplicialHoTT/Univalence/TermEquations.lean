@@ -65,8 +65,4 @@ theorem toEquiv_components :
     M.split M.src M.tgt M.toEquivTerm = ⟨M.transportTerm, M.transportProof⟩ :=
   Equiv.apply_symm_apply ..
 
-#print axioms sectionValue_apply
-#print axioms transportTerm_lam
-#print axioms toEquiv_components
-
 end SimplicialHoTT.Operations

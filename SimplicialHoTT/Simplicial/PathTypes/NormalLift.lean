@@ -110,10 +110,4 @@ theorem normal (a : T ⟶ Y) (ha : H = fst T Δ[1] ≫ a) :
   rw [pathLift, d, comp_whiskerRight, Category.assoc, (exists_generic p).choose_spec.2.2,
     whiskerRight_fst]
 
-#print axioms exists_generic
-#print axioms start
-#print axioms over
-#print axioms uniform
-#print axioms normal
-
 end SimplicialHoTT.Labelled.NormalLift

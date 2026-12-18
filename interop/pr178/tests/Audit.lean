@@ -1,4 +1,5 @@
 import Bridge
+import SimplicialHoTTTest.StandardAxioms
 import Lean.Util.CollectAxioms
 
 /-!
@@ -15,7 +16,7 @@ run_cmd do
     unless (env.getModuleIdx? mod).isSome do throwError "Missing import {mod}"
   unless (env.getModuleIdx? `HoTTLeanTest.hott0).isNone do
     throwError "The independent proof must not import the frontend record"
-  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let allowed := SimplicialHoTTTest.standardAxioms
   let roots := #[`Bridge, `SimplicialHoTT, `PaperLib, `TauCeti, `KanQuillenCompat]
   let mut total := 0
   let mut modules := 0

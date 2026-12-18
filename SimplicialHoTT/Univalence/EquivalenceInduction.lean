@@ -186,14 +186,4 @@ def equivalenceInductionWith : E ⟶ Y :=
   (extend_section (M.identityEquivalence_parameters_anodyne ua p) q d hd).choose_spec.2
 end
 
-#print axioms identityEquivalence_term
-#print axioms identityEquivalence_anodyne
-#print axioms identityEquivalence_parameters_anodyne
-#print axioms equivalenceInduction
-#print axioms equivalenceInduction_over
-#print axioms equivalenceInduction_id
-#print axioms equivalenceInductionWith
-#print axioms equivalenceInductionWith_over
-#print axioms equivalenceInductionWith_id
-
 end SimplicialHoTT.Operations

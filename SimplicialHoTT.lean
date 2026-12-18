@@ -100,7 +100,6 @@ import SimplicialHoTT.Syntax.NormalForm
 import SimplicialHoTT.Syntax.PredicateSyntax
 import SimplicialHoTT.Syntax.RawFrontend
 import SimplicialHoTT.Syntax.ReflSyntax
-import SimplicialHoTT.Syntax.SameUniverse
 import SimplicialHoTT.Univalence.CardinalClassifier
 import SimplicialHoTT.Univalence.CardinalFormers
 import SimplicialHoTT.Univalence.CardinalIdentity

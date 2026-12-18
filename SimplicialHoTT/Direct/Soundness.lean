@@ -41,9 +41,5 @@ theorem witness_eta :
 
 end Direct
 
-#print axioms Direct.core_sound
-#print axioms Direct.interpretation_wf
-#print axioms Direct.sound
-#print axioms Direct.witness_eta
 end SimplicialHoTT
 end

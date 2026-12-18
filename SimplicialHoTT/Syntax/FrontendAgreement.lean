@@ -8927,6 +8927,4 @@ theorem type_eq : noAxioms Lean.Name ∣ [] ⊢[1] rawType ≡ normalType :=
 theorem value_eq : noAxioms Lean.Name ∣ [] ⊢[1] raw ≡ normal : normalType :=
   (d3882.symm_tm.trans_tm d3902).conv_eq d1033
 
-#print axioms type_eq
-#print axioms value_eq
 end SimplicialHoTT.Expanded

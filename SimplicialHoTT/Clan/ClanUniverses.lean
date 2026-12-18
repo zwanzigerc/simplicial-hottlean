@@ -66,6 +66,4 @@ theorem classified_iff {E B : O.FullSubcategory} (q : E ⟶ B) :
 
 end PiClan
 
-#print axioms PiClan.asUniverse
-#print axioms PiClan.classified_iff
 end SimplicialHoTT.ClanPresentation

@@ -430,8 +430,6 @@ theorem type_eq : noAxioms Lean.Name ∣ [] ⊢[1] rawType ≡ normalType :=
 theorem value_eq : noAxioms Lean.Name ∣ [] ⊢[1] raw ≡ normal : normalType :=
   ({hv}.symm_tm.trans_tm {hm}).conv_eq {hb}
 
-#print axioms type_eq
-#print axioms value_eq
 end SimplicialHoTT.Expanded""")
 target = ROOT / 'FrontendAgreement.lean'
 text = '\n'.join(src) + '\n'

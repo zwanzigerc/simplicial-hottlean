@@ -69,7 +69,4 @@ theorem transportProof_eq :
   rw [← run_subst]
   congr 1
 
-#print axioms transport_eq
-#print axioms transportProof_eq
-
 end SimplicialHoTT.FrontJ

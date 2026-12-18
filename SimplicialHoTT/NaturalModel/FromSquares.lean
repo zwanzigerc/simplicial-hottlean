@@ -41,6 +41,4 @@ def strictSigma (h : ClassifiedBy (M.compP N) T) :
       N.toUnstructuredUniverse T.toUnstructuredUniverse :=
   (sigmaOfSquare M N T h).toUnstructured
 
-#print axioms strictPi
-#print axioms strictSigma
 end SimplicialHoTT

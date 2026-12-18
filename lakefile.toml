@@ -1,6 +1,7 @@
 name = "simplicialHoTT"
 version = "0.1.0"
 defaultTargets = ["SimplicialHoTT"]
+testDriver = "SimplicialHoTTTest"
 
 [[require]]
 name = "mathlib"
@@ -25,3 +26,7 @@ srcDir = "vendor"
 
 [[lean_lib]]
 name = "SimplicialHoTT"
+
+[[lean_lib]]
+name = "SimplicialHoTTTest"
+srcDir = "tests"

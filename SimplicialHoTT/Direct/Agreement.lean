@@ -33,8 +33,5 @@ theorem univalence_value :
 
 end Direct
 
-#print axioms Direct.toEquiv_agreement
-#print axioms Direct.frontend_sound
-#print axioms Direct.univalence_value
 end SimplicialHoTT
 end

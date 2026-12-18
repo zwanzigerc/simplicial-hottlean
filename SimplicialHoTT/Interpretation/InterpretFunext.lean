@@ -56,10 +56,4 @@ theorem interpret_tp :
 
 end Funext
 
-#print axioms Funext.interpretedType
-#print axioms Funext.interpretedType_mem
-#print axioms Funext.interpret
-#print axioms Funext.interpret_mem
-#print axioms Funext.interpret_tp
-
 end SimplicialHoTT

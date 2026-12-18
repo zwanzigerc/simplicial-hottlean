@@ -28809,5 +28809,4 @@ def value : Expr Lean.Name := (.lam 1 1 (.univ 0) e2809)
 theorem value_wf : Input.signature ∣ [] ⊢[1] value : funextType :=
   d12118.wf_left.conv (funext_type_eq.symm_tp.of_axioms_le (Axioms.empty_le Input.signature))
 
-#print axioms value_wf
 end SimplicialHoTT.Funext.Derivation

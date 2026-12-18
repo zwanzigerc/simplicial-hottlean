@@ -103,7 +103,8 @@ def check(checkout, build, download, size):
     def local(module, source=None):
         path = Path(*module.split(".")).with_suffix(".lean")
         if source is None:
-            source = (ROOT / path).read_text()
+            base = ROOT / "tests" if module.startswith("SimplicialHoTTTest.") else ROOT
+            source = (base / path).read_text()
         (build / path.parent).mkdir(parents=True, exist_ok=True)
         (build / path).write_text(source)
         compile_file(path)
@@ -147,6 +148,7 @@ def check(checkout, build, download, size):
     print("Reproduced the function extensionality expressions.", flush=True)
     for module in ("RawFunext", "Formation", "UnivalenceInput", "DerivedFunext"):
         local(f"SimplicialHoTT.Syntax.Funext.{module}")
+    local("SimplicialHoTTTest.StandardAxioms")
     lean(TESTS / "ExactFunext.lean")
     lean(TESTS / "AuditCleanPinned.lean")
     print("Function extensionality types agree, and the certificate uses only the standard axioms.",
@@ -159,7 +161,7 @@ def check(checkout, build, download, size):
         git(build, "apply", patch)
         compile_file(upstream[INTERPRETER], *UPSTREAM_OPTIONS)
         lean(TESTS / "SizeAudit.lean")
-        local("SimplicialHoTT.Syntax.SameUniverse")
+        local("SimplicialHoTTTest.SameUniverse")
         local("SimplicialHoTT.Syntax.Judgments")
     print("Pinned frontend checks passed.", flush=True)
 

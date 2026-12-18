@@ -98,7 +98,4 @@ theorem wf (hA : E ∣ Γ ⊢[0] A) (hB : E ∣ Γ ⊢[0] B) :
 
 end LowerEquiv
 
-#print axioms MixedPredicate.isEquiv_wf
-#print axioms MixedPredicate.wf
-#print axioms LowerEquiv.wf
 end SimplicialHoTT

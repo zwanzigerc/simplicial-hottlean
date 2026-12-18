@@ -40,5 +40,4 @@ theorem universe_kan {κ : Cardinal.{v}} (hκ : κ.IsInaccessible) :
     Labelled.realign (Cardinal.mk_ord_toType κ) pb hg.1 hg.2 (F.isPullback a)
   exact ⟨⟨{ l := χ, fac_left := e, fac_right := by subsingleton }⟩⟩
 
-#print axioms universe_kan
 end SimplicialHoTT.Direct

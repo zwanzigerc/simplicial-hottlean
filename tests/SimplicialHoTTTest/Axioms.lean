@@ -1,0 +1,299 @@
+import SimplicialHoTT
+import SimplicialHoTTTest.SameUniverse
+import SimplicialHoTTTest.StandardAxioms
+
+/-!
+# The axioms of the named results
+
+Until December 2026 the library modules printed the axioms of these results with
+`#print axioms`. Here each is checked against the allowlist `SimplicialHoTTTest.standardAxioms`,
+grouped by the module that states it. The audit of `scripts/check.py` checks every declaration of
+the package in the same way; these checks name the results and run whenever the test library is
+built.
+-/
+
+-- SimplicialHoTT.Clan.ClanUniverses
+#assert_standard_axioms
+  SimplicialHoTT.ClanPresentation.PiClan.asUniverse
+  SimplicialHoTT.ClanPresentation.PiClan.classified_iff
+
+-- SimplicialHoTT.Clan.PiClan
+#assert_standard_axioms
+  SimplicialHoTT.ClanPresentation.PiClan.isTerminal
+  SimplicialHoTT.ClanPresentation.PiClan.from_terminal
+  SimplicialHoTT.ClanPresentation.PiClan.exists_pullback
+  SimplicialHoTT.ClanPresentation.PiClan.stable
+  SimplicialHoTT.ClanPresentation.PiClan.iso_mem
+  SimplicialHoTT.ClanPresentation.PiClan.comp_mem
+  SimplicialHoTT.ClanPresentation.PiClan.context_pullback
+  SimplicialHoTT.ClanPresentation.PiClan.context_product
+  SimplicialHoTT.ClanPresentation.PiClan.homEquiv
+  SimplicialHoTT.ClanPresentation.PiClan.homEquiv_left
+  SimplicialHoTT.ClanPresentation.PiClan.homEquiv_right
+  SimplicialHoTT.ClanPresentation.ofAdjunction
+  SimplicialHoTT.ClanPresentation.ofModel
+
+-- SimplicialHoTT.Direct.Agreement
+#assert_standard_axioms
+  SimplicialHoTT.Direct.toEquiv_agreement
+  SimplicialHoTT.Direct.frontend_sound
+  SimplicialHoTT.Direct.univalence_value
+
+-- SimplicialHoTT.Direct.Funext
+#assert_standard_axioms
+  SimplicialHoTT.Direct.funextOf
+  SimplicialHoTT.Direct.funextOf_mem
+  SimplicialHoTT.Direct.funext₀₀
+  SimplicialHoTT.Direct.funext₀₀_mem
+
+-- SimplicialHoTT.Direct.Hierarchy
+#assert_standard_axioms
+  SimplicialHoTT.Direct.successor
+  SimplicialHoTT.Direct.tower
+  SimplicialHoTT.Direct.formers
+  SimplicialHoTT.Direct.univalenceTerm
+  SimplicialHoTT.Direct.univalenceAt
+
+-- SimplicialHoTT.Direct.Soundness
+#assert_standard_axioms
+  SimplicialHoTT.Direct.core_sound
+  SimplicialHoTT.Direct.interpretation_wf
+  SimplicialHoTT.Direct.sound
+  SimplicialHoTT.Direct.witness_eta
+
+-- SimplicialHoTT.Direct.Univalence
+#assert_standard_axioms
+  SimplicialHoTT.Direct.witnesses
+  SimplicialHoTT.Direct.bridgeAt
+  SimplicialHoTT.Direct.univalence
+
+-- SimplicialHoTT.Interpretation.AppliedAgreement
+#assert_standard_axioms
+  SimplicialHoTT.Expanded.sound
+
+-- SimplicialHoTT.Interpretation.ClosedUnivalence
+#assert_standard_axioms
+  SimplicialHoTT.Levels.closedUnivalence_tp
+  SimplicialHoTT.Levels.closedUnivalence_apply
+
+-- SimplicialHoTT.Interpretation.InterpretFunext
+#assert_standard_axioms
+  SimplicialHoTT.Funext.interpretedType
+  SimplicialHoTT.Funext.interpretedType_mem
+  SimplicialHoTT.Funext.interpret
+  SimplicialHoTT.Funext.interpret_mem
+  SimplicialHoTT.Funext.interpret_tp
+
+-- SimplicialHoTT.Interpretation.JApplications
+#assert_standard_axioms
+  SimplicialHoTT.FrontJ.transport_eq
+  SimplicialHoTT.FrontJ.transportProof_eq
+
+-- SimplicialHoTT.Interpretation.MixedPredicate
+#assert_standard_axioms
+  SimplicialHoTT.MixedPredicate.mem
+
+-- SimplicialHoTT.Interpretation.ModelFunext
+#assert_standard_axioms
+  SimplicialHoTT.Funext.derived_wf
+  SimplicialHoTT.Funext.derived
+  SimplicialHoTT.Funext.derived_tp
+
+-- SimplicialHoTT.Interpretation.PredicateTyping
+#assert_standard_axioms
+  SimplicialHoTT.MixedPredicate.isEquiv_wf
+  SimplicialHoTT.MixedPredicate.wf
+  SimplicialHoTT.LowerEquiv.wf
+
+-- SimplicialHoTT.Interpretation.SimplicialAgreement
+#assert_standard_axioms
+  SimplicialHoTT.Expanded.raw_wf
+  SimplicialHoTT.Expanded.signature_wf
+  SimplicialHoTT.Expanded.witness_wf
+  SimplicialHoTT.Expanded.agreement_at
+
+-- SimplicialHoTT.NaturalModel.FromSquares
+#assert_standard_axioms
+  SimplicialHoTT.strictPi
+  SimplicialHoTT.strictSigma
+
+-- SimplicialHoTT.Proposals.Displays
+#assert_standard_axioms
+  SimplicialHoTT.ClanPresentation.display_iff
+
+-- SimplicialHoTT.Proposals.GeneratorLifts
+#assert_standard_axioms
+  SimplicialHoTT.SimplicialLifts.choices_iff
+  SimplicialHoTT.SimplicialLifts.Equipped.restrict_forget
+  SimplicialHoTT.SimplicialLifts.horns_iff
+  SimplicialHoTT.SimplicialLifts.boundaries_iff
+  SimplicialHoTT.SimplicialLifts.enlarged_iff
+  SimplicialHoTT.SimplicialLifts.restrictToHorns
+  SimplicialHoTT.SimplicialLifts.restrictToHorns_forget
+  SimplicialHoTT.SimplicialLifts.restrictToHorns_filler
+
+-- SimplicialHoTT.Simplicial.Clan.Kan
+#assert_standard_axioms
+  SimplicialHoTT.ClanPresentation.kan
+
+-- SimplicialHoTT.Simplicial.Clan.KanPolynomial
+#assert_standard_axioms
+  SimplicialHoTT.ClanPresentation.KanPolynomial.pair
+  SimplicialHoTT.ClanPresentation.KanPolynomial.map_eq
+
+-- SimplicialHoTT.Simplicial.Clan.SimplicialPi
+#assert_standard_axioms
+  SimplicialHoTT.ClanPresentation.ssetPi_horn_pullback
+  SimplicialHoTT.ClanPresentation.ssetPi
+  SimplicialHoTT.ClanPresentation.ssetPiAdjunction
+  SimplicialHoTT.ClanPresentation.ssetPi_map_fibration
+  SimplicialHoTT.ClanPresentation.ssetPi_fibration
+
+-- SimplicialHoTT.Simplicial.Clan.SmallMapPi
+#assert_standard_axioms
+  SimplicialHoTT.ClanPresentation.bounded_over_lifts
+  SimplicialHoTT.ClanPresentation.bounded_pi_map
+  SimplicialHoTT.ClanPresentation.ssetPi_map_fibration
+  SimplicialHoTT.ClanPresentation.smallKan_pi_map
+
+-- SimplicialHoTT.Simplicial.PathTypes.NormalLift
+#assert_standard_axioms
+  SimplicialHoTT.Labelled.NormalLift.exists_generic
+  SimplicialHoTT.Labelled.NormalLift.start
+  SimplicialHoTT.Labelled.NormalLift.over
+  SimplicialHoTT.Labelled.NormalLift.uniform
+  SimplicialHoTT.Labelled.NormalLift.normal
+
+-- SimplicialHoTT.Simplicial.PathTypes.PathTerms
+#assert_standard_axioms
+  SimplicialHoTT.Presentation.pathTerms
+  SimplicialHoTT.Presentation.pathTerms_refl
+  SimplicialHoTT.Presentation.pathTerms_subst
+
+-- SimplicialHoTT.Simplicial.PathTypes.Vertical
+#assert_standard_axioms
+  SimplicialHoTT.Vertical.endpoints_lifts
+  SimplicialHoTT.Vertical.endpoints_fibration
+  SimplicialHoTT.Vertical.bounded_endpoints
+  SimplicialHoTT.Vertical.small_endpoints
+
+-- SimplicialHoTT.Simplicial.Univalence.Deformation
+#assert_standard_axioms
+  SimplicialHoTT.equivalenceExtension
+
+-- SimplicialHoTT.Simplicial.Univalence.Glue
+#assert_standard_axioms
+  SimplicialHoTT.Glue.square
+  SimplicialHoTT.Glue.lift_proj
+  SimplicialHoTT.Glue.lift_incl
+  SimplicialHoTT.Glue.hom_ext
+  SimplicialHoTT.Glue.trivial
+  SimplicialHoTT.Glue.small
+
+-- SimplicialHoTT.Simplicial.Univalence.Maps
+#assert_standard_axioms
+  SimplicialHoTT.MapObject.ofDisplay
+
+-- SimplicialHoTT.Simplicial.Univalence.PairFibration
+#assert_standard_axioms
+  SimplicialHoTT.WitnessObject.pair_fibration
+
+-- SimplicialHoTT.Simplicial.Univalence.UniverseKan
+#assert_standard_axioms
+  SimplicialHoTT.Direct.universe_kan
+
+-- SimplicialHoTT.Simplicial.Univalence.Witnesses
+#assert_standard_axioms
+  SimplicialHoTT.WitnessObject.ofDisplay
+
+-- SimplicialHoTT.Syntax.FrontendAgreement
+#assert_standard_axioms
+  SimplicialHoTT.Expanded.type_eq
+  SimplicialHoTT.Expanded.value_eq
+
+-- SimplicialHoTT.Syntax.Funext.DerivedFunext
+#assert_standard_axioms
+  SimplicialHoTT.Funext.Derivation.value_wf
+
+-- SimplicialHoTT.Syntax.Funext.Formation
+#assert_standard_axioms
+  SimplicialHoTT.Funext.happly_type_eq
+  SimplicialHoTT.Funext.happly_eq
+  SimplicialHoTT.Funext.funext_type_eq
+  SimplicialHoTT.Funext.happly_type_wf
+  SimplicialHoTT.Funext.happly_wf
+  SimplicialHoTT.Funext.funext_type_wf
+
+-- SimplicialHoTT.Syntax.Funext.UnivalenceInput
+#assert_standard_axioms
+  SimplicialHoTT.Funext.Input.conversion
+  SimplicialHoTT.Funext.Input.witness_wf
+
+-- SimplicialHoTT.Univalence.EquivContract
+#assert_standard_axioms
+  SimplicialHoTT.Operations.readIsEquiv
+  SimplicialHoTT.Operations.readEquiv
+  SimplicialHoTT.Operations.read_identityPair
+  SimplicialHoTT.Operations.toEquiv_decode
+  SimplicialHoTT.Operations.toEquiv_refl
+  SimplicialHoTT.Operations.comparison_commutes
+  SimplicialHoTT.Bridge.isEquivFibre
+  SimplicialHoTT.Bridge.classifies
+  SimplicialHoTT.Bridge.comparison_weak
+
+-- SimplicialHoTT.Univalence.EquivalenceInduction
+#assert_standard_axioms
+  SimplicialHoTT.Operations.identityEquivalence_term
+  SimplicialHoTT.Operations.identityEquivalence_anodyne
+  SimplicialHoTT.Operations.identityEquivalence_parameters_anodyne
+  SimplicialHoTT.Operations.equivalenceInduction
+  SimplicialHoTT.Operations.equivalenceInduction_over
+  SimplicialHoTT.Operations.equivalenceInduction_id
+  SimplicialHoTT.Operations.equivalenceInductionWith
+  SimplicialHoTT.Operations.equivalenceInductionWith_over
+  SimplicialHoTT.Operations.equivalenceInductionWith_id
+
+-- SimplicialHoTT.Univalence.EquivalenceNaturality
+#assert_standard_axioms
+  SimplicialHoTT.Operations.interpretation
+
+-- SimplicialHoTT.Univalence.HigherComparison
+#assert_standard_axioms
+  SimplicialHoTT.Classifier.witnesses_small
+  SimplicialHoTT.Levels.higherUnivalence
+
+-- SimplicialHoTT.Univalence.HigherRec
+#assert_standard_axioms
+  SimplicialHoTT.Classifier.higherRecursor
+
+-- SimplicialHoTT.Univalence.JTransport
+#assert_standard_axioms
+  SimplicialHoTT.UniverseJ.transported
+  SimplicialHoTT.UniverseJ.transported_refl
+  SimplicialHoTT.UniverseJ.codeTransport_refl
+  SimplicialHoTT.Operations.transportTerm
+  SimplicialHoTT.Operations.read_transport
+  SimplicialHoTT.Operations.transportTerm_refl
+
+-- SimplicialHoTT.Univalence.MixedUnivalence
+#assert_standard_axioms
+  SimplicialHoTT.Levels.univalenceTerm_decode
+
+-- SimplicialHoTT.Univalence.TermEquations
+#assert_standard_axioms
+  SimplicialHoTT.Operations.sectionValue_apply
+  SimplicialHoTT.Operations.transportTerm_lam
+  SimplicialHoTT.Operations.toEquiv_components
+
+-- SimplicialHoTT.Univalence.WitnessComparison
+#assert_standard_axioms
+  SimplicialHoTT.Interpretation.compare_natural
+  SimplicialHoTT.Interpretation.compare_refl
+  SimplicialHoTT.Interpretation.toWitness_isPullback
+  SimplicialHoTT.Interpretation.totalIso_natural
+  SimplicialHoTT.Interpretation.genericIso
+  SimplicialHoTT.Interpretation.classify_witness
+
+-- SimplicialHoTTTest.SameUniverse
+#assert_standard_axioms
+  SimplicialHoTT.SizeCheck.sameCtx

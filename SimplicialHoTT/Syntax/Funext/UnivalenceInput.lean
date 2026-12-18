@@ -15300,6 +15300,4 @@ theorem witness_wf : signature ∣ [] ⊢[1] witness : normalized :=
   (WfTm.ax (c := name) (Al := ⟨(statement, 1), h.wf_right.isClosed, by decide⟩)
     .nil rfl h.wf_right).conv h.symm_tp
 
-#print axioms conversion
-#print axioms witness_wf
 end SimplicialHoTT.Funext.Input

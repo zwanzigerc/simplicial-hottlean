@@ -144,7 +144,5 @@ def ofDisplay (p : E ⟶ U) : MapObject p where
   decode := sections
   natural := sections_natural
 
-#print axioms ofDisplay
-
 end MapObject
 end SimplicialHoTT

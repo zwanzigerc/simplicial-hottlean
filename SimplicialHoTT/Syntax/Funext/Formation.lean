@@ -6533,10 +6533,4 @@ theorem funext_type_wf :
     Axioms.empty Lean.Name ∣ [] ⊢[1] funextType :=
   funext_type_eq.wf_left
 
-#print axioms happly_type_eq
-#print axioms happly_eq
-#print axioms funext_type_eq
-#print axioms happly_type_wf
-#print axioms happly_wf
-#print axioms funext_type_wf
 end SimplicialHoTT.Funext

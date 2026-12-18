@@ -23,14 +23,4 @@ theorem comparison_weak : WeakEquivalence M.comparison.hom := by
 
 end Bridge
 
-#print axioms Operations.readIsEquiv
-#print axioms Operations.readEquiv
-#print axioms Operations.read_identityPair
-#print axioms Operations.toEquiv_decode
-#print axioms Operations.toEquiv_refl
-#print axioms Operations.comparison_commutes
-#print axioms Bridge.isEquivFibre
-#print axioms Bridge.classifies
-#print axioms Bridge.comparison_weak
-
 end SimplicialHoTT

@@ -48,8 +48,6 @@ theorem witness_wf : signature ∣ [] ⊢[1] witness : normalized :=
   (WfTm.ax (c := name) (Al := ⟨(statement, 1), h.wf_right.isClosed, by decide⟩)
     .nil rfl h.wf_right).conv h.symm_tp
 
-#print axioms conversion
-#print axioms witness_wf
 end SimplicialHoTT.Funext.Input""")
     print("UA",s['count'],len(s['terms']),len(s['contexts']),flush=True)
     (ROOT/'UnivalenceInput.lean').write_text('\n'.join(s['src'])+'\n')
@@ -303,7 +301,6 @@ def value : Expr Lean.Name := {term(y)}
 theorem value_wf : Input.signature ∣ [] ⊢[1] value : funextType :=
   {h}.wf_left.conv (funext_type_eq.symm_tp.of_axioms_le (Axioms.empty_le Input.signature))
 
-#print axioms value_wf
 end SimplicialHoTT.Funext.Derivation""")
     report('final')
     (ROOT/'DerivedFunext.lean').write_text('\n'.join(s['src'])+'\n')

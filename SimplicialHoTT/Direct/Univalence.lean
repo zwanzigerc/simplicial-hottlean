@@ -23,7 +23,6 @@ def witnesses {κ : Cardinal.{v}} (hκ : κ.IsInaccessible) :
     exact WitnessObject.pair_fibration _
   weak := (WitnessObject.ofDisplay _).refl_weak hκ
 
-#print axioms witnesses
 end Direct
 end SimplicialHoTT
 end
@@ -69,7 +68,5 @@ def univalence : BiInverse (classifier κ hκ |>.ops hκ).codePaths.p
 
 end Direct
 
-#print axioms Direct.bridgeAt
-#print axioms Direct.univalence
 end SimplicialHoTT
 end

@@ -42,7 +42,7 @@ def main():
         if spec["name"] in ("hottlean", "Poly"):
             print(spec["name"], head, flush=True)
 
-    run("lake", "build", "Bridge", "HoTTLeanTest.hott0")
+    run("lake", "build", "Bridge", "HoTTLeanTest.hott0", "SimplicialHoTTTest.StandardAxioms")
     # Every HoTTLean module must come from the PR, not from the vendored copy.
     stray = sorted((here / ".lake/build/lib/lean").glob("HoTTLean*"))
     if stray:

@@ -125,7 +125,4 @@ theorem closedUnivalence_apply (σ : Γ ⟶ L.low.pairs) :
         σ ≫ (L.univalenceTerm e b).val :=
   L.closeTerm_apply e _ (L.univalenceTerm e b) σ
 
-#print axioms closedUnivalence_tp
-#print axioms closedUnivalence_apply
-
 end SimplicialHoTT.Levels

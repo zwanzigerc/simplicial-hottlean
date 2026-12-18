@@ -145,10 +145,3 @@ theorem transportTerm_refl :
   · exact (M.readMap C C t).property.trans (M.readMap C C (M.identityTerm C)).property.symm
 
 end SimplicialHoTT.Operations
-
-#print axioms SimplicialHoTT.UniverseJ.transported
-#print axioms SimplicialHoTT.UniverseJ.transported_refl
-#print axioms SimplicialHoTT.UniverseJ.codeTransport_refl
-#print axioms SimplicialHoTT.Operations.transportTerm
-#print axioms SimplicialHoTT.Operations.read_transport
-#print axioms SimplicialHoTT.Operations.transportTerm_refl

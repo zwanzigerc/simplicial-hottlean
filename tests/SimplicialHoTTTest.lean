@@ -1,0 +1,8 @@
+import SimplicialHoTTTest.Axioms
+import SimplicialHoTTTest.Classification
+import SimplicialHoTTTest.Interpretation
+import SimplicialHoTTTest.PiClan
+import SimplicialHoTTTest.Proposals
+import SimplicialHoTTTest.SameUniverse
+import SimplicialHoTTTest.StandardAxioms
+import SimplicialHoTTTest.Univalence

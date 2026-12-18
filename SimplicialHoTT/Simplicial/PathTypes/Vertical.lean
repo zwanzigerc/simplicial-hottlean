@@ -55,9 +55,4 @@ theorem small_endpoints (hp : ClanPresentation.SmallKan p) : ClanPresentation.Sm
   have := hp.1
   exact ⟨endpoints_fibration p, bounded_endpoints p hp.2⟩
 
-#print axioms endpoints_lifts
-#print axioms endpoints_fibration
-#print axioms bounded_endpoints
-#print axioms small_endpoints
-
 end SimplicialHoTT.Vertical

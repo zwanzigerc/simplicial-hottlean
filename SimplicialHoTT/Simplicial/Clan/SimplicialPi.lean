@@ -182,9 +182,4 @@ theorem ssetPi_fibration (T : Over X) (hp : Fibration p) (hT : Fibration T.hom) 
   rw [← Over.w ((ssetPi p).map g), ← w]
   infer_instance
 
-#print axioms ssetPi_horn_pullback
-#print axioms ssetPi
-#print axioms ssetPiAdjunction
-#print axioms ssetPi_map_fibration
-#print axioms ssetPi_fibration
 end SimplicialHoTT.ClanPresentation

@@ -6,7 +6,8 @@ extensionality modules added during the cleanup. Declarations that Lean generate
 `match_N`, equation lemmas, `congr_simp` lemmas, notation and macro declarations) are not listed.
 
 * `RENAMES-MODULES.tsv`: every module with its old and new name, except the root `SimplicialHoTT`,
-  whose name is unchanged; the library `Labelled` is part of `SimplicialHoTT`. The ports
+  whose name is unchanged; the library `Labelled` is part of `SimplicialHoTT`, and
+  `SameUniverse` is a module of the test library `SimplicialHoTTTest`. The ports
   `Unstructured` and `IdInterface` are now one vendored module, and `Russell` another, under the
   module names of HoTTLean.
 * `RENAMES-NAMESPACES.tsv`: namespaces that moved under `SimplicialHoTT`, with all their

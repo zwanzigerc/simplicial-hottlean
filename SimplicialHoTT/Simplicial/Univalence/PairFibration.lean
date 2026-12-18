@@ -71,7 +71,5 @@ theorem pair_fibration (p : E ⟶ U) [Fibration p] : Fibration (WitnessObject.of
   have := forget_fibration m.property
   exact inferInstanceAs (Fibration (InverseData.forget m.property ≫ M.pair))
 
-#print axioms pair_fibration
-
 end WitnessObject
 end SimplicialHoTT

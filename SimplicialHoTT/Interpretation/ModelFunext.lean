@@ -40,7 +40,4 @@ theorem derived_tp : (derived K D b).val ≫ (D 1).model.tp = interpretedType K 
 
 end Funext
 
-#print axioms Funext.derived_wf
-#print axioms Funext.derived
-#print axioms Funext.derived_tp
 end SimplicialHoTT

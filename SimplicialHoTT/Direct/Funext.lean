@@ -28,8 +28,6 @@ theorem funextOf_mem :
 
 end Direct
 
-#print axioms Direct.funextOf
-#print axioms Direct.funextOf_mem
 end SimplicialHoTT
 end
 
@@ -59,7 +57,5 @@ theorem funext₀₀_mem :
 
 end Direct
 
-#print axioms Direct.funext₀₀
-#print axioms Direct.funext₀₀_mem
 end SimplicialHoTT
 end

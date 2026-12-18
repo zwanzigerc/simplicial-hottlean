@@ -1,4 +1,5 @@
 import SimplicialHoTT.Syntax.Funext.DerivedFunext
+import SimplicialHoTTTest.StandardAxioms
 import Lean.Util.CollectAxioms
 
 /-!
@@ -9,7 +10,7 @@ open Lean
 
 run_cmd do
   let env ← getEnv
-  let allow : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let allow := SimplicialHoTTTest.standardAxioms
   for mod in #[`SimplicialHoTT.Syntax.Funext.RawFunext, `SimplicialHoTT.Syntax.Funext.Formation, `SimplicialHoTT.Syntax.Funext.UnivalenceInput, `SimplicialHoTT.Syntax.Funext.DerivedFunext] do
     let some i := env.getModuleIdx? mod | throwError "Missing module {mod}"
     let names := env.header.moduleData[i.toNat]!.constNames

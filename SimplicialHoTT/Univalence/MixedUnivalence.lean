@@ -72,6 +72,4 @@ def univalenceAt :=
 end Cutoffs
 
 
-#print axioms Levels.univalenceTerm_decode
-
 end SimplicialHoTT

@@ -94,6 +94,4 @@ def interpretation : Interpretation M where
       M.readSection_subst B _ σ _
         (M.composite_subst B A σ w.2.1 d.1 w'.2.1 d'.1 hh hf) w.2.2.2 w'.2.2.2 hR⟩
 
-#print axioms interpretation
-
 end SimplicialHoTT.Operations

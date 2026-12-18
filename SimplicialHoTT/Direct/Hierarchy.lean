@@ -21,7 +21,6 @@ def successor : UHom (classifier κ hκ).model (classifier μ hμ).model :=
 
 end Direct
 
-#print axioms Direct.successor
 end SimplicialHoTT
 end
 
@@ -42,8 +41,6 @@ def formers : (tower K).Formers :=
 
 end Direct
 
-#print axioms Direct.tower
-#print axioms Direct.formers
 end SimplicialHoTT
 end
 
@@ -68,7 +65,5 @@ def univalenceAt (K : Cutoffs.{v}) {i j : ℕ} (ij : i < j) :=
 
 end Direct
 
-#print axioms Direct.univalenceTerm
-#print axioms Direct.univalenceAt
 end SimplicialHoTT
 end

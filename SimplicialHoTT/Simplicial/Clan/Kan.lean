@@ -24,5 +24,4 @@ def kan : PiClan (fibrations SSet.{v}) (fun X => SSet.KanComplex X) :=
 abbrev Kan := (fibrantContexts (D := SSet.{v})).FullSubcategory
 abbrev KanDisplay := PiClan.arrows (fibrations SSet.{v}) fibrantContexts
 
-#print axioms kan
 end SimplicialHoTT.ClanPresentation

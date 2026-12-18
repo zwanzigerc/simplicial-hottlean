@@ -168,6 +168,4 @@ theorem map_eq (g : X ⟶ Y) :
   change (sections M (head M X) Y (evaluate M X ≫ g)).left = _
   rw [sections_right, Over.comp_left, evaluate_section, Category.id_comp]
 
-#print axioms pair
-#print axioms map_eq
 end SimplicialHoTT.ClanPresentation.KanPolynomial

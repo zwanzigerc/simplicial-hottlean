@@ -80,9 +80,4 @@ theorem smallKan_pi_map (p : X ⟶ Y) {U V : Over X} (g : U ⟶ V) (hp : SmallKa
     SmallKan ((ssetPi p).map g).left :=
   ⟨ssetPi_map_fibration p g hp.1 hg.1, bounded_pi_map p _ (ssetPiAdjunction p) g hp hg.2⟩
 
-#print axioms bounded_over_lifts
-#print axioms bounded_pi_map
-#print axioms ssetPi_map_fibration
-#print axioms smallKan_pi_map
-
 end SimplicialHoTT.ClanPresentation

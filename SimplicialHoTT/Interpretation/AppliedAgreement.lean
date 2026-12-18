@@ -95,6 +95,4 @@ theorem sound (h : Univalence.closedComparison K D b ∈
     Sound (interpretation K D b name) (theory name raw closed) :=
   sound_of_wf _ _ (wf K D b name raw closed h)
 
-#print axioms sound
-
 end SimplicialHoTT.Expanded

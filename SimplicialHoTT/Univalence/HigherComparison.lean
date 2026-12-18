@@ -83,7 +83,4 @@ def higherUnivalence (b : Bridge (L.low.ops L.hκ)) :
 
 end Levels
 
-#print axioms Classifier.witnesses_small
-#print axioms Levels.higherUnivalence
-
 end SimplicialHoTT

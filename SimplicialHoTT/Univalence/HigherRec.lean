@@ -65,5 +65,4 @@ def higherRecursor : UniverseJ.Recursor D.base D.ambient :=
 
 end Classifier
 
-#print axioms Classifier.higherRecursor
 end SimplicialHoTT

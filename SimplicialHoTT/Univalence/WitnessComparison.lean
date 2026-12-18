@@ -291,12 +291,5 @@ theorem classify_witness :
 
 end GenericPair
 
-#print axioms compare_natural
-#print axioms compare_refl
-#print axioms toWitness_isPullback
-#print axioms totalIso_natural
-#print axioms genericIso
-#print axioms classify_witness
-
 end Interpretation
 end SimplicialHoTT

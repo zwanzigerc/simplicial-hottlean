@@ -250,5 +250,4 @@ theorem equivalenceExtension {κ : Cardinal.{v}} {i : A ⟶ B} [Mono i]
   exact ⟨Glue.obj j f, Glue.incl j f, Glue.proj j f, Glue.square j f,
     ⟨hg, Glue.small j f hκ h hp hy.2⟩, wg⟩
 
-#print axioms equivalenceExtension
 end SimplicialHoTT

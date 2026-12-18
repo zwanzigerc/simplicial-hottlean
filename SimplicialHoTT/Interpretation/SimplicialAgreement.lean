@@ -52,9 +52,4 @@ theorem witness_eq : witnessValue K D b = K.uaTerm D b := by
 
 end Expanded
 
-#print axioms Expanded.raw_wf
-#print axioms Expanded.signature_wf
-#print axioms Expanded.witness_wf
-#print axioms Expanded.agreement_at
-
 end SimplicialHoTT

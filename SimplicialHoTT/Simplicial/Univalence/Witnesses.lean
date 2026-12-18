@@ -226,6 +226,4 @@ end MapObject
 def WitnessObject.ofDisplay {E U : SSet.{u}} (p : E ⟶ U) : WitnessObject p :=
   (MapObject.ofDisplay p).witnessObject
 
-#print axioms WitnessObject.ofDisplay
-
 end SimplicialHoTT

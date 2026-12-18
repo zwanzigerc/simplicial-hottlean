@@ -190,17 +190,4 @@ theorem homEquiv_right (hY : O Y) (p : X ⟶ Y) (hp : R p)
 
 end PiClan
 
-#print axioms PiClan.isTerminal
-#print axioms PiClan.from_terminal
-#print axioms PiClan.exists_pullback
-#print axioms PiClan.stable
-#print axioms PiClan.iso_mem
-#print axioms PiClan.comp_mem
-#print axioms PiClan.context_pullback
-#print axioms PiClan.context_product
-#print axioms PiClan.homEquiv
-#print axioms PiClan.homEquiv_left
-#print axioms PiClan.homEquiv_right
-#print axioms ofAdjunction
-#print axioms ofModel
 end SimplicialHoTT.ClanPresentation

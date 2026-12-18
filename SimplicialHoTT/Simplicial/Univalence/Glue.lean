@@ -180,10 +180,4 @@ theorem small (hκ : κ.IsInaccessible) (_h : IsPullback j q p i) (hp : KanBelow
   intro z w h
   exact Subtype.ext (congrArg (fun t => t.snd.val) h)
 
-#print axioms square
-#print axioms lift_proj
-#print axioms lift_incl
-#print axioms hom_ext
-#print axioms trivial
-#print axioms small
 end SimplicialHoTT.Glue

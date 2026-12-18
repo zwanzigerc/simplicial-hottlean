@@ -169,6 +169,4 @@ theorem mem :
     (I.mem_ofTerm_wk hi (X := X) hf) (var_mem K D I hi X)
   exact I.mem_ofType_sigma.mpr ⟨rfl, _, back_mem K D I ha hb, _, hg, rfl⟩
 
-#print axioms mem
-
 end SimplicialHoTT.MixedPredicate

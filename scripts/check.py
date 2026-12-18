@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build SimplicialHoTT, reproduce the generated certificates, and audit axioms.
+"""Build SimplicialHoTT and its tests, reproduce the generated certificates, and audit axioms.
 
-The audit covers every Lean source in SimplicialHoTT and vendor,
-including the root module. It fails if the root import drops a module.
+The audit covers every Lean source in SimplicialHoTT, the test library SimplicialHoTTTest and
+vendor, including the root modules, against the allowlist of
+tests/SimplicialHoTTTest/StandardAxioms.lean. It fails if a root import drops a module.
 Run scripts/check_frontend.py separately to test the pinned upstream release.
 """
 
@@ -18,10 +19,10 @@ MATHLIB_IMPORT = re.compile(r"^(?:(?:public|private|meta) )*import (?:all )?(Mat
 
 
 def local_sources():
-    for name in ("SimplicialHoTT",):
-        yield ROOT, ROOT / f"{name}.lean"
-        for path in sorted((ROOT / name).rglob("*.lean")):
-            yield ROOT, path
+    for base, name in ((ROOT, "SimplicialHoTT"), (ROOT / "tests", "SimplicialHoTTTest")):
+        yield base, base / f"{name}.lean"
+        for path in sorted((base / name).rglob("*.lean")):
+            yield base, path
     vendor = ROOT / "vendor"
     for path in sorted(vendor.rglob("*.lean")):
         yield vendor, path
@@ -49,8 +50,8 @@ def main():
         if imports:
             print(f"Getting the cache for {len(imports)} Mathlib imports.", flush=True)
             lake("exe", "cache", "get", *sorted(imports))
-    print("Building SimplicialHoTT.", flush=True)
-    lake("build", "SimplicialHoTT")
+    print("Building SimplicialHoTT and SimplicialHoTTTest.", flush=True)
+    lake("build", "SimplicialHoTT", "SimplicialHoTTTest")
     print("Reproducing the conversion certificate.", flush=True)
     lake("env", sys.executable, "scripts/prove.py")
     print("Reproducing the function extensionality certificates.", flush=True)

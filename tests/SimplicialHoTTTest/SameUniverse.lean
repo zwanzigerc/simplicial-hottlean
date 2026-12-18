@@ -32,5 +32,4 @@ theorem sameCtx : originalCtx I = I.ofCtx := by
     rw [originalCtx, Interpretation.ofCtx, ih]
     rfl
 
-#print axioms sameCtx
 end SimplicialHoTT.SizeCheck
