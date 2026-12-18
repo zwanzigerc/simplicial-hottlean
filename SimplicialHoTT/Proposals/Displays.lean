@@ -17,5 +17,4 @@ theorem display_iff {E B : Kan.{v}} (p : E ⟶ B) :
     KanDisplay p ↔ Nonempty (SimplicialLifts.Choices SimplicialLifts.horns (Arrow.mk p.hom)) :=
   (fibration_iff p.hom).symm.trans (SimplicialLifts.horns_iff (Arrow.mk p.hom)).symm
 
-#print axioms display_iff
 end SimplicialHoTT.ClanPresentation
