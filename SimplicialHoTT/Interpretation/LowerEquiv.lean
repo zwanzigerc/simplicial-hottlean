@@ -17,8 +17,6 @@ namespace SimplicialHoTT.LowerEquiv
 open MixedPredicate
 universe v
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 section
 variable (N : Operations.{v}) {Γ : Kan.{v}} (a b : N.Ty Γ)

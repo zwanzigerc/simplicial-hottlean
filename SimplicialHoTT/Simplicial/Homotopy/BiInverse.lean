@@ -11,8 +11,6 @@ open scoped Simplicial SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe u v w
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 section Transport
 

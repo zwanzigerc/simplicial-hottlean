@@ -7,8 +7,6 @@ open CategoryTheory SimplicialHoTT.ClanPresentation HomotopicalAlgebra
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT.Operations
 universe v
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 variable (M : Operations.{v}) {Γ : Kan.{v}} (A B : M.Ty Γ)
   (f : M.Tm (M.arr A B)) (g : M.Tm (M.arr B A))
 

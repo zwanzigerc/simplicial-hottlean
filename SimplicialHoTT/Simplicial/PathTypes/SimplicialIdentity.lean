@@ -20,8 +20,6 @@ namespace SimplicialHoTT
 universe v
 namespace Presentation
 variable (D F : Presentation.{v})
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 /-- Use the same display with arbitrary simplicial contexts. -/
 def ambient : UnstructuredUniverse SSet.{v+1} where
@@ -39,6 +37,8 @@ theorem closed : D.ambient.Closed fibrantContexts where
   extension h A := kan.domain h
     (kan.baseChange (D.ambient.disp_pullback A) D.universeOf.morphismProperty)
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- The endpoint map represents paths over a fixed code with both ends prescribed.
 Its base and total space are Kan, so the principal classification on Kan contexts
 suffices. Transport that single pullback square back to simplicial sets. -/

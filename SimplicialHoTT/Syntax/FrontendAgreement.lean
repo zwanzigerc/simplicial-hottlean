@@ -16,10 +16,6 @@ from HoTTLean's `test/hott0.lean` at 31133dd5 (see RawFrontend).
 open SynthLean
 namespace SimplicialHoTT.Expanded
 open Extracted
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1000000
-set_option maxRecDepth 8192
 attribute [local semireducible] Expr.up
 private abbrev E := noAxioms Lean.Name
 

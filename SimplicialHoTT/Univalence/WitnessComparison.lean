@@ -37,8 +37,6 @@ structure Interpretation (M : Operations.{v}) where
     z.2.right.homotopy.h ≫ M.wk B σ = M.wk B σ ▷ Δ[1] ≫ z'.2.right.homotopy.h
 
 namespace Interpretation
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable {M : Operations.{v}} (I : Interpretation M) (W : WitnessSemantics M.D.ambient.tp)
   {Γ Δ : Kan.{v}} (A B : M.Ty Γ)
@@ -118,6 +116,9 @@ def generic : M.Tm (I.code (M.U.disp (I.code A B) ≫ A) (M.U.disp (I.code A B) 
 def toWitness : M.X (I.code A B) ⟶ W.W :=
   (I.compare W _ _ (I.generic A B)).val
 
+-- `@[reassoc]` generates the statement of `toWitness_over_assoc` under this option, which
+-- determines how its implicit arguments are unified.
+set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 theorem toWitness_over :
     I.toWitness W A B ≫ W.pair = M.p (I.code A B) ≫ prod.lift A.hom B.hom :=
@@ -219,6 +220,9 @@ theorem totalIso_snd :
     (I.totalIso W A B).hom ≫ pullback.snd _ _ = M.p (I.code A B) :=
   (I.toWitness_isPullback W A B).isoPullback_hom_snd
 
+-- Checks the types of assigned metavariables at default transparency, as Lean did before this
+-- option.
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Reindex the witness family along the maps between the contexts. -/
 def witnessRestriction (σ : Δ ⟶ Γ) :
     pullback W.pair (prod.lift (σ ≫ A).hom (σ ≫ B).hom) ⟶
@@ -279,6 +283,9 @@ theorem genericIso_over : (I.genericIso W).hom ≫ W.pair = M.p I.equivCode :=
 theorem genericIso_inv_over : (I.genericIso W).inv ≫ M.p I.equivCode = W.pair := by
   rw [← I.genericIso_over W, Iso.inv_hom_id_assoc]
 
+-- Checks the types of assigned metavariables at default transparency, as Lean did before this
+-- option.
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The interpreted code classifies the original witness object. -/
 theorem classify_witness :
     IsPullback ((I.genericIso W).inv ≫ M.x I.equivCode) W.pair M.D.ambient.tp I.equivCode.hom := by

@@ -15,8 +15,6 @@ open scoped SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT.Operations
 universe v
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 private theorem section_anodyne {A B : SSet.{v}} (j : A ⟶ B) (r : B ⟶ A)
     (w : j ≫ r = 𝟙 A) [WeakEquivalence r] : SSet.anodyneExtensions j := by
@@ -25,6 +23,8 @@ private theorem section_anodyne {A B : SSet.{v}} (j : A ⟶ B) (r : B ⟶ A)
   exact ⟨(SSet.modelCategoryQuillen.cofibration_iff _).mpr (mono_of_mono_fac w),
     weakEquivalence_of_postcomp_of_fac w⟩
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- A section of a trivial fibration stays anodyne under base change
 along any fibration. Both graphs below split the same trivial fibration.
 Lifting along the first graph pushes the second into the pullback. -/
@@ -86,12 +86,16 @@ def identityEquivalence : M.D.ambient.Ty ⟶ M.equivalences :=
 def equivalenceSource : M.equivalences ⟶ M.D.ambient.Ty :=
   M.p M.interpretation.equivCode ≫ prod.fst
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 @[reassoc] theorem identityEquivalence_source :
     M.identityEquivalence ≫ M.equivalenceSource = 𝟙 _ := by
   unfold identityEquivalence equivalenceSource
   rw [Category.assoc, ← Category.assoc M.comparison.hom, M.comparison_over]
   simp [PrepathObject.p]
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem identityEquivalence_term :
     M.identityEquivalence ≫ M.x M.interpretation.equivCode =
       (M.identityPair (𝟙 M.U.Ty)).val.hom := by

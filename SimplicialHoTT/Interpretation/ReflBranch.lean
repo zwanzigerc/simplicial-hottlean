@@ -10,8 +10,6 @@ open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace Operations
 variable (M : Operations.{v}) {Γ : Kan.{v}} (A : M.Ty Γ)

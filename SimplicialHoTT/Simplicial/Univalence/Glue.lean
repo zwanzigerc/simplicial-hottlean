@@ -18,8 +18,6 @@ universe v
 
 variable {T X Y Z W : SSet.{v}} (j : T ⟶ X) [Mono j] (f : Y ⟶ T)
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 def obj : SSet.{v} := ((ssetPi j).obj (Over.mk f)).left
 
@@ -56,6 +54,8 @@ theorem square : IsPullback (incl j f) f (proj j f) j := by
 variable {k : W ⟶ Z} {r : W ⟶ T} {g : Z ⟶ X} (s : IsPullback k r g j)
 
 include s in
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem hom_ext {a b : Z ⟶ obj j f}
     (ha : a ≫ proj j f = g) (hb : b ≫ proj j f = g) (hk : k ≫ a = k ≫ b) : a = b := by
   let a' : Over.mk g ⟶ (ssetPi j).obj (Over.mk f) := Over.homMk a ha
@@ -89,6 +89,8 @@ omit [Mono j] in
 @[reassoc] theorem lift_proj : lift j f s u e ≫ proj j f = g :=
   Over.w ((ssetPiAdjunction j).homEquiv (Over.mk g) (Over.mk f) (transpose j f s u e))
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 @[reassoc] theorem lift_incl : k ≫ lift j f s u e = u ≫ incl j f := by
   let h := (ssetPiAdjunction j).homEquiv (Over.mk g) (Over.mk f)
   let a := h (transpose j f s u e)

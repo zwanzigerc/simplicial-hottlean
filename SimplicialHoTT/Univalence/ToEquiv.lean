@@ -14,8 +14,6 @@ open scoped SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT.Operations
 universe v
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 variable (M : Operations.{v})
 
 abbrev transportMotive := M.isEquivCode M.src M.tgt M.transportTerm
@@ -40,6 +38,8 @@ private lemma branch_tp :
 
 private def start := UniverseJ.p₀ M.D.ambient.Ty ≫ (M.identityProof (𝟙 M.U.Ty)).val.hom
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 private lemma start_tp :
     M.start ≫ M.D.ambient.tp =
       𝟙 _ ≫ UniverseJ.p₀ M.D.ambient.Ty ≫ UniverseJ.refl M.D.ambient.Ty ≫ M.transportMotive.hom := by
@@ -51,6 +51,8 @@ def transportProof : M.Tm M.transportMotive :=
     (𝟙 _) M.start M.start_tp), ObjectProperty.hom_ext _
       ((M.recursor.tp _ _ _ M.start_tp).trans (Category.id_comp _))⟩
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem transportProof_refl :
     M.diag ≫ M.transportProof.val = (M.identityProof (𝟙 M.U.Ty)).val := by
   apply ObjectProperty.hom_ext

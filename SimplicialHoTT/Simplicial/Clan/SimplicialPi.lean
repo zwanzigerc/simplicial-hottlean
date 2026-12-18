@@ -19,8 +19,6 @@ open scoped SSet.modelCategoryQuillen Simplicial
 namespace SimplicialHoTT.ClanPresentation
 universe v
 variable {X Y : SSet.{v}} (p : X ⟶ Y)
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 /-- PaperLib's dependent product for presheaves on the simplex category. -/
 def ssetPi : Over X ⥤ Over Y :=
@@ -57,6 +55,8 @@ private theorem weakEquivalence_of_deformation {M E : SSet.{v}} (j : M ⟶ E)
       retract := by ext <;> simp [hjr] }
   exact (weakEquivalences _).of_retract hr he
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- A fibrewise deformation retraction restricts along every base map. -/
 private theorem weakEquivalence_pullback_deformation {A B M E : SSet.{v}}
     (a : A ⟶ B) (p : E ⟶ B) (j : M ⟶ E) (r : E ⟶ M) (H : E ⊗ Δ[1] ⟶ E)

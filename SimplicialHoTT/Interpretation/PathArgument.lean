@@ -12,8 +12,8 @@ universe v
 variable (L : Levels.{v}) (e : L.low.model.UHom L.high.model)
     {Γ : Kan.{v}} (σ : Γ ⟶ L.low.pairs)
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 abbrev pathDomain := L.high.model.ext (σ ≫ L.sourceCode e)
 

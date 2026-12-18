@@ -1,5 +1,6 @@
-# Changed in the module names written into generated import lines, and without the packet's
-# `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean).
+# Changed in the module names written into generated import lines, without the packet's
+# `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean) and elaboration
+# options, and with docstrings for the named definitions.
 """Generate ordinary HoTTLean deductions, with all conversions checked by Lean."""
 from functools import lru_cache
 import sys, json
@@ -30,18 +31,23 @@ the type and converts it to the normal form used by the witness.
     lev, norm, proof = s['ty']((),raw)
     assert lev=='1'
     s['src'].append(f"""
+/-- The statement of the model's univalence axiom, as `ua.tree` records it. -/
 def statement : Expr Lean.Name := {s['term'](raw)}
+/-- The normal form of `statement`. -/
 def normalized : Expr Lean.Name := {s['term'](norm)}
 
 theorem conversion : Axioms.empty Lean.Name ∣ [] ⊢[1] normalized ≡ statement :=
   {proof}
 
+/-- The name of the univalence axiom. -/
 def name : Lean.Name := `SimplicialHoTT.univalence
 
+/-- The signature whose only axiom is univalence, `statement` at level 1. -/
 def signature : Axioms Lean.Name :=
   fun c => if name = c then some ⟨(statement, 1), conversion.wf_right.isClosed,
     by change 1 ≤ 3; decide⟩ else none
 
+/-- The univalence axiom as a term. -/
 def witness : Expr Lean.Name := .ax name statement
 
 theorem witness_wf : signature ∣ [] ⊢[1] witness : normalized :=
@@ -295,8 +301,8 @@ Lean checks each rule application in the univalence-only signature.
     equal(lev,'1')
     equal(t,target)
     equal(y,z)
-    s['src'][0]=s['src'][0].replace('set_option maxHeartbeats 1000000','set_option maxHeartbeats 1000000\nset_option Elab.async false')
     s['src'].append(f"""
+/-- A term built from univalence alone, of the exact type `funextType`. -/
 def value : Expr Lean.Name := {term(y)}
 
 theorem value_wf : Input.signature ∣ [] ⊢[1] value : funextType :=

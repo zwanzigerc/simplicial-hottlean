@@ -29,7 +29,6 @@ structure PolymorphicPi (U0 U1 U2 : StructuredUniverse R) where
   lam : U0.Ptp.obj U1.Tm ⟶ U2.Tm
   Pi_pullback : IsPullback lam (U0.Ptp.map U1.tp) U2.tp Pi
 
-set_option linter.dupNamespace false in
 /-- A universe `M` has Π-type structure. This is the data of a pullback square
 ```
        lam

@@ -6,8 +6,6 @@ universe v
 open CategoryTheory Limits HomotopicalAlgebra Model Model.UnstructuredUniverse
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT.UniverseJ
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable (U : SSet.{v}) (V : UnstructuredUniverse SSet.{v})
     {T D : SSet.{v}} (d : P U ⟶ V.Ty) (z : T ⟶ P U) (c : T ⟶ V.Tm)

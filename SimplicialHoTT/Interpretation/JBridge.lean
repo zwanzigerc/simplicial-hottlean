@@ -15,8 +15,6 @@ local notation "V" => Classifier.model (D 1)
 local notation "R" => Classifier.russellPaths (D 0) (D 1) (K.embedding D) (K.inaccessible 1)
 local notation "P" => Classifier.idIntro (D 1) (K.inaccessible 1)
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 /-- Code an actual simplicial path as a term of the upper identity type. -/
 def pathTerm : (M).pathCtx ⟶ (V).Tm := ObjectProperty.homMk (R).t

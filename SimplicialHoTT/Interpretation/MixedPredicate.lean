@@ -23,14 +23,15 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 
 local notation "s" => K.seq D
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 theorem var_mem {i : ℕ} (hi : i < (K.seq D).length + 1) (a : (D i).Ty Γ.1) :
     (D i).model.var a ∈ I.ofTerm (Γ.snoc hi a) i (.bvar 0) hi := by
   rw [Model.UnstructuredUniverse.Interpretation.ofTerm_bvar]
   exact UHomSeq.CObj.mem_var_zero.mpr ⟨rfl, rfl⟩
 
+-- Checks the types of assigned metavariables at default transparency, as Lean did before this
+-- option.
+set_option backward.isDefEq.respectTransparency.types false in
 theorem applyAt_mem {i j : ℕ} (hi : i < (K.seq D).length + 1)
     (hj : j < (K.seq D).length + 1)
     {a : (D i).Ty Γ.1} {b : (D j).Ty Γ.1}

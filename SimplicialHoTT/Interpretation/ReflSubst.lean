@@ -8,8 +8,6 @@ open scoped SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT
 universe u v
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace Family
 variable {C : Type u} [Category.{v} C] {U V W : UnstructuredUniverse C}

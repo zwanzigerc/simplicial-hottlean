@@ -45,12 +45,12 @@ theorem applyRec_subst (d : P U ⟶ W.Ty) (z : T ⟶ P U) (c : T ⟶ W.Tm)
 end UniverseJ.RussellPaths
 
 namespace FrontJ
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 local notation "M" => Levels.operations (K.lowerPair D) (K.embedding D)
 local notation "R" => Classifier.russellPaths (D 0) (D 1) (K.embedding D) (K.inaccessible 1)
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem run_subst {T Δ : Kan.{v}} (z : T ⟶ (M).pathCtx) (d : (M).Ty (M).pathCtx)
     (c : T ⟶ (M).U.Tm) (hc : c ≫ (M).U.tp = z ≫ (M).src ≫ (M).diag ≫ d)
     (σ : Δ ⟶ T) :

@@ -19,8 +19,8 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 
 local notation "M" => Levels.operations (K.lowerPair D) (K.embedding D)
 local notation "U" => Classifier.model (D 0)
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 theorem transport_branch :
     (U).var (z ≫ (M).src) ≫ (U).tp =

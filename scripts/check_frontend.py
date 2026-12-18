@@ -130,9 +130,6 @@ def check(checkout, build, download, size):
     local("SimplicialHoTT.Syntax.NormalForm")
     source = (ROOT / "SimplicialHoTT/Syntax/FrontendAgreement.lean").read_text()
     print("Certificate source", hashlib.sha256(source.encode()).hexdigest(), flush=True)
-    # These elaborator settings were introduced after the pinned Lean release.
-    source = "".join(line for line in source.splitlines(keepends=True)
-                     if not line.startswith("set_option backward.isDefEq."))
     local("SimplicialHoTT.Syntax.FrontendAgreement", source)
     local("SimplicialHoTTTest.StandardAxioms")
     lean(TESTS / "PinnedBridge.lean")

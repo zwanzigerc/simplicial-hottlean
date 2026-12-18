@@ -16,8 +16,6 @@ structure Operations where
   recursor : UniverseJ.Recursor D.ambient.Ty D.ambient
 
 namespace Operations
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 variable (M : Operations.{v}) {Γ Δ : Kan.{v}}
 abbrev U := M.D.closed.restrict
 abbrev Ty (Γ : Kan.{v}) := Γ ⟶ M.U.Ty
@@ -59,6 +57,8 @@ lemma bodies_subst (σ : Δ ⟶ Γ) (T : M.Ty (M.U.ext A)) (T' : M.Ty (M.U.ext (
   subst f'
   exact M.pi.unLam_comp σ rfl f.val f.property
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 def maps : M.Tm (M.U.disp A ≫ B) ≃ M.Map A B where
   toFun t :=
     ⟨(M.square B).lift t.val.hom (M.p A) (congrArg (fun f => f.hom) t.property),

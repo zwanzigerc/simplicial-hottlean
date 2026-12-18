@@ -26,8 +26,6 @@ local notation "h₃" => K.length_ok D
 local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
 local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 theorem target_eq :
     (ρ) ≫ (L).targetCode (E) = ((L).operations (E)).equivCode
@@ -76,6 +74,8 @@ theorem applied_mem : (ρ) ≫ ((L).comparisonTerm (E) b).val ∈
     ((Category.assoc ..).trans (congrArg (fun x => (ρ) ≫ x) ((L).comparisonTerm (E) b).property))
     (comparison_mem K D b)
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem claim_mem : K.uaBody D b ∈
     (J).ofType (Γ₂) 1 claim (by change 1 < 4; decide) := by
   unfold Cutoffs.uaBody Levels.univalenceBody

@@ -35,8 +35,6 @@ structure MapObject {E U : SSet.{u}} (p : E ⟶ U) where
     (decode hx hy e).val ≫ j = i ≫ (decode hx' hy' e').val
 
 namespace MapObject
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable {E U B X Y B' X' Y' : SSet.{u}} {p : E ⟶ U}
   {a b : B ⟶ U} {r : X ⟶ B} {q : Y ⟶ B} {t : X ⟶ E} {s : Y ⟶ E}
@@ -68,6 +66,8 @@ private def overSections (g : B ⟶ U ⨯ U) :
 private abbrev sectionHom (p : E ⟶ U) (g : B ⟶ U ⨯ U) :=
   (Over.pullback (domain p)).obj (Over.mk g) ⟶ target p
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 private lemma section_over (hx : IsPullback t r p a) (k : sectionHom p (prod.lift a b)) :
     ((domainSquare hx b).isoPullback.hom ≫ k.left ≫ pullback.fst _ _) ≫ p = r ≫ b := by
   have h : k.left ≫ pullback.snd _ _ = pullback.snd (prod.lift a b) (domain p) := Over.w k
@@ -98,6 +98,8 @@ private def sections (hx : IsPullback t r p a) (hy : IsPullback s q p b) :
     {e : B ⟶ (maps p).left // e ≫ (maps p).hom = prod.lift a b} ≃ {f : X ⟶ Y // f ≫ q = r} :=
   (overSections _).trans (((ssetPiAdjunction (domain p)).homEquiv _ _).symm.trans (evaluate hx hy))
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 private theorem domain_natural (hx : IsPullback t r p a) (hx' : IsPullback t' r' p a')
     (σ : B ⟶ B') (i : X ⟶ X') (it : i ≫ t' = t) (ir : i ≫ r' = r ≫ σ)
     (hσ : σ ≫ prod.lift a' b' = prod.lift a b) :

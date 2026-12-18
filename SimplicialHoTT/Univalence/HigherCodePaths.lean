@@ -15,9 +15,9 @@ open UniverseJ
 universe v
 variable {κ μ : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ)
   (e : UHom D.model F.model)
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- The cylinder is formed in simplicial sets. Recover the ambient pullback
 from the chosen display pullback in Kan contexts. -/
 theorem ambient_codes : IsPullback e.asTm.hom (terminal.from D.base) F.p e.U.hom := by
@@ -61,6 +61,8 @@ theorem higherId_square :
   (pathInFibre_square (D.ambient_codes F e)).paste_horiz
     ((F.classify _).mp (F.small_endpoints hμ)).choose_spec.choose_spec
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- The path comparison takes constant paths to HoTTLean reflexivity. -/
 theorem pathTerm_refl :
     refl D.base ≫ D.pathTerm F e hμ = ((F.idIntro hμ).refl e.asTm e.U_pb.w).hom := by

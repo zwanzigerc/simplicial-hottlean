@@ -1,5 +1,6 @@
-# Changed in the module names written into generated import lines, and without the packet's
-# `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean).
+# Changed in the module names written into generated import lines, without the packet's
+# `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean) and elaboration
+# options, and with docstrings for the normal forms.
 """Generate independent formation checks with the project's deduction generator.
 
 This local adapter selects the shared proof routines without running the
@@ -39,8 +40,6 @@ of both types, the typing of happly, and conversion to their normal forms.
 
 open SynthLean
 namespace SimplicialHoTT.Funext
-set_option maxHeartbeats 1000000
-set_option maxRecDepth 8192
 attribute [local semireducible] Expr.up
 private abbrev E := Axioms.empty Lean.Name
 
@@ -74,8 +73,11 @@ def formation(project, raw):
     k, t, ht = ty((), terms["funextType"])
     eq((i, j, k), ("1", "1", "1"))
     state["src"].append(f"""
+/-- The normal form of `happlyType`. -/
 def normalHapplyType : Expr Lean.Name := {term(a)}
+/-- The normal form of `happlyTerm`. -/
 def normalHapply : Expr Lean.Name := {term(v)}
+/-- The normal form of `funextType`. -/
 def normalFunextType : Expr Lean.Name := {term(t)}
 
 theorem happly_type_eq :

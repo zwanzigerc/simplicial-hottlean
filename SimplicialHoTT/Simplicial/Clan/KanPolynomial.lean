@@ -19,9 +19,9 @@ universe v
 variable (M : StructuredUniverse KanDisplay.{v}) {Γ Δ : Kan.{v}}
   {X Y : Kan.{v}}
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 lemma ambient (A : Γ ⟶ M.Ty) :
     IsPullback (M.var A).hom (M.disp A).hom M.tp.hom A.hom := by
   let U := kan.asUniverse M.tp.hom M.Ty.property M.morphismProperty
@@ -140,6 +140,8 @@ lemma evaluate_section (X : Kan.{v}) :
   rw [evaluate, Equiv.apply_symm_apply]
   rfl
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 lemma evaluate_natural (A : Γ ⟶ M.Ty) (f : Γ ⟶ context M X) (e : f ≫ head M X = A) :
     (sections M A X (M.substWk f (head M X) A e ≫ evaluate M X)).left = f.hom := by
   rw [sections_left, Over.comp_left, evaluate_section, Category.comp_id]
@@ -163,6 +165,8 @@ def pair (X : Kan.{v}) : UniversalPair M X where
 instance polynomials : HasPolynomials KanDisplay.{v} where
   pair := pair
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem map_eq (g : X ⟶ Y) :
     (M.Ptp.map g).hom = ((ssetPi M.tp.hom).map (constantMap M g)).left := by
   change (sections M (head M X) Y (evaluate M X ≫ g)).left = _

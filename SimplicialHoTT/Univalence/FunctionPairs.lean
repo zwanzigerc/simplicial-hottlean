@@ -58,9 +58,6 @@ lemma applyTo_eq (f : M.Tm (M.arr A B)) (a : M.Tm A) :
   rw [M.readMap_x]
   rfl
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 650000
 /-- The composite in the section law is the interpretation of g (f a) at the variable a. -/
 theorem composite_apply (f : M.Tm (M.arr A B)) (g : M.Tm (M.arr B A)) :
     (M.composite A B f g).val ≫ M.x A =

@@ -11,8 +11,6 @@ the type and converts it to the normal form used by the witness.
 
 open SynthLean
 namespace SimplicialHoTT.Funext.Input
-set_option maxHeartbeats 1000000
-set_option maxRecDepth 8192
 attribute [local semireducible] Expr.up
 private abbrev E := Axioms.empty Lean.Name
 
@@ -15281,18 +15279,23 @@ private theorem d6656 : E ∣ g0 ⊢[1] e907 ≡ e908 :=
 private theorem d6657 : E ∣ [] ⊢[1] (.pi 1 1 (.univ 0) e907) ≡ (.pi 1 1 (.univ 0) e908) :=
   EqTp.cong_pi d0 d6656
 
+/-- The statement of the model's univalence axiom, as `ua.tree` records it. -/
 def statement : Expr Lean.Name := (.pi 1 1 (.univ 0) e908)
+/-- The normal form of `statement`. -/
 def normalized : Expr Lean.Name := (.pi 1 1 (.univ 0) e907)
 
 theorem conversion : Axioms.empty Lean.Name ∣ [] ⊢[1] normalized ≡ statement :=
   d6657
 
+/-- The name of the univalence axiom. -/
 def name : Lean.Name := `SimplicialHoTT.univalence
 
+/-- The signature whose only axiom is univalence, `statement` at level 1. -/
 def signature : Axioms Lean.Name :=
   fun c => if name = c then some ⟨(statement, 1), conversion.wf_right.isClosed,
     by change 1 ≤ 3; decide⟩ else none
 
+/-- The univalence axiom as a term. -/
 def witness : Expr Lean.Name := .ax name statement
 
 theorem witness_wf : signature ∣ [] ⊢[1] witness : normalized :=

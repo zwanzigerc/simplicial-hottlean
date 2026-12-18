@@ -26,8 +26,6 @@ local notation "h₃" => K.length_ok D
 local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
 local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
 local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 theorem target_mem :
     (ρ) ≫ (L).targetCode (E) ∈ I.ofType (Γ₂) 0 target (by change 0 < 4; decide) := by
@@ -46,6 +44,8 @@ variable {raw : Expr χ}
       (by change 1 < 4; decide))
 include h
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem applied_mem : (ρ) ≫ ((L).comparisonTerm (E) b).val ∈ I.ofTerm (Γ₂) 1 (applied raw) ok₁ := by
   refine Binder.openPair_mem (S) h₃ I (C := functionType) (f := raw)
     (c := (ρ) ≫ Univalence.arrowCode K D) ?_ ((ρ) ≫ ((L).comparisonTerm (E) b).val)
@@ -54,6 +54,8 @@ theorem applied_mem : (ρ) ≫ ((L).comparisonTerm (E) b).val ∈ I.ofTerm (Γ�
   rw [← (L).high.arr_subst (L).low (L).down ((L).sourceCode (E)) ((L).targetCode (E)) (ρ)]
   exact arrow_mem K D I (Γ := Γ₂) (paths_mem K D I) (target_mem K D I)
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem claim_mem : K.uaBody D b ∈ I.ofType (Γ₂) 1 (claim raw) ok₁ := by
   unfold Cutoffs.uaBody Levels.univalenceBody
   rw [← Levels.isEquivCode_subst]

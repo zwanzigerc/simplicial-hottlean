@@ -24,8 +24,6 @@ local notation "V" => Classifier.model (D 1)
 local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length (Cutoffs.seq K D))
 local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 structure Inputs (I : Model.UnstructuredUniverse.Interpretation χ (S))
     (Γ : (S).CObj) (z : Γ.1 ⟶ (M).pathCtx) (x y p : Expr χ) : Prop where
@@ -46,6 +44,9 @@ theorem tgt : z ≫ (M).tgt ∈ I.ofType Γ 0 (.el y) ok₀ :=
   I.mem_ofType_el.mpr ⟨Nat.zero_lt_succ 2, _, h.right,
     FrontJ.right_tp K D z, ((S).el_code (i := 0) (Nat.zero_lt_succ 2) (z ≫ (M).tgt)).symm⟩
 
+-- Checks the types of assigned metavariables at default transparency, as Lean did before this
+-- option.
+set_option backward.isDefEq.respectTransparency.types false in
 theorem wk (a : (D 0).Ty Γ.1) :
     Inputs I (Γ.snoc ok₀ a) ((M).U.disp a ≫ z) (shift x) (shift y) (shift p) := by
   constructor
@@ -56,7 +57,8 @@ theorem wk (a : (D 0).Ty Γ.1) :
   · rw [Category.assoc]
     exact I.mem_ofTerm_wk (X := a) ok₀ h.path
 
-set_option maxHeartbeats 800000 in
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem underJ : Inputs I (FrontJ.motiveCtx K D (Γ := Γ) z) (FrontJ.decode K D z)
     (shift (shift x)) (.bvar 1) (.bvar 0) := by
   constructor
@@ -73,8 +75,10 @@ end Inputs
 
 variable (K D I)
 
+-- Elaborating this proof takes more than Lean's default heartbeat limit.
 set_option maxHeartbeats 1000000 in
-
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- The third binder in the frontend definition names the path between the first two. -/
 theorem bound_inputs :
     let ρ := (L).readPair (E)

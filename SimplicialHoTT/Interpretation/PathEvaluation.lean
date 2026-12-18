@@ -30,8 +30,6 @@ local notation "V" => Classifier.model (D 1)
 local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length (Cutoffs.seq K D))
 local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace Inputs
 

@@ -22,8 +22,6 @@ local notation "V" => Classifier.model (D 1)
 local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length (Cutoffs.seq K D))
 local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 section
 variable {C : Type*} [Category.{v} C] [ChosenTerminal C]
@@ -61,6 +59,9 @@ local notation "h₃" => K.length_ok D
 local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
 local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
 
+-- Checks the types of assigned metavariables at default transparency, as Lean did before this
+-- option.
+set_option backward.isDefEq.respectTransparency.types false in
 theorem paths_mem :
     (ρ) ≫ (L).sourceCode (E) ∈ I.ofType (Γ₂) 1 paths ok₁ := by
   have ha := FamilySyntax.first_mem (S) h₃ I
@@ -76,7 +77,6 @@ theorem paths_mem :
 
 variable (b : Bridge ((D 0).ops (K.inaccessible 0)))
 
-set_option maxHeartbeats 1000000 in
 theorem body_mem :
     (ρ) ≫ ((L).comparisonTerm (E) b).val ∈ I.ofTerm (Γ₂) 1 body ok₁ := by
   refine reindexed_mem (J := I) (Δ := Γ₂) (i := 1) (j := 0) (hi := ok₁) (hj := ok₀)
@@ -86,7 +86,6 @@ theorem body_mem :
   have eq := (L).comparison_body (E) (ρ) b
   exact eq.symm ▸ (bound_inputs K D I).pair_mem
 
-set_option maxHeartbeats 1000000 in
 theorem normal_mem :
     Univalence.closedComparison K D b ∈ I.ofTerm (S).nilCObj 1 normal ok₁ := by
   let Δ := FamilySyntax.extend (S) h₃ (S).nilCObj

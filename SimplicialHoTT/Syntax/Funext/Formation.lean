@@ -11,8 +11,6 @@ of both types, the typing of happly, and conversion to their normal forms.
 
 open SynthLean
 namespace SimplicialHoTT.Funext
-set_option maxHeartbeats 1000000
-set_option maxRecDepth 8192
 attribute [local semireducible] Expr.up
 private abbrev E := Axioms.empty Lean.Name
 
@@ -6505,8 +6503,11 @@ private theorem d2858 : E ∣ g0 ⊢[1] e468 ≡ e469 :=
 private theorem d2859 : E ∣ [] ⊢[1] (.pi 1 1 (.univ 0) e468) ≡ funextType :=
   EqTp.cong_pi d0 d2858
 
+/-- The normal form of `happlyType`. -/
 def normalHapplyType : Expr Lean.Name := (.pi 1 1 (.univ 0) e114)
+/-- The normal form of `happlyTerm`. -/
 def normalHapply : Expr Lean.Name := (.lam 1 1 (.univ 0) e147)
+/-- The normal form of `funextType`. -/
 def normalFunextType : Expr Lean.Name := (.pi 1 1 (.univ 0) e468)
 
 theorem happly_type_eq :

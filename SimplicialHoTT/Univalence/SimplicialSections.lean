@@ -16,8 +16,6 @@ open scoped Simplicial SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT.Operations
 universe v
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable (M : Operations.{v}) {Γ Δ : Kan.{v}} (A : M.Ty Γ) (m : M.Map A A)
 
@@ -40,6 +38,8 @@ abbrev SectionPath :=
 def sectionPaths : M.Tm (M.sectionBody A m) ≃ M.SectionPath A m :=
   M.D.pathTerms (M.sectionValue A m) (M.U.var A) (M.sectionValue_tp A m) (M.U.var_tp A)
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 private def liftSection (H : M.SectionPath A m) :
     SliceHomotopy (M.p A) (M.p A) m.val (𝟙 (M.X A)) := by
   let L := (M.square A).lift H.val (fst _ Δ[1] ≫ M.p A)
@@ -55,6 +55,8 @@ private def liftSection (H : M.SectionPath A m) :
     · rw [Category.assoc, hp, ι₁_fst_assoc, Category.id_comp]
   · rw [Homotopy.mk'_h, hp]
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 def sectionHomotopy :
     M.SectionPath A m ≃ SliceHomotopy (M.p A) (M.p A) m.val (𝟙 (M.X A)) where
   toFun := M.liftSection A m

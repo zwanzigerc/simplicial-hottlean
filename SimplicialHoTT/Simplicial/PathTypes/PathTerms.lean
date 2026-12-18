@@ -46,8 +46,6 @@ def idIntro (D : PathDisplay.{v}) : PolymorphicIdIntro D.closed.restrict D.close
 variable (D : PathDisplay.{v}) {Γ Δ : Kan.{v}}
   {A : Γ ⟶ D.closed.restrict.Ty} (a b : Γ ⟶ D.closed.restrict.Tm)
   (ha : a ≫ D.closed.restrict.tp = A) (hb : b ≫ D.closed.restrict.tp = A)
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 /-- Decode and encode terms over an actual Kan context using the ambient path type. -/
 def pathTerms :
@@ -72,6 +70,8 @@ def pathTerms :
     right_inv := fun H => Subtype.ext (D.pathType.unpath_path (A := A.hom) a.hom b.hom H.val
       H.property.1 H.property.2.1 H.property.2.2) }
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 theorem pathTerms_refl :
     (D.pathTerms a a ha ha ⟨D.idIntro.refl a ha, D.idIntro.refl_tp a ha⟩).val =
       fst Γ.obj Δ[1] ≫ a.hom :=
@@ -101,8 +101,6 @@ universe v
 variable (D : Presentation.{v}) {Γ Δ : Kan.{v+1}}
   {A : Γ ⟶ D.closed.restrict.Ty} (a b : Γ ⟶ D.closed.restrict.Tm)
   (ha : a ≫ D.closed.restrict.tp = A) (hb : b ≫ D.closed.restrict.tp = A)
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 /-- Decode and encode terms over an actual Kan context using the ambient path type. -/
 def pathTerms :

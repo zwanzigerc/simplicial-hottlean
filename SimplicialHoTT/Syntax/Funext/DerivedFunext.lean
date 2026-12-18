@@ -12,9 +12,6 @@ Lean checks each rule application in the univalence-only signature.
 
 open SynthLean
 namespace SimplicialHoTT.Funext.Derivation
-set_option maxHeartbeats 1000000
-set_option Elab.async false
-set_option maxRecDepth 8192
 attribute [local semireducible] Expr.up
 private abbrev E := Input.signature
 
@@ -28804,6 +28801,7 @@ private theorem d12117 : E ∣ g0 ⊢[1] e2809 ≡ e2809 : e2810 :=
 private theorem d12118 : E ∣ [] ⊢[1] (.lam 1 1 (.univ 0) e2809) ≡ (.lam 1 1 (.univ 0) e2809) : (.pi 1 1 (.univ 0) e2810) :=
   EqTm.refl_tm (WfTm.lam (l := 1) (l' := 1) d12117.wf_left)
 
+/-- A term built from univalence alone, of the exact type `funextType`. -/
 def value : Expr Lean.Name := (.lam 1 1 (.univ 0) e2809)
 
 theorem value_wf : Input.signature ∣ [] ⊢[1] value : funextType :=

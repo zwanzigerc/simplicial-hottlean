@@ -63,8 +63,6 @@ theorem codeTransport_refl : reflX V.tp ≫ codeTransport V R = reflY V.tp := by
 end SimplicialHoTT.UniverseJ
 
 namespace SimplicialHoTT.Operations
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 variable (M : Operations.{v}) {Γ Δ : Kan.{v}}
 
@@ -116,6 +114,8 @@ theorem readMap_subst_x (A B : M.Ty Γ) (σ : Δ ⟶ Γ) (A' B' : M.Ty Δ)
     (ix.trans (M.wk_x A σ).symm) (ip.trans (M.wk_p A σ).symm)
   rw [hi, ← M.wk_x B σ, ← Category.assoc, M.readMap_subst A B σ t t' ht, Category.assoc]
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- Transport along reflexivity computes strictly to the identity term. -/
 theorem transportTerm_refl :
     M.diag ≫ M.transportTerm.val = (M.identityTerm (𝟙 M.U.Ty)).val := by
