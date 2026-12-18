@@ -3,8 +3,8 @@ import SimplicialHoTT.Simplicial.Homotopy.RightExtension
 /-!
 # Uniform normal lifting for ordinary Kan fibrations
 
-A standalone check, for an ordinary Kan fibration `p : X ⟶ Y`, of the lifting conditions for
-Awodey and Hua's path types: `p` is a Hurewicz fibration (Awodey–Hua, Definition 2.4) with a
+For an ordinary Kan fibration `p : X ⟶ Y`, this module constructs path lifts that satisfy the
+lifting conditions of Awodey and Hua's path types: `p` is a Hurewicz fibration (Awodey–Hua, Definition 2.4) with a
 normal lifting operation, which sends constant paths to constant paths (Definition 2.5), and the
 chosen lifts are stable under reindexing of the context. Use the existing relative mapping path
 with terminal base (`problems p`) to represent all lifting problems, and solve one problem

@@ -41,7 +41,8 @@ universe v
 variable (L : Levels.{v}) (e : L.low.model.UHom L.high.model)
     {Γ : Kan.{v}} (σ : Γ ⟶ L.low.pairs)
 
--- Unifies implicit arguments at default transparency, as Lean did before this option.
+-- Unifies implicit arguments at default transparency, as Lean did before this option. Most
+-- declarations of this module need it, so it is set for the whole module.
 set_option backward.isDefEq.respectTransparency false
 
 /-- The extension of `Γ` by the upper identity type `Id(A, B)` of the pair `σ = (A, B)` of lower

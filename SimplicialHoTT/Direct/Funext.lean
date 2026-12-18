@@ -59,7 +59,6 @@ section
 open CategoryTheory ChosenTerminal SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
 open SynthLean
 open scoped SSet.modelCategoryQuillen
-attribute [local semireducible] Expr.up
 namespace SimplicialHoTT
 universe v
 

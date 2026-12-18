@@ -1,3 +1,5 @@
+# Changed from the function extensionality scripts this package started from: a Mathlib-style module
+# docstring and docstrings for the generated definitions (`document`).
 """Render the four constructor trees printed by Dump.lean, with docstrings."""
 
 import re

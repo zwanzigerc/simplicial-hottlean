@@ -28,13 +28,6 @@ complexes with all Kan fibrations between them as displays.
   the test object and in the family.
 * `PR178.nativeClan`, `PR178.nativePiClan`: a Π-clan presentation induces the pull request's clan
   and Π-clan on its contexts.
-
-## Implementation notes
-
-The file sets `backward.isDefEq.respectTransparency` and
-`backward.isDefEq.respectTransparency.types` to `false`: implicit arguments are unified, and the
-types of assigned metavariables checked, at default transparency, as Lean did before these
-options.
 -/
 
 noncomputable section
@@ -51,12 +44,10 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C] [HasTerminal C]
   (M : ClanPresentation.PiClan R O) {X Y : O.FullSubcategory}
   (p : X ⟶ Y) (hp : arrows R O p)
 
--- Unifies implicit arguments at default transparency, as Lean did before this option.
-set_option backward.isDefEq.respectTransparency false
+
 -- Checks the types of assigned metavariables at default transparency, as Lean did before this
 -- option.
-set_option backward.isDefEq.respectTransparency.types false
-
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The ordinary slice of contexts is equivalent to its ambient presentation.
 The forward functor simply forgets the context restriction on arrows. -/
 def sliceEquivalence (Y : O.FullSubcategory) :
@@ -97,6 +88,8 @@ private theorem comparePullback_fst (T : Over Y) :
       (pullback.fst T.hom p).hom :=
   congrArg (fun a => a.hom) (testSquare M p hp T).isoPullback_inv_fst
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism `comparePullback` is natural in the test object. -/
 theorem comparePullback_natural {T T' : Over Y} (f : T ⟶ T') :
     (Over.post O.ι).map ((Over.pullback p).map f) ≫ (comparePullback M p hp T').hom =
@@ -151,6 +144,8 @@ private theorem nativeHomEquiv_map (Q : Over X) (hQ : arrows R O Q.hom) (T : Ove
           ⟨(Over.post O.ι).obj Q, hQ⟩).symm ((Over.post O.ι).map g) := by
   exact (Functor.FullyFaithful.ofFullyFaithful (Over.post O.ι)).homEquiv.apply_symm_apply _
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option.
+set_option backward.isDefEq.respectTransparency false in
 /-- Naturality of `nativeHomEquiv` in the test object. -/
 theorem nativeHomEquiv_comp (Q : Over X) (hQ : arrows R O Q.hom) {T T' : Over Y}
     (f : T ⟶ T') (g : T' ⟶ nativeProduct M p hp Q hQ) :

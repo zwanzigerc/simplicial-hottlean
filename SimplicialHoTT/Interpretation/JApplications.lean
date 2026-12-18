@@ -32,7 +32,8 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 
 local notation "M" => Levels.operations (K.lowerPair D) (K.embedding D)
 local notation "U" => Classifier.model (D 0)
--- Unifies implicit arguments at default transparency, as Lean did before this option.
+-- Unifies implicit arguments at default transparency, as Lean did before this option. Most
+-- declarations of this module need it, so it is set for the whole module.
 set_option backward.isDefEq.respectTransparency false
 
 theorem transport_branch :

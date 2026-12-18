@@ -1,6 +1,7 @@
-# Changed in the module names written into generated import lines, without the packet's
-# `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean) and elaboration
-# options, and with docstrings for the normal forms.
+# Changed from the function extensionality scripts this package started from: module names in
+# generated imports, no `#print axioms` lines (checks in tests/SimplicialHoTTTest/Axioms.lean), no
+# elaboration options, and Mathlib-style module docstrings and docstrings for the generated
+# definitions.
 """Generate independent formation checks with the project's deduction generator.
 
 This local adapter selects the shared proof routines without running the

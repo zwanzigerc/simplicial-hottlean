@@ -35,7 +35,8 @@ local notation "h₃" => K.length_ok D
 local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
 local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
 
--- Unifies implicit arguments at default transparency, as Lean did before this option.
+-- Unifies implicit arguments at default transparency, as Lean did before this option. Most
+-- declarations of this module need it, so it is set for the whole module.
 set_option backward.isDefEq.respectTransparency false
 
 theorem first_code : (S).code (i := 0) (by change 0 < 3; decide) ((ρ) ≫ (D 0).first) = (S).firstCode h₃ := by

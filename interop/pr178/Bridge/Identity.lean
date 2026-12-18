@@ -19,13 +19,6 @@ structured interpreter.
 * `PR178.idElim_roundtrip`: the eliminator J is recovered, as a heterogeneous equality over the
   equality of introduction records of `idIntro_roundtrip`.
 * `PR178.idSeq_roundtrip`: the identity operations of a universe sequence are recovered.
-
-## Implementation notes
-
-The file sets `backward.isDefEq.respectTransparency` and
-`backward.isDefEq.respectTransparency.types` to `false`: implicit arguments are unified, and the
-types of assigned metavariables checked, at default transparency, as Lean did before these
-options.
 -/
 
 noncomputable section
@@ -37,11 +30,6 @@ namespace SimplicialHoTT.PR178
 universe u v
 variable {C : Type u} [Category.{v} C] {R : MorphismProperty C} [ChosenTerminal C]
   [PiClan R] {U V W : StructuredUniverse R}
--- Unifies implicit arguments at default transparency, as Lean did before this option.
-set_option backward.isDefEq.respectTransparency false
--- Checks the types of assigned metavariables at default transparency, as Lean did before this
--- option.
-set_option backward.isDefEq.respectTransparency.types false
 
 section
 variable (i : PolymorphicIdIntro U.toUnstructuredUniverse V.toUnstructuredUniverse)
