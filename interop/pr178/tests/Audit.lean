@@ -11,7 +11,7 @@ run_cmd do
   let env ← getEnv
   for mod in [`Bridge, `HoTTLean.Model.Structured.Interpretation,
       `HoTTLean.Model.Unstructured.Hurewicz, `HoTTLean.ForMathlib.CategoryTheory.Clan,
-      `SimplicialHoTT.Direct.Agreement] do
+      `SimplicialHoTT.Direct.Agreement, `Bridge.GenericFrontend] do
     unless (env.getModuleIdx? mod).isSome do throwError "Missing import {mod}"
   unless (env.getModuleIdx? `HoTTLeanTest.hott0).isNone do
     throwError "The independent proof must not import the frontend record"
@@ -51,3 +51,7 @@ example (K : Cutoffs.{v}) (n : ℕ) : (direct K n).PiSeq := inferInstance
 example (K : Cutoffs.{v}) (n : ℕ) : (direct K n).SigSeq := inferInstance
 example (K : Cutoffs.{v}) (n : ℕ) : (direct K n).IdSeq := inferInstance
 example (K : Cutoffs.{v}) : Sound (frontend K) Expanded.signature := frontend_sound K
+example (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
+    (b : Bridge ((D 0).ops (K.inaccessible 0))) :
+    Sound (Generic.frontend K D b) Expanded.signature :=
+  Generic.frontend_sound K D b

@@ -47,6 +47,13 @@ The entry point is [Bridge.lean](Bridge.lean). The declarations below are in
   The total structured interpreter sends the expanded `Identity.toEquiv₀₀`
   to the J-defined comparison (`toEquiv_agreement`) and the witness to the
   original semantic term (`univalence_value`).
+* These soundness and frontend results hold for every family `D` of
+  classifiers at the cutoffs `K` with a bridge `b` at level 0, for the
+  prefixes of `sequence K D`. They are stated once in
+  `SimplicialHoTT.PR178.Generic` ([GenericFrontend](Bridge/GenericFrontend.lean)
+  and `Generic.core_sound` in [Interpretation](Bridge/Interpretation.lean)).
+  The direct results above are their instances; `direct K n` is
+  `sequence K D n` for the direct classifiers.
 
 [square]: https://github.com/sinhp/HoTTLean/blob/6d952d67be45b20aba6e4dfecdcbc6e520dc7178/HoTTLean/Model/Structured/StructuredUniverse.lean#L1130-L1155
 
@@ -106,6 +113,7 @@ open SimplicialHoTT.PR178
 #check toEquiv_agreement
 #print axioms frontend_sound
 #print axioms univalence_value
+#check Generic.frontend_sound
 ```
 
 The driver regenerates the conversion certificate for byte comparison. The
@@ -113,9 +121,9 @@ The driver regenerates the conversion certificate for byte comparison. The
 model and the loaded vendored modules, including auxiliary declarations. It
 permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks
 that the frontend example is absent from the proof's imports. At the pinned
-revisions it covers 41,980 declarations in 283 modules: 157 declarations in
-the 9 bridge modules, the 140 staged modules of the model, and 134 vendored
-PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 283.
+revisions it covers 42,000 declarations in 284 modules: 177 declarations in
+the 10 bridge modules, the 140 staged modules of the model, and 134 vendored
+PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 284.
 
 In separate Lean runs, [ExactFrontend](../../tests/frontend/ExactFrontend.lean)
 compares the extracted values and types by definitional equality and

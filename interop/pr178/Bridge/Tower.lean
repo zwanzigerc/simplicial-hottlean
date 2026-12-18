@@ -88,7 +88,8 @@ abbrev direct (n : ℕ) : StructuredUniverse.UHomSeq KanDisplay.{v} :=
   sequence K (fun i => Direct.classifier _ (K.inaccessible i)) n
 
 theorem direct_forget :
-    (direct K n).toUnstructured = (Direct.tower K).truncate n := rfl
+    (direct K n).toUnstructured = (Direct.tower K).truncate n :=
+  forget_sequence K _ n
 
 #print axioms naturalModel
 #print axioms classified_iff

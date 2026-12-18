@@ -6,6 +6,8 @@ import HoTTLean.Model.Structured.Interpretation
 
 Use the structured interpreter on Kan contexts at every prefix long enough
 for the syntax. The five judgments here are those of HoTTLean PR #178.
+Soundness of the empty signature holds for the tower of any family of
+classifiers (`Generic.core_sound`); `core_sound` is its direct instance.
 -/
 
 noncomputable section
@@ -37,13 +39,21 @@ end
 
 variable (K : Cutoffs.{v})
 
-/-- The empty signature works for each prefix through level n ≥ univMax. -/
-theorem core_sound (χ : Type w) (n : ℕ) (hn : univMax ≤ n) :
-    Sound (Interpretation.empty χ (direct K n)) (fun _ => none) := by
+/-- The empty signature works for each prefix through level n ≥ univMax of the
+tower of any family of classifiers. -/
+theorem Generic.core_sound (D : ∀ i, Classifier (K.κ i)) (χ : Type w) (n : ℕ)
+    (hn : univMax ≤ n) :
+    Sound (Interpretation.empty χ (sequence K D n)) (fun _ => none) := by
   apply sound_of_wf _ _ (h := hn)
   constructor
   intro c Al h
   cases h
 
+/-- The empty signature works for each prefix through level n ≥ univMax. -/
+theorem core_sound (χ : Type w) (n : ℕ) (hn : univMax ≤ n) :
+    Sound (Interpretation.empty χ (direct K n)) (fun _ => none) :=
+  Generic.core_sound K _ χ n hn
+
+#print axioms Generic.core_sound
 #print axioms core_sound
 end SimplicialHoTT.PR178
