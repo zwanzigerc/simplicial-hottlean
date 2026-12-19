@@ -40,10 +40,10 @@ theorem isPullback (f : A ⟶ B) :
     apply Prod.ext
     · exact e
     · exact congrArg (fun z : F.total.obj n => z.1.2) h
-  · rintro ⟨⟨b,l⟩,hl⟩ a e
+  · rintro ⟨⟨b, l⟩, hl⟩ a e
     change b = f.app n a at e
     subst b
-    exact ⟨⟨(a,l),hl⟩,rfl,rfl⟩
+    exact ⟨⟨(a, l), hl⟩, rfl, rfl⟩
 
 /-- If the projection of `F` is a Kan fibration, so is the projection of its reindexing along
 any map. -/

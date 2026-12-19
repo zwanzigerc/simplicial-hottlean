@@ -2,7 +2,7 @@ import SimplicialHoTT.Univalence.HigherComparison
 import SimplicialHoTT.Univalence.SimplicialTower
 
 /-!
-# The mixed-level isEquiv witness for the transported comparison
+# The mixed-level `isEquiv` witness for the transported comparison
 
 Use the actual upper identity type as the source and the interpreted lower sum
 (`EquivalenceCode`) as the target. The map is obtained by reindexing
@@ -49,15 +49,15 @@ variable (m : L.high.X A ⟶ L.low.X B) (w : BiInverse (L.high.pairMap A) (L.low
 
 /-- Abstract the supplied arrow with the mixed-level Π. -/
 def functionTerm : L.high.Tm (L.arrow A B) :=
-  (L.read A B).symm ⟨m,w.over⟩
+  (L.read A B).symm ⟨m, w.over⟩
 
 /-- The three nested sums contain both inverses and their respective section laws. -/
 def witnessTerm : L.high.Tm (L.isEquivCode A B (L.functionTerm A B m w)) :=
-  ((L.readTotal A B).symm ⟨⟨m,w.over⟩,w⟩).2
+  ((L.readTotal A B).symm ⟨⟨m, w.over⟩, w⟩).2
 
 theorem decode_terms :
-    L.readTotal A B ⟨L.functionTerm A B m w, L.witnessTerm A B m w⟩ = ⟨⟨m,w.over⟩,w⟩ :=
-  (L.readTotal A B).apply_symm_apply ⟨⟨m,w.over⟩,w⟩
+    L.readTotal A B ⟨L.functionTerm A B m w, L.witnessTerm A B m w⟩ = ⟨⟨m, w.over⟩, w⟩ :=
+  (L.readTotal A B).apply_symm_apply ⟨⟨m, w.over⟩, w⟩
 
 end Levels
 

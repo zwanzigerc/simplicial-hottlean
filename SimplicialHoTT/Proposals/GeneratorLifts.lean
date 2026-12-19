@@ -135,7 +135,7 @@ abbrev HornIndex := Σ n : ℕ, Fin (n + 2)
 /-- The horn inclusions `Λ[n + 1, i] ⟶ Δ[n + 1]`: the generating trivial cofibrations J of the
 Kan–Quillen model structure. -/
 def horns : HornIndex → Arrow SSet.{u} :=
-  fun ⟨n,i⟩ => Arrow.mk Λ[n+1,i].ι
+  fun ⟨n, i⟩ => Arrow.mk Λ[n + 1, i].ι
 
 /-- The boundary inclusions `∂Δ[n] ⟶ Δ[n]`: the generating cofibrations I of the Kan–Quillen
 model structure. -/
@@ -155,9 +155,9 @@ theorem horns_iff (p : Arrow SSet.{u}) :
   · intro h X Y j hj
     simp only [J, MorphismProperty.iSup_iff] at hj
     obtain ⟨n, ⟨i⟩⟩ := hj
-    exact h ⟨n,i⟩
+    exact h ⟨n, i⟩
   · intro h k
-    rcases k with ⟨n,i⟩
+    rcases k with ⟨n, i⟩
     exact h _ (horn_ι_mem_J (n + 1) i)
 
 /-- An arrow admits chosen fillers against all boundary inclusions if and only if it is a trivial

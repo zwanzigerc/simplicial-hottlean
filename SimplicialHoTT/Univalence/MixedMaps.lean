@@ -87,7 +87,7 @@ lemma bodies_subst (σ : Δ ⟶ Γ) (T : F.Ty (D.model.ext A)) (T' : F.Ty (D.mod
     (hf : f'.val = σ ≫ f.val) :
     (D.bodies F P (σ ≫ A) T' f').val = D.model.substWk σ A ≫ (D.bodies F P A T f).val := by
   subst T'
-  obtain ⟨f',hf'⟩ := f'
+  obtain ⟨f', hf'⟩ := f'
   change f' = σ ≫ f.val at hf
   subst f'
   exact P.unLam_comp σ rfl f.val f.property

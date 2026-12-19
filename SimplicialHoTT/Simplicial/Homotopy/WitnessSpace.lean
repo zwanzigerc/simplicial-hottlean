@@ -161,11 +161,11 @@ private def rightAt : obj q (forget w) ⟶ X where
     · rfl
 
 private def leftPath : obj p (forget w) ⊗ Δ[1] ⟶ X where
-  app n := ↾fun z => z.1.1.1.H.homotopy.h.app n (⟨(gen n, z.1.1.2), z.1.2⟩,z.2)
+  app n := ↾fun z => z.1.1.1.H.homotopy.h.app n (⟨(gen n, z.1.1.2), z.1.2⟩, z.2)
   naturality n m i := by
     apply ConcreteCategory.hom_ext
     intro z
-    let v : (obj p z.1.1.1.base ⊗ Δ[1]).obj n := (⟨(gen n, z.1.1.2), z.1.2⟩,z.2)
+    let v : (obj p z.1.1.1.base ⊗ Δ[1]).obj n := (⟨(gen n, z.1.1.2), z.1.2⟩, z.2)
     have h := z.1.1.1.H.homotopy.h.naturality_apply i v
     refine Eq.trans ?_ h
     apply congrArg (fun v => z.1.1.1.H.homotopy.h.app m v)
@@ -176,11 +176,11 @@ private def leftPath : obj p (forget w) ⊗ Δ[1] ⟶ X where
     · rfl
 
 private def rightPath : obj q (forget w) ⊗ Δ[1] ⟶ Y where
-  app n := ↾fun z => z.1.1.1.K.homotopy.h.app n (⟨(gen n, z.1.1.2), z.1.2⟩,z.2)
+  app n := ↾fun z => z.1.1.1.K.homotopy.h.app n (⟨(gen n, z.1.1.2), z.1.2⟩, z.2)
   naturality n m i := by
     apply ConcreteCategory.hom_ext
     intro z
-    let v : (obj q z.1.1.1.base ⊗ Δ[1]).obj n := (⟨(gen n, z.1.1.2), z.1.2⟩,z.2)
+    let v : (obj q z.1.1.1.base ⊗ Δ[1]).obj n := (⟨(gen n, z.1.1.2), z.1.2⟩, z.2)
     have h := z.1.1.1.K.homotopy.h.naturality_apply i v
     refine Eq.trans ?_ h
     apply congrArg (fun v => z.1.1.1.K.homotopy.h.app m v)

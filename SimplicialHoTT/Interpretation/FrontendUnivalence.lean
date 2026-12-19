@@ -34,8 +34,8 @@ universe v
 /-- Derive the entire statement without any prior assumption about the comparison. -/
 theorem statement_wf (E : Axioms Lean.Name) : E ∣ [] ⊢[1] univalenceType raw := by
   have u : E ∣ [] ⊢[1] .univ 0 := .univ .nil (by decide)
-  have v : E ∣ [(.univ 0,1)] ⊢[1] .univ 0 := .univ (.snoc .nil u) (by decide)
-  let Γ : Ctx Lean.Name := [(.univ 0,1), (.univ 0,1)]
+  have v : E ∣ [(.univ 0, 1)] ⊢[1] .univ 0 := .univ (.snoc .nil u) (by decide)
+  let Γ : Ctx Lean.Name := [(.univ 0, 1), (.univ 0, 1)]
   have ctx : WfCtx E Γ := .snoc v.wf_ctx v
   have a : E ∣ Γ ⊢[1] .bvar 1 : .univ 0 := .bvar ctx (.succ _ (.zero ..))
   have b : E ∣ Γ ⊢[1] .bvar 0 : .univ 0 := .bvar ctx (.zero ..)
@@ -68,7 +68,7 @@ theorem signature_wf : signature.Wf := by
 def witness : Expr Lean.Name := .ax name (univalenceType raw)
 
 theorem witness_wf : signature ∣ [] ⊢[1] witness : univalenceType raw :=
-  WfTm.ax (c := name) (Al := ⟨(univalenceType raw,1),
+  WfTm.ax (c := name) (Al := ⟨(univalenceType raw, 1),
     (statement_wf signature).isClosed, by decide⟩) .nil rfl (statement_wf signature)
 
 variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))

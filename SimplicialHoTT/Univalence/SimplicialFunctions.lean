@@ -98,7 +98,7 @@ lemma bodies_subst (σ : Δ ⟶ Γ) (T : M.Ty (M.U.ext A)) (T' : M.Ty (M.U.ext (
     (hf : f'.val = σ ≫ f.val) :
     (M.bodies (σ ≫ A) T' f').val = M.U.substWk σ A ≫ (M.bodies A T f).val := by
   subst T'
-  obtain ⟨f',hf'⟩ := f'
+  obtain ⟨f', hf'⟩ := f'
   change f' = σ ≫ f.val at hf
   subst f'
   exact M.pi.unLam_comp σ rfl f.val f.property

@@ -25,7 +25,7 @@ open scoped SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT.ClanPresentation
 universe v
-variable {X Y : SSet.{v+1}} {U V : Over X}
+variable {X Y : SSet.{v + 1}} {U V : Over X}
 
 /-- When `T` is degreewise `v`-small and `g.left` is bounded, the maps `f : T ⟶ U` over `X` with
 `f ≫ g = k` form a `v`-small type: maps out of a degreewise small test object lifting one
@@ -59,7 +59,7 @@ theorem bounded_pi_map (p : X ⟶ Y) (P : Over X ⥤ Over Y) (adj : Over.pullbac
   let T := (Over.pullback p).obj (Over.mk a)
   have ht : ∀ m, Small.{v} (T.left.obj m) := by
     intro m
-    have : Small.{v} ((SSet.stdSimplex.{v+1}.obj n.unop).obj m) :=
+    have : Small.{v} ((SSet.stdSimplex.{v + 1}.obj n.unop).obj m) :=
       small_map SSet.stdSimplex.objEquiv
     have hs := (smallKan_baseChange (IsPullback.of_hasPullback a p).flip hp).2 m
     exact small_map (Equiv.sigmaFiberEquiv (fun x => (pullback.fst a p).app m x)).symm

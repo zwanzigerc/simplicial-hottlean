@@ -64,8 +64,8 @@ private theorem eq_of_components [Mono x] [Mono y] {l : S ⟶ T} (d : BiInverse 
     (z : Σ f : S ⟶ T, BiInverse r s f) (h : z.1 ≫ y = l ≫ y)
     (hL : z.2.leftInv ≫ x = d.leftInv ≫ x) (hR : z.2.rightInv ≫ x = d.rightInv ≫ x)
     (hC : z.2.left.homotopy.h ≫ x = d.left.homotopy.h ≫ x)
-    (hD : z.2.right.homotopy.h ≫ y = d.right.homotopy.h ≫ y) : z = ⟨l,d⟩ := by
-  rcases z with ⟨m,e⟩
+    (hD : z.2.right.homotopy.h ≫ y = d.right.homotopy.h ≫ y) : z = ⟨l, d⟩ := by
+  rcases z with ⟨m, e⟩
   have he : m = l := (cancel_mono y).mp h
   subst m
   have : e = d := BiInverse.ext ((cancel_mono x).mp hL) ((cancel_mono x).mp hR)
@@ -86,22 +86,22 @@ theorem extend [Fibration p] [Fibration q] [Mono x] [Mono y]
     (ea : i ≫ a = a₀) (eb : i ≫ b = b₀) (ex : x ≫ u = u₀) (ey : y ≫ v' = v₀)
     (e : A ⟶ W.W) (he : e ≫ W.pair = prod.lift a₀ b₀)
     {l : S ⟶ T} [WeakEquivalence l] (d : BiInverse r s l)
-    (hd : W.decode hS hT ⟨e,he⟩ = ⟨l,d⟩)
+    (hd : W.decode hS hT ⟨e, he⟩ = ⟨l, d⟩)
     {f : X ⟶ Y} (over : f ≫ q = p) [WeakEquivalence f] (hl : IsPullback x l f y) :
     ∃ w : B ⟶ W.W, i ≫ w = e ∧ w ≫ W.pair = prod.lift a b := by
-  obtain ⟨D,hL,hR,hC,hD⟩ := extendData hx hy over hl d
-  let w := (W.decode hX hY).symm ⟨f,D⟩
+  obtain ⟨D, hL, hR, hC, hD⟩ := extendData hx hy over hl d
+  let w := (W.decode hX hY).symm ⟨f, D⟩
   let t : {w : A ⟶ W.W // w ≫ W.pair = prod.lift a₀ b₀} :=
     ⟨i ≫ w.val, by rw [Category.assoc, w.property, prod.comp_lift, ea, eb]⟩
   have h := W.natural hS hT hX hY t w i x y ex hx.w ey hy.w rfl
   dsimp only [w] at h
   rw [Equiv.apply_symm_apply] at h
   refine ⟨w.val, ?_, w.property⟩
-  show t.val = (⟨e,he⟩ : {a : A ⟶ W.W // a ≫ W.pair = prod.lift a₀ b₀}).val
+  change t.val = (⟨e, he⟩ : {a : A ⟶ W.W // a ≫ W.pair = prod.lift a₀ b₀}).val
   apply congrArg Subtype.val
   apply (W.decode hS hT).injective
   rw [hd]
-  obtain ⟨m,n,o,c,k⟩ := h
+  obtain ⟨m, n, o, c, k⟩ := h
   exact eq_of_components d _ (m.trans hl.w) (n.trans hL.symm)
     (o.trans hR.symm) (c.trans hC.symm) (k.trans hD.symm)
 

@@ -43,7 +43,7 @@ run_cmd do
 
 /- The results that the bridge modules used to print, checked against the allowlist. -/
 -- Bridge.Clan
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.sliceEquivalence
   SimplicialHoTT.PR178.nativeHomEquiv_right
   SimplicialHoTT.PR178.nativeIsPushforward
@@ -51,42 +51,42 @@ run_cmd do
   SimplicialHoTT.PR178.kanPiClan
   SimplicialHoTT.PR178.kanBeckChevalley
 -- Bridge.Frontend
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.frontend_wf
   SimplicialHoTT.PR178.frontend_sound
   SimplicialHoTT.PR178.toEquiv_agreement
   SimplicialHoTT.PR178.univalence_value
 -- Bridge.GenericFrontend
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.Generic.frontend_wf
   SimplicialHoTT.PR178.Generic.frontend_sound
   SimplicialHoTT.PR178.Generic.toEquiv_agreement
   SimplicialHoTT.PR178.Generic.univalence_value
 -- Bridge.Identity
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.idIntro_roundtrip
   SimplicialHoTT.PR178.idElim_roundtrip
   SimplicialHoTT.PR178.idSeq_roundtrip
 -- Bridge.Interpretation
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.Generic.core_sound
   SimplicialHoTT.PR178.core_sound
 -- Bridge.Lift
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.lift_wf
   SimplicialHoTT.PR178.lift_ctx
   SimplicialHoTT.PR178.lift_type
   SimplicialHoTT.PR178.lift_term
 -- Bridge.PiSigma
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.piSeq_roundtrip
   SimplicialHoTT.PR178.sigSeq_roundtrip
 -- Bridge.Polynomial
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.polynomialIso
   SimplicialHoTT.PR178.polynomialIso_mk
 -- Bridge.Tower
-#assert_standard_axioms
+assert_standard_axioms
   SimplicialHoTT.PR178.naturalModel
   SimplicialHoTT.PR178.classified_iff
   SimplicialHoTT.PR178.forget_embedding

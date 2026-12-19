@@ -29,7 +29,7 @@ complexes (the instance `polynomials`), and `map_eq` computes it on maps.
 
 The polynomial functor is supplied through `HasPolynomials`
 (`SimplicialHoTT.NaturalModel.PolynomialCore`), not through HoTTLean's `UvPoly`, because the
-objects of `Kan.{v}` live in `Type (v+1)` while its morphisms live in `Type v`. `docs/PR178.md`
+objects of `Kan.{v}` live in `Type (v + 1)` while its morphisms live in `Type v`. `docs/PR178.md`
 pairs these polynomial functors with the `UvPoly` of HoTTLean pull request #178.
 -/
 

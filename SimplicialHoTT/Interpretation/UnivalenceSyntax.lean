@@ -47,13 +47,13 @@ variable {χ : Type*} {E : Axioms χ} {Γ : Ctx χ} {A B f : Expr χ}
 
 /-- Typing of `Binder.body`: for `f : Π (x : A), B` at levels 1 and 1, `body B f` has type `B` in
 the context extended by `x : A`. -/
-theorem body_wf (ha : E ∣ Γ ⊢[1] A) (hb : E ∣ (A,1) :: Γ ⊢[1] B)
-    (hf : E ∣ Γ ⊢[1] f : .pi 1 1 A B) : E ∣ (A,1) :: Γ ⊢[1] body B f : B := by
+theorem body_wf (ha : E ∣ Γ ⊢[1] A) (hb : E ∣ (A, 1) :: Γ ⊢[1] B)
+    (hf : E ∣ Γ ⊢[1] f : .pi 1 1 A B) : E ∣ (A, 1) :: Γ ⊢[1] body B f : B := by
   have h := WfTm.app' (ha.subst (.wk ha)) (hb.subst (.up (.wk ha) ha))
     (hf.subst (.wk ha)) (.bvar (ha.wf_ctx.snoc ha) (.zero ..))
   convert h using 1
-  autosubst
-  rfl
+  · autosubst
+  · rfl
 
 end Binder
 
@@ -99,9 +99,9 @@ def theory : Axioms Symbol
   | .univalence => some ⟨(univalenceType, 1), by decide +kernel, by decide⟩
 
 /-- The context `(A : U₀)` of one code. -/
-abbrev one : Ctx Symbol := [(.univ 0,1)]
+abbrev one : Ctx Symbol := [(.univ 0, 1)]
 /-- The context `(A : U₀) (B : U₀)` of two codes. -/
-abbrev two : Ctx Symbol := (.univ 0,1) :: one
+abbrev two : Ctx Symbol := (.univ 0, 1) :: one
 
 theorem u₀ : theory ∣ [] ⊢[1] .univ 0 := .univ .nil (by decide)
 theorem u₁ : theory ∣ one ⊢[1] .univ 0 := .univ (.snoc .nil u₀) (by decide)
@@ -121,7 +121,7 @@ theorem function_wf : theory ∣ two ⊢[1] functionType :=
   arrow_wf source_wf target_wf
 
 theorem comparison_wf : theory ∣ [] ⊢[1] comparison : comparisonType :=
-  WfTm.ax (c := Symbol.comparison) (Al := ⟨(comparisonType,1), by decide +kernel, by decide⟩)
+  WfTm.ax (c := Symbol.comparison) (Al := ⟨(comparisonType, 1), by decide +kernel, by decide⟩)
     .nil rfl (.pi' u₀ (.pi' u₁ function_wf))
 
 theorem applied_wf : theory ∣ two ⊢[1] applied : functionType :=
@@ -131,7 +131,7 @@ theorem claim_wf : theory ∣ two ⊢[1] claim :=
   MixedPredicate.wf source_wf target_wf applied_wf
 
 theorem witness_wf : theory ∣ [] ⊢[1] witness : univalenceType :=
-  WfTm.ax (c := Symbol.univalence) (Al := ⟨(univalenceType,1), by decide +kernel, by decide⟩)
+  WfTm.ax (c := Symbol.univalence) (Al := ⟨(univalenceType, 1), by decide +kernel, by decide⟩)
     .nil rfl (.pi' u₀ (.pi' u₁ claim_wf))
 
 /-- The witness applied to the two code variables, a term of `claim` in the context `two`

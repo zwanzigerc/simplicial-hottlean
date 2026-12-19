@@ -95,10 +95,10 @@ theorem classified_iff {E B : O.FullSubcategory} (q : E ⟶ B) :
     Classified (M.asUniverse p hY hp) q ↔
       ∃ (χ : B.obj ⟶ Y) (t : E.obj ⟶ X), IsPullback t q.hom p χ := by
   constructor
-  · rintro ⟨χ,t,h⟩
+  · rintro ⟨χ, t, h⟩
     let U := M.asUniverse p hY hp
     let e := (U.cartesian χ).isoIsPullback _ _ h
-    refine ⟨χ.hom,t.hom,?_⟩
+    refine ⟨χ.hom, t.hom, ?_⟩
     have H : IsPullback (O.ι.map (U.var χ)) (O.ι.map (U.disp χ)) p χ.hom :=
       IsPullback.of_hasPullback p χ.hom
     refine H.of_iso (O.ι.mapIso e) (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
@@ -108,7 +108,7 @@ theorem classified_iff {E B : O.FullSubcategory} (q : E ⟶ B) :
       exact congrArg (fun a => a.hom) ((U.cartesian χ).isoIsPullback_hom_snd _ _ h).symm
     · simp
     · simp
-  · rintro ⟨χ,t,h⟩
+  · rintro ⟨χ, t, h⟩
     exact ⟨ObjectProperty.homMk χ, ObjectProperty.homMk t, IsPullback.of_map_of_faithful O.ι h⟩
 
 end PiClan

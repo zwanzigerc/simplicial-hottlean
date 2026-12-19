@@ -54,7 +54,7 @@ def Contr (X : Type) : Type :=
 
 def singleton (X : Type) (x : X) : Contr (Σ y, Identity x y) :=
   ⟨⟨x, .rfl₀⟩, fun z =>
-    @Identity.rec X x (fun y h => Identity (⟨x, .rfl₀⟩ : Σ y, Identity x y) ⟨y,h⟩)
+    @Identity.rec X x (fun y h => Identity (⟨x, .rfl₀⟩ : Σ y, Identity x y) ⟨y, h⟩)
       .rfl₀ z.1 z.2⟩
 
 def ap {X Y : Type} (f : X → Y) {x y : X} (p : Identity x y) :
@@ -77,8 +77,8 @@ def post (univalence : UA) (X Y : Type) (e : Σ (p : X → Y), isEquiv₀₀ p) 
 
 def projEquiv (A : Type) (B : A → Type) (c : ∀ a, Contr (B a)) :
     isEquiv₀₀ (fun z : Σ a, B a => z.1) :=
-  ⟨fun a => ⟨a,(c a).1⟩, fun a => ⟨a,(c a).1⟩,
-    fun z => ap (fun y : B z.1 => (⟨z.1,y⟩ : Σ a, B a)) ((c z.1).2 z.2),
+  ⟨fun a => ⟨a, (c a).1⟩, fun a => ⟨a, (c a).1⟩,
+    fun z => ap (fun y : B z.1 => (⟨z.1, y⟩ : Σ a, B a)) ((c z.1).2 z.2),
     fun _ => .rfl₀⟩
 
 def fromGraph (A : Type) (B : A → Type)
@@ -89,7 +89,7 @@ def fromGraph (A : Type) (B : A → Type)
 
 def weakFunext (univalence : UA) (A : Type) (B : A → Type) (c : ∀ a, Contr (B a)) :
     Contr ((a : A) → B a) :=
-  retract (fromGraph A B) (fun f => ⟨fun a => ⟨a,f a⟩, .rfl₀⟩) (fun _ => .rfl₀)
+  retract (fromGraph A B) (fun f => ⟨fun a => ⟨a, f a⟩, .rfl₀⟩) (fun _ => .rfl₀)
     (post univalence (Σ a, B a) A ⟨fun z => z.1, projEquiv A B c⟩ A (fun x => x))
 
 def Total {A : Type} {B : A → Type} (f : (a : A) → B a) : Type :=
@@ -98,7 +98,7 @@ def Total {A : Type} {B : A → Type} (f : (a : A) → B a) : Type :=
 def totalContr (univalence : UA) {A : Type} {B : A → Type} (f : (a : A) → B a) : Contr (Total f) :=
   retract (fun k : (a : A) → Σ b : B a, Identity (f a) b =>
       (⟨fun a => (k a).1, fun a => (k a).2⟩ : Total f))
-    (fun z a => ⟨z.1 a,z.2 a⟩) (fun _ => .rfl₀)
+    (fun z a => ⟨z.1 a, z.2 a⟩) (fun _ => .rfl₀)
     (weakFunext univalence A (fun a => Σ b : B a, Identity (f a) b)
         (fun a => singleton (B a) (f a)))
 
@@ -115,7 +115,7 @@ def base {A : Type} {B : A → Type} (f : (a : A) → B a) : Total f :=
 
 def ext (univalence : UA) {A : Type} {B : A → Type} {f g : (a : A) → B a}
     (h : ∀ a, Identity (f a) (g a)) : Identity f g :=
-  ap (fun z : Total f => z.1) (paths (totalContr univalence f) (base f) ⟨g,h⟩)
+  ap (fun z : Total f => z.1) (paths (totalContr univalence f) (base f) ⟨g, h⟩)
 
 def left (univalence : UA) {A : Type} {B : A → Type} {f g : (a : A) → B a}
     (p : Identity f g) : Identity (ext univalence (happly p)) p :=
@@ -127,7 +127,7 @@ def right (univalence : UA) {A : Type} {B : A → Type} {f g : (a : A) → B a}
     (h : ∀ a, Identity (f a) (g a)) : Identity (happly (ext univalence h)) h :=
   @Identity.rec (Total f) (base f)
     (fun z q => Identity (happly (ap (fun w : Total f => w.1) q)) z.2)
-    .rfl₀ ⟨g,h⟩ (paths (totalContr univalence f) (base f) ⟨g,h⟩)
+    .rfl₀ ⟨g, h⟩ (paths (totalContr univalence f) (base f) ⟨g, h⟩)
 
 def funext₀₀ (univalence : UA) {A : Type} {B : A → Type} (f g : (a : A) → B a) :
     isEquiv₀₀ (@happly _ _ f g) :=

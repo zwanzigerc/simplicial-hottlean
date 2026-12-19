@@ -1,7 +1,7 @@
 import SimplicialHoTT.Syntax.PredicateSyntax
 
 /-!
-# The four components of the reflexivity branch in isEquiv₀₀_transport₀
+# The four components of the reflexivity branch in `isEquiv₀₀_transport₀`
 
 HoTTLean's `isEquiv₀₀_transport₀` proves by identity elimination that transport along a path is
 an equivalence. In the reflexivity case transport computes to the identity function, and the

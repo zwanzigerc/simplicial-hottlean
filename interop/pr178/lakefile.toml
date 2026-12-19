@@ -9,10 +9,12 @@ rev = "6d952d67be45b20aba6e4dfecdcbc6e520dc7178"
 
 [[lean_lib]]
 name = "Bridge"
+leanOptions = { weak.linter.mathlibStandardSet = true }
 
 [[lean_lib]]
 name = "SimplicialHoTT"
 srcDir = ".lake/model"
+leanOptions = { weak.linter.mathlibStandardSet = true }
 
 [[lean_lib]]
 name = "TauCeti"

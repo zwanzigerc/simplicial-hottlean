@@ -120,7 +120,7 @@ theorem pathTerms_subst (σ : Δ ⟶ Γ) (t : Γ ⟶ D.closed.restrict.Tm)
     (ht : t ≫ D.closed.restrict.tp = D.idIntro.Id a b ha hb) :
     (D.pathTerms (A := σ ≫ A) (σ ≫ a) (σ ≫ b) (by simp [ha]) (by simp [hb])
       ⟨σ ≫ t, by rw [Category.assoc, ht, D.idIntro.Id_comp σ a b ha hb]⟩).val =
-    σ.hom ▷ Δ[1] ≫ (D.pathTerms a b ha hb ⟨t,ht⟩).val :=
+    σ.hom ▷ Δ[1] ≫ (D.pathTerms a b ha hb ⟨t, ht⟩).val :=
   D.pathType.unpath_comp σ.hom a.hom b.hom (congrArg (fun k => k.hom) ha)
     (congrArg (fun k => k.hom) hb) t.hom (congrArg (fun k => k.hom) ht)
 
@@ -128,7 +128,7 @@ end PathDisplay
 
 /-- The display of a presentation, with its universal family and the path type
 `Presentation.pathType`, as a `PathDisplay`. -/
-def Presentation.display (D : Presentation.{v}) : PathDisplay.{v+1} :=
+def Presentation.display (D : Presentation.{v}) : PathDisplay.{v + 1} :=
   ⟨_, _, D.ambient.tp, D.small_tp.1, D.closed, D.pathType⟩
 
 end SimplicialHoTT
@@ -137,7 +137,7 @@ end
 
 namespace SimplicialHoTT.Presentation
 universe v
-variable (D : Presentation.{v}) {Γ Δ : Kan.{v+1}}
+variable (D : Presentation.{v}) {Γ Δ : Kan.{v + 1}}
   {A : Γ ⟶ D.closed.restrict.Ty} (a b : Γ ⟶ D.closed.restrict.Tm)
   (ha : a ≫ D.closed.restrict.tp = A) (hb : b ≫ D.closed.restrict.tp = A)
 
@@ -162,7 +162,7 @@ theorem pathTerms_subst (σ : Δ ⟶ Γ) (t : Γ ⟶ D.closed.restrict.Tm)
     (ht : t ≫ D.closed.restrict.tp = D.idIntro.Id a b ha hb) :
     (D.pathTerms (A := σ ≫ A) (σ ≫ a) (σ ≫ b) (by simp [ha]) (by simp [hb])
       ⟨σ ≫ t, by rw [Category.assoc, ht, D.idIntro.Id_comp σ a b ha hb]⟩).val =
-    σ.hom ▷ Δ[1] ≫ (D.pathTerms a b ha hb ⟨t,ht⟩).val :=
+    σ.hom ▷ Δ[1] ≫ (D.pathTerms a b ha hb ⟨t, ht⟩).val :=
   D.display.pathTerms_subst a b ha hb σ t ht
 
 end SimplicialHoTT.Presentation

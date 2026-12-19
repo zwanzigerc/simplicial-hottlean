@@ -28,10 +28,10 @@ universe v
 
 private def fibre {X : Type*} {Y : X → Type*} {Z : Type*} (e : Z ≃ Σ x : X, Y x) (x : X) :
     Y x ≃ {z : Z // (e z).1 = x} where
-  toFun y := ⟨e.symm ⟨x,y⟩, by rw [Equiv.apply_symm_apply]⟩
+  toFun y := ⟨e.symm ⟨x, y⟩, by rw [Equiv.apply_symm_apply]⟩
   invFun z := z.property ▸ (e z.val).2
   left_inv y := by
-    change Eq.rec (motive := fun a _ => Y a) (e (e.symm ⟨x,y⟩)).2 _ = y
+    change Eq.rec (motive := fun a _ => Y a) (e (e.symm ⟨x, y⟩)).2 _ = y
     generalize_proofs h
     revert h
     rw [Equiv.apply_symm_apply]
@@ -41,8 +41,8 @@ private def fibre {X : Type*} {Y : X → Type*} {Z : Type*} (e : Z ≃ Σ x : X,
     apply e.injective
     rw [Equiv.apply_symm_apply]
     exact (show ∀ (w : Σ t : X, Y t) (h : w.1 = x),
-      (⟨x,h ▸ w.2⟩ : Σ t : X, Y t) = w from by
-        rintro ⟨a,b⟩ h
+      (⟨x, h ▸ w.2⟩ : Σ t : X, Y t) = w from by
+        rintro ⟨a, b⟩ h
         change a = x at h
         subst a
         rfl) (e z.val) z.property
@@ -59,7 +59,7 @@ def isEquivFibre :
 
 theorem isEquivFibre_val (z : M.Tm (M.isEquivCode A C f)) :
     (B.isEquivFibre A C f z).val =
-      M.interpretation.compare B.witnesses A C ((M.split A C).symm ⟨f,z⟩) := by
+      M.interpretation.compare B.witnesses A C ((M.split A C).symm ⟨f, z⟩) := by
   change (B.witnesses.decode _ _).symm _ =
     (B.witnesses.decode _ _).symm (M.readEquiv A C _)
   rw [M.readEquiv_pair]

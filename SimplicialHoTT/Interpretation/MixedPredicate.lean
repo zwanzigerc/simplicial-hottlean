@@ -162,8 +162,8 @@ theorem rightLaw_mem :
 
 include ha hb hf hg hh in
 theorem laws_mem :
-    (K.lowerPair D).laws.code ⟨⟨⟨(a,b),F⟩,G⟩,H⟩ ∈ I.ofType Γ 1 (laws 1 0 A B f g h) hi := by
-  let z : (K.lowerPair D).inverse₂.Tm.obj (Opposite.op Γ.1) := ⟨⟨⟨(a,b),F⟩,G⟩,H⟩
+    (K.lowerPair D).laws.code ⟨⟨⟨(a, b), F⟩, G⟩, H⟩ ∈ I.ofType Γ 1 (laws 1 0 A B f g h) hi := by
+  let z : (K.lowerPair D).inverse₂.Tm.obj (Opposite.op Γ.1) := ⟨⟨⟨(a, b), F⟩, G⟩, H⟩
   let X := (K.lowerPair D).leftLaw.code z
   have hr : ((K.lowerPair D).rightLaw.pull (K.lowerPair D).leftLaw.proj).code
       ((K.lowerPair D).leftLaw.generic z) ∈
@@ -176,9 +176,9 @@ theorem laws_mem :
 
 include ha hb hf hg in
 theorem secondInverse_mem :
-    (K.lowerPair D).secondInverse.code ⟨⟨(a,b),F⟩,G⟩ ∈
+    (K.lowerPair D).secondInverse.code ⟨⟨(a, b), F⟩, G⟩ ∈
       I.ofType Γ 1 (secondInverse 1 0 A B f g) hi := by
-  let z := (K.lowerPair D).inverse₂.generic (Γ := Γ.1) ⟨⟨(a,b),F⟩,G⟩
+  let z := (K.lowerPair D).inverse₂.generic (Γ := Γ.1) ⟨⟨(a, b), F⟩, G⟩
   let X := (K.lowerPair D).back a b
   have hh := laws_mem K D I (Γ := Γ.snoc hi X)
     (a := (D 1).model.disp X ≫ a) (b := (D 1).model.disp X ≫ b)
@@ -195,7 +195,7 @@ bi-inverse data, for any source `a`, target `b` and function `F` that interpret 
 `f`. -/
 theorem mem :
     (K.lowerPair D).isEquivCode a b F ∈ I.ofType Γ 1 (predicate A B f) hi := by
-  let z := (K.lowerPair D).inverse₁.generic (Γ := Γ.1) ⟨(a,b),F⟩
+  let z := (K.lowerPair D).inverse₁.generic (Γ := Γ.1) ⟨(a, b), F⟩
   let X := (K.lowerPair D).back a b
   have hg := secondInverse_mem K D I (Γ := Γ.snoc hi X)
     (a := (D 1).model.disp X ≫ a) (b := (D 1).model.disp X ≫ b)

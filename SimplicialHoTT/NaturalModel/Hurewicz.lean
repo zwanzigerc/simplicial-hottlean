@@ -363,7 +363,7 @@ lemma unpath_tp' {Γ} {A : Γ ⟶ U0.Ty} (a0 a1 : Γ ⟶ U0.Tm) (a0_tp : a0 ≫ 
     P0.unpath a0 a1 a0_tp a1_tp p p_tp ≫ U0.tp = cyl.π.app _ ≫ A :=
   unpath_tp ..
 
-@[reassoc (attr := simp)]
+@[simp, reassoc]
 lemma unpath_path' {Γ} {A : Γ ⟶ U0.Ty} (a0 a1 : Γ ⟶ U0.Tm) (p : cyl.I.obj Γ ⟶ U0.Tm)
     (p_tp : p ≫ U0.tp = cyl.π.app Γ ≫ A) (δ0_p : cyl.δ0.app Γ ≫ p = a0)
     (δ1_p : cyl.δ1.app Γ ≫ p = a1) :
@@ -371,7 +371,7 @@ lemma unpath_path' {Γ} {A : Γ ⟶ U0.Ty} (a0 a1 : Γ ⟶ U0.Tm) (p : cyl.I.obj
     (P0.path p p_tp) (P0.path_tp a0 a1 p p_tp δ0_p δ1_p) = p :=
   P0.unpath_path a0 a1 p p_tp δ0_p δ1_p
 
-@[reassoc (attr := simp)]
+@[simp, reassoc]
 lemma path_unpath' {Γ} {A : Γ ⟶ U0.Ty} (a0 a1 : Γ ⟶ U0.Tm) (a0_tp : a0 ≫ U0.tp = A)
     (a1_tp : a1 ≫ U0.tp = A) (p : Γ ⟶ U0.Tm) (p_tp : p ≫ U0.tp = P0.Path a0 a1 a0_tp a1_tp) :
     P0.path (A := A) (P0.unpath a0 a1 a0_tp a1_tp p p_tp) (P0.unpath_tp ..) = p :=
@@ -623,7 +623,11 @@ lemma I_map_I_map_reflInst_comp_connection [hrwcz0.IsUniform] [hrwcz0.IsNormal] 
     (cyl.I.map (P0.polymorphicIdIntro.reflInst a a_tp) ≫ P0.substConsEv a a_tp ≫ U0.disp A ≫ A)
     (cyl.I.map (P0.polymorphicIdIntro.reflInst a a_tp) ≫ P0.substConsEv a a_tp ≫ U0.disp A ≫ a)
     (cyl.I.map (P0.polymorphicIdIntro.reflInst a a_tp) ≫ P0.substConsEv a a_tp ≫ U0.var A)
-    <;> simp [a_tp, ← unpath_comp, reflInst, motiveInst]
+    <;> simp only [Functor.id_obj, Category.assoc, Category.id_comp, NatTrans.naturality_assoc,
+        Functor.id_map, a_tp, motiveCtx, weakenId, reflInst, motiveInst, polymorphicIdIntro_refl,
+        substConsEv_disp_assoc, substConsEv_var, substCons_disp_assoc, substCons_var,
+        ← unpath_comp, δ0_π'_app_assoc, δ1_π'_app_assoc, unpath_path', path_unpath', unpath_tp',
+        δ0_unpath', δ1_unpath']
   erw [I_map_reflInst_comp_connectionLift]
 
 /-- The homotopy `symmConnection`, the symmetrically flipped homotopy `j i ⊢ χ i j` of
@@ -772,7 +776,8 @@ lemma δ0_substConnection : cyl.δ0.app _ ≫ P0.substConnection hrwcz0 a a_tp =
 
 @[reassoc (attr := simp)]
 lemma δ1_substConnection : cyl.δ1.app _ ≫ P0.substConnection hrwcz0 a a_tp = 𝟙 _ := by
-  simp [substConnection]
+  simp only [weakenId, Functor.id_obj, motiveCtx, substConnection, comp_substCons,
+    δ1_π'_app_assoc, δ1_pathSymmConnection]
   apply (disp_pullback ..).hom_ext
   · simp only [substCons_var, Category.id_comp]
   · apply (disp_pullback ..).hom_ext

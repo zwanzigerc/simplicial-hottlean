@@ -49,7 +49,7 @@ uaderiv def Contr (X : Type) : Type :=
 
 uaderiv def singleton (X : Type) (x : X) : Contr (Σ y, Identity x y) :=
   ⟨⟨x, .rfl₀⟩, fun z =>
-    @Identity.rec X x (fun y h => Identity (⟨x, .rfl₀⟩ : Σ y, Identity x y) ⟨y,h⟩)
+    @Identity.rec X x (fun y h => Identity (⟨x, .rfl₀⟩ : Σ y, Identity x y) ⟨y, h⟩)
       .rfl₀ z.1 z.2⟩
 
 uaderiv def ap {X Y : Type} (f : X → Y) {x y : X} (p : Identity x y) :
@@ -77,8 +77,8 @@ uaderiv def post (X Y : Type) (e : Σ (p : X → Y), isEquiv₀₀ p) : Post X Y
 
 uaderiv def projEquiv (A : Type) (B : A → Type) (c : ∀ a, Contr (B a)) :
     isEquiv₀₀ (fun z : Σ a, B a => z.1) :=
-  ⟨fun a => ⟨a,(c a).1⟩, fun a => ⟨a,(c a).1⟩,
-    fun z => ap (fun y : B z.1 => (⟨z.1,y⟩ : Σ a, B a)) ((c z.1).2 z.2),
+  ⟨fun a => ⟨a, (c a).1⟩, fun a => ⟨a, (c a).1⟩,
+    fun z => ap (fun y : B z.1 => (⟨z.1, y⟩ : Σ a, B a)) ((c z.1).2 z.2),
     fun _ => .rfl₀⟩
 
 uaderiv def fromGraph (A : Type) (B : A → Type)
@@ -89,7 +89,7 @@ uaderiv def fromGraph (A : Type) (B : A → Type)
 
 uaderiv def weakFunext (A : Type) (B : A → Type) (c : ∀ a, Contr (B a)) :
     Contr ((a : A) → B a) :=
-  retract (fromGraph A B) (fun f => ⟨fun a => ⟨a,f a⟩, .rfl₀⟩) (fun _ => .rfl₀)
+  retract (fromGraph A B) (fun f => ⟨fun a => ⟨a, f a⟩, .rfl₀⟩) (fun _ => .rfl₀)
     (post (Σ a, B a) A ⟨fun z => z.1, projEquiv A B c⟩ A (fun x => x))
 
 uaderiv def Total {A : Type} {B : A → Type} (f : (a : A) → B a) : Type :=
@@ -98,7 +98,7 @@ uaderiv def Total {A : Type} {B : A → Type} (f : (a : A) → B a) : Type :=
 uaderiv def totalContr {A : Type} {B : A → Type} (f : (a : A) → B a) : Contr (Total f) :=
   retract (fun k : (a : A) → Σ b : B a, Identity (f a) b =>
       (⟨fun a => (k a).1, fun a => (k a).2⟩ : Total f))
-    (fun z a => ⟨z.1 a,z.2 a⟩) (fun _ => .rfl₀)
+    (fun z a => ⟨z.1 a, z.2 a⟩) (fun _ => .rfl₀)
     (weakFunext A (fun a => Σ b : B a, Identity (f a) b) (fun a => singleton (B a) (f a)))
 
 uaderiv def cancel {X : Type} {x y : X} (p : Identity x y) :
@@ -114,7 +114,7 @@ uaderiv def base {A : Type} {B : A → Type} (f : (a : A) → B a) : Total f :=
 
 uaderiv def ext {A : Type} {B : A → Type} {f g : (a : A) → B a} (c : Contr (Total f))
     (h : ∀ a, Identity (f a) (g a)) : Identity f g :=
-  ap (fun z : Total f => z.1) (paths c (base f) ⟨g,h⟩)
+  ap (fun z : Total f => z.1) (paths c (base f) ⟨g, h⟩)
 
 uaderiv def left {A : Type} {B : A → Type} {f g : (a : A) → B a} (c : Contr (Total f))
     (p : Identity f g) : Identity (ext c (happly p)) p :=
@@ -126,7 +126,7 @@ uaderiv def right {A : Type} {B : A → Type} {f g : (a : A) → B a} (c : Contr
     (h : ∀ a, Identity (f a) (g a)) : Identity (happly (ext c h)) h :=
   @Identity.rec (Total f) (base f)
     (fun z q => Identity (happly (ap (fun w : Total f => w.1) q)) z.2)
-    .rfl₀ ⟨g,h⟩ (paths c (base f) ⟨g,h⟩)
+    .rfl₀ ⟨g, h⟩ (paths c (base f) ⟨g, h⟩)
 
 uaderiv def strong {A : Type} {B : A → Type} (f g : (a : A) → B a) (c : Contr (Total f)) :
     isEquiv₀₀ (@happly _ _ f g) :=

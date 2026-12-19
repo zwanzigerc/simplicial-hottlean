@@ -80,7 +80,7 @@ theorem isEquiv_mem :
   rw [show z ≫ (M).transportMotive =
       (M).isEquivCode (z ≫ (M).src) (z ≫ (M).tgt)
         ((M).along _ _ (M).transportTerm z) from
-      ((M).isEquiv.naturality z ⟨((M).src,(M).tgt),(M).transportTerm⟩).symm]
+      ((M).isEquiv.naturality z ⟨((M).src, (M).tgt), (M).transportTerm⟩).symm]
   exact LowerEquiv.isEquiv_mem K D I _ h.src h.tgt h.transport_mem
 
 /-- At such a path, the proof that transport along `z` is an equivalence
@@ -98,10 +98,10 @@ proof that it is an equivalence interprets `pair x y p`. -/
 theorem pair_mem :
     z ≫ (M).toEquivTerm.val ∈ I.ofTerm Γ 0 (pair x y p) ok₀ := by
   let f := (M).along _ _ (M).transportTerm z
-  let w := (M).isEquiv.reindex z (p := ⟨((M).src,(M).tgt),(M).transportTerm⟩)
+  let w := (M).isEquiv.reindex z (p := ⟨((M).src, (M).tgt), (M).transportTerm⟩)
     (M).transportProof
   have eq := (M).forward.pair_subst (M).isEquiv (M).sigma z
-    (p := ((M).src,(M).tgt)) (q := (z ≫ (M).src,z ≫ (M).tgt)) rfl
+    (p := ((M).src, (M).tgt)) (q := (z ≫ (M).src, z ≫ (M).tgt)) rfl
     (M).transportTerm f (M).transportProof w rfl rfl
   change z ≫ (M).toEquivTerm.val = _ at eq
   rw [eq]

@@ -85,7 +85,7 @@ theorem square (p : X ⟶ B) (a : T ⟶ B) : IsPullback (orig p a) (proj p a) p 
     · exact e
     · exact h
   · intro x t e
-    exact ⟨⟨(t,x),e.symm⟩,rfl,rfl⟩
+    exact ⟨⟨(t, x), e.symm⟩, rfl, rfl⟩
 
 /-- The projection of a test family to the parameter object is a Kan fibration when `p` is. -/
 instance instFibrationSSetProj (p : X ⟶ B) [Fibration p] (a : T ⟶ B) : Fibration (proj p a) :=
@@ -94,7 +94,7 @@ instance instFibrationSSetProj (p : X ⟶ B) [Fibration p] (a : T ⟶ B) : Fibra
 /-- Restriction along a map of parameters `i : S ⟶ T`: a simplex `(s, x)` of the test family over
 `i ≫ a` goes to the simplex `(i s, x)` over `a`. It is a monomorphism when `i` is. -/
 def restrict (p : X ⟶ B) (a : T ⟶ B) (i : S ⟶ T) : obj p (i ≫ a) ⟶ obj p a where
-  app n := ↾fun z => ⟨(i.app n z.1.1, z.1.2),z.2⟩
+  app n := ↾fun z => ⟨(i.app n z.1.1, z.1.2), z.2⟩
   naturality n m j := by
     apply ConcreteCategory.hom_ext
     intro z

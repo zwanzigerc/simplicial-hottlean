@@ -5,7 +5,7 @@ import SimplicialHoTT.Simplicial.Clan.SmallMapPi
 /-!
 # Polynomial Π and Σ for a small-map classifier
 
-A `Presentation` is a universe on the Kan complexes of `SSet.{v+1}` whose classified maps are
+A `Presentation` is a universe on the Kan complexes of `SSet.{v + 1}` whose classified maps are
 exactly the small Kan fibrations, the Kan fibrations with `v`-small fibres (`SmallKan`). For
 presentations `D`, `F` and `G`, we build HoTTLean's polymorphic Π- and Σ-types with domains in
 `D`, families in `F` and values in `G`. Use the chosen extensions of the universal families.
@@ -45,15 +45,15 @@ open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT
 universe v
 
-/-- A universe on the Kan complexes of `SSet.{v+1}` whose classified maps are exactly the small
+/-- A universe on the Kan complexes of `SSet.{v + 1}` whose classified maps are exactly the small
 Kan fibrations, those with `v`-small fibres. Any two presentations therefore have precisely the
 same principal class of displays. -/
 structure Presentation where
   /-- The universe: a Kan fibration between Kan complexes, with chosen pullbacks. -/
-  family : AlgebraicUniverse KanDisplay.{v+1}
+  family : AlgebraicUniverse KanDisplay.{v + 1}
   /-- A map of Kan complexes is a pullback of the universal family `family.tp` exactly when its
   underlying map is a small Kan fibration. -/
-  principal {E B : Kan.{v+1}} (p : E ⟶ B) : Classified family p ↔ SmallKan p.hom
+  principal {E B : Kan.{v + 1}} (p : E ⟶ B) : Classified family p ↔ SmallKan p.hom
 
 namespace Presentation
 
@@ -61,7 +61,7 @@ variable (D F G : Presentation.{v})
 
 /-- The universe of the presentation as a HoTTLean `StructuredUniverse` on Kan contexts, with the
 same chosen pullbacks. -/
-def universeOf : StructuredUniverse KanDisplay.{v+1} where
+def universeOf : StructuredUniverse KanDisplay.{v + 1} where
   Tm := D.family.Tm
   Ty := D.family.Ty
   tp := D.family.tp
@@ -72,7 +72,7 @@ def universeOf : StructuredUniverse KanDisplay.{v+1} where
   morphismProperty := D.family.display
 
 /-- The maps classified by `universeOf` are exactly the small Kan fibrations. -/
-theorem classifies {E B : Kan.{v+1}} (p : E ⟶ B) :
+theorem classifies {E B : Kan.{v + 1}} (p : E ⟶ B) :
     ClassifiedBy p D.universeOf ↔ SmallKan p.hom := D.principal p
 
 /-- The universal family is a small Kan fibration. -/
@@ -80,7 +80,7 @@ lemma small_tp : SmallKan D.universeOf.tp.hom :=
   (D.classifies _).mp ⟨_, _, IsPullback.id_horiz _⟩
 
 /-- Each display map `disp A` of the universe is a small Kan fibration. -/
-theorem small_disp {Γ : Kan.{v+1}} (A : Γ ⟶ D.universeOf.Ty) :
+theorem small_disp {Γ : Kan.{v + 1}} (A : Γ ⟶ D.universeOf.Ty) :
     SmallKan (D.universeOf.disp A).hom :=
   smallKan_baseChange (ambient _ A) D.small_tp
 

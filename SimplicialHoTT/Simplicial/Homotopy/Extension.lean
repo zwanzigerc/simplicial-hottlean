@@ -112,14 +112,14 @@ theorem extend {w : f ≫ q = p} [Fibration p] [Fibration q]
   · apply InverseData.ext
     · rfl
     · intro n t x _ h
-      exact ConcreteCategory.congr_hom (NatTrans.congr_app tL' n) ⟨(t,x),h⟩
+      exact ConcreteCategory.congr_hom (NatTrans.congr_app tL' n) ⟨(t, x), h⟩
     · intro n t x _ h
-      exact ConcreteCategory.congr_hom (NatTrans.congr_app tR' n) ⟨(t,x),h⟩
+      exact ConcreteCategory.congr_hom (NatTrans.congr_app tR' n) ⟨(t, x), h⟩
     · intro n t x _ h s
-      let z : (obj p (i ≫ a) ⊗ Δ[1]).obj n := (⟨(t,x),h⟩,s)
+      let z : (obj p (i ≫ a) ⊗ Δ[1]).obj n := (⟨(t, x), h⟩, s)
       exact ConcreteCategory.congr_hom (NatTrans.congr_app tA' n) z
     · intro n t x _ h s
-      let z : (obj q (i ≫ a) ⊗ Δ[1]).obj n := (⟨(t,x),h⟩,s)
+      let z : (obj q (i ≫ a) ⊗ Δ[1]).obj n := (⟨(t, x), h⟩, s)
       exact ConcreteCategory.congr_hom (NatTrans.congr_app tC' n) z
 
 end SimplicialHoTT.Labelled.InverseData

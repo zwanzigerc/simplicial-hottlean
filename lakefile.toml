@@ -24,9 +24,12 @@ srcDir = "vendor"
 name = "HoTTLean"
 srcDir = "vendor"
 
+# The own libraries are compiled with Mathlib's standard linter set.
 [[lean_lib]]
 name = "SimplicialHoTT"
+leanOptions = { weak.linter.mathlibStandardSet = true }
 
 [[lean_lib]]
 name = "SimplicialHoTTTest"
 srcDir = "tests"
+leanOptions = { weak.linter.mathlibStandardSet = true }

@@ -39,13 +39,13 @@ variable {C : Type u} [Category.{v} C] {U V W : UnstructuredUniverse C}
 of the Σ-family `A.sigma B S` along `σ` gives the pair `⟨x', y'⟩` of any two terms over the
 reindexed parameter that agree with the reindexed components. -/
 theorem pair_subst (σ : Δ ⟶ Γ) {p : P.obj (op Γ)} {q : P.obj (op Δ)} (hp : P.map σ.op p = q)
-    (x : A.Term p) (x' : A.Term q) (y : B.Term ⟨p,x⟩) (y' : B.Term ⟨q,x'⟩)
+    (x : A.Term p) (x' : A.Term q) (y : B.Term ⟨p, x⟩) (y' : B.Term ⟨q, x'⟩)
     (hx : σ ≫ x.val = x'.val) (hy : σ ≫ y.val = y'.val) :
-    σ ≫ ((A.sigmaEquiv B S p).symm ⟨x,y⟩).val = ((A.sigmaEquiv B S q).symm ⟨x',y'⟩).val := by
+    σ ≫ ((A.sigmaEquiv B S p).symm ⟨x, y⟩).val = ((A.sigmaEquiv B S q).symm ⟨x', y'⟩).val := by
   subst q
-  let r := (A.sigmaEquiv B S p).symm ⟨x,y⟩
+  let r := (A.sigmaEquiv B S p).symm ⟨x, y⟩
   suffices h : (A.sigma B S).reindex σ (p := p) r =
-      (A.sigmaEquiv B S _).symm ⟨x',y'⟩ from congrArg Subtype.val h
+      (A.sigmaEquiv B S _).symm ⟨x', y'⟩ from congrArg Subtype.val h
   apply (A.sigmaEquiv B S _).injective
   refine (A.sigmaEquiv_reindex B S σ p r).trans ?_
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
@@ -86,16 +86,16 @@ theorem identityProof_subst :
   let j := M.identityTerm (σ ≫ A)
   let r := M.lawRefl A
   let s := M.lawRefl (σ ≫ A)
-  let x : M.forward.Tm.obj (op Γ) := ⟨(A,A),i⟩
-  let x' : M.forward.Tm.obj (op Δ) := ⟨(σ ≫ A,σ ≫ A),j⟩
-  let y : M.inverse₁.Tm.obj (op Γ) := ⟨x,i⟩
-  let y' : M.inverse₁.Tm.obj (op Δ) := ⟨x',j⟩
-  let z : M.inverse₂.Tm.obj (op Γ) := ⟨y,i⟩
-  let z' : M.inverse₂.Tm.obj (op Δ) := ⟨y',j⟩
-  let u := (M.leftLaw.sigmaEquiv (M.rightLaw.pull M.leftLaw.proj) M.sigma z).symm ⟨r,r⟩
-  let u' := (M.leftLaw.sigmaEquiv (M.rightLaw.pull M.leftLaw.proj) M.sigma z').symm ⟨s,s⟩
-  let w := (M.inverse₂.sigmaEquiv M.laws M.sigma y).symm ⟨i,u⟩
-  let w' := (M.inverse₂.sigmaEquiv M.laws M.sigma y').symm ⟨j,u'⟩
+  let x : M.forward.Tm.obj (op Γ) := ⟨(A, A), i⟩
+  let x' : M.forward.Tm.obj (op Δ) := ⟨(σ ≫ A, σ ≫ A), j⟩
+  let y : M.inverse₁.Tm.obj (op Γ) := ⟨x, i⟩
+  let y' : M.inverse₁.Tm.obj (op Δ) := ⟨x', j⟩
+  let z : M.inverse₂.Tm.obj (op Γ) := ⟨y, i⟩
+  let z' : M.inverse₂.Tm.obj (op Δ) := ⟨y', j⟩
+  let u := (M.leftLaw.sigmaEquiv (M.rightLaw.pull M.leftLaw.proj) M.sigma z).symm ⟨r, r⟩
+  let u' := (M.leftLaw.sigmaEquiv (M.rightLaw.pull M.leftLaw.proj) M.sigma z').symm ⟨s, s⟩
+  let w := (M.inverse₂.sigmaEquiv M.laws M.sigma y).symm ⟨i, u⟩
+  let w' := (M.inverse₂.sigmaEquiv M.laws M.sigma y').symm ⟨j, u'⟩
   have hi := M.identityTerm_subst A σ
   have hr := M.lawRefl_subst A σ
   have hx : M.forward.Tm.map σ.op x = x' := M.forward.total_ext rfl hi

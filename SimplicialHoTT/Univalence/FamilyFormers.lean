@@ -47,7 +47,7 @@ theorem generic_reindex (σ : Δ ⟶ Γ) (p : P.obj (op Γ)) :
   · exact (U.substWk_var σ _ _ (A.naturality σ p).symm).symm
 
 theorem generic_sec (p : P.obj (op Γ)) (a : A.Term p) :
-    (⟨p,a⟩ : A.Tm.obj (op Γ)) = A.Tm.map (U.sec _ a.val a.property).op (A.generic p) := by
+    (⟨p, a⟩ : A.Tm.obj (op Γ)) = A.Tm.map (U.sec _ a.val a.property).op (A.generic p) := by
   apply A.total_ext
   · change p = P.map (U.sec _ a.val a.property).op (P.map (U.disp (A.code p)).op p)
     rw [← Functor.map_comp_apply, ← op_comp, U.sec_disp, op_id, P.map_id]
@@ -74,10 +74,10 @@ def sigma : Family W P where
     exact S.Sig_comp σ _ (A.naturality σ p).symm _
 
 theorem fibre_ext (p : P.obj (op Γ))
-    {x y : Σ a : A.Term p, B.Term ⟨p,a⟩}
+    {x y : Σ a : A.Term p, B.Term ⟨p, a⟩}
     (ea : x.1.val = y.1.val) (eb : x.2.val = y.2.val) : x = y := by
-  obtain ⟨a,b⟩ := x
-  obtain ⟨c,d⟩ := y
+  obtain ⟨a, b⟩ := x
+  obtain ⟨c, d⟩ := y
   have e : a = c := Subtype.ext ea
   subst c
   exact congrArg (Sigma.mk a) (Subtype.ext eb)
@@ -85,7 +85,7 @@ theorem fibre_ext (p : P.obj (op Γ))
 /-- Terms of the Σ-type at `p` correspond to pairs of a term `a` of `A` at `p` and a term of `B` at
 the parameter `(p, a)`, by the projections and the pairing of `S`. -/
 def sigmaEquiv (p : P.obj (op Γ)) :
-    (A.sigma B S).Term p ≃ Σ a : A.Term p, B.Term ⟨p,a⟩ where
+    (A.sigma B S).Term p ≃ Σ a : A.Term p, B.Term ⟨p, a⟩ where
   toFun s :=
     let a : A.Term p :=
       ⟨S.fst (B.code (A.generic p)) s.val s.property, S.fst_tp ..⟩

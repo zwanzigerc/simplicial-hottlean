@@ -47,7 +47,7 @@ theorem idIntro_roundtrip :
     (IdIntro.ofUnstructured i).toUnstructured = i := by
   have ext (j k : PolymorphicIdIntro U.toUnstructuredUniverse V.toUnstructuredUniverse)
       (h : @j.Id = @k.Id) (e : @j.refl = @k.refl) : j = k := by
-    cases j; cases k; exact PolymorphicIdIntro.mk.injEq .. |>.mpr ⟨h,e⟩
+    cases j; cases k; exact PolymorphicIdIntro.mk.injEq .. |>.mpr ⟨h, e⟩
   apply ext
   · funext Γ A a b ha hb
     dsimp only [IdIntro.toUnstructured, IdIntro.ofUnstructured]

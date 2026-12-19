@@ -46,7 +46,7 @@ lemma twice_identity :
 def identityProof : M.Tm (M.isEquivCode A A (M.identityTerm A)) :=
   let i := M.identityTerm A
   let r := M.sectionRefl A (M.composite A A i i) (M.twice_identity A)
-  (M.unpack A A i).symm ⟨i,i,r,r⟩
+  (M.unpack A A i).symm ⟨i, i, r, r⟩
 
 /-- The identity function of `A` paired with `identityProof`, as a term of the interpreted type
 `Σ f, isEquiv₀₀ f` of equivalences from `A` to `A`. -/

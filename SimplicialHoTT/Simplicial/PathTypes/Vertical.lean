@@ -4,7 +4,7 @@ import SimplicialHoTT.Simplicial.PathTypes.VerticalFibration
 /-!
 # Smallness of the vertical path family
 
-For a map `p : E ⟶ B` in `SSet.{v+1}` with `v`-small fibres, the endpoint map
+For a map `p : E ⟶ B` in `SSet.{v + 1}` with `v`-small fibres, the endpoint map
 `Vertical.endpoints p` of its vertical paths again has `v`-small fibres (`bounded_endpoints`); if
 `p` is moreover a Kan fibration, the endpoint map is a small Kan fibration (`small_endpoints`),
 which is what a universe of small Kan fibrations needs in order to classify it
@@ -27,7 +27,7 @@ open scoped Simplicial SSet.modelCategoryQuillen
 namespace SimplicialHoTT.Vertical
 
 universe v
-variable {E B : SSet.{v+1}} (p : E ⟶ B)
+variable {E B : SSet.{v + 1}} (p : E ⟶ B)
 
 /-- If `p` has `v`-small fibres, so does the endpoint map of its vertical paths. The size bound for
 the two-endpoint map does not require fibrancy. -/
@@ -38,10 +38,10 @@ theorem bounded_endpoints (hp : Bounded p) : Bounded (endpoints p) := by
   let T := Over.mk (fst (SSet.stdSimplex.obj n.unop) Δ[1] ≫ a ≫ p)
   have ht : ∀ m, Small.{v} (T.left.obj m) := by
     intro m
-    change Small.{v} ((SSet.stdSimplex.{v+1}.obj n.unop).obj m × (Δ[1] : SSet.{v+1}).obj m)
-    have : Small.{v} ((SSet.stdSimplex.{v+1}.obj n.unop).obj m) :=
+    change Small.{v} ((SSet.stdSimplex.{v + 1}.obj n.unop).obj m × (Δ[1] : SSet.{v + 1}).obj m)
+    have : Small.{v} ((SSet.stdSimplex.{v + 1}.obj n.unop).obj m) :=
       small_map SSet.stdSimplex.objEquiv
-    have : Small.{v} ((Δ[1] : SSet.{v+1}).obj m) := small_map SSet.stdSimplex.objEquiv
+    have : Small.{v} ((Δ[1] : SSet.{v + 1}).obj m) := small_map SSet.stdSimplex.objEquiv
     infer_instance
   have h := bounded_over (Q := Over.mk p) ht hp
   let ev := (SSet.yonedaEquiv (X := paths p) (n := n.unop)).symm

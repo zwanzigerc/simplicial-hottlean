@@ -2,7 +2,7 @@ import SimplicialHoTT.Univalence.FunctionPairs
 import SimplicialHoTT.Univalence.SimplicialSections
 
 /-!
-# The interpretation of isEquiv₀₀
+# The interpretation of `isEquiv₀₀`
 
 In HoTTLean's `test/hott0.lean`, `isEquiv₀₀ f` is the iterated dependent sum
 `Σ (g : B → A) (h : B → A) (_ : isSection₀₀ f g), isSection₀₀ h f`, where `isSection₀₀ f g` is
@@ -73,9 +73,9 @@ types `(A, B)`. -/
 def equivFamily := M.forward.sigma M.isEquiv M.sigma
 
 /-- The code of `isEquiv₀₀ f` for a term `f` of the function type `A → B`. -/
-abbrev isEquivCode (f : M.Tm (M.arr A B)) := M.isEquiv.code ⟨(A,B), f⟩
+abbrev isEquivCode (f : M.Tm (M.arr A B)) := M.isEquiv.code ⟨(A, B), f⟩
 /-- The code of the type `Σ (f : A → B), isEquiv₀₀ f` of equivalences between `A` and `B`. -/
-abbrev equivCode := M.equivFamily.code (A,B)
+abbrev equivCode := M.equivFamily.code (A, B)
 
 variable (f : M.Tm (M.arr A B))
 
@@ -88,18 +88,18 @@ abbrev Fields :=
 /-- Terms of `isEquiv₀₀ f` correspond to their four fields: the two inverses and the two section
 laws. -/
 def unpack : M.Tm (M.isEquivCode A B f) ≃ M.Fields A B f :=
-  (M.inverse₁.sigmaEquiv M.secondInverse M.sigma ⟨(A,B),f⟩).trans
+  (M.inverse₁.sigmaEquiv M.secondInverse M.sigma ⟨(A, B), f⟩).trans
     (Equiv.sigmaCongrRight fun g =>
-      (M.inverse₂.sigmaEquiv M.laws M.sigma ⟨⟨(A,B),f⟩,g⟩).trans
+      (M.inverse₂.sigmaEquiv M.laws M.sigma ⟨⟨(A, B), f⟩, g⟩).trans
         (Equiv.sigmaCongrRight fun h =>
           M.leftLaw.sigmaEquiv (M.rightLaw.pull M.leftLaw.proj) M.sigma
-            ⟨⟨⟨(A,B),f⟩,g⟩,h⟩))
+            ⟨⟨⟨(A, B), f⟩, g⟩, h⟩))
 
 /-- Terms of the type of equivalences between `A` and `B` correspond to pairs of a term `t` of
 `A → B` and a term of `isEquiv₀₀ t`. -/
 def split : M.Tm (M.equivCode A B) ≃
     Σ t : M.Tm (M.arr A B), M.Tm (M.isEquivCode A B t) :=
-  M.forward.sigmaEquiv M.isEquiv M.sigma (A,B)
+  M.forward.sigmaEquiv M.isEquiv M.sigma (A, B)
 
 open SimplicialHoTT.Labelled (SliceHomotopy BiInverse)
 
@@ -112,7 +112,7 @@ def biData (F : M.Map A B) :
         SliceHomotopy (M.p B) (M.p B) (H.val ≫ F.val) (𝟙 _)) ≃
       BiInverse (M.p A) (M.p B) F.val where
   toFun z := ⟨F.property, z.1.val, z.1.property, z.2.2.1, z.2.1.val, z.2.1.property, z.2.2.2⟩
-  invFun w := ⟨⟨w.leftInv,w.leftInv_over⟩,⟨w.rightInv,w.rightInv_over⟩,w.left,w.right⟩
+  invFun w := ⟨⟨w.leftInv, w.leftInv_over⟩, ⟨w.rightInv, w.rightInv_over⟩, w.left, w.right⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -137,8 +137,8 @@ data. -/
 def includeOver :
     (Σ F : M.Map A B, BiInverse (M.p A) (M.p B) F.val) ≃
     Σ F : M.X A ⟶ M.X B, BiInverse (M.p A) (M.p B) F where
-  toFun z := ⟨z.1.val,z.2⟩
-  invFun z := ⟨⟨z.1,z.2.over⟩,z.2⟩
+  toFun z := ⟨z.1.val, z.2⟩
+  invFun z := ⟨⟨z.1, z.2.over⟩, z.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -150,7 +150,7 @@ def readEquiv : M.Tm (M.equivCode A B) ≃
     (M.readIsEquiv A B)).trans (M.includeOver A B))
 
 theorem readEquiv_pair (w : M.Tm (M.isEquivCode A B f)) :
-    M.readEquiv A B ((M.split A B).symm ⟨f,w⟩) =
+    M.readEquiv A B ((M.split A B).symm ⟨f, w⟩) =
       ⟨(M.readMap A B f).val, M.readIsEquiv A B f w⟩ := by
   unfold readEquiv
   rw [Equiv.trans_apply, Equiv.apply_symm_apply]
@@ -158,6 +158,6 @@ theorem readEquiv_pair (w : M.Tm (M.isEquivCode A B f)) :
 
 theorem equivCode_subst (σ : Δ ⟶ Γ) :
     M.equivCode (σ ≫ A) (σ ≫ B) = σ ≫ M.equivCode A B :=
-  M.equivFamily.naturality σ (A,B)
+  M.equivFamily.naturality σ (A, B)
 
 end SimplicialHoTT.Operations

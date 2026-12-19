@@ -1,7 +1,7 @@
 import HoTTLean.Model.Unstructured.Interpretation
 
 /-!
-# The isEquiv predicate in HoTTLean syntax
+# The `isEquiv` predicate in HoTTLean syntax
 
 HoTTLean expressions for the bi-invertibility of a function `f : A → B`, with `A` of level `i`
 and `B` of level `j`:

@@ -86,8 +86,8 @@ theorem pull_comp (i : S ⟶ T) (j : R ⟶ S) :
 /-- A homotopy over the base is determined by its interval map. -/
 theorem slice_ext {V W : SSet.{u}} {a : V ⟶ B} {b : W ⟶ B} {i j : V ⟶ W}
     {P Q : SliceHomotopy a b i j} (e : P.homotopy.h = Q.homotopy.h) : P = Q := by
-  rcases P with ⟨⟨c,_,_,_⟩,_⟩
-  rcases Q with ⟨⟨d,_,_,_⟩,_⟩
+  rcases P with ⟨⟨c, _, _, _⟩, _⟩
+  rcases Q with ⟨⟨d, _, _, _⟩, _⟩
   change c = d at e
   subst d
   rfl
@@ -96,16 +96,16 @@ theorem slice_ext {V W : SSet.{u}} {a : V ⟶ B} {b : W ⟶ B} {i j : V ⟶ W}
 pointwise, on simplices with the same coordinates. -/
 theorem ext {d e : InverseData w T} (h : d.base = e.base)
     (hL : ∀ n (t : T.obj n) (x : Y.obj n) a b,
-      d.left.app n ⟨(t,x),a⟩ = e.left.app n ⟨(t,x),b⟩)
+      d.left.app n ⟨(t, x), a⟩ = e.left.app n ⟨(t, x), b⟩)
     (hR : ∀ n (t : T.obj n) (x : Y.obj n) a b,
-      d.right.app n ⟨(t,x),a⟩ = e.right.app n ⟨(t,x),b⟩)
+      d.right.app n ⟨(t, x), a⟩ = e.right.app n ⟨(t, x), b⟩)
     (hH : ∀ n (t : T.obj n) (x : X.obj n) a b s,
-      d.H.homotopy.h.app n (⟨(t,x),a⟩,s) = e.H.homotopy.h.app n (⟨(t,x),b⟩,s))
+      d.H.homotopy.h.app n (⟨(t, x), a⟩, s) = e.H.homotopy.h.app n (⟨(t, x), b⟩, s))
     (hK : ∀ n (t : T.obj n) (x : Y.obj n) a b s,
-      d.K.homotopy.h.app n (⟨(t,x),a⟩,s) = e.K.homotopy.h.app n (⟨(t,x),b⟩,s)) :
+      d.K.homotopy.h.app n (⟨(t, x), a⟩, s) = e.K.homotopy.h.app n (⟨(t, x), b⟩, s)) :
     d = e := by
-  rcases d with ⟨b,L,R,_,_,H,K⟩
-  rcases e with ⟨b',L',R',_,_,H',K'⟩
+  rcases d with ⟨b, L, R, _, _, H, K⟩
+  rcases e with ⟨b', L', R', _, _, H', K'⟩
   change b = b' at h
   subst b'
   have eL : L = L' := by
@@ -128,14 +128,12 @@ theorem ext {d e : InverseData w T} (h : d.base = e.base)
     apply ConcreteCategory.hom_ext
     intro z
     exact hH n _ _ z.1.2 z.1.2 z.2
-
   have eK : K.homotopy.h = K'.homotopy.h := by
     apply NatTrans.ext
     funext n
     apply ConcreteCategory.hom_ext
     intro z
     exact hK n _ _ z.1.2 z.1.2 z.2
-
   rw [slice_ext eH, slice_ext eK]
 
 end InverseData

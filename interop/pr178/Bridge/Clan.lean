@@ -209,7 +209,7 @@ theorem nativeClan : Clan (arrows R O) := by
       rw [hB.hom_ext f (M.isTerminal.from A ≫ e.hom)]
       exact M.comp_mem _ _ (M.from_terminal A) (M.iso_mem e.hom)
     hasPullback := fun {A B S f} g hf => by
-      obtain ⟨_,_,_,h,_⟩ := M.exists_pullback f g hf
+      obtain ⟨_, _, _, h, _⟩ := M.exists_pullback f g hf
       exact h.hasPullback }
 
 include M in

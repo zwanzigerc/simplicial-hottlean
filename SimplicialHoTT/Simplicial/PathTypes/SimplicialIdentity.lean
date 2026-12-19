@@ -49,7 +49,7 @@ variable (D F : Presentation.{v})
 
 /-- Use the same display with arbitrary simplicial contexts: the universe of `D` in simplicial
 sets, with the ambient pullbacks as context extensions. -/
-def ambient : UnstructuredUniverse SSet.{v+1} where
+def ambient : UnstructuredUniverse SSet.{v + 1} where
   Ty := D.universeOf.Ty.obj
   Tm := D.universeOf.Tm.obj
   tp := D.universeOf.tp.hom
@@ -77,8 +77,8 @@ theorem path_square :
       (t : Vertical.paths D.ambient.tp ⟶ D.ambient.Tm),
       IsPullback t (Vertical.endpoints D.ambient.tp) D.ambient.tp χ := by
   have hp := Vertical.small_endpoints D.ambient.tp D.small_tp
-  let B : Kan.{v+1} := ⟨_, D.closed.extension D.closed.terms D.ambient.tp⟩
-  let E : Kan.{v+1} := ⟨_, kan.domain B.property ((fibration_iff _).mp hp.1)⟩
+  let B : Kan.{v + 1} := ⟨_, D.closed.extension D.closed.terms D.ambient.tp⟩
+  let E : Kan.{v + 1} := ⟨_, kan.domain B.property ((fibration_iff _).mp hp.1)⟩
   let q : E ⟶ B := ObjectProperty.homMk (Vertical.endpoints D.ambient.tp)
   obtain ⟨χ, t, sq⟩ := (D.principal q).mpr hp
   refine ⟨χ.hom, t.hom, ?_⟩

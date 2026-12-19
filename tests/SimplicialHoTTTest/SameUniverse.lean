@@ -33,7 +33,7 @@ variable {𝒞 : Type u} [Category.{u} 𝒞] [ChosenTerminal 𝒞]
 level `l` in it, and extending by the result. -/
 def originalCtx : Ctx χ → Part s.CObj
   | [] => return s.nilCObj
-  | (A,l) :: Γ => do
+  | (A, l) :: Γ => do
     Part.assert (l < s.length + 1) fun llen => do
     let sΓ ← originalCtx Γ
     let sA ← I.ofType sΓ l A
@@ -45,7 +45,7 @@ theorem sameCtx : originalCtx I = I.ofCtx := by
   induction Γ with
   | nil => rfl
   | cons p Γ ih =>
-    obtain ⟨A,l⟩ := p
+    obtain ⟨A, l⟩ := p
     rw [originalCtx, Interpretation.ofCtx, ih]
     rfl
 

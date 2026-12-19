@@ -52,7 +52,7 @@ private lemma parameters_refl :
 lemma transportMotive_refl :
     M.diag ≫ M.transportMotive =
       M.isEquivCode (𝟙 M.U.Ty) (𝟙 M.U.Ty) (M.identityTerm (𝟙 M.U.Ty)) := by
-  exact (M.isEquiv.naturality M.diag ⟨(M.src,M.tgt),M.transportTerm⟩).symm.trans
+  exact (M.isEquiv.naturality M.diag ⟨(M.src, M.tgt), M.transportTerm⟩).symm.trans
     (congrArg M.isEquiv.code M.parameters_refl)
 
 private lemma branch_tp :
@@ -93,14 +93,14 @@ def toEquivTerm : M.Tm (M.equivCode M.src M.tgt) :=
 private lemma pair_subst {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
     {u : M.pairs.obj (op Γ)} {v : M.pairs.obj (op Δ)} (hu : M.pairs.map σ.op u = v)
     (f : M.forward.Term u) (g : M.forward.Term v)
-    (t : M.isEquiv.Term ⟨u,f⟩) (t' : M.isEquiv.Term ⟨v,g⟩)
+    (t : M.isEquiv.Term ⟨u, f⟩) (t' : M.isEquiv.Term ⟨v, g⟩)
     (hf : σ ≫ f.val = g.val) (ht : σ ≫ t.val = t'.val) :
-    σ ≫ ((M.forward.sigmaEquiv M.isEquiv M.sigma u).symm ⟨f,t⟩).val =
-      ((M.forward.sigmaEquiv M.isEquiv M.sigma v).symm ⟨g,t'⟩).val := by
+    σ ≫ ((M.forward.sigmaEquiv M.isEquiv M.sigma u).symm ⟨f, t⟩).val =
+      ((M.forward.sigmaEquiv M.isEquiv M.sigma v).symm ⟨g, t'⟩).val := by
   subst v
-  let r := (M.forward.sigmaEquiv M.isEquiv M.sigma u).symm ⟨f,t⟩
+  let r := (M.forward.sigmaEquiv M.isEquiv M.sigma u).symm ⟨f, t⟩
   suffices h : M.equivFamily.reindex σ (p := u) r =
-      (M.forward.sigmaEquiv M.isEquiv M.sigma _).symm ⟨g,t'⟩ from congrArg Subtype.val h
+      (M.forward.sigmaEquiv M.isEquiv M.sigma _).symm ⟨g, t'⟩ from congrArg Subtype.val h
   apply (M.forward.sigmaEquiv M.isEquiv M.sigma _).injective
   refine (M.forward.sigmaEquiv_reindex M.isEquiv M.sigma σ u r).trans ?_
   rw [Equiv.apply_symm_apply]
@@ -109,7 +109,7 @@ private lemma pair_subst {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
 
 theorem toEquivTerm_refl :
     M.diag ≫ M.toEquivTerm.val = (M.identityPair (𝟙 M.U.Ty)).val :=
-  M.pair_subst M.diag (u := (M.src,M.tgt)) (v := (𝟙 _,𝟙 _))
+  M.pair_subst M.diag (u := (M.src, M.tgt)) (v := (𝟙 _, 𝟙 _))
     (Prod.ext M.diag_src M.diag_tgt) M.transportTerm (M.identityTerm _)
     M.transportProof (M.identityProof _) M.transportTerm_refl M.transportProof_refl
 

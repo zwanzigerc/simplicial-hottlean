@@ -72,8 +72,8 @@ theorem laws_mem (F : (M).Tm ((M).arr a b)) (G H : (M).Tm ((M).arr b a))
     (ha : a ∈ I.ofType Γ 0 A zeroOk) (hb : b ∈ I.ofType Γ 0 B zeroOk)
     (hf : F.val ∈ I.ofTerm Γ 0 f zeroOk) (hg : G.val ∈ I.ofTerm Γ 0 g zeroOk)
     (hh : H.val ∈ I.ofTerm Γ 0 h zeroOk) :
-    (M).laws.code ⟨⟨⟨(a,b),F⟩,G⟩,H⟩ ∈ I.ofType Γ 0 (laws 0 0 A B f g h) zeroOk := by
-  let z : (M).inverse₂.Tm.obj (.op Γ.1) := ⟨⟨⟨(a,b),F⟩,G⟩,H⟩
+    (M).laws.code ⟨⟨⟨(a, b), F⟩, G⟩, H⟩ ∈ I.ofType Γ 0 (laws 0 0 A B f g h) zeroOk := by
+  let z : (M).inverse₂.Tm.obj (.op Γ.1) := ⟨⟨⟨(a, b), F⟩, G⟩, H⟩
   have left := section_mem K D I F G ha hb hf hg
   have right := section_mem K D I H F hb ha hh hf
   have w := I.mem_ofType_wk (X := (M).leftLaw.code z) zeroOk right
@@ -85,7 +85,7 @@ theorem laws_mem (F : (M).Tm ((M).arr a b)) (G H : (M).Tm ((M).arr b a))
 theorem second_mem (F : (M).Tm ((M).arr a b)) (G : (M).Tm ((M).arr b a))
     (ha : a ∈ I.ofType Γ 0 A zeroOk) (hb : b ∈ I.ofType Γ 0 B zeroOk)
     (hf : F.val ∈ I.ofTerm Γ 0 f zeroOk) (hg : G.val ∈ I.ofTerm Γ 0 g zeroOk) :
-    (M).secondInverse.code ⟨⟨(a,b),F⟩,G⟩ ∈
+    (M).secondInverse.code ⟨⟨(a, b), F⟩, G⟩ ∈
       I.ofType Γ 0 (secondInverse 0 0 A B f g) zeroOk := by
   let c := (M).arr b a
   let σ := (M).U.disp c

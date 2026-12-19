@@ -100,10 +100,10 @@ private theorem extend_vertical (k : A ⟶ X) [Mono k] (p : X ⟶ B) [Fibration 
   have sq : CommSq t l p (fst X Δ[1] ≫ p) := by
     constructor
     apply pushout.hom_ext
-    · dsimp [t,l]
+    · dsimp [t, l]
       rw [← Category.assoc, pushout.inl_desc, ← Category.assoc, pushout.inl_desc,
         ι₀_fst_assoc, Category.id_comp]
-    · dsimp [t,l]
+    · dsimp [t, l]
       rw [← Category.assoc, pushout.inr_desc, ← Category.assoc, pushout.inr_desc,
         H.over, whiskerRight_fst_assoc]
   have e₀ : ι₀ ≫ sq.lift = 𝟙 X := by

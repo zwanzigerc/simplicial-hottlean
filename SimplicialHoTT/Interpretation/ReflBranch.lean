@@ -95,12 +95,12 @@ theorem refl_mem (ha : a ∈ I.ofType Γ 0 A zeroOk) :
 `.pair 0 0 B t u` whenever its two components interpret `t` and `u` and the family `V`, at the
 generic term of `U`, interprets `B`. -/
 theorem pair_mem {P : Kan.{v}ᵒᵖ ⥤ Type v} (U : Family (M).U P)
-    (V : Family (M).U U.Tm) (p : P.obj (op Γ.1)) (x : U.Term p) (y : V.Term ⟨p,x⟩)
+    (V : Family (M).U U.Tm) (p : P.obj (op Γ.1)) (x : U.Term p) (y : V.Term ⟨p, x⟩)
     {B t u : Expr χ}
     (ht : x.val ∈ I.ofTerm Γ 0 t zeroOk)
     (hB : V.code (U.generic p) ∈ I.ofType (Γ.snoc zeroOk (U.code p)) 0 B zeroOk)
     (hu : y.val ∈ I.ofTerm Γ 0 u zeroOk) :
-    ((U.sigmaEquiv V (M).sigma p).symm ⟨x,y⟩).val ∈ I.ofTerm Γ 0 (.pair 0 0 B t u) zeroOk :=
+    ((U.sigmaEquiv V (M).sigma p).symm ⟨x, y⟩).val ∈ I.ofTerm Γ 0 (.pair 0 0 B t u) zeroOk :=
   I.mem_ofTerm_pair.mpr ⟨rfl, _, ht, _, x.property, _, hB, _, hu,
     y.property.trans (U.code_sec V p x), rfl⟩
 
@@ -111,14 +111,14 @@ theorem equiv_mem {B t u : Expr χ} {b : (D 0).Ty Γ.1}
     (F : (M).Tm ((M).arr a b)) (W : (M).Tm ((M).isEquivCode a b F))
     (ha : a ∈ I.ofType Γ 0 A zeroOk) (hb : b ∈ I.ofType Γ 0 B zeroOk)
     (ht : F.val ∈ I.ofTerm Γ 0 t zeroOk) (hu : W.val ∈ I.ofTerm Γ 0 u zeroOk) :
-    (((M).split a b).symm ⟨F,W⟩).val ∈ I.ofTerm Γ 0
+    (((M).split a b).symm ⟨F, W⟩).val ∈ I.ofTerm Γ 0
       (.pair 0 0 (isEquiv 0 0 (shift A) (shift B) (.bvar 0)) t u) zeroOk := by
   let c := (M).arr a b
-  refine pair_mem K D I (M).forward (M).isEquiv (a,b) F W ht ?_ hu
+  refine pair_mem K D I (M).forward (M).isEquiv (a, b) F W ht ?_ hu
   exact LowerEquiv.isEquiv_mem K D I (Γ := Γ.snoc zeroOk c)
     (A := shift A) (B := shift B) (f := .bvar 0)
     (a := (M).U.disp c ≫ a) (b := (M).U.disp c ≫ b)
-    ((M).forward.generic (a,b)).2
+    ((M).forward.generic (a, b)).2
     (I.mem_ofType_wk (X := c) zeroOk ha) (I.mem_ofType_wk (X := c) zeroOk hb)
     (var_mem K D I (Γ := Γ) zeroOk c)
 
@@ -130,11 +130,11 @@ theorem proof_mem (ha : a ∈ I.ofType Γ 0 A zeroOk)
   let i := (M).identityTerm a
   let r := (M).lawRefl a
   let c := (M).arr a a
-  let x : (M).forward.Tm.obj (op Γ.1) := ⟨(a,a),i⟩
-  let y : (M).inverse₁.Tm.obj (op Γ.1) := ⟨x,i⟩
-  let z : (M).inverse₂.Tm.obj (op Γ.1) := ⟨y,i⟩
-  let u := ((M).leftLaw.sigmaEquiv ((M).rightLaw.pull (M).leftLaw.proj) (M).sigma z).symm ⟨r,r⟩
-  let v := ((M).inverse₂.sigmaEquiv (M).laws (M).sigma y).symm ⟨i,u⟩
+  let x : (M).forward.Tm.obj (op Γ.1) := ⟨(a, a), i⟩
+  let y : (M).inverse₁.Tm.obj (op Γ.1) := ⟨x, i⟩
+  let z : (M).inverse₂.Tm.obj (op Γ.1) := ⟨y, i⟩
+  let u := ((M).leftLaw.sigmaEquiv ((M).rightLaw.pull (M).leftLaw.proj) (M).sigma z).symm ⟨r, r⟩
+  let v := ((M).inverse₂.sigmaEquiv (M).laws (M).sigma y).symm ⟨i, u⟩
   have hi := ident_mem K D I ha
   have hr := refl_mem K D I ha
   have hw := I.mem_ofType_wk (X := c) zeroOk ha

@@ -155,7 +155,7 @@ abbrev readBack := L.low.readMap L.high L.up B A
 variable (f : L.high.Tm (L.arrow A B))
 
 /-- The code of the mixed-level type of bi-inverse data for a function term `f : A → B`. -/
-abbrev isEquivCode := L.isEquiv.code ⟨(A,B), f⟩
+abbrev isEquivCode := L.isEquiv.code ⟨(A, B), f⟩
 
 /-- The four fields of the mixed-level type of bi-inverse data for `f`, before decoding: the two
 inverses `g` and `h`, the left section law in the higher universe and the right section law in
@@ -168,11 +168,11 @@ abbrev Fields :=
 /-- Terms of the mixed-level type of bi-inverse data for `f` correspond to its four fields, by
 the three Σ-types. -/
 def unpack : L.high.Tm (L.isEquivCode A B f) ≃ L.Fields A B f :=
-  (L.inverse₁.sigmaEquiv L.secondInverse L.same ⟨(A,B),f⟩).trans
+  (L.inverse₁.sigmaEquiv L.secondInverse L.same ⟨(A, B), f⟩).trans
     (Equiv.sigmaCongrRight fun g =>
-      (L.inverse₂.sigmaEquiv L.laws L.same ⟨⟨(A,B),f⟩,g⟩).trans
+      (L.inverse₂.sigmaEquiv L.laws L.same ⟨⟨(A, B), f⟩, g⟩).trans
         (Equiv.sigmaCongrRight fun h =>
-          L.leftLaw.sigmaEquiv (L.rightLaw.pull L.leftLaw.proj) L.mixed ⟨⟨⟨(A,B),f⟩,g⟩,h⟩))
+          L.leftLaw.sigmaEquiv (L.rightLaw.pull L.leftLaw.proj) L.mixed ⟨⟨⟨(A, B), f⟩, g⟩, h⟩))
 
 open SimplicialHoTT.Labelled (SliceHomotopy BiInverse)
 
@@ -184,7 +184,7 @@ def biData (m : L.high.Map L.low A B) :
         SliceHomotopy (L.low.pairMap B) (L.low.pairMap B) (h.val ≫ m.val) (𝟙 _)) ≃
       BiInverse (L.high.pairMap A) (L.low.pairMap B) m.val where
   toFun z := ⟨m.property, z.1.val, z.1.property, z.2.2.1, z.2.1.val, z.2.1.property, z.2.2.2⟩
-  invFun w := ⟨⟨w.leftInv,w.leftInv_over⟩,⟨w.rightInv,w.rightInv_over⟩,w.left,w.right⟩
+  invFun w := ⟨⟨w.leftInv, w.leftInv_over⟩, ⟨w.rightInv, w.rightInv_over⟩, w.left, w.right⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -206,9 +206,9 @@ def readIsEquiv : L.high.Tm (L.isEquivCode A B f) ≃
   (L.unpack A B f).trans (L.readFields A B f)
 
 theorem isEquivCode_subst (σ : Δ ⟶ Γ) :
-    L.isEquivCode (σ ≫ A) (σ ≫ B) (L.forward.reindex σ (p := (A,B)) f) =
+    L.isEquivCode (σ ≫ A) (σ ≫ B) (L.forward.reindex σ (p := (A, B)) f) =
       σ ≫ L.isEquivCode A B f :=
-  L.isEquiv.naturality σ ⟨(A,B),f⟩
+  L.isEquiv.naturality σ ⟨(A, B), f⟩
 
 end Levels
 end SimplicialHoTT

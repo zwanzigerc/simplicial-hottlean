@@ -10,7 +10,7 @@ such list: `tests/Audit.lean` (run by `scripts/check.py`) checks every declarati
 on HoTTLean's pinned Lean release, `scripts/check_frontend.py` checks the conversion certificate
 (`PinnedBridge`), the function extensionality certificates (`AuditCleanPinned`), the interpreter
 (`SizeAudit`) and `SameUniverse` (`SameUniverseAxioms`) against it; the audit of `interop/pr178`
-checks the bridge against it; and `#assert_standard_axioms` checks named results.
+checks the bridge against it; and `assert_standard_axioms` checks named results.
 
 The module imports only Lean, so that the pinned check can compile it on the older release.
 -/
@@ -23,9 +23,9 @@ open Lean Elab Command
 the soundness of quotients. -/
 def standardAxioms : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
 
-/-- `#assert_standard_axioms c₁ … cₙ` fails unless each named constant depends on no axiom outside
+/-- `assert_standard_axioms c₁ … cₙ` fails unless each named constant depends on no axiom outside
 `standardAxioms`. -/
-elab "#assert_standard_axioms " ids:(ppSpace ident)+ : command => do
+elab "assert_standard_axioms " ids:(ppSpace ident)+ : command => do
   for id in ids do
     let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
     let extra := (← collectAxioms name).filter (!standardAxioms.contains ·)

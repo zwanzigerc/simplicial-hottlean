@@ -52,8 +52,8 @@ def reindex (σ : Δ ⟶ Γ) {p : P.obj (op Γ)} (t : A.Term p) : A.Term (P.map 
 
 theorem total_ext {x y : Σ p : P.obj (op Γ), A.Term p}
     (ep : x.1 = y.1) (et : x.2.val = y.2.val) : x = y := by
-  obtain ⟨p,t⟩ := x
-  obtain ⟨q,u⟩ := y
+  obtain ⟨p, t⟩ := x
+  obtain ⟨q, u⟩ := y
   change p = q at ep
   subst q
   exact congrArg (Sigma.mk p) (Subtype.ext et)

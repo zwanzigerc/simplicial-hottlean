@@ -65,14 +65,14 @@ theorem target_trivial (hκ : κ.IsInaccessible) :
   have := hs.1
   have := hq.1
   have := (KanBelow.baseChange hy hq).1
-  obtain ⟨l,d,hd⟩ : ∃ l d, W.decode hS hT ⟨e,he⟩ = ⟨l,d⟩ := by
+  obtain ⟨l, d, hd⟩ : ∃ l d, W.decode hS hT ⟨e, he⟩ = ⟨l, d⟩ := by
     exact ⟨_, _, Sigma.eta _ |>.symm⟩
   have wl := d.weakEquivalence
   obtain ⟨G, x, f, hl, hp, wf⟩ :=
     equivalenceExtension hκ hy hq l wl (by rw [d.over]; exact hs)
   have hx := hl.paste_vert hy
   rw [d.over] at hx
-  obtain ⟨c,u,hX,ea,ex⟩ :=
+  obtain ⟨c, u, hX, ea, ex⟩ :=
     Labelled.realign (Cardinal.mk_ord_toType κ) hx hp.1 hp.2 hS
   have := hp.1
   have := hx.mono_fst_of_mono

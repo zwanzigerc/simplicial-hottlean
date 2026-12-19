@@ -164,7 +164,7 @@ theorem comp_unLam {Δ Γ : Ctx} (σ : Δ ⟶ Γ)
     (U0.substWk σ A _ eq) ≫ P.unLam A B f f_tp =
       P.unLam σA ((U0.substWk σ A _ eq) ≫ B)
         ((σ) ≫ f) (by simp [eq, f_tp, comp_mkPi]) := by
-  simp [unLam]
+  simp only [unLam]
   rw [← PtpEquiv.snd_comp_left]
   apply snd_congr
   apply P.Pi_pullback.hom_ext
@@ -247,9 +247,9 @@ def etaExpand {Γ : Ctx} (A : (Γ) ⟶ U0.Ty) (B : (U0.ext A) ⟶ U1.Ty)
 theorem etaExpand_eq {Γ : Ctx} (A : (Γ) ⟶ U0.Ty) (B : (U0.ext A) ⟶ U1.Ty)
     (f : Γ ⟶ U2.Tm) (f_tp : f ≫ U2.tp = P.mkPi A B) :
     P.etaExpand A B f f_tp = f := by
-  simp [etaExpand]
+  simp only [etaExpand]
   convert P.mkLam_unLam A B f f_tp using 2
-  simp [mkApp]; rw [← comp_unLam (f_tp := f_tp), ← Category.assoc]
+  simp only [mkApp]; rw [← comp_unLam (f_tp := f_tp), ← Category.assoc]
   conv_rhs => rw [← Category.id_comp (P.unLam ..)]
   congr 2
   apply (U0.disp_pullback A).hom_ext <;> simp
@@ -386,7 +386,7 @@ theorem mkFst_mkPair {Γ : Ctx} (A : Γ ⟶ U0.Ty) (B : U0.ext A ⟶ U1.Ty)
     (t : Γ ⟶ U0.Tm) (t_tp : t ≫ U0.tp = A)
     (u : Γ ⟶ U1.Tm) (u_tp : u ≫ U1.tp = U0.sec A t t_tp ≫ B) :
     S.mkFst A B (S.mkPair A B t t_tp u u_tp) (by simp) = t := by
-  simp [mkFst, mkPair]
+  simp only [mkFst, mkPair]
   convert compDomEquiv.fst_mk t t_tp B u u_tp using 2
   apply (S.Sig_pullback).hom_ext <;> simp [compDomEquiv.mk_comp]
 
@@ -396,7 +396,7 @@ theorem comp_mkFst {Δ Γ : Ctx} (σ : Δ ⟶ Γ)
     (σ) ≫ S.mkFst A B p p_tp =
       S.mkFst (σ ≫ A) (U0.substWk σ A ≫ B) (σ ≫ p)
         (by simp [p_tp, comp_mkSig]) := by
-  simp [mkFst]
+  simp only [mkFst]
   rw [← compDomEquiv.fst_comp]; congr 1
   apply S.Sig_pullback.hom_ext
   · erw [Category.assoc, IsPullback.lift_fst, IsPullback.lift_fst]
@@ -415,7 +415,7 @@ theorem mkSnd_mkPair {Γ : Ctx} (A : Γ ⟶ U0.Ty) (B : U0.ext A ⟶ U1.Ty)
     (t : Γ ⟶ U0.Tm) (t_tp : t ≫ U0.tp = A)
     (u : Γ ⟶ U1.Tm) (u_tp : u ≫ U1.tp = U0.sec A t t_tp ≫ B) :
     S.mkSnd A B (S.mkPair A B t t_tp u u_tp) (by simp) = u := by
-  simp [mkSnd, mkPair]
+  simp only [mkSnd, mkPair]
   convert compDomEquiv.snd_mk t t_tp B u u_tp using 2
   apply (S.Sig_pullback).hom_ext <;> simp [compDomEquiv.mk_comp]
 
@@ -455,7 +455,7 @@ theorem mkPair_mkFst_mkSnd {Γ : Ctx} (A : Γ ⟶ U0.Ty) (B : U0.ext A ⟶ U1.Ty
     S.mkPair A B
       (S.mkFst A B p p_tp) (by simp)
       (S.mkSnd A B p p_tp) (by simp) = p := by
-  simp [mkFst, mkSnd, mkPair]
+  simp only [mkPair, mkFst, mkSnd]
   have := compDomEquiv.eta ((S.Sig_pullback).lift p (PtpEquiv.mk _ A B) p_tp)
     (eq := by rw [← mkFst.eq_def, mkFst_tp])
   conv at this => enter [1, 3]; apply S.dependent_eq

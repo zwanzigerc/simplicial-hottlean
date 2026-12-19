@@ -1,7 +1,7 @@
 import HoTTLean.Syntax.Basic
 
 /-!
-# Frontend expansions for HoTTLean's Identity.toEquiv₀₀
+# Frontend expansions for HoTTLean's `Identity.toEquiv₀₀`
 
 Raw syntax trees for HoTTLean's comparison `HoTT0.Identity.toEquiv₀₀` of paths with
 equivalences and for its dependencies `isSection₀₀`, `isEquiv₀₀`, `transport₀` and

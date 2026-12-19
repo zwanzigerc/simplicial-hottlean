@@ -4,7 +4,7 @@ import SimplicialHoTT.Simplicial.Clan.Kan
 # Closure of the principal class under dependent products and sums
 
 At the concrete cutoff, small means small in the preceding Lean universe: the principal class
-`SmallKan` consists of the Kan fibrations in `SSet.{v+1}` whose fibres are `v`-small (`Bounded`).
+`SmallKan` consists of the Kan fibrations in `SSet.{v + 1}` whose fibres are `v`-small (`Bounded`).
 Work in ordinary simplicial sets, with arbitrary bases. The class contains the isomorphisms and is
 closed under pullback, composition (dependent sums) and the dependent product `ssetPi` along its
 maps, so it is the class of displays of a `PiPreclan` (`smallPreclan`), a π-preclan in the sense of
@@ -37,16 +37,16 @@ open CategoryTheory CategoryTheory.Limits HomotopicalAlgebra
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT.ClanPresentation
 universe v
-variable {X Y Z : SSet.{v+1}}
+variable {X Y Z : SSet.{v + 1}}
 
-/-- A map of simplicial sets in `SSet.{v+1}` is bounded when its fibre over each simplex of the
+/-- A map of simplicial sets in `SSet.{v + 1}` is bounded when its fibre over each simplex of the
 base is `v`-small, that is, equivalent to a type in `Type v`. -/
 def Bounded (p : X ⟶ Y) : Prop :=
   ∀ n (y : Y.obj n), Small.{v} {x : X.obj n // p.app n x = y}
 
-/-- The small Kan fibrations: Kan fibrations in `SSet.{v+1}` whose fibres are `v`-small. This is
+/-- The small Kan fibrations: Kan fibrations in `SSet.{v + 1}` whose fibres are `v`-small. This is
 the principal class of displays at the cutoff given by the universe level `v`. -/
-def SmallKan : MorphismProperty SSet.{v+1} :=
+def SmallKan : MorphismProperty SSet.{v + 1} :=
   fun _ _ p => Fibration p ∧ Bounded p
 
 /-- The maps `T ⟶ Q` over `X` form a `v`-small type when `T` is degreewise `v`-small and `Q.hom`
@@ -66,7 +66,7 @@ theorem bounded_over {T Q : Over X} (hT : ∀ n, Small.{v} (T.left.obj n))
   exact ConcreteCategory.hom_ext _ _ fun x => congrArg Subtype.val (congrFun (congrFun e n) x)
 
 /-- Small Kan fibrations are stable under pullback along any map. -/
-theorem smallKan_baseChange {P : SSet.{v+1}} {p : X ⟶ Y} {a : Z ⟶ Y}
+theorem smallKan_baseChange {P : SSet.{v + 1}} {p : X ⟶ Y} {a : Z ⟶ Y}
     {t : P ⟶ X} {r : P ⟶ Z} (h : IsPullback t r p a) (hp : SmallKan p) :
     SmallKan r := by
   refine ⟨(fibration_iff _).mpr (kan.baseChange h ((fibration_iff _).mp hp.1)), ?_⟩
@@ -91,7 +91,7 @@ theorem bounded_pi (p : X ⟶ Y) (P : Over X ⥤ Over Y) (adj : Over.pullback p 
   let T := (Over.pullback p).obj (Over.mk a)
   have ht : ∀ m, Small.{v} (T.left.obj m) := by
     intro m
-    have : Small.{v} ((SSet.stdSimplex.{v+1}.obj n.unop).obj m) :=
+    have : Small.{v} ((SSet.stdSimplex.{v + 1}.obj n.unop).obj m) :=
       small_map SSet.stdSimplex.objEquiv
     have hs := (smallKan_baseChange (IsPullback.of_hasPullback a p).flip hp).2 m
     exact small_map (Equiv.sigmaFiberEquiv (fun x => (pullback.fst a p).app m x)).symm
@@ -138,7 +138,7 @@ theorem smallKan_iso (p : X ⟶ Y) [IsIso p] : SmallKan p := by
       (x.property.trans z.property.symm))⟩
   exact small_of_injective (f := fun _ => ()) (fun _ _ _ => Subsingleton.elim _ _)
 
-/-- The small Kan fibrations as a `PiPreclan` on `SSet.{v+1}`: they contain the isomorphisms and
+/-- The small Kan fibrations as a `PiPreclan` on `SSet.{v + 1}`: they contain the isomorphisms and
 are closed under composition and pullback, and Π along a small Kan fibration is the simplicial
 dependent product `ssetPi`. -/
 def smallPreclan : PiPreclan SmallKan.{v} where
