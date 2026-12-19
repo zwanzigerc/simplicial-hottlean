@@ -71,12 +71,13 @@ def main():
     # #178 moved the example. Keep the project's two independent tests unchanged
     # apart from the import, and keep its frontend record out of the proof.
     for name in ("ExactFrontend.lean", "PinnedBridge.lean"):
-        source = (root / "tests/frontend" / name).read_text()
-        old = "import test.hott0\n"
-        if not source.startswith(old):
+        lines = (root / "tests/frontend" / name).read_text().splitlines(keepends=True)
+        hits = [i for i, line in enumerate(lines) if line == "import test.hott0\n"]
+        if len(hits) != 1:
             raise SystemExit(f"Unexpected frontend import in {name}")
+        lines[hits[0]] = "import HoTTLeanTest.hott0\n"
         path = target / name
-        path.write_text("import HoTTLeanTest.hott0\n" + source[len(old):])
+        path.write_text("".join(lines))
         run("lake", "env", "lean", path)
     print("PR #178 checks passed.", flush=True)
 
