@@ -41,7 +41,7 @@ run_cmd do
     let names := env.header.moduleNames.filter (fun n => roots.contains n.getRoot)
     IO.FS.writeFile path (String.intercalate " " (names.toList.map toString))
 
-/- The results that the bridge modules used to print, checked against the allowlist. -/
+/- Named results of the bridge modules, checked against the allowlist. -/
 -- Bridge.Clan
 assert_standard_axioms
   SimplicialHoTT.PR178.sliceEquivalence
