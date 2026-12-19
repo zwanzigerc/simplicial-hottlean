@@ -53,7 +53,7 @@ import SimplicialHoTT
 | `docs` | Tables of renamed and moved modules and declarations, and the correspondence with pull request #178. |
 | `vendor` | Vendored libraries; see [vendor/README.md](vendor/README.md). |
 
-`SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, the check of the interpreter’s size patch (`SameUniverse`), definitional checks of the universe levels and towers of levels in Kan complexes at the classifiers (`KanLevels`, with the commands of `DefEq`) and of the two-level constructions over them (`TwoLevel`), and a negative control: the display of the discrete universe of small sets fails the univalence criterion (`DiscreteUniverse`). It is not imported by `SimplicialHoTT`.
+`SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, the check of the interpreter’s size patch (`SameUniverse`), definitional checks of the universe levels and towers of levels in Kan complexes at the classifiers (`KanLevels`, with the commands of `DefEq`), of the two-level constructions over them (`TwoLevel`) and of the interpretation of the univalence statement over towers of levels (`Frontend`), and a negative control: the display of the discrete universe of small sets fails the univalence criterion (`DiscreteUniverse`). It is not imported by `SimplicialHoTT`.
 
 ## Dependencies
 

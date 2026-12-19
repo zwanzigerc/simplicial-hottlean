@@ -8,6 +8,7 @@ import SimplicialHoTTTest.Classification
 import SimplicialHoTTTest.DefEq
 import SimplicialHoTTTest.DiscreteUniverse
 import SimplicialHoTTTest.Formers
+import SimplicialHoTTTest.Frontend
 import SimplicialHoTTTest.Interpretation
 import SimplicialHoTTTest.KanLevels
 import SimplicialHoTTTest.PiClan

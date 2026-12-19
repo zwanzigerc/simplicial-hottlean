@@ -97,7 +97,8 @@ theorem applied_mem : (ρ) ≫ ((L).comparisonTerm (E) b).val ∈ I.ofTerm (Γ�
 -- Unifies implicit arguments at default transparency, as Lean did before this option.
 set_option backward.isDefEq.respectTransparency false in
 theorem claim_mem : K.uaBody D b ∈ I.ofType (Γ₂) 1 (claim raw) ok₁ := by
-  unfold Cutoffs.uaBody Levels.univalenceBody
+  change (ρ) ≫ (L).univalenceBody (E) b ∈ _
+  unfold Levels.univalenceBody
   rw [← Levels.isEquivCode_subst]
   exact MixedPredicate.mem K D I (Γ := Γ₂) (A := paths) (B := target) (f := applied raw)
     (a := (ρ) ≫ (L).sourceCode (E)) (b := (ρ) ≫ (L).targetCode (E))
