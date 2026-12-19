@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Colin Zwanziger
 -/
 import SimplicialHoTT
+import SimplicialHoTTTest.DiscreteUniverse
 import SimplicialHoTTTest.SameUniverse
 import SimplicialHoTTTest.StandardAxioms
 
@@ -277,7 +278,10 @@ assert_standard_axioms
   SimplicialHoTT.Operations.read_identityPair
   SimplicialHoTT.Operations.toEquiv_decode
   SimplicialHoTT.Operations.toEquiv_refl
+  SimplicialHoTT.Operations.toEquiv'_refl
   SimplicialHoTT.Operations.comparison_commutes
+  SimplicialHoTT.Operations.comparison_commutes'
+  SimplicialHoTT.Operations.comparison_genericIso'_refl
   SimplicialHoTT.Bridge.isEquivFibre
   SimplicialHoTT.Bridge.classifies
   SimplicialHoTT.Bridge.comparison_weak
@@ -323,6 +327,9 @@ assert_standard_axioms
 -- SimplicialHoTT.Univalence.SimplicialUnivalence
 assert_standard_axioms
   SimplicialHoTT.Bridge.univalence
+  SimplicialHoTT.Operations.weakEquivalence_refl_iff
+  SimplicialHoTT.Bridge.weakEquivalence_refl
+  SimplicialHoTT.Bridge.ofFibrant
 
 -- SimplicialHoTT.Univalence.TermEquations
 assert_standard_axioms
@@ -333,11 +340,19 @@ assert_standard_axioms
 -- SimplicialHoTT.Univalence.WitnessComparison
 assert_standard_axioms
   SimplicialHoTT.Interpretation.compare_natural
+  SimplicialHoTT.Interpretation.compare'_natural
   SimplicialHoTT.Interpretation.compare_refl
+  SimplicialHoTT.Interpretation.compare'_refl
   SimplicialHoTT.Interpretation.toWitness_isPullback
+  SimplicialHoTT.Interpretation.toWitness'_isPullback
+  SimplicialHoTT.Interpretation.genericIso'
   SimplicialHoTT.Interpretation.totalIso_natural
   SimplicialHoTT.Interpretation.genericIso
   SimplicialHoTT.Interpretation.classify_witness
+
+-- SimplicialHoTTTest.DiscreteUniverse
+assert_standard_axioms
+  SimplicialHoTT.DiscreteUniverse.isEmpty_witnessSemantics
 
 -- SimplicialHoTTTest.SameUniverse
 assert_standard_axioms

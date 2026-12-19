@@ -20,16 +20,32 @@ represents the interpreted `Identity.toEquiv₀₀`. Moving the resulting data a
 `comparison`, the map from paths of codes into the total space of the interpreted type of
 equivalences over the pairs of codes.
 
+The criterion does not depend on the choice of the witness object among those whose map to the
+pairs of codes is a Kan fibration. Each of them is isomorphic to the total space of the
+interpreted type of equivalences over the pairs of codes (`Interpretation.genericIso'`), and the
+isomorphism carries the restriction of `comparison` to constant paths to the reflexivity of the
+witness object (`Operations.comparison_genericIso'_refl`). So the reflexivities of two such
+witness objects differ by an isomorphism, and one is a weak equivalence if and only if the other
+is (`Operations.weakEquivalence_refl_iff`). Given one bridge, every such witness object is the
+witness object of a bridge (`Bridge.ofFibrant`).
+
 ## Main definitions
 
 * `Bridge`: a witness object for the display of `Operations`.
 * `Bridge.witnessInverse`: bi-inverse data for `toEquiv`, chosen by the criterion.
 * `Bridge.univalence`: bi-inverse data over the pairs of codes for the comparison map.
+* `Bridge.ofFibrant`: given a bridge, the bridge with any witness object whose map to the pairs of
+  codes is a Kan fibration.
 
 ## Main results
 
 * `Bridge.criterion`: a map from a good path object to `W` over the pairs of codes that restricts
   to the reflexivity of `W` has bi-inverse data.
+* `Operations.weakEquivalence_refl_iff`: for two witness objects whose maps to the pairs of codes
+  are Kan fibrations, the reflexivity of one is a weak equivalence if and only if the reflexivity
+  of the other is.
+* `Bridge.weakEquivalence_refl`: given a bridge, the reflexivity of every witness object whose map
+  to the pairs of codes is a Kan fibration is a weak equivalence.
 -/
 
 noncomputable section
@@ -90,6 +106,49 @@ both homotopies, for the map `comparison` from paths of codes to the total space
 interpreted type of equivalences, moved from `witnessInverse` along `equivIso`. -/
 def univalence : BiInverse M.codePaths.p (M.p M.interpretation.equivCode) M.comparison.hom :=
   M.transfer B.witnesses B.witnessInverse
+
+end Bridge
+
+/-- For two witness objects of the display of `M` whose maps to the pairs of codes are Kan
+fibrations, the reflexivity of one is a weak equivalence if and only if the reflexivity of the
+other is. Both reflexivities are the restriction of the comparison to constant paths followed by
+an isomorphism (`Operations.comparison_genericIso'_refl`). -/
+theorem Operations.weakEquivalence_refl_iff (M : Operations.{v})
+    (W₁ W₂ : WitnessObject M.D.ambient.tp) [Fibration W₁.pair] [Fibration W₂.pair] :
+    WeakEquivalence W₁.refl ↔ WeakEquivalence W₂.refl := by
+  have h (W : WitnessObject M.D.ambient.tp) [Fibration W.pair] :
+      WeakEquivalence W.refl ↔ WeakEquivalence (M.codePaths.ι ≫ M.comparison.hom) := by
+    have e : (M.codePaths.ι ≫ M.comparison.hom) ≫ (M.interpretation.genericIso' W).hom =
+        W.refl :=
+      (Category.assoc _ _ _).trans (M.comparison_genericIso'_refl W)
+    rw [← e]
+    exact weakEquivalence_postcomp_iff _ _
+  exact (h W₁).trans (h W₂).symm
+
+namespace Bridge
+variable {M : Operations.{v}} (B : Bridge M)
+
+include B in
+/-- Given a bridge, the reflexivity of every witness object of the display whose map to the pairs
+of codes is a Kan fibration is a weak equivalence (`Operations.weakEquivalence_refl_iff`). -/
+theorem weakEquivalence_refl (W : WitnessObject M.D.ambient.tp) [Fibration W.pair] :
+    WeakEquivalence W.refl := by
+  have := B.witnesses.fibration
+  exact (M.weakEquivalence_refl_iff B.witnesses.toWitnessObject W).mp B.witnesses.weak
+
+/-- Given a bridge, the bridge whose witness object is `W`, for any witness object `W` of the
+display whose map to the pairs of codes is a Kan fibration. Its reflexivity is a weak equivalence
+by `weakEquivalence_refl`. -/
+def ofFibrant (W : WitnessObject M.D.ambient.tp) [Fibration W.pair] : Bridge M where
+  witnesses :=
+    { toWitnessObject := W
+      fibration := inferInstance
+      weak := B.weakEquivalence_refl W }
+
+@[simp]
+theorem ofFibrant_toWitnessObject (W : WitnessObject M.D.ambient.tp) [Fibration W.pair] :
+    (B.ofFibrant W).witnesses.toWitnessObject = W :=
+  rfl
 
 end Bridge
 

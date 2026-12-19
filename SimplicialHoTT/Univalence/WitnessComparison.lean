@@ -15,28 +15,37 @@ maps over each Kan context.
 
 An `Interpretation` of a type of equivalences decodes its terms over every Kan context `Γ` as maps
 of context extensions `Γ.A ⟶ Γ.B` with bi-inverse data over `Γ` (the map, two inverses and two
-homotopies), naturally in `Γ`. A witness object `W` (`WitnessSemantics`) represents the same data
-by maps into `W` over the pairs of codes. The section isomorphism `Interpretation.compare` matches
-the two. Applied to the variable, it gives the classifying map `toWitness` from the context
-extension by the interpreted type to `W`, and the resulting square is a pullback of simplicial
-sets. Over the context of pairs of codes this gives an isomorphism of the context extension with
-`W`, and the interpreted code classifies `W`.
+homotopies), naturally in `Γ`. A witness object `W` (`WitnessObject`) represents the same data by
+maps into `W` over the pairs of codes. The section isomorphism `Interpretation.compare'` matches
+the two. Applied to the variable, it gives the classifying map `toWitness'` from the context
+extension by the interpreted type to `W`. If the map from `W` to the pairs of codes is a Kan
+fibration, the resulting square is a pullback of simplicial sets, and over the context of pairs of
+codes this gives an isomorphism `genericIso'` of the context extension with `W`.
+
+`compare`, `toWitness` and `genericIso` are these constructions for the witness object of a
+`WitnessSemantics`. For it, the context extension is identified with the pullback of `W` naturally
+in the context, and the interpreted code classifies `W`.
 
 ## Main definitions
 
 * `Interpretation`: a type of equivalences with a natural decoding of its terms.
-* `Interpretation.compare`: terms of the interpreted type correspond to maps into `W` over the
-  pair of types.
-* `Interpretation.toWitness`: the classifying map from the context extension to `W`.
+* `Interpretation.compare'`: terms of the interpreted type correspond to maps into a witness
+  object `W` over the pair of types.
+* `Interpretation.toWitness'`: the classifying map from the context extension to `W`.
+* `Interpretation.genericIso'`: if the map from `W` to the pairs of codes is a Kan fibration, then
+  over the pairs of codes, the context extension is isomorphic to `W`.
+* `Interpretation.compare`, `Interpretation.toWitness`, `Interpretation.genericIso`: the same
+  constructions for the witness object of a `WitnessSemantics`.
 * `Interpretation.totalIso`: the context extension is the pullback of `W` along the pair of types.
-* `Interpretation.genericIso`: over the pairs of codes, the context extension is isomorphic to
-  `W`.
 
 ## Main results
 
-* `Interpretation.compare_natural`: `compare` commutes with substitution.
-* `Interpretation.compare_refl`: identity data correspond to the reflexivity of `W`.
-* `Interpretation.toWitness_isPullback`: the context extension is a pullback of `W`.
+* `Interpretation.compare'_natural`, `Interpretation.compare_natural`: the comparison commutes
+  with substitution.
+* `Interpretation.compare'_refl`, `Interpretation.compare_refl`: identity data correspond to the
+  reflexivity of `W`.
+* `Interpretation.toWitness'_isPullback`, `Interpretation.toWitness_isPullback`: the context
+  extension is a pullback of `W`.
 * `Interpretation.totalIso_natural`: the identification with the pullback is natural in the
   context.
 * `Interpretation.classify_witness`: `W` is the pullback of the display along the interpreted code
@@ -79,24 +88,31 @@ structure Interpretation (M : Operations.{v}) where
 
 namespace Interpretation
 
-variable {M : Operations.{v}} (I : Interpretation M) (W : WitnessSemantics M.D.ambient.tp)
-  {Γ Δ : Kan.{v}} (A B : M.Ty Γ)
+variable {M : Operations.{v}} (I : Interpretation M)
+
+section WitnessObject
+
+/-! ### Witness objects -/
+
+variable (W : WitnessObject M.D.ambient.tp) {Γ Δ : Kan.{v}} (A B : M.Ty Γ)
 
 /-- Terms of the interpreted type correspond to maps `Γ ⟶ W` over the pair of types `(A, B)`:
 both decode to the same bi-inverse data. -/
-def compare : M.Tm (I.code A B) ≃
+def compare' : M.Tm (I.code A B) ≃
     {e : Γ.obj ⟶ W.W // e ≫ W.pair = prod.lift A.hom B.hom} :=
   (I.decode A B).trans (W.decode (M.square A) (M.square B)).symm
 
-theorem compare_decode (t : M.Tm (I.code A B)) :
-    W.decode (M.square A) (M.square B) (I.compare W A B t) = I.decode A B t :=
+theorem compare'_decode (t : M.Tm (I.code A B)) :
+    W.decode (M.square A) (M.square B) (I.compare' W A B t) = I.decode A B t :=
   Equiv.apply_symm_apply _ _
 
-theorem compare_refl (t : M.Tm (I.code A A))
+/-- A term that decodes to the identity data corresponds to the reflexivity of `W`: the comparison
+sends it to `A.hom ≫ W.refl`. -/
+theorem compare'_refl (t : M.Tm (I.code A A))
     (ht : I.decode A A t = ⟨𝟙 _, identityData (M.p A) (𝟙 _) rfl⟩) :
-    (I.compare W A A t).val = A.hom ≫ W.refl := by
+    (I.compare' W A A t).val = A.hom ≫ W.refl := by
   have h := (W.decode (M.square A) (M.square A)).injective
-    (((I.compare_decode W A A t).trans ht).trans (W.decode_refl (M.square A)).symm)
+    (((I.compare'_decode W A A t).trans ht).trans (W.decode_refl (M.square A)).symm)
   exact congrArg Subtype.val h
 
 /-- A map into a substituted family is determined by its base component
@@ -128,10 +144,10 @@ private theorem data_ext (σ : Δ ⟶ Γ)
 
 /-- The representing section for a substituted term is literally the
 composite of the original section with the substitution. -/
-theorem compare_natural (σ : Δ ⟶ Γ) (t : M.Tm (I.code A B))
+theorem compare'_natural (σ : Δ ⟶ Γ) (t : M.Tm (I.code A B))
     (t' : M.Tm (I.code (σ ≫ A) (σ ≫ B))) (ht : t'.val = σ ≫ t.val) :
-    (I.compare W (σ ≫ A) (σ ≫ B) t').val = σ.hom ≫ (I.compare W A B t).val := by
-  let e := I.compare W A B t
+    (I.compare' W (σ ≫ A) (σ ≫ B) t').val = σ.hom ≫ (I.compare' W A B t).val := by
+  let e := I.compare' W A B t
   let e' : {f : Δ.obj ⟶ W.W // f ≫ W.pair = prod.lift (σ ≫ A).hom (σ ≫ B).hom} :=
     ⟨σ.hom ≫ e.val, by
       rw [Category.assoc, e.property]
@@ -141,10 +157,10 @@ theorem compare_natural (σ : Δ ⟶ Γ) (t : M.Tm (I.code A B))
     (M.wk_x B σ) (M.wk_p B σ) rfl
   have H := I.natural A B σ t t' ht
   dsimp only [e] at h
-  rw [I.compare_decode] at h
+  rw [I.compare'_decode] at h
   refine congrArg Subtype.val ((W.decode (M.square (σ ≫ A)) (M.square (σ ≫ B))).injective
     (a₂ := e') ?_)
-  rw [I.compare_decode]
+  rw [I.compare'_decode]
   exact data_ext A B σ (H.1.trans h.1.symm) (H.2.1.trans h.2.1.symm)
     (H.2.2.1.trans h.2.2.1.symm) (H.2.2.2.1.trans h.2.2.2.1.symm)
     (H.2.2.2.2.trans h.2.2.2.2.symm)
@@ -156,8 +172,163 @@ def generic : M.Tm (I.code (M.U.disp (I.code A B) ≫ A) (M.U.disp (I.code A B) 
   ⟨M.U.var _, (M.U.var_tp _).trans (I.subst A B _).symm⟩
 
 /-- The classifying map obtained by applying the comparison to the variable. -/
+def toWitness' : M.X (I.code A B) ⟶ W.W :=
+  (I.compare' W _ _ (I.generic A B)).val
+
+-- Under this option `@[reassoc]` states `toWitness'_over_assoc` in the same form as
+-- `toWitness_over_assoc` below.
+set_option backward.isDefEq.respectTransparency false in
+@[reassoc]
+theorem toWitness'_over :
+    I.toWitness' W A B ≫ W.pair = M.p (I.code A B) ≫ prod.lift A.hom B.hom :=
+  (I.compare' W _ _ (I.generic A B)).property.trans (prod.comp_lift _ _ _).symm
+
+private theorem compare'_congr {A' B' : M.Ty Γ} (ha : A = A') (hb : B = B')
+    (t : M.Tm (I.code A B)) (u : M.Tm (I.code A' B')) (e : t.val = u.val) :
+    (I.compare' W A B t).val = (I.compare' W A' B' u).val := by
+  subst A' B'
+  rw [Subtype.ext e]
+
+/-- Every generalized element of the context extension is evaluated
+by the original term comparison. -/
+theorem toWitness'_apply (r : Δ ⟶ M.U.ext (I.code A B)) (σ : Δ ⟶ Γ)
+    (hr : r ≫ M.U.disp (I.code A B) = σ)
+    (t : M.Tm (I.code (σ ≫ A) (σ ≫ B))) (ht : r ≫ M.U.var (I.code A B) = t.val) :
+    r.hom ≫ I.toWitness' W A B = (I.compare' W _ _ t).val := by
+  let d := M.U.disp (I.code A B)
+  let s : M.Tm (I.code (r ≫ d ≫ A) (r ≫ d ≫ B)) :=
+    ⟨r ≫ (I.generic A B).val, by rw
+        [Category.assoc, (I.generic A B).property, I.subst (d ≫ A) (d ≫ B) r]⟩
+  exact (I.compare'_natural W _ _ r (I.generic A B) s rfl).symm.trans
+    (I.compare'_congr W _ _ ((Category.assoc r d A).symm.trans (congrArg (· ≫ A) hr))
+      ((Category.assoc r d B).symm.trans (congrArg (· ≫ B) hr)) s t ht)
+
+private theorem witness_ext' {r s : Δ ⟶ M.U.ext (I.code A B)}
+    (hw : r.hom ≫ I.toWitness' W A B = s.hom ≫ I.toWitness' W A B)
+    (hp : r ≫ M.U.disp (I.code A B) = s ≫ M.U.disp (I.code A B)) : r = s := by
+  let σ := s ≫ M.U.disp (I.code A B)
+  let t : M.Tm (I.code (σ ≫ A) (σ ≫ B)) := ⟨r ≫ M.U.var (I.code A B), by
+    rw [Category.assoc, M.U.var_tp, ← Category.assoc, hp, I.subst]⟩
+  let u : M.Tm (I.code (σ ≫ A) (σ ≫ B)) := ⟨s ≫ M.U.var (I.code A B), by
+    rw [Category.assoc, M.U.var_tp, ← Category.assoc, I.subst]⟩
+  rw [I.toWitness'_apply W A B r σ hp t rfl, I.toWitness'_apply W A B s σ rfl u rfl] at hw
+  have h : t = u := (I.compare' W _ _).injective (Subtype.ext hw)
+  exact (M.U.disp_pullback _).hom_ext (congrArg Subtype.val h) hp
+
+/-- The comparison is a pullback square in ordinary simplicial sets.
+A priori the comparison is tested only on Kan contexts. Its proposed
+pullback is itself Kan, so the inverse exists on that very context. -/
+theorem toWitness'_isPullback [Fibration W.pair] :
+    IsPullback (I.toWitness' W A B) (M.p (I.code A B)) W.pair (prod.lift A.hom B.hom) := by
+  let a := prod.lift A.hom B.hom
+  let Z : Kan.{v} := ⟨pullback W.pair a, kan.domain Γ.property
+    (kan.baseChange (IsPullback.of_hasPullback W.pair a)
+      ((fibration_iff _).mp ‹Fibration W.pair›))⟩
+  let σ : Z ⟶ Γ := ObjectProperty.homMk (pullback.snd W.pair a)
+  let e : {e : Z.obj ⟶ W.W // e ≫ W.pair = prod.lift (σ ≫ A).hom (σ ≫ B).hom} :=
+    ⟨pullback.fst W.pair a, (pullback.condition (f := W.pair) (g := a)).trans
+      (prod.comp_lift σ.hom A.hom B.hom)⟩
+  let t := (I.compare' W (σ ≫ A) (σ ≫ B)).symm e
+  let g : Z ⟶ M.U.ext (I.code A B) :=
+    M.U.substCons σ _ t.val (t.property.trans (I.subst A B σ))
+  have gp : g ≫ M.U.disp (I.code A B) = σ := M.U.substCons_disp ..
+  have gp' : g.hom ≫ M.p (I.code A B) = pullback.snd W.pair a := congrArg (fun f => f.hom) gp
+  have gw : g.hom ≫ I.toWitness' W A B = pullback.fst W.pair a :=
+    (I.toWitness'_apply W A B g σ gp t (M.U.substCons_var ..)).trans
+      (congrArg Subtype.val ((I.compare' W _ _).apply_symm_apply e))
+  let d : M.U.ext (I.code A B) ⟶ Z :=
+    ObjectProperty.homMk (pullback.lift _ _ (I.toWitness'_over W A B))
+  have dw : d.hom ≫ pullback.fst W.pair a = I.toWitness' W A B := pullback.lift_fst ..
+  have dp : d.hom ≫ pullback.snd W.pair a = M.p (I.code A B) := pullback.lift_snd ..
+  have dg : d ≫ g = 𝟙 _ := by
+    apply I.witness_ext' W A B
+    · change (d.hom ≫ g.hom) ≫ _ = 𝟙 _ ≫ _
+      rw [Category.assoc, gw, dw, Category.id_comp]
+    · rw [Category.assoc, gp, Category.id_comp]
+      exact ObjectProperty.hom_ext _ dp
+  have gd : g.hom ≫ d.hom = 𝟙 _ := by
+    apply pullback.hom_ext
+    · rw [Category.assoc, dw, gw, Category.id_comp]
+    · rw [Category.assoc, dp, gp', Category.id_comp]
+  exact IsPullback.of_iso_pullback ⟨I.toWitness'_over W A B⟩
+    ⟨d.hom, g.hom, congrArg (fun f => f.hom) dg, gd⟩ dw dp
+
+end Total
+
+section GenericPair
+
+/-- The Kan context representing two types. -/
+abbrev codePairs (M : Operations.{v}) : Kan.{v} :=
+  ⟨M.D.ambient.Ty ⨯ M.D.ambient.Ty, by
+    have : IsFibrant M.D.ambient.Ty := M.D.closed.types
+    change IsFibrant _
+    exact isFibrant_of_fibration (prod.snd : _ ⟶ M.D.ambient.Ty)⟩
+
+/-- The first code of a pair, as a type over the context of pairs of codes. -/
+abbrev first (M : Operations.{v}) : M.Ty (codePairs M) :=
+  ObjectProperty.homMk prod.fst
+
+/-- The second code of a pair, as a type over the context of pairs of codes. -/
+abbrev second (M : Operations.{v}) : M.Ty (codePairs M) :=
+  ObjectProperty.homMk prod.snd
+
+/-- The actual code for the family of equivalences over pairs of codes. -/
+abbrev equivCode := I.code (first M) (second M)
+
+variable [Fibration W.pair]
+
+private theorem generic_square' :
+    IsPullback (I.toWitness' W (first M) (second M)) (M.p I.equivCode)
+      W.pair (𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty)) := by
+  have h := I.toWitness'_isPullback W (first M) (second M)
+  have e : prod.lift (first M).hom (second M).hom = 𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty) := by
+    apply prod.hom_ext <;> simp [first, second] <;> rfl
+  erw [e] at h
+  exact h
+
+/-- At the generic pair the comparison identifies the two total spaces. -/
+def genericIso' : M.X I.equivCode ≅ W.W := by
+  have := (I.generic_square' W).isIso_fst_of_isIso
+  exact asIso (I.toWitness' W (first M) (second M))
+
+end GenericPair
+
+end WitnessObject
+
+section WitnessSemantics
+
+/-! ### Witness semantics -/
+
+variable (W : WitnessSemantics M.D.ambient.tp) {Γ Δ : Kan.{v}} (A B : M.Ty Γ)
+
+/-- Terms of the interpreted type correspond to maps `Γ ⟶ W` over the pair of types `(A, B)`:
+`compare'` for the witness object of `W`. -/
+def compare : M.Tm (I.code A B) ≃
+    {e : Γ.obj ⟶ W.W // e ≫ W.pair = prod.lift A.hom B.hom} :=
+  I.compare' W.toWitnessObject A B
+
+theorem compare_decode (t : M.Tm (I.code A B)) :
+    W.decode (M.square A) (M.square B) (I.compare W A B t) = I.decode A B t :=
+  I.compare'_decode W.toWitnessObject A B t
+
+theorem compare_refl (t : M.Tm (I.code A A))
+    (ht : I.decode A A t = ⟨𝟙 _, identityData (M.p A) (𝟙 _) rfl⟩) :
+    (I.compare W A A t).val = A.hom ≫ W.refl :=
+  I.compare'_refl W.toWitnessObject A t ht
+
+/-- The representing section for a substituted term is literally the
+composite of the original section with the substitution. -/
+theorem compare_natural (σ : Δ ⟶ Γ) (t : M.Tm (I.code A B))
+    (t' : M.Tm (I.code (σ ≫ A) (σ ≫ B))) (ht : t'.val = σ ≫ t.val) :
+    (I.compare W (σ ≫ A) (σ ≫ B) t').val = σ.hom ≫ (I.compare W A B t).val :=
+  I.compare'_natural W.toWitnessObject A B σ t t' ht
+
+section Total
+
+/-- The classifying map obtained by applying the comparison to the variable: `toWitness'` for the
+witness object of `W`. -/
 def toWitness : M.X (I.code A B) ⟶ W.W :=
-  (I.compare W _ _ (I.generic A B)).val
+  I.toWitness' W.toWitnessObject A B
 
 -- `@[reassoc]` generates the statement of `toWitness_over_assoc` under this option, which
 -- determines how its implicit arguments are unified.
@@ -165,27 +336,20 @@ set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 theorem toWitness_over :
     I.toWitness W A B ≫ W.pair = M.p (I.code A B) ≫ prod.lift A.hom B.hom :=
-  (I.compare W _ _ (I.generic A B)).property.trans (prod.comp_lift _ _ _).symm
+  I.toWitness'_over W.toWitnessObject A B
 
 private theorem compare_congr {A' B' : M.Ty Γ} (ha : A = A') (hb : B = B')
     (t : M.Tm (I.code A B)) (u : M.Tm (I.code A' B')) (e : t.val = u.val) :
-    (I.compare W A B t).val = (I.compare W A' B' u).val := by
-  subst A' B'
-  rw [Subtype.ext e]
+    (I.compare W A B t).val = (I.compare W A' B' u).val :=
+  I.compare'_congr W.toWitnessObject A B ha hb t u e
 
 /-- Every generalized element of the context extension is evaluated
 by the original term comparison. -/
 theorem toWitness_apply (r : Δ ⟶ M.U.ext (I.code A B)) (σ : Δ ⟶ Γ)
     (hr : r ≫ M.U.disp (I.code A B) = σ)
     (t : M.Tm (I.code (σ ≫ A) (σ ≫ B))) (ht : r ≫ M.U.var (I.code A B) = t.val) :
-    r.hom ≫ I.toWitness W A B = (I.compare W _ _ t).val := by
-  let d := M.U.disp (I.code A B)
-  let s : M.Tm (I.code (r ≫ d ≫ A) (r ≫ d ≫ B)) :=
-    ⟨r ≫ (I.generic A B).val, by rw
-        [Category.assoc, (I.generic A B).property, I.subst (d ≫ A) (d ≫ B) r]⟩
-  exact (I.compare_natural W _ _ r (I.generic A B) s rfl).symm.trans
-    (I.compare_congr W _ _ ((Category.assoc r d A).symm.trans (congrArg (· ≫ A) hr))
-      ((Category.assoc r d B).symm.trans (congrArg (· ≫ B) hr)) s t ht)
+    r.hom ≫ I.toWitness W A B = (I.compare W _ _ t).val :=
+  I.toWitness'_apply W.toWitnessObject A B r σ hr t ht
 
 /-- In particular the generic map is stable under substitution of both codes. -/
 @[reassoc]
@@ -202,52 +366,16 @@ theorem toWitness_natural (σ : Δ ⟶ Γ) :
 
 private theorem witness_ext {r s : Δ ⟶ M.U.ext (I.code A B)}
     (hw : r.hom ≫ I.toWitness W A B = s.hom ≫ I.toWitness W A B)
-    (hp : r ≫ M.U.disp (I.code A B) = s ≫ M.U.disp (I.code A B)) : r = s := by
-  let σ := s ≫ M.U.disp (I.code A B)
-  let t : M.Tm (I.code (σ ≫ A) (σ ≫ B)) := ⟨r ≫ M.U.var (I.code A B), by
-    rw [Category.assoc, M.U.var_tp, ← Category.assoc, hp, I.subst]⟩
-  let u : M.Tm (I.code (σ ≫ A) (σ ≫ B)) := ⟨s ≫ M.U.var (I.code A B), by
-    rw [Category.assoc, M.U.var_tp, ← Category.assoc, I.subst]⟩
-  rw [I.toWitness_apply W A B r σ hp t rfl, I.toWitness_apply W A B s σ rfl u rfl] at hw
-  have h : t = u := (I.compare W _ _).injective (Subtype.ext hw)
-  exact (M.U.disp_pullback _).hom_ext (congrArg Subtype.val h) hp
+    (hp : r ≫ M.U.disp (I.code A B) = s ≫ M.U.disp (I.code A B)) : r = s :=
+  I.witness_ext' W.toWitnessObject A B hw hp
 
 /-- The comparison is a pullback square in ordinary simplicial sets.
 A priori the comparison is tested only on Kan contexts. Its proposed
 pullback is itself Kan, so the inverse exists on that very context. -/
 theorem toWitness_isPullback :
-    IsPullback (I.toWitness W A B) (M.p (I.code A B)) W.pair (prod.lift A.hom B.hom) := by
-  let a := prod.lift A.hom B.hom
-  let Z : Kan.{v} := ⟨pullback W.pair a, kan.domain Γ.property
-    (kan.baseChange (IsPullback.of_hasPullback W.pair a) ((fibration_iff _).mp W.fibration))⟩
-  let σ : Z ⟶ Γ := ObjectProperty.homMk (pullback.snd W.pair a)
-  let e : {e : Z.obj ⟶ W.W // e ≫ W.pair = prod.lift (σ ≫ A).hom (σ ≫ B).hom} :=
-    ⟨pullback.fst W.pair a, (pullback.condition (f := W.pair) (g := a)).trans
-      (prod.comp_lift σ.hom A.hom B.hom)⟩
-  let t := (I.compare W (σ ≫ A) (σ ≫ B)).symm e
-  let g : Z ⟶ M.U.ext (I.code A B) :=
-    M.U.substCons σ _ t.val (t.property.trans (I.subst A B σ))
-  have gp : g ≫ M.U.disp (I.code A B) = σ := M.U.substCons_disp ..
-  have gp' : g.hom ≫ M.p (I.code A B) = pullback.snd W.pair a := congrArg (fun f => f.hom) gp
-  have gw : g.hom ≫ I.toWitness W A B = pullback.fst W.pair a :=
-    (I.toWitness_apply W A B g σ gp t (M.U.substCons_var ..)).trans
-      (congrArg Subtype.val ((I.compare W _ _).apply_symm_apply e))
-  let d : M.U.ext (I.code A B) ⟶ Z :=
-    ObjectProperty.homMk (pullback.lift _ _ (I.toWitness_over W A B))
-  have dw : d.hom ≫ pullback.fst W.pair a = I.toWitness W A B := pullback.lift_fst ..
-  have dp : d.hom ≫ pullback.snd W.pair a = M.p (I.code A B) := pullback.lift_snd ..
-  have dg : d ≫ g = 𝟙 _ := by
-    apply I.witness_ext W A B
-    · change (d.hom ≫ g.hom) ≫ _ = 𝟙 _ ≫ _
-      rw [Category.assoc, gw, dw, Category.id_comp]
-    · rw [Category.assoc, gp, Category.id_comp]
-      exact ObjectProperty.hom_ext _ dp
-  have gd : g.hom ≫ d.hom = 𝟙 _ := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, dw, gw, Category.id_comp]
-    · rw [Category.assoc, dp, gp', Category.id_comp]
-  exact IsPullback.of_iso_pullback ⟨I.toWitness_over W A B⟩
-    ⟨d.hom, g.hom, congrArg (fun f => f.hom) dg, gd⟩ dw dp
+    IsPullback (I.toWitness W A B) (M.p (I.code A B)) W.pair (prod.lift A.hom B.hom) :=
+  haveI := W.fibration
+  I.toWitness'_isPullback W.toWitnessObject A B
 
 /-- The total space of the interpreted type represents the entire
 pullback of the witness family. -/
@@ -289,37 +417,17 @@ end Total
 
 section GenericPair
 
-/-- The Kan context representing two types. -/
-abbrev codePairs (M : Operations.{v}) : Kan.{v} :=
-  ⟨M.D.ambient.Ty ⨯ M.D.ambient.Ty, by
-    have : IsFibrant M.D.ambient.Ty := M.D.closed.types
-    change IsFibrant _
-    exact isFibrant_of_fibration (prod.snd : _ ⟶ M.D.ambient.Ty)⟩
-
-/-- The first code of a pair, as a type over the context of pairs of codes. -/
-abbrev first (M : Operations.{v}) : M.Ty (codePairs M) :=
-  ObjectProperty.homMk prod.fst
-
-/-- The second code of a pair, as a type over the context of pairs of codes. -/
-abbrev second (M : Operations.{v}) : M.Ty (codePairs M) :=
-  ObjectProperty.homMk prod.snd
-
-/-- The actual code for the family of equivalences over pairs of codes. -/
-abbrev equivCode := I.code (first M) (second M)
-
 private theorem generic_square :
     IsPullback (I.toWitness W (first M) (second M)) (M.p I.equivCode)
-      W.pair (𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty)) := by
-  have h := I.toWitness_isPullback W (first M) (second M)
-  have e : prod.lift (first M).hom (second M).hom = 𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty) := by
-    apply prod.hom_ext <;> simp [first, second] <;> rfl
-  erw [e] at h
-  exact h
+      W.pair (𝟙 (M.D.ambient.Ty ⨯ M.D.ambient.Ty)) :=
+  haveI := W.fibration
+  I.generic_square' W.toWitnessObject
 
-/-- At the generic pair the comparison identifies the two total spaces. -/
-def genericIso : M.X I.equivCode ≅ W.W := by
-  have := (I.generic_square W).isIso_fst_of_isIso
-  exact asIso (I.toWitness W (first M) (second M))
+/-- At the generic pair the comparison identifies the two total spaces: `genericIso'` for the
+witness object of `W`. -/
+def genericIso : M.X I.equivCode ≅ W.W :=
+  haveI := W.fibration
+  I.genericIso' W.toWitnessObject
 
 @[reassoc (attr := simp)]
 theorem genericIso_over : (I.genericIso W).hom ≫ W.pair = M.p I.equivCode :=
@@ -343,6 +451,8 @@ theorem classify_witness :
   exact d
 
 end GenericPair
+
+end WitnessSemantics
 
 end Interpretation
 end SimplicialHoTT

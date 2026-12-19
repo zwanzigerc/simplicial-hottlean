@@ -17,23 +17,26 @@ first path induction gives the transport function `transportTerm` (`JTransport`)
 `identityProof` as its case for reflexivity, gives `transportProof`. Their pair `toEquivTerm` is,
 on constant paths, the pair `identityPair` of the identity function and `identityProof`.
 
-For a witness object `W` of the display (`WitnessSemantics`), `toEquiv` is the map from paths of
-codes to `W` that represents `toEquivTerm`. It lies over the pair of endpoints, restricts on
-constant paths to the reflexivity of `W`, and decodes to the transport map with the bi-inverse
-data read from `transportProof`.
+For a witness object `W` of the display (`WitnessObject`), `toEquiv'` is the map from paths of
+codes to `W` that represents `toEquivTerm` over the pair of endpoints. It restricts on constant
+paths to the reflexivity of `W`. For the witness object of a `WitnessSemantics` it is `toEquiv`,
+which lies over the pair of endpoints and decodes to the transport map with the bi-inverse data
+read from `transportProof`.
 
 ## Main definitions
 
 * `Operations.transportProof`: the interpretation of `isEquiv₀₀_transport₀`.
 * `Operations.toEquivTerm`: the interpreted pair in the body of `Identity.toEquiv₀₀`.
 * `Operations.codePaths`: the path object of the codes.
-* `Operations.toEquiv`: the map from paths of codes to `W` that represents `toEquivTerm`.
+* `Operations.toEquiv'`: the map from paths of codes to a witness object `W` that represents
+  `toEquivTerm`.
+* `Operations.toEquiv`: `toEquiv'` for the witness object of a `WitnessSemantics`.
 
 ## Main results
 
 * `Operations.toEquivTerm_refl`: on constant paths, `toEquivTerm` is `identityPair`.
-* `Operations.toEquiv_refl`: on constant paths, `toEquiv` is the reflexivity of `W`, including
-  both constant homotopies.
+* `Operations.toEquiv'_refl`, `Operations.toEquiv_refl`: on constant paths, `toEquiv'` is the
+  reflexivity of `W`, including both constant homotopies.
 * `Operations.toEquiv_decode`: `toEquiv` decodes to precisely the two terms produced by J.
 -/
 
@@ -118,8 +121,6 @@ theorem toEquivTerm_refl :
     (Prod.ext M.diag_src M.diag_tgt) M.transportTerm (M.identityTerm _)
     M.transportProof (M.identityProof _) M.transportTerm_refl M.transportProof_refl
 
-variable (W : WitnessSemantics M.D.ambient.tp)
-
 /-- The path object `UniverseJ.pathObject` of the Kan complex of codes. -/
 abbrev codePaths : PathObject M.D.ambient.Ty :=
   letI : IsFibrant M.D.ambient.Ty := M.D.closed.types
@@ -129,10 +130,38 @@ theorem codePaths_good : M.codePaths.IsGood :=
   letI : IsFibrant M.D.ambient.Ty := M.D.closed.types
   (UniverseJ.pathObject_veryGood M.D.ambient.Ty).toIsGood
 
+section WitnessObject
+
+variable (W : WitnessObject M.D.ambient.tp)
+
 /-- The map from paths of codes to the witness object `W` that represents the interpreted pair
-`toEquivTerm` over the pair of endpoints (`Interpretation.compare`). -/
+`toEquivTerm` over the pair of endpoints (`Interpretation.compare'`). -/
+def toEquiv' : M.codePaths.P ⟶ W.W :=
+  (M.interpretation.compare' W M.src M.tgt M.toEquivTerm).val
+
+private lemma compare'_at {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
+    (A B : M.Ty Γ) (A' B' : M.Ty Δ) (ha : σ ≫ A = A') (hb : σ ≫ B = B')
+    (t : M.Tm (M.equivCode A B)) (t' : M.Tm (M.equivCode A' B'))
+    (ht : σ ≫ t.val = t'.val) :
+    σ.hom ≫ (M.interpretation.compare' W A B t).val =
+      (M.interpretation.compare' W A' B' t').val := by
+  subst A' B'
+  exact (M.interpretation.compare'_natural W A B σ t t' ht.symm).symm
+
+/-- Equality with the original identity witness, including both constant homotopies. -/
+theorem toEquiv'_refl : M.codePaths.ι ≫ M.toEquiv' W = W.refl := by
+  refine (M.compare'_at W M.diag M.src M.tgt _ _ M.diag_src M.diag_tgt
+    M.toEquivTerm (M.identityPair _) M.toEquivTerm_refl).trans ?_
+  exact (M.interpretation.compare'_refl W _ _ (M.read_identityPair _)).trans (Category.id_comp _)
+
+end WitnessObject
+
+variable (W : WitnessSemantics M.D.ambient.tp)
+
+/-- The map from paths of codes to the witness object `W` that represents the interpreted pair
+`toEquivTerm` over the pair of endpoints: `toEquiv'` for the witness object of `W`. -/
 def toEquiv : M.codePaths.P ⟶ W.W :=
-  (M.interpretation.compare W M.src M.tgt M.toEquivTerm).val
+  M.toEquiv' W.toWitnessObject
 
 theorem toEquiv_over : M.toEquiv W ≫ W.pair = M.codePaths.p :=
   (M.interpretation.compare W M.src M.tgt M.toEquivTerm).property
@@ -142,15 +171,12 @@ private lemma compare_at {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
     (t : M.Tm (M.equivCode A B)) (t' : M.Tm (M.equivCode A' B'))
     (ht : σ ≫ t.val = t'.val) :
     σ.hom ≫ (M.interpretation.compare W A B t).val =
-      (M.interpretation.compare W A' B' t').val := by
-  subst A' B'
-  exact (M.interpretation.compare_natural W A B σ t t' ht.symm).symm
+      (M.interpretation.compare W A' B' t').val :=
+  M.compare'_at W.toWitnessObject σ A B A' B' ha hb t t' ht
 
 /-- Equality with the original identity witness, including both constant homotopies. -/
-theorem toEquiv_refl : M.codePaths.ι ≫ M.toEquiv W = W.refl := by
-  refine (M.compare_at W M.diag M.src M.tgt _ _ M.diag_src M.diag_tgt
-    M.toEquivTerm (M.identityPair _) M.toEquivTerm_refl).trans ?_
-  exact (M.interpretation.compare_refl W _ _ (M.read_identityPair _)).trans (Category.id_comp _)
+theorem toEquiv_refl : M.codePaths.ι ≫ M.toEquiv W = W.refl :=
+  M.toEquiv'_refl W.toWitnessObject
 
 /-- Evaluation of the comparison returns precisely the two terms produced by J. -/
 theorem toEquiv_decode :

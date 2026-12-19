@@ -53,7 +53,7 @@ import SimplicialHoTT
 | `docs` | Tables of renamed and moved modules and declarations, and the correspondence with pull request #178. |
 | `vendor` | Vendored libraries; see [vendor/README.md](vendor/README.md). |
 
-`SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, and the check of the interpreter’s size patch (`SameUniverse`). It is not imported by `SimplicialHoTT`.
+`SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, the check of the interpreter’s size patch (`SameUniverse`), and a negative control: the display of the discrete universe of small sets fails the univalence criterion (`DiscreteUniverse`). It is not imported by `SimplicialHoTT`.
 
 ## Dependencies
 
