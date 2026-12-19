@@ -12,32 +12,38 @@ Interpret a nondependent product over a code in `D`, with codomain in `F`
 and product in `G`. Only the product uses `G`. The maps between extensions
 live over the original Kan context.
 
-This is the counterpart of `SimplicialFunctions` for classifiers `D`, `F` and `G` at cutoffs that
-may differ: for a type `A` of `D` and a type `B` of `F` over a Kan context `Γ`, terms of the
-function type `A → B` in `G`, formed with a Π-structure `P`, correspond to maps of context
-extensions `Γ.A ⟶ Γ.B` over `Γ`, compatibly with substitution.
+This is the counterpart of `SimplicialFunctions` for fibrant displays `D`, `F` and `G` that may
+differ: for a type `A` of `D` and a type `B` of `F` over a Kan context `Γ`, terms of the function
+type `A → B` in `G`, formed with a Π-structure `P`, correspond to maps of context extensions
+`Γ.A ⟶ Γ.B` over `Γ`, compatibly with substitution. For classifiers `D`, `F` and `G` at cutoffs
+that may differ, these are the constructions for their fibrant displays
+(`Classifier.toFibrantDisplay`).
 
 ## Main definitions
 
-* `Classifier.arr`: the code in `G` of the function type `A → B`.
-* `Classifier.Map`: maps of context extensions `Γ.A ⟶ Γ.B` over `Γ`.
-* `Classifier.readMap`: function terms of `A → B` correspond to maps `Γ.A ⟶ Γ.B` over `Γ`.
+* `FibrantDisplay.arr`: the code in `G` of the function type `A → B`.
+* `FibrantDisplay.Map`: maps of context extensions `Γ.A ⟶ Γ.B` over `Γ`.
+* `FibrantDisplay.readMap`: function terms of `A → B` correspond to maps `Γ.A ⟶ Γ.B` over `Γ`.
+* `Classifier.arr`, `Classifier.Map`, `Classifier.readMap`: the same for classifiers.
 
 ## Main results
 
-* `Classifier.arr_subst`: the function type commutes with substitution.
-* `Classifier.readMap_subst`: the map decoded from a substituted function term and the map decoded
-  from the original term commute with the weakenings of the substitution.
+* `FibrantDisplay.arr_subst`: the function type commutes with substitution.
+* `FibrantDisplay.readMap_subst`: the map decoded from a substituted function term and the map
+  decoded from the original term commute with the weakenings of the substitution.
+* `Classifier.arr_subst`, `Classifier.readMap_subst`: the same for classifiers.
 -/
 
 noncomputable section
 open CategoryTheory Limits Model Model.UnstructuredUniverse SimplicialHoTT.ClanPresentation
 open scoped SSet.modelCategoryQuillen
 
-namespace SimplicialHoTT.Classifier
+namespace SimplicialHoTT
 universe v
 
-variable {κ μ ν : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ) {G : Classifier ν}
+namespace FibrantDisplay
+
+variable (D F : FibrantDisplay.{v}) {G : FibrantDisplay.{v}}
   (P : PolymorphicPi D.model F.model G.model) {Γ Δ : Kan.{v}}
 
 /-- Types of the universe of `D` over a Kan context `Γ`: maps from `Γ` to the codes. -/
@@ -55,6 +61,7 @@ abbrev pairMap := (D.model.disp A).hom
 `D`. -/
 abbrev x := (D.model.var A).hom
 
+/-- The context extension `Γ.A` is the pullback of the display `p` along `A`. -/
 lemma square : IsPullback (D.x A) (D.pairMap A) D.p A.hom :=
   D.ambient.disp_pullback A.hom
 
@@ -75,6 +82,7 @@ abbrev Map := {f : D.X A ⟶ F.X B // f ≫ F.pairMap B = D.pairMap A}
 /-- The code in `G` of the function type `A → B`: the Π-type of `B` weakened to `Γ.A`. -/
 def arr : G.Ty Γ := P.Pi (D.model.disp A ≫ B)
 
+/-- The function type commutes with substitution. -/
 lemma arr_subst (σ : Δ ⟶ Γ) : D.arr F P (σ ≫ A) (σ ≫ B) = σ ≫ D.arr F P A B := by
   unfold arr
   rw [← P.Pi_comp σ A rfl (D.model.disp A ≫ B), substWk_disp_assoc]
@@ -122,6 +130,8 @@ theorem readMap_x (t : G.Tm (D.arr F P A B)) :
     (D.readMap F P A B t).val ≫ F.x B = (D.bodies F P A (D.model.disp A ≫ B) t).val.hom :=
   (F.square B).lift_fst ..
 
+/-- The map decoded from a substituted function term and the map decoded from the original term
+commute with the weakenings of the substitution. -/
 lemma readMap_subst (σ : Δ ⟶ Γ) (t : G.Tm (D.arr F P A B))
     (t' : G.Tm (D.arr F P (σ ≫ A) (σ ≫ B))) (ht : t'.val = σ ≫ t.val) :
     (D.readMap F P _ _ t').val ≫ F.wk B σ = D.wk A σ ≫ (D.readMap F P _ _ t).val := by
@@ -132,4 +142,81 @@ lemma readMap_subst (σ : Δ ⟶ Γ) (t : G.Tm (D.arr F P A B))
   · rw [Category.assoc, wk_p, ← Category.assoc, (D.readMap F P _ _ t').property,
       Category.assoc, (D.readMap F P _ _ t).property, wk_p]
 
-end SimplicialHoTT.Classifier
+end FibrantDisplay
+
+namespace Classifier
+
+variable {κ μ ν : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ) {G : Classifier ν}
+  (P : PolymorphicPi D.model F.model G.model) {Γ Δ : Kan.{v}}
+
+/-- Types of the universe of `D` over a Kan context `Γ`: maps from `Γ` to the codes. -/
+abbrev Ty (Γ : Kan.{v}) := Γ ⟶ D.model.Ty
+/-- Terms over `Γ` of a type `A` of the universe of `D`. -/
+abbrev Tm (A : D.Ty Γ) := {t : Γ ⟶ D.model.Tm // t ≫ D.model.tp = A}
+
+variable (A : D.Ty Γ) (B : F.Ty Γ)
+
+/-- The simplicial set underlying the context extension `Γ.A`. -/
+abbrev X := (D.model.ext A).obj
+/-- The display map `Γ.A ⟶ Γ`, as a map of simplicial sets. -/
+abbrev pairMap := (D.model.disp A).hom
+/-- The variable of type `A` over `Γ.A`, as a map of simplicial sets to the total space of
+`D`. -/
+abbrev x := (D.model.var A).hom
+
+lemma square : IsPullback (D.x A) (D.pairMap A) D.p A.hom :=
+  D.toFibrantDisplay.square A
+
+/-- The weakening `Δ.(σ ≫ A) ⟶ Γ.A` of a substitution `σ : Δ ⟶ Γ`, as a map of simplicial
+sets. -/
+abbrev wk (σ : Δ ⟶ Γ) := (D.model.substWk σ A).hom
+
+@[reassoc] theorem wk_x (σ : Δ ⟶ Γ) : D.wk A σ ≫ D.x A = D.x (σ ≫ A) :=
+  D.toFibrantDisplay.wk_x A σ
+
+@[reassoc] theorem wk_p (σ : Δ ⟶ Γ) :
+    D.wk A σ ≫ D.pairMap A = D.pairMap (σ ≫ A) ≫ σ.hom :=
+  D.toFibrantDisplay.wk_p A σ
+
+/-- Maps of simplicial sets `Γ.A ⟶ Γ.B` over `Γ`, for a type `A` of `D` and a type `B` of `F`. -/
+abbrev Map := {f : D.X A ⟶ F.X B // f ≫ F.pairMap B = D.pairMap A}
+
+/-- The code in `G` of the function type `A → B`: the Π-type of `B` weakened to `Γ.A`. -/
+def arr : G.Ty Γ := D.toFibrantDisplay.arr F.toFibrantDisplay P A B
+
+lemma arr_subst (σ : Δ ⟶ Γ) : D.arr F P (σ ≫ A) (σ ≫ B) = σ ≫ D.arr F P A B :=
+  D.toFibrantDisplay.arr_subst F.toFibrantDisplay P A B σ
+
+/-- The body of a function: terms over `Γ` of the Π-type in `G` of a family `T` of `F` over `Γ.A`
+correspond to terms of `T`, with λ-abstraction as the inverse. -/
+def bodies (T : F.Ty (D.model.ext A)) : G.Tm (P.Pi T) ≃ F.Tm T :=
+  D.toFibrantDisplay.bodies F.toFibrantDisplay P A T
+
+lemma bodies_subst (σ : Δ ⟶ Γ) (T : F.Ty (D.model.ext A)) (T' : F.Ty (D.model.ext (σ ≫ A)))
+    (hT : T' = D.model.substWk σ A ≫ T) (f : G.Tm (P.Pi T)) (f' : G.Tm (P.Pi T'))
+    (hf : f'.val = σ ≫ f.val) :
+    (D.bodies F P (σ ≫ A) T' f').val = D.model.substWk σ A ≫ (D.bodies F P A T f).val :=
+  D.toFibrantDisplay.bodies_subst F.toFibrantDisplay P A σ T T' hT f f' hf
+
+/-- Terms of `B` weakened to `Γ.A` correspond to maps `Γ.A ⟶ Γ.B` over `Γ`, by the pullback
+square of the context extension `Γ.B`. -/
+def maps : F.Tm (D.model.disp A ≫ B) ≃ D.Map F A B :=
+  D.toFibrantDisplay.maps F.toFibrantDisplay A B
+
+/-- Function terms of `A → B` correspond to maps `Γ.A ⟶ Γ.B` over `Γ`: take the body of the
+function and read it as a map by `maps`. -/
+def readMap : G.Tm (D.arr F P A B) ≃ D.Map F A B :=
+  D.toFibrantDisplay.readMap F.toFibrantDisplay P A B
+
+theorem readMap_x (t : G.Tm (D.arr F P A B)) :
+    (D.readMap F P A B t).val ≫ F.x B = (D.bodies F P A (D.model.disp A ≫ B) t).val.hom :=
+  D.toFibrantDisplay.readMap_x F.toFibrantDisplay P A B t
+
+lemma readMap_subst (σ : Δ ⟶ Γ) (t : G.Tm (D.arr F P A B))
+    (t' : G.Tm (D.arr F P (σ ≫ A) (σ ≫ B))) (ht : t'.val = σ ≫ t.val) :
+    (D.readMap F P _ _ t').val ≫ F.wk B σ = D.wk A σ ≫ (D.readMap F P _ _ t).val :=
+  D.toFibrantDisplay.readMap_subst F.toFibrantDisplay P A B σ t t' ht
+
+end Classifier
+
+end SimplicialHoTT

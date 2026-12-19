@@ -10,23 +10,25 @@ import SimplicialHoTT.NaturalModel.RestrictedRec
 /-!
 # Higher identity elimination with a lower motive
 
-This module derives path induction on the codes of a classifier `D` from the identity types of a
-classifier `F` at an inaccessible cutoff μ, given a Russell universe embedding `e` of the universe
-of `D` into that of `F`. Given Russell paths data (`UniverseJ.RussellPaths`), that is, the two
-classifying squares for the codes and for their identity type, compatible with reflexivity, any
-identity eliminator gives path induction on codes: the motive is pulled back to its context via
-the two classifying squares (`UniverseJ.RussellPaths.recursor`). We use the same upper Hurewicz
-eliminator that provides J in the tower, `Classifier.ambientElim`, with motives in the ambient
-universe of `D` (`Classifier.higherRecursor`).
+This module derives path induction on the codes of a fibrant display `D` from the identity types
+of a Kan level `F`, given a Russell universe embedding `e` of the universe of `D` into that of
+`F`. Given Russell paths data (`UniverseJ.RussellPaths`), that is, the two classifying squares for
+the codes and for their identity type, compatible with reflexivity, any identity eliminator gives
+path induction on codes: the motive is pulled back to its context via the two classifying squares
+(`UniverseJ.RussellPaths.recursor`). We use the same upper Hurewicz eliminator that provides J in
+the tower, `KanLevel.ambientElim`, with motives in the ambient universe of `D`
+(`FibrantDisplay.higherRecursor`). For classifiers `D` and `F`, with `F` at an inaccessible cutoff
+μ, these are `Classifier.russellPaths` and `Classifier.higherRecursor`.
 
 ## Main definitions
 
 * `UniverseJ.RussellPaths.applyRec`, `UniverseJ.RussellPaths.recursor`: path induction on codes
   from an identity eliminator, through Russell paths data.
-* `Classifier.russellPaths`: the Russell paths data of the codes of `D` in the ambient universe
-  of `F`.
-* `Classifier.higherRecursor`: path induction on the codes of `D`, with motives in the ambient
+* `FibrantDisplay.russellPaths`: the Russell paths data of the codes of `D` in the ambient
+  universe of `F`.
+* `FibrantDisplay.higherRecursor`: path induction on the codes of `D`, with motives in the ambient
   universe of `D`, from the identity eliminator of `F`.
+* `Classifier.russellPaths`, `Classifier.higherRecursor`: the same for classifiers.
 
 ## Main results
 
@@ -78,6 +80,29 @@ def recursor : Recursor U W where
 
 end UniverseJ.RussellPaths
 
+namespace FibrantDisplay
+variable (D : FibrantDisplay.{v}) (F : KanLevel.{v}) (e : D.model.UHom F.model)
+
+/-- The Russell paths data of the codes of `D` in the ambient universe of `F`: the code `e.U` of
+the universe of `D`, the inclusion `e.asTm` of codes as terms, the map `pathTerm` from paths of
+codes to identity terms, the classifying squares `ambient_codes` and `higherId_square`, and the
+compatibility `pathTerm_refl` with reflexivity. -/
+def russellPaths : UniverseJ.RussellPaths D.base F.ambient
+    F.pathType.polymorphicIdIntro where
+  u := e.U.hom
+  a := e.asTm.hom
+  codes := D.ambient_codes F e
+  t := D.pathTerm F e
+  paths := D.higherId_square F e
+  constant := D.pathTerm_refl F e
+
+/-- Path induction on the codes of `D`, with motives in the ambient universe of `D`, from the
+ambient identity eliminator `ambientElim` of `F` through `russellPaths`. -/
+def higherRecursor : UniverseJ.Recursor D.base D.ambient :=
+  (D.russellPaths F e).recursor (F.ambientElim D)
+
+end FibrantDisplay
+
 namespace Classifier
 variable {κ μ : Cardinal.{v}} (D : Classifier κ) (F : Classifier μ)
     (e : D.model.UHom F.model) (hμ : μ.IsInaccessible)
@@ -87,18 +112,13 @@ the universe of `D`, the inclusion `e.asTm` of codes as terms, the map `pathTerm
 codes to identity terms, the classifying squares `ambient_codes` and `higherId_square`, and the
 compatibility `pathTerm_refl` with reflexivity. -/
 def russellPaths : UniverseJ.RussellPaths D.base F.ambient
-    (F.pathType hμ).polymorphicIdIntro where
-  u := e.U.hom
-  a := e.asTm.hom
-  codes := D.ambient_codes F e
-  t := D.pathTerm F e hμ
-  paths := D.higherId_square F e hμ
-  constant := D.pathTerm_refl F e hμ
+    (F.pathType hμ).polymorphicIdIntro :=
+  D.toFibrantDisplay.russellPaths (F.toKanLevel hμ) e
 
 /-- Path induction on the codes of `D`, with motives in the ambient universe of `D`, from the
 ambient identity eliminator `ambientElim` of `F` through `russellPaths`. -/
 def higherRecursor : UniverseJ.Recursor D.base D.ambient :=
-  (D.russellPaths F e hμ).recursor (F.ambientElim D hμ)
+  D.toFibrantDisplay.higherRecursor (F.toKanLevel hμ) e
 
 end Classifier
 

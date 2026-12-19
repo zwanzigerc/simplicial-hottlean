@@ -109,13 +109,14 @@ theorem comparison_body :
       L.pathArgument e σ ≫ (L.operations e).toEquivTerm.val := by
   apply ObjectProperty.hom_ext
   change L.high.wk (L.sourceCode e) σ ≫
-      (L.high.bodies L.low L.down (L.sourceCode e) _ (L.comparisonTerm e b)).val.hom =
+      (L.high.bodies L.low L.down (L.sourceCode e)
+        (L.high.model.disp (L.sourceCode e) ≫ L.targetCode e) (L.comparisonTerm e b)).val.hom =
         (L.high.wk (L.sourceCode e) σ ≫ (L.low.identityIso L.high e L.hμ).hom) ≫ _
   rw [← L.high.readMap_x L.low L.down (L.sourceCode e) (L.targetCode e)]
   have ev : (L.high.readMap L.low L.down (L.sourceCode e) (L.targetCode e)
       (L.comparisonTerm e b)).val = L.higherMap e := by
     change (L.read _ _ (L.functionTerm _ _ _ _)).val = _
-    rw [functionTerm, Equiv.apply_symm_apply]
+    exact congrArg Subtype.val (Equiv.apply_symm_apply _ _)
   rw [ev, higherMap]
   simp only [Category.assoc]
   exact congrArg (fun t => L.high.wk (L.sourceCode e) σ ≫
