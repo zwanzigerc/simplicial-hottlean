@@ -1,4 +1,14 @@
+/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
 import SimplicialHoTT.Interpretation.FrontendUnivalence
+
+/-!
+Prints the model's univalence statement `univalenceType raw` as a tree;
+`scripts/funext/generate.py` checks that the output equals `scripts/funext/ua.tree`.
+-/
 open SynthLean SimplicialHoTT.Expanded
 set_option maxRecDepth 8192
 set_option maxHeartbeats 3000000

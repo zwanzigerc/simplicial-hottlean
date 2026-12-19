@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
 import PaperLib.CategoryTheory.Closed.LocallyCartesianClosed.Presheaf
 import PaperLib.CategoryTheory.HigherToposAlgebra.ModelEquivalence.KanQuillen
 import Mathlib.CategoryTheory.LiftingProperties.Adjunction

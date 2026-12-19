@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
 import Bridge.Tower
 import HoTTLean.Model.Structured.Interpretation
 
@@ -5,12 +10,14 @@ import HoTTLean.Model.Structured.Interpretation
 # Structured soundness
 
 Use the structured interpreter on Kan contexts at every prefix long enough for the syntax. The
-five judgments here are those of HoTTLean PR #178. The predicate `Sound I E` states that every
-context, type and term derivable in the signature `E` has an interpretation under the structured
-interpretation `I`, that the interpretation of a term lies over that of its type, and that
-judgmentally equal types or terms have equal interpretations. Soundness of the empty signature
-holds for the tower of any family of classifiers (`Generic.core_sound`); `core_sound` is its
-direct instance.
+five judgments here are those of HoTTLean PR #178. The predicate `Sound I E` is the conjunction
+returned by the pull request's `Interpretation.ofType_ofTerm_sound`
+(`HoTTLean/Model/Structured/Interpretation.lean` at 6d952d67be45b20aba6e4dfecdcbc6e520dc7178,
+Apache 2.0), stated as a definition. It says that every context, type and term derivable in the
+signature `E` has an interpretation under the structured interpretation `I`, that the
+interpretation of a term lies over that of its type, and that judgmentally equal types or terms
+have equal interpretations. Soundness of the empty signature holds for the tower of any family of
+classifiers (`Generic.core_sound`); `core_sound` is its direct instance.
 
 ## Main definitions
 

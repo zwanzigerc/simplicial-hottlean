@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
 import SimplicialHoTT.Univalence.MixedMaps
 import SimplicialHoTT.Univalence.CardinalIdentity
 import SimplicialHoTT.Univalence.SimplicialSections

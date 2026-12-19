@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
 import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 import Mathlib.SetTheory.Ordinal.Basic

@@ -17,6 +17,13 @@ from extract import parse
 from leanwrap import wrap
 
 
+HEADER = """/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
+"""
+
 def helpers(project):
     path = project / "scripts/prove.py"
     source = path.read_text()
@@ -30,7 +37,7 @@ def helpers(project):
                 selected.append(node)
     code = ast.Module(body=selected, type_ignores=[])
     intro = source.split("private theorem trivialSb", 1)[1].split('"""', 1)[0]
-    state = {"lru_cache": lru_cache, "src": ["""import SimplicialHoTT.Syntax.Funext.RawFunext
+    state = {"lru_cache": lru_cache, "src": [HEADER + """import SimplicialHoTT.Syntax.Funext.RawFunext
 import HoTTLean.Syntax.InversionLemmas
 import HoTTLean.Syntax.Axioms
 

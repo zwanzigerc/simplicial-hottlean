@@ -9,6 +9,13 @@ import sys
 from leanwrap import wrap
 
 
+HEADER = """/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
+"""
+
 def parse(text):
     tokens = iter(re.findall(r"\(|\)|[^()\s]+", text.replace("Expr.", ".")))
 
@@ -85,7 +92,7 @@ def extract(output):
     trees = list(map(parse, parts[:4]))
     if trees[3] != (".ax", parts[6], trees[2]):
         raise ValueError("Unexpected checked axiom value")
-    src = ["""import HoTTLean.Syntax.Basic
+    src = [HEADER + """import HoTTLean.Syntax.Basic
 
 /-!
 # Frontend expansions for function extensionality

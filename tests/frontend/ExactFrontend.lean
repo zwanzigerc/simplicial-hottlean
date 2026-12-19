@@ -1,5 +1,17 @@
+/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
 import test.hott0
 import SimplicialHoTT.Syntax.RawFrontend
+
+/-!
+On HoTTLean's pinned release, by reflexivity: the expressions of `SimplicialHoTT.Syntax.RawFrontend`
+are the frontend's types and values of `isSection₀₀`, `isEquiv₀₀`, `transport₀`,
+`isEquiv₀₀_transport₀` and `Identity.toEquiv₀₀`, whose level is 1. `upstream_wf` is the typing
+derivation stored in the frontend's record of `Identity.toEquiv₀₀`.
+-/
 
 open SynthLean SimplicialHoTT.Expanded SimplicialHoTT.Expanded.Extracted
 

@@ -1,4 +1,15 @@
+/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
 import HoTTLean.Frontend.Commands
+
+/-!
+Function extensionality `funext₀₀` derived in HoTTLean's frontend from univalence, in the theory
+`uaderiv` whose only axiom is `univalence`. `ExactDerived` compares the derivation with the
+extracted expressions. `scripts/check_frontend.py` does not run this file.
+-/
 
 noncomputable section
 set_option maxHeartbeats 8000000

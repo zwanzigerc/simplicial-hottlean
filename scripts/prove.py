@@ -17,6 +17,13 @@ from pathlib import Path
 from functools import lru_cache
 import re, sys, subprocess, tempfile
 
+HEADER = """/-
+Copyright (c) 2026 Colin Zwanziger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Colin Zwanziger
+-/
+"""
+
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'funext'))
 from leanwrap import wrap  # noqa: E402
@@ -82,7 +89,7 @@ if len(trees) != 12:
 defs = list(enumerate(trees[:10]))
 aliases = ['sectionType', 'sectionTerm', 'predicateType', 'predicateTerm', 'transportType', 'transportTerm', 'proofType', 'proofTerm', 'rawType', 'raw']
 terms = {}
-src = ["""import SimplicialHoTT.Syntax.RawFrontend
+src = [HEADER + """import SimplicialHoTT.Syntax.RawFrontend
 import SimplicialHoTT.Syntax.NormalForm
 import SimplicialHoTT.Syntax.Judgments
 import HoTTLean.Syntax.InversionLemmas
