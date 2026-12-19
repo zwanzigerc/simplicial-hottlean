@@ -15,6 +15,10 @@ set_option maxRecDepth 8192
 A proof in Lean using HoTTLean's Type-valued Identity, Π, Σ, and J.
 The statement has an explicit univalence parameter and no assumption
 of function extensionality. The frontend check is a separate test.
+
+The definitions from `isSection₀₀` to `Identity.toEquiv₀₀` reproduce HoTTLean's
+`test/hott0.lean`, lines 9–51, at 31133dd5b25226ea897f8aa5e2e43b61392459eb (Apache 2.0), as
+ordinary Lean definitions.
 -/
 namespace Derived
 

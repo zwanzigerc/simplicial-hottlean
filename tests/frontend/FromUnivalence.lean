@@ -9,6 +9,10 @@ import HoTTLean.Frontend.Commands
 Function extensionality `funext₀₀` derived in HoTTLean's frontend from univalence, in the theory
 `uaderiv` whose only axiom is `univalence`. `ExactDerived` compares the derivation with the
 extracted expressions. `scripts/check_frontend.py` does not run this file.
+
+The definitions from `isSection₀₀` to `Identity.toEquiv₀₀` and the statement of `funext₀₀`
+reproduce HoTTLean's `test/hott0.lean`, lines 9–51, at 31133dd5b25226ea897f8aa5e2e43b61392459eb
+(Apache 2.0), in the theory `uaderiv`.
 -/
 
 noncomputable section

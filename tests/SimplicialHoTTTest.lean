@@ -5,6 +5,7 @@ Authors: Colin Zwanziger
 -/
 import SimplicialHoTTTest.Axioms
 import SimplicialHoTTTest.Classification
+import SimplicialHoTTTest.Formers
 import SimplicialHoTTTest.Interpretation
 import SimplicialHoTTTest.PiClan
 import SimplicialHoTTTest.Proposals

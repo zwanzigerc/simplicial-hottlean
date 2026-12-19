@@ -261,6 +261,15 @@ assert_standard_axioms
   SimplicialHoTT.Funext.Input.conversion
   SimplicialHoTT.Funext.Input.witness_wf
 
+-- SimplicialHoTT.Univalence.CardinalFormers
+assert_standard_axioms
+  SimplicialHoTT.Classifier.pi_square
+  SimplicialHoTT.Classifier.sigma_square
+
+-- SimplicialHoTT.Univalence.CardinalIdentity
+assert_standard_axioms
+  SimplicialHoTT.Classifier.small_endpoints
+
 -- SimplicialHoTT.Univalence.EquivContract
 assert_standard_axioms
   SimplicialHoTT.Operations.readIsEquiv

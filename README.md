@@ -47,17 +47,17 @@ import SimplicialHoTT
 | `SimplicialHoTT/Interpretation` | HoTTLean’s interpretation on the tower and its agreement with the semantic constructions. |
 | `SimplicialHoTT/Direct` | The results for the classifiers given by the labelled universes themselves. |
 | `SimplicialHoTT/Proposals` | Discrete lifting data against the Kan–Quillen generators, part of a proposal; no module outside `Proposals` uses them. |
-| `tests` | The test library `SimplicialHoTTTest`, the audit and kernel replay run by `scripts/check.py`, and in `tests/frontend` the checks on HoTTLean’s pinned Lean release. |
+| `tests` | The test library `SimplicialHoTTTest`, the audit and kernel replay run by `scripts/check.py`, in `tests/funext` the printer of the model’s univalence statement used by `scripts/funext/generate.py`, and in `tests/frontend` the checks on HoTTLean’s pinned Lean release. |
 | `interop/pr178` | A separate Lake project that interprets the model with the structured interpreter of [HoTTLean pull request #178](https://github.com/sinhp/HoTTLean/pull/178); [docs/PR178.md](docs/PR178.md) pairs the notions of the two. |
 | `scripts` | The checks, and the generators of the certificates in `SimplicialHoTT/Syntax`. |
-| `docs` | The renames and moves of the cleanup of December 2026, and the correspondence with pull request #178. |
+| `docs` | Tables of renamed and moved modules and declarations, and the correspondence with pull request #178. |
 | `vendor` | Vendored libraries; see [vendor/README.md](vendor/README.md). |
 
 `SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, and the check of the interpreter’s size patch (`SameUniverse`). It is not imported by `SimplicialHoTT`.
 
 ## Dependencies
 
-* Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`, Lean `v4.34.1`, pinned in [lake-manifest.json](lake-manifest.json). All other Lean sources needed for the model are in this repository.
+* Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`, pinned in [lake-manifest.json](lake-manifest.json), and Lean `v4.34.1`, pinned in [lean-toolchain](lean-toolchain). All other Lean sources needed for the model are in this repository.
 * `vendor/PaperLib`: Google DeepMind’s PaperLib, for the Kan–Quillen model structure and dependent products of presheaves; `vendor/TauCeti`: the Tau Ceti modules that PaperLib imports; `vendor/KanQuillenCompat`: extracts of two later Mathlib modules by Joël Riou. All Apache License 2.0.
 * `vendor/HoTTLean`: the syntax, tactics, unstructured universes and interpreter of [HoTTLean](https://github.com/sinhp/HoTTLean) at 31133dd5 (Apache License 2.0). Modules of `SimplicialHoTT/NaturalModel` port code from its TYPES2026 branch; the docstring of each such module names its source.
 

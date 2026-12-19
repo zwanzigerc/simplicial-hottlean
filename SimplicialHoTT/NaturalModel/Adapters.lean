@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2025 Joseph Hua, Colin Zwanziger. All rights reserved.
+Copyright (c) 2025 Joseph Hua, Wojciech Nawrocki, Mario Carneiro,
+  Colin Zwanziger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joseph Hua, Colin Zwanziger
+Authors: Joseph Hua, Wojciech Nawrocki, Mario Carneiro, Colin Zwanziger
 -/
 import SimplicialHoTT.NaturalModel.Composition
 
@@ -45,7 +46,9 @@ unstructured Π- and Σ-structures that HoTTLean's interpreter uses.
   natural model given by pullback squares built from its polynomial functor.
 * Ported from sinhp/HoTTLean, branch TYPES2026, commit a9344e9fde264bcf375a0c5ea0f0d370080f9db7,
   Apache License 2.0: `HoTTLean/Model/Structured/StructuredUniverse.lean`, lines 354–569 and
-  649–818. The proofs use the universal properties of the polynomial and its composition.
+  649–818. The proofs use the universal properties of the polynomial and its composition. The Π
+  and Σ operations there descend from the universe-sequence API of
+  `HoTTLean/Model/Natural/UHom.lean`.
 -/
 
 universe v u
