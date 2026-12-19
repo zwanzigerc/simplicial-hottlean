@@ -23,6 +23,7 @@ for `f`. Its terms decode to bi-inverse data over the context for the decoded ma
 ## Main definitions
 
 * `Levels`: classifiers at two inaccessible cutoffs `κ ≤ μ`.
+* `Levels.toKanLevelPair`: the two classifiers as a pair of Kan levels.
 * `Levels.isEquiv`: the mixed-level type of bi-inverse data, as a family over function terms.
 * `Levels.isEquivCode`: its code for a function term `f : A → B`.
 * `Levels.readIsEquiv`: terms of `isEquivCode A B f` correspond to bi-inverse data for the map
@@ -68,6 +69,16 @@ abbrev up := L.low.pi L.high L.high L.hμ L.le le_rfl
 abbrev mixed := L.high.sigma L.low L.high L.hμ le_rfl L.le
 /-- Σ-types within the higher universe. -/
 abbrev same := L.high.sigma L.high L.high L.hμ le_rfl le_rfl
+
+/-- The two classifiers as a pair of levels, with the Π- and Σ-types of `Classifier.kanFormers`
+within each level and from either level into the higher one. -/
+def toKanLevelPair : KanLevelPair.{v} where
+  low := L.low.toKanLevel L.hκ
+  high := L.high.toKanLevel L.hμ
+  low_formers := L.low.kanFormers L.low L.low L.hκ le_rfl le_rfl
+  high_formers := L.high.kanFormers L.high L.high L.hμ le_rfl le_rfl
+  down_formers := L.high.kanFormers L.low L.high L.hμ le_rfl L.le
+  up_formers := L.low.kanFormers L.high L.high L.hμ L.le le_rfl
 
 /-- The presheaf of pairs of a higher type and a lower type over each Kan context. -/
 def pairs : Kan.{v}ᵒᵖ ⥤ Type v where

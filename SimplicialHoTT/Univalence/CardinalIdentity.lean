@@ -17,7 +17,8 @@ uniform (stable under reindexing of the context) and normal, applied to the clea
 `Classifier.liftTp` of the classifying maps, gives J on all simplicial sets
 (`Classifier.ambientElim`). Its restriction to Kan contexts is the identity eliminator
 `Classifier.idElim`, whose motives lie in a classifier `F` at any cutoff, smaller or larger than
-κ.
+κ. The classifier with its endpoint square is a `KanLevel` (`Classifier.toKanLevel`), and these are
+the path type, identity types and J of that level.
 
 The size bound `Vertical.endpoints_lt` does not use fibrancy. A simplex of the endpoint fibre
 gives a map from a simplex times the interval to `E` over the base. The source endpoint is fixed,
@@ -25,6 +26,7 @@ so that map already determines the original simplex.
 
 ## Main definitions
 
+* `Classifier.toKanLevel`: a classifier at an inaccessible cutoff as a level.
 * `Classifier.pathType`: the path type of the ambient universe of `D`.
 * `Classifier.liftTp`: a uniform and normal Hurewicz cleavage of the classifying map.
 * `Classifier.idIntro`: identity types and reflexivity on Kan contexts.
@@ -90,44 +92,45 @@ theorem small_endpoints (hκ : κ.IsInaccessible) : KanBelow κ (Vertical.endpoi
   have := D.small.1
   exact ⟨Vertical.endpoints_fibration D.p, Vertical.endpoints_lt D.p hκ D.small.2⟩
 
+/-- A classifier at an inaccessible cutoff as a level: it classifies the endpoint map of the
+vertical paths of its display (`small_endpoints`). -/
+abbrev toKanLevel (hκ : κ.IsInaccessible) : KanLevel.{v} where
+  toFibrantDisplay := D.toFibrantDisplay
+  endpoints_square := (D.classify _).mp (D.small_endpoints hκ)
+
 /-- HoTTLean's path type for the universe `ambient` of `D`, for κ inaccessible: the vertical paths
 of `p` are classified once over the object of endpoint pairs (`small_endpoints`). -/
 def pathType (hκ : κ.IsInaccessible) : PathType cylinder D.ambient :=
-  let sq := (D.classify _).mp (D.small_endpoints hκ)
-  classifiedPath D.ambient sq.choose sq.choose_spec.choose sq.choose_spec.choose_spec
+  (D.toKanLevel hκ).pathType
 
 /-- The cleavage `cleavage` of the Kan fibration `p` for the simplicial cylinder: chosen lifts of
 homotopies into the base with a given lift at time 0. Its instances of
 `Cylinder.Hurewicz.IsUniform` and `Cylinder.Hurewicz.IsNormal` say that the lifts are stable under
 reindexing of the context and that constant homotopies lift to constant ones. -/
-def liftTp : cylinder.Hurewicz D.ambient.tp := by
-  letI : Fibration D.p := D.small.1
-  exact cleavage D.p
+def liftTp : cylinder.Hurewicz D.ambient.tp :=
+  D.toFibrantDisplay.liftTp
 
-instance instIsUniformSSetLiftTp : D.liftTp.IsUniform := by
-  have : Fibration D.p := D.small.1
-  exact cleavage_uniform D.p
+instance instIsUniformSSetLiftTp : D.liftTp.IsUniform :=
+  D.toFibrantDisplay.instIsUniformSSetLiftTp
 
-instance instIsNormalSSetLiftTp : D.liftTp.IsNormal := by
-  have : Fibration D.p := D.small.1
-  exact cleavage_normal D.p
+instance instIsNormalSSetLiftTp : D.liftTp.IsNormal :=
+  D.toFibrantDisplay.instIsNormalSSetLiftTp
 
 /-- Identity types and reflexivity for the universe `model` of `D`, for κ inaccessible: the
 restriction to Kan contexts of those of the path type `pathType`. -/
 def idIntro (hκ : κ.IsInaccessible) : PolymorphicIdIntro D.model D.model :=
-  D.closed.introOn (D.pathType hκ).polymorphicIdIntro
+  (D.toKanLevel hκ).idIntro
 
 /-- J on all simplicial contexts for the identity types of `pathType`, with motives in the ambient
 universe of `F`, from the cleavages `liftTp` of `D` and `F`. This ambient J is shared by the strict
 model and recursion on paths of codes. -/
 def ambientElim (hκ : κ.IsInaccessible) :
     PolymorphicIdElim (D.pathType hκ).polymorphicIdIntro F.ambient :=
-  (D.pathType hκ).polymorphicIdElim D.liftTp F.ambient F.liftTp
+  (D.toKanLevel hκ).ambientElim F.toFibrantDisplay
 
 /-- J on Kan contexts for the identity types `idIntro` of `D`, with motives in the universe `model`
 of `F`: the restriction of `ambientElim`. The motive can lie at a smaller or larger level. -/
 def idElim (hκ : κ.IsInaccessible) : PolymorphicIdElim (D.idIntro hκ) F.model :=
-  D.closed.elimOn F.closed (D.pathType hκ).polymorphicIdIntro
-    (D.ambientElim F hκ)
+  (D.toKanLevel hκ).idElim F.toFibrantDisplay
 
 end SimplicialHoTT.Classifier

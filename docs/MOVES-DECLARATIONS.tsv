@@ -23,3 +23,4 @@ SimplicialHoTT.Direct.univalenceAt	SimplicialHoTT.Hierarchy.MixedUnivalence	Simp
 SimplicialHoTT.Direct.univalenceTerm	SimplicialHoTT.Hierarchy.MixedUnivalence	SimplicialHoTT.Direct.univalenceTerm	SimplicialHoTT.Direct.Hierarchy
 SimplicialHoTT.Direct.univalence_value	SimplicialHoTT.Agreement.SimplicialAgreement	SimplicialHoTT.Direct.univalence_value	SimplicialHoTT.Direct.Agreement
 SimplicialHoTT.Direct.witnesses	SimplicialHoTT.Geometry.Univalence	SimplicialHoTT.Direct.witnesses	SimplicialHoTT.Direct.Univalence
+SimplicialHoTT.kanTerminal	SimplicialHoTT.Hierarchy.Successor	SimplicialHoTT.kanTerminal	SimplicialHoTT.Univalence.KanLevel

@@ -43,7 +43,7 @@ import SimplicialHoTT
 | `SimplicialHoTT/NaturalModel` | Towers of HoTTLean universes, and Π, Σ and identity types from polynomial and Hurewicz data. |
 | `SimplicialHoTT/Syntax` | HoTTLean expressions for the frontend comparison and for function extensionality, their judgmental normal forms, and the statement of soundness. |
 | `SimplicialHoTT/Simplicial` | The Π-clan of Kan complexes; the labelled universe, its classification and realignment; path types; bi-invertible maps over a base; Kan fibrancy and univalence of the labelled universe. |
-| `SimplicialHoTT/Univalence` | Classifiers at variable cutoffs, the tower and its type formers, and the comparison defined by identity elimination with its inverses. |
+| `SimplicialHoTT/Univalence` | Universe levels and towers of levels in Kan complexes, without size conditions; classifiers at variable cutoffs as instances of them, the tower and its type formers, and the comparison defined by identity elimination with its inverses. |
 | `SimplicialHoTT/Interpretation` | HoTTLean’s interpretation on the tower and its agreement with the semantic constructions. |
 | `SimplicialHoTT/Direct` | The results for the classifiers given by the labelled universes themselves. |
 | `SimplicialHoTT/Proposals` | Discrete lifting data against the Kan–Quillen generators, part of a proposal; no module outside `Proposals` uses them. |
@@ -53,7 +53,7 @@ import SimplicialHoTT
 | `docs` | Tables of renamed and moved modules and declarations, and the correspondence with pull request #178. |
 | `vendor` | Vendored libraries; see [vendor/README.md](vendor/README.md). |
 
-`SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, the check of the interpreter’s size patch (`SameUniverse`), and a negative control: the display of the discrete universe of small sets fails the univalence criterion (`DiscreteUniverse`). It is not imported by `SimplicialHoTT`.
+`SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, the check of the interpreter’s size patch (`SameUniverse`), definitional checks of the universe levels and towers of levels in Kan complexes at the classifiers (`KanLevels`, with the commands of `DefEq`), and a negative control: the display of the discrete universe of small sets fails the univalence criterion (`DiscreteUniverse`). It is not imported by `SimplicialHoTT`.
 
 ## Dependencies
 

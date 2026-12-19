@@ -124,6 +124,8 @@ import SimplicialHoTT.Univalence.HigherRec
 import SimplicialHoTT.Univalence.IdentityEquivalence
 import SimplicialHoTT.Univalence.InterpretedComparison
 import SimplicialHoTT.Univalence.JTransport
+import SimplicialHoTT.Univalence.KanLevel
+import SimplicialHoTT.Univalence.KanTower
 import SimplicialHoTT.Univalence.MixedApplication
 import SimplicialHoTT.Univalence.MixedEquivalence
 import SimplicialHoTT.Univalence.MixedMaps
@@ -168,7 +170,8 @@ not asserted. Module and declaration names below are relative to `SimplicialHoTT
   labelled universe.
 * `NaturalModel`: towers of HoTTLean universes, and Π, Σ and identity types from polynomial and
   Hurewicz data.
-* `Univalence`: classifiers at variable cutoffs, the tower and its type formers, and the
+* `Univalence`: universe levels and towers of levels in Kan complexes, without size conditions;
+  classifiers at variable cutoffs as instances of them, the tower and its type formers, and the
   comparison defined by identity elimination with its inverses.
 * `Syntax`: HoTTLean expressions for the frontend comparison and for function extensionality,
   their judgmental normal forms, and the statement of soundness.

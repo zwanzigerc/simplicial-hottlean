@@ -5,7 +5,7 @@ Authors: Colin Zwanziger
 -/
 import SimplicialHoTT.Simplicial.Clan.CardinalPi
 import SimplicialHoTT.Simplicial.Universe.CodeBound
-import SimplicialHoTT.Simplicial.PathTypes.PathTerms
+import SimplicialHoTT.Univalence.KanLevel
 
 /-!
 # Labelled simplicial classifiers at variable cutoffs
@@ -21,13 +21,15 @@ universes are built from classifiers.
 A classifier gives HoTTLean's unstructured universe on all simplicial sets with display `p` and
 the chosen pullbacks as context extensions (`Classifier.ambient`). It restricts to Kan contexts
 (`Classifier.closed`), which gives a structured universe on Kan complexes whose display is a Kan
-fibration (`Classifier.universeOf`). It classifies exactly the κ-small Kan fibrations between
-Kan complexes (`Classifier.principal`).
+fibration (`Classifier.universeOf`). These are the constructions of `FibrantDisplay` for the
+classifying map (`Classifier.toFibrantDisplay`). The classifier classifies exactly the κ-small Kan
+fibrations between Kan complexes (`Classifier.principal`).
 
 ## Main definitions
 
 * `Classifier κ`: a classifier of κ-small Kan fibrations whose simplicial set of codes is
   isomorphic to the labelled universe at κ.
+* `Classifier.toFibrantDisplay`: the classifying map as a fibrant display.
 * `Classifier.family`: the classifier as an `AlgebraicUniverse` for the Π-clan of Kan complexes
   presented by `ClanPresentation.kan`.
 * `Classifier.ambient`: the unstructured universe on all simplicial sets with display `p`.
@@ -76,27 +78,31 @@ variable {κ μ : Cardinal.{v}} (D : Classifier κ)
 theorem small : KanBelow κ D.p :=
   (D.classify D.p).mpr ⟨_, _, IsPullback.id_horiz _⟩
 
+/-- The classifying map as a fibrant display: a Kan fibration by `small`, onto a Kan complex. -/
+abbrev toFibrantDisplay : FibrantDisplay.{v} where
+  base := D.base
+  total := D.total
+  p := D.p
+  fibrant := D.fibrant
+  fibration := D.small.1
+
 /-- The classifier as an `AlgebraicUniverse` for the Π-clan of Kan complexes and Kan fibrations
 presented in simplicial sets by `ClanPresentation.kan`: its display is `p`, and its context
 extensions are the chosen pullbacks of simplicial sets. -/
 def family : AlgebraicUniverse KanDisplay.{v} :=
-  kan.asUniverse D.p D.fibrant ((fibration_iff _).mp D.small.1)
+  D.toFibrantDisplay.family
 
 /-- HoTTLean's unstructured universe on all simplicial sets with display `p`, whose context
 extensions are the chosen pullbacks. -/
 def ambient := displayOf D.p
 
-theorem closed : D.ambient.Closed fibrantContexts where
-  terms := D.family.Tm.property
-  types := D.family.Ty.property
-  extension h A := kan.domain h
-    (kan.baseChange (D.ambient.disp_pullback A) D.family.display)
+theorem closed : D.ambient.Closed fibrantContexts :=
+  D.toFibrantDisplay.closed
 
 /-- The structured universe on Kan complexes obtained by restricting `ambient` to Kan contexts;
 its display `p` is a Kan fibration. -/
-def universeOf : StructuredUniverse KanDisplay.{v} where
-  toUnstructuredUniverse := D.closed.restrict
-  morphismProperty := D.family.display
+def universeOf : StructuredUniverse KanDisplay.{v} :=
+  D.toFibrantDisplay.universeOf
 
 /-- The unstructured universe on Kan complexes underlying `universeOf`. -/
 abbrev model := D.universeOf.toUnstructuredUniverse
