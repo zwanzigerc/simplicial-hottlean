@@ -8,7 +8,7 @@ import SimplicialHoTT.Direct.Hierarchy
 import HoTTLean.Model.Structured.UHom
 
 /-!
-# The labelled hierarchy in HoTTLean's structured semantics
+# Towers of universes in HoTTLean's structured semantics
 
 A classifier supplies a chosen pullback for every code and a proof that its projection is a Kan
 fibration. Keep those choices at every level, including the two pullback squares of each Russell
@@ -18,6 +18,14 @@ prefix through level `n` of their tower as a structured universe sequence, with 
 types obtained from the existing operations. Forgetting the structure recovers the existing
 tower, including its composite Russell embeddings.
 
+These choices need no classifier. For a fibrant display `L` (`FibrantDisplay`: a Kan fibration onto
+a Kan complex), `displayLevel L` has the extensions and projections of the universe of `L` on Kan
+complexes. For a tower `T` of Kan levels `0, …, n` (`KanUniverseTower n`), `towerSequence T` is
+the sequence `T.toUHomSeq` of the tower as a structured universe sequence, with its Π, Σ and
+identity types. For classifiers the two constructions agree by `rfl` (`tests/Tower.lean`):
+`level D` is `displayLevel D.toFibrantDisplay`, and `sequence K D n`, with its Π, Σ and identity
+types, is `towerSequence ((K.kanUniverseTower D).truncate n)`.
+
 ## Main definitions
 
 * `PR178.naturalModel`: the chosen representable pullbacks of the Yoneda image of a universe's
@@ -26,6 +34,10 @@ tower, including its composite Russell embeddings.
 * `PR178.sequence`: the finite prefixes of the tower, with the instances `PR178.piSeq`,
   `PR178.sigSeq` and `PR178.idSeq`.
 * `PR178.direct`: the prefixes of the tower of the direct classifiers.
+* `PR178.displayLevel`: a fibrant display as a structured universe of Kan displays.
+* `PR178.towerSequence`: a finite tower of Kan levels as a structured universe sequence, with the
+  instances `PR178.towerSequence.piSeq`, `PR178.towerSequence.sigSeq` and
+  `PR178.towerSequence.idSeq`.
 
 ## Main results
 
@@ -35,6 +47,10 @@ tower, including its composite Russell embeddings.
   forgetting the structure gives the existing tower, its successor embeddings and its composite
   embeddings.
 * `PR178.coherent`: the identity eliminators of the prefixes are coherent.
+* `PR178.towerSequence.forget`, `PR178.towerSequence.forget_step`,
+  `PR178.towerSequence.forget_embedding`: forgetting the structure of `towerSequence T` gives the
+  sequence `T.toUHomSeq`, its successor embeddings and its composite embeddings.
+* `PR178.towerSequence.coherent`: the identity eliminators of `towerSequence T` are coherent.
 -/
 
 noncomputable section
@@ -67,6 +83,7 @@ theorem classified_iff {κ : Cardinal.{v}} (D : Classifier κ)
       IsPullback a p (level D).tp A) ↔ KanBelow κ p.hom :=
   D.principal p
 
+section
 variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 
 /-- Every finite prefix of the same infinite tower, including the one-level case. -/
@@ -128,5 +145,67 @@ tower. -/
 theorem direct_forget :
     (direct K n).toUnstructured = (Direct.tower K).truncate n :=
   forget_sequence K _ n
+
+end
+
+/-! ### Towers of Kan levels -/
+
+/-- A fibrant display as a native structured universe: the extensions and projections of its
+universe on Kan complexes, with the proof that the projection is a Kan fibration. -/
+def displayLevel (L : FibrantDisplay.{v}) : StructuredUniverse KanDisplay.{v} where
+  toUnstructuredUniverse := L.model
+  morphismProperty := L.universeOf.morphismProperty
+
+/-- The levels `0, …, n` of a tower as a structured universe sequence, with the successor
+embeddings of the tower. -/
+def towerSequence {n : ℕ} (T : KanUniverseTower.{v} n) :
+    StructuredUniverse.UHomSeq KanDisplay.{v} where
+  length := n
+  objs i _ := displayLevel (T.level i)
+  homSucc' i h := StructuredUniverse.UHom.ofUnstructured (T.successor i h).toUHom
+
+namespace towerSequence
+
+/-- Two truncations of an infinite tower have the same universe at each common level. -/
+theorem same_level (T : KanUniverseTower.Infinite.{v}) {m n i : ℕ} (h : i < n + 1)
+    (h' : i < m + 1) :
+    (towerSequence (T.truncate n)).objs i h = (towerSequence (T.truncate m)).objs i h' := rfl
+
+variable {n : ℕ} (T : KanUniverseTower.{v} n)
+
+/-- Forgetting the structure of `towerSequence T` gives the sequence of the tower. -/
+theorem forget : (towerSequence T).toUnstructured = T.toUHomSeq := rfl
+
+/-- Forgetting the structure of a successor embedding gives the embedding of the tower. -/
+theorem forget_step (i : ℕ) (hi : i < n) :
+    ((towerSequence T).homSucc i hi).toUnstructured = (T.successor i hi).toUHom := rfl
+
+/-- Forgetting the structure of the composite embedding of level `i` into level `j` gives the
+composite embedding of the sequence of the tower. -/
+theorem forget_embedding (i j : ℕ) (ij : i < j) (hj : j < n + 1) :
+    ((towerSequence T).hom i j ij hj).toUnstructured = T.toUHomSeq.hom i j ij hj :=
+  (StructuredUniverse.UHomSeq.toUnstructured_hom (towerSequence T) i j ij hj).symm
+
+/-- The polynomial pullback squares of Π, obtained from the Π-types of the tower. All indices and
+upper-bound proofs are retained. -/
+instance piSeq : (towerSequence T).PiSeq :=
+  StructuredUniverse.UHomSeq.PiSeq.ofUnstructured _ (KanUniverseTower.piSeq T)
+
+/-- The polynomial pullback squares of Σ, obtained from the Σ-types of the tower. -/
+instance sigSeq : (towerSequence T).SigSeq :=
+  StructuredUniverse.UHomSeq.SigSeq.ofUnstructured _ (KanUniverseTower.sigSeq T)
+
+/-- The identity types of the tower, with its substitution-stable J as a coherent weak
+pullback. -/
+instance idSeq : (towerSequence T).IdSeq :=
+  StructuredUniverse.UHomSeq.IdSeq.ofUnstructured _ (KanUniverseTower.idSeq T)
+
+/-- The identity eliminators of `towerSequence.idSeq` are coherent: their chosen lifts commute with
+precomposition. -/
+theorem coherent (i j : ℕ) (hi : i < n + 1) (hj : j < n + 1) :
+    (StructuredUniverse.UHomSeq.IdSeq.idElim (towerSequence T) i j hi hj).IsCoherent :=
+  StructuredUniverse.UHomSeq.IdSeq.coherent (towerSequence T) i j hi hj
+
+end towerSequence
 
 end SimplicialHoTT.PR178

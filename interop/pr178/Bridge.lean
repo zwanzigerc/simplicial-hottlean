@@ -21,11 +21,18 @@ the namespace `SimplicialHoTT`.
 
 * `PR178.kanPiClan`: Kan complexes, with all Kan fibrations between them as displays, form a
   `CategoryTheory.PiClan` (`Bridge.Clan`).
-* `PR178.polynomialIso`: for a classifier, the model's polynomial functor of its universe is
-  naturally isomorphic to that of the pull request (`Bridge.Polynomial`).
+* `PR178.towerSequence`: every finite tower of Kan levels is a structured universe sequence with
+  Π, Σ and identity types; `PR178.sequence` is the one of a family of classifiers
+  (`Bridge.Tower`).
+* `PR178.displayPolynomialIso`: for a fibrant display, the model's polynomial functor of its
+  universe is naturally isomorphic to that of the pull request; `PR178.polynomialIso` is the case
+  of a classifier (`Bridge.Polynomial`).
 * `PR178.piSeq_roundtrip`, `PR178.sigSeq_roundtrip`, `PR178.idSeq_roundtrip`: on any structured
   universe sequence, forgetting the structured Π, Σ and identity operations built from
   unstructured ones gives these back (`Bridge.PiSigma`, `Bridge.Identity`).
+* `PR178.towerSequence.core_sound`, `PR178.core_sound`: soundness for the signature without
+  axioms, for every tower of Kan levels with at least the levels of the syntax and for the direct
+  classifiers (`Bridge.Interpretation`).
 * `PR178.frontend_sound`, `PR178.toEquiv_agreement`, `PR178.univalence_value`: soundness for the
   univalence signature, and the values of the frontend comparison and of the univalence constant
   under the structured interpreter (`Bridge.Frontend`), stated for any family of classifiers with

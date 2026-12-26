@@ -23,12 +23,18 @@ The entry point is [Bridge.lean](Bridge.lean). The declarations below are in
   `classified_iff` identifies the classified maps with degreewise κ-small
   Kan fibrations. `direct K n` supplies levels 0 through n. Forgetting the
   structure recovers the existing tower, including its composite Russell
-  embeddings.
+  embeddings. The construction needs no classifier: `displayLevel L` is the
+  structured universe of any fibrant display `L` (a Kan fibration onto a Kan
+  complex), and `towerSequence T` the structured sequence of any finite tower
+  `T` of Kan levels (`KanUniverseTower n`), with its Π, Σ and identity types.
+  For classifiers `D` at the cutoffs `K`, the prefix `sequence K D n` is
+  definitionally `towerSequence ((K.kanUniverseTower D).truncate n)`.
 * [Polynomial](Bridge/Polynomial.lean) gives a natural isomorphism
-  `polynomialIso` between the concrete simplicial polynomial and the PR's
-  intrinsic polynomial. For a code `A : Γ ⟶ Ty` and family `B : Γ.A ⟶ X`,
-  `polynomialIso_mk` identifies the two ways of packaging exactly this pair
-  into a map out of Γ.
+  `displayPolynomialIso` between the concrete simplicial polynomial of the
+  universe of a fibrant display and the PR's intrinsic polynomial. For a code
+  `A : Γ ⟶ Ty` and family `B : Γ.A ⟶ X`, `displayPolynomialIso_mk`
+  identifies the two ways of packaging exactly this pair into a map out of Γ.
+  `polynomialIso` and `polynomialIso_mk` are the case of a classifier.
 * [Π and Σ](Bridge/PiSigma.lean) use polynomial pullback squares at level
   `max i j`. [Identity types](Bridge/Identity.lean) use Id at level i and
   allow a J motive at any level j in the prefix. The PR's
@@ -41,24 +47,27 @@ The entry point is [Bridge.lean](Bridge.lean). The declarations below are in
   universe sequences in a Π-clan with chosen terminal object.
 * [Lift](Bridge/Lift.lean) proves agreement on contexts, types and terms
   and transports well-formed interpretations. [Interpretation](Bridge/Interpretation.lean)
-  proves soundness for all five judgments of the empty signature for
-  `n ≥ univMax`. [Frontend](Bridge/Frontend.lean) proves `frontend_sound`
-  for the existing signature with one bottom-level univalence axiom.
+  proves soundness for all five judgments of the empty signature for every
+  tower of Kan levels of length `n ≥ univMax` (`towerSequence.core_sound`).
+  [Frontend](Bridge/Frontend.lean) proves `frontend_sound` for the existing
+  signature with one bottom-level univalence axiom.
   The total structured interpreter sends the expanded `Identity.toEquiv₀₀`
   to the J-defined comparison (`toEquiv_agreement`) and the witness to the
   original semantic term (`univalence_value`).
-* These soundness and frontend results hold for every family `D` of
-  classifiers at the cutoffs `K` with a bridge `b` at level 0, for the
-  prefixes of `sequence K D`. They are stated once in
-  `SimplicialHoTT.PR178.Generic` ([GenericFrontend](Bridge/GenericFrontend.lean)
-  and `Generic.core_sound` in [Interpretation](Bridge/Interpretation.lean)).
-  The direct results above are their instances; `direct K n` is
-  `sequence K D n` for the direct classifiers.
+* The soundness of the empty signature holds in particular for the prefixes
+  `sequence K D n`, `n ≥ univMax`, of the tower of any family `D` of
+  classifiers at the cutoffs `K` (`Generic.core_sound`). The frontend results
+  hold for every such family with a bridge `b` at level 0, on
+  `sequence K D univMax`. They are stated once in `SimplicialHoTT.PR178.Generic`
+  ([GenericFrontend](Bridge/GenericFrontend.lean)). The results for
+  `direct K n` are the instances at the direct classifiers; `direct K n` is
+  `sequence K D n` for these.
 
 [square]: https://github.com/sinhp/HoTTLean/blob/6d952d67be45b20aba6e4dfecdcbc6e520dc7178/HoTTLean/Model/Structured/StructuredUniverse.lean#L1130-L1155
 
-The hierarchy takes a strictly increasing sequence of inaccessible cardinals
-in one Lean universe as an input. The syntax uses levels 0 through 3.
+The hierarchy at the cutoffs `K` takes a strictly increasing sequence of
+inaccessible cardinals in one Lean universe as an input. The syntax uses
+levels 0 through 3.
 The frontend theorem covers the specified signature. The separate test
 compares the relevant definitions with the PR's `HoTTLeanTest.hott0`.
 
@@ -100,14 +109,15 @@ python3 check.py --replay
 
 `--replay` rechecks each audited module with its own imports in the kernel.
 Without it, the driver builds, reproduces the certificate, audits and runs the
-frontend tests. For interactive work run `python3 prepare.py` after editing
-the standalone model, then `lake build Bridge` in this directory.
+tower and frontend tests. For interactive work run `python3 prepare.py` after
+editing the standalone model, then `lake build Bridge` in this directory.
 
 ```lean
 import Bridge
 
 open SimplicialHoTT.PR178
 #check kanPiClan
+#check towerSequence
 #check polynomialIso_mk
 #check idSeq_roundtrip
 #check toEquiv_agreement
@@ -121,12 +131,23 @@ The driver regenerates the conversion certificate for byte comparison. The
 model and the loaded vendored modules, including auxiliary declarations. It
 permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks
 that the frontend example is absent from the proof's imports. At the pinned
-revisions it covers 41,988 declarations in 283 modules: 177 declarations in
-the 10 bridge modules, the 139 staged modules of the model, and 134 vendored
-PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 283.
+revisions it covers 42,563 declarations in 285 modules: 204 declarations in
+the 10 bridge modules, the 141 staged modules of the model, and 134 vendored
+PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 285.
 The audit takes its allowlist from the test library
-([StandardAxioms](../../tests/SimplicialHoTTTest/StandardAxioms.lean)), the
-only test module the bridge builds; the other tests are not staged.
+([StandardAxioms](../../tests/SimplicialHoTTTest/StandardAxioms.lean)).
+
+The [tower tests](tests/Tower.lean) check that the constructions for fibrant
+displays and towers of Kan levels, taken at the display of a classifier and at
+the truncations of the tower of a family of classifiers, are definitionally
+those for classifiers: the structured universe, the comparison of polynomials,
+and the structured sequence with its Π, Σ and identity instances. They derive
+the statements for classifiers from the general ones, and check that instance
+search on `sequence K D n` finds its own instances and not those of a tower.
+Their commands come from the test library
+([DefEq](../../tests/SimplicialHoTTTest/DefEq.lean)). `StandardAxioms` and
+`DefEq` are the only test modules the bridge builds; the other tests are not
+staged.
 
 In separate Lean runs, [ExactFrontend](../../tests/frontend/ExactFrontend.lean)
 compares the extracted values and types by definitional equality and

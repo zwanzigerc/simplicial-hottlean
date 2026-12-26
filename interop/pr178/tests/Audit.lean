@@ -74,6 +74,7 @@ assert_standard_axioms
   SimplicialHoTT.PR178.idSeq_roundtrip
 -- Bridge.Interpretation
 assert_standard_axioms
+  SimplicialHoTT.PR178.towerSequence.core_sound
   SimplicialHoTT.PR178.Generic.core_sound
   SimplicialHoTT.PR178.core_sound
 -- Bridge.Lift
@@ -88,6 +89,8 @@ assert_standard_axioms
   SimplicialHoTT.PR178.sigSeq_roundtrip
 -- Bridge.Polynomial
 assert_standard_axioms
+  SimplicialHoTT.PR178.displayPolynomialIso
+  SimplicialHoTT.PR178.displayPolynomialIso_mk
   SimplicialHoTT.PR178.polynomialIso
   SimplicialHoTT.PR178.polynomialIso_mk
 -- Bridge.Tower
@@ -99,6 +102,11 @@ assert_standard_axioms
   SimplicialHoTT.PR178.sigSeq
   SimplicialHoTT.PR178.coherent
   SimplicialHoTT.PR178.direct_forget
+  SimplicialHoTT.PR178.towerSequence.forget
+  SimplicialHoTT.PR178.towerSequence.forget_embedding
+  SimplicialHoTT.PR178.towerSequence.piSeq
+  SimplicialHoTT.PR178.towerSequence.sigSeq
+  SimplicialHoTT.PR178.towerSequence.coherent
 
 /- Check that clients can use all the instances through the public import. -/
 noncomputable section
@@ -110,6 +118,12 @@ example : CategoryTheory.PiClan KanDisplay.{v} := inferInstance
 example (K : Cutoffs.{v}) (n : ℕ) : (direct K n).PiSeq := inferInstance
 example (K : Cutoffs.{v}) (n : ℕ) : (direct K n).SigSeq := inferInstance
 example (K : Cutoffs.{v}) (n : ℕ) : (direct K n).IdSeq := inferInstance
+example {n : ℕ} (T : KanUniverseTower.{v} n) : (towerSequence T).PiSeq := inferInstance
+example {n : ℕ} (T : KanUniverseTower.{v} n) : (towerSequence T).SigSeq := inferInstance
+example {n : ℕ} (T : KanUniverseTower.{v} n) : (towerSequence T).IdSeq := inferInstance
+example (T : KanUniverseTower.{v} SynthLean.univMax) (χ : Type) :
+    Sound (Model.StructuredUniverse.Interpretation.empty χ (towerSequence T)) (fun _ => none) :=
+  towerSequence.core_sound T χ le_rfl
 example (K : Cutoffs.{v}) : Sound (frontend K) Expanded.signature := frontend_sound K
 example (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
     (b : Bridge ((D 0).ops (K.inaccessible 0))) :

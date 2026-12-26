@@ -16,8 +16,9 @@ returned by the pull request's `Interpretation.ofType_ofTerm_sound`
 Apache 2.0), stated as a definition. It says that every context, type and term derivable in the
 signature `E` has an interpretation under the structured interpretation `I`, that the
 interpretation of a term lies over that of its type, and that judgmentally equal types or terms
-have equal interpretations. Soundness of the empty signature holds for the tower of any family of
-classifiers (`Generic.core_sound`); `core_sound` is its direct instance.
+have equal interpretations. Soundness of the empty signature holds for every tower of Kan levels
+of length `n ≥ univMax` (`towerSequence.core_sound`). `Generic.core_sound` is its instance at the
+tower of any family of classifiers, and `core_sound` the direct one.
 
 ## Main definitions
 
@@ -26,8 +27,10 @@ classifiers (`Generic.core_sound`); `core_sound` is its direct instance.
 ## Main results
 
 * `PR178.sound_of_wf`: a well-formed structured interpretation is sound.
+* `PR178.towerSequence.core_sound`: soundness of the empty signature for every tower of Kan levels
+  of length `n ≥ univMax`.
 * `PR178.Generic.core_sound`, `PR178.core_sound`: soundness of the empty signature for every
-  prefix through a level `n ≥ univMax`.
+  prefix through a level `n ≥ univMax` of the tower of a family of classifiers.
 -/
 
 noncomputable section
@@ -60,17 +63,24 @@ theorem sound_of_wf {h : univMax ≤ s.length} (wf : I.Wf h E) : Sound I E := by
 
 end
 
+/-- The empty signature works for the levels `0, …, n` of any tower of Kan levels with
+n ≥ univMax. -/
+theorem towerSequence.core_sound {n : ℕ} (T : KanUniverseTower.{v} n) (χ : Type w)
+    (hn : univMax ≤ n) :
+    Sound (Interpretation.empty χ (towerSequence T)) (fun _ => none) := by
+  apply sound_of_wf _ _ (h := hn)
+  constructor
+  intro c Al h
+  cases h
+
 variable (K : Cutoffs.{v})
 
 /-- The empty signature works for each prefix through level n ≥ univMax of the
 tower of any family of classifiers. -/
 theorem Generic.core_sound (D : ∀ i, Classifier (K.κ i)) (χ : Type w) (n : ℕ)
     (hn : univMax ≤ n) :
-    Sound (Interpretation.empty χ (sequence K D n)) (fun _ => none) := by
-  apply sound_of_wf _ _ (h := hn)
-  constructor
-  intro c Al h
-  cases h
+    Sound (Interpretation.empty χ (sequence K D n)) (fun _ => none) :=
+  towerSequence.core_sound ((K.kanUniverseTower D).truncate n) χ hn
 
 /-- The empty signature works for each prefix through level n ≥ univMax. -/
 theorem core_sound (χ : Type w) (n : ℕ) (hn : univMax ≤ n) :

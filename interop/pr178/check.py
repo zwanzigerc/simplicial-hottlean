@@ -42,7 +42,8 @@ def main():
         if spec["name"] in ("hottlean", "Poly"):
             print(spec["name"], head, flush=True)
 
-    run("lake", "build", "Bridge", "HoTTLeanTest.hott0", "SimplicialHoTTTest.StandardAxioms")
+    run("lake", "build", "Bridge", "HoTTLeanTest.hott0", "SimplicialHoTTTest.DefEq",
+        "SimplicialHoTTTest.StandardAxioms")
     # Every HoTTLean module must come from the PR, not from the vendored copy.
     stray = sorted((here / ".lake/build/lib/lean").glob("HoTTLean*"))
     if stray:
@@ -63,6 +64,9 @@ def main():
     missing = expected.difference(audited)
     if missing:
         raise SystemExit(f"Missing from the bridge audit: {sorted(missing)}")
+    # The sequences of towers at the classifiers. The tests print nothing unless one fails.
+    run("lake", "env", "lean", "tests/Tower.lean")
+    print("Tower tests passed.", flush=True)
     if args.replay:
         env["CHECK_MODULES"] = " ".join(audited)
         print(f"Replaying {len(audited)} modules.", flush=True)

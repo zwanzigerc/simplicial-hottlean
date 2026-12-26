@@ -31,4 +31,4 @@ srcDir = "../../vendor"
 [[lean_lib]]
 name = "SimplicialHoTTTest"
 srcDir = "../../tests"
-roots = ["SimplicialHoTTTest.StandardAxioms"]
+roots = ["SimplicialHoTTTest.DefEq", "SimplicialHoTTTest.StandardAxioms"]
