@@ -11,19 +11,28 @@ import SimplicialHoTT.Interpretation.PathEvaluation
 The normal form `normal` of `Identity.toEquiv₀₀` abstracts two codes `A B : U₀` and a path
 `p : Id(A, B)` over the pair `pair A B p` of transport and the proof that it is an equivalence.
 `PathEvaluation` evaluates this pair at any interpreted path of codes, in particular at the bound
-path variable (`bound_inputs`). This module evaluates the three abstractions in the simplicial
-tower: first the path (`body_mem`), using the J-defined comparison `Levels.comparisonTerm` at the
-two code variables, and then its two endpoints (`normal_mem`). In every interpretation, `normal`
-therefore evaluates to the closed comparison `Univalence.closedComparison`.
+path variable (`bound_inputs`). This module evaluates the three abstractions in a tower `T` of Kan
+levels of length `univMax` with a bridge `b` for the operations of its level 0: first the path
+(`body_mem`), using the J-defined comparison `KanLevelPair.comparisonTerm` at the two code
+variables, and then its two endpoints (`normal_mem`). In every interpretation, `normal` therefore
+evaluates to the closed comparison `Univalence.closedComparison`.
+
+The results in the namespace `KanUniverseTower.Expanded` are stated for any tower `T`. The results
+`paths_mem`, `body_mem` and `normal_mem` in the namespace `Expanded` are stated for the simplicial
+tower of a sequence of cutoffs `K` with classifiers `D`, where the comparison is
+`Levels.comparisonTerm`; they are those for the tower `(K.kanUniverseTower D).truncate univMax`.
 
 ## Main results
 
-* `abstract_mem`, `reindexed_mem`: the interpreter evaluates a λ-abstraction to the semantic
-  abstraction of its evaluated body, also for a reindexed function `σ ≫ f`, from its reindexed
-  body.
-* `paths_mem`: the reindexed upper identity type interprets `paths` in the context of two codes.
-* `body_mem`: the comparison at the two code variables interprets `body`.
-* `normal_mem`: `Univalence.closedComparison` interprets `normal`.
+* `Expanded.abstract_mem`, `Expanded.reindexed_mem`: on any sequence of universe embeddings with
+  Π, Σ and identity types, the interpreter evaluates a λ-abstraction to the semantic abstraction of
+  its evaluated body, also for a reindexed function `σ ≫ f`, from its reindexed body.
+* `KanUniverseTower.Expanded.paths_mem`: the reindexed upper identity type interprets `paths` in
+  the context of two codes.
+* `KanUniverseTower.Expanded.body_mem`: the comparison at the two code variables interprets `body`.
+* `KanUniverseTower.Expanded.normal_mem`: `KanUniverseTower.Univalence.closedComparison`
+  interprets `normal`.
+* `Expanded.paths_mem`, `Expanded.body_mem`, `Expanded.normal_mem`: the same for `Cutoffs`.
 -/
 
 noncomputable section
@@ -31,23 +40,9 @@ open CategoryTheory SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse S
 open scoped SSet.modelCategoryQuillen
 
 namespace SimplicialHoTT.Expanded
-open MixedPredicate
 universe v
 
-variable {K : Cutoffs.{v}} {D : ∀ i, Classifier (K.κ i)}
-    {χ : Type*} {I : Model.UnstructuredUniverse.Interpretation χ (K.seq D)}
-    {Γ : (K.seq D).CObj} {x y p : Expr χ}
-
-local notation "S" => K.seq D
-local notation "L" => K.lowerPair D
-local notation "E" => K.embedding D
-local notation "M" => Levels.operations (K.lowerPair D) (K.embedding D)
-local notation "V" => Classifier.model (D 1)
-local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length (Cutoffs.seq K D))
-local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
-
-section
-variable {C : Type*} [Category.{v} C] [ChosenTerminal C]
+variable {χ : Type*} {C : Type*} [Category.{v} C] [ChosenTerminal C]
     {s : UHomSeq C} [s.PiSeq] [s.SigSeq] [s.IdSeq]
     {J : Model.UnstructuredUniverse.Interpretation χ s}
     {Δ : s.CObj} {i j : ℕ} {hi : i < s.length + 1} {hj : j < s.length + 1}
@@ -74,50 +69,97 @@ theorem reindexed_mem {Ξ : C} (σ : Δ.1 ⟶ Ξ) (a' : Ξ ⟶ s[i].Ty)
   rw [P.lam_comp σ rfl _ _ (P.unLam_tp _ f hf), P.lam_unLam] at h
   exact h
 
-end
+end SimplicialHoTT.Expanded
 
-variable (K D I)
+namespace SimplicialHoTT.KanUniverseTower.Expanded
+open SimplicialHoTT.Expanded (abstract_mem body normal paths reindexed_mem)
+universe v
 
-local notation "h₃" => K.length_ok D
-local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
-local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
+variable (T : KanUniverseTower.{v} univMax)
+    {χ : Type*} (I : Model.UnstructuredUniverse.Interpretation χ T.toUHomSeq)
+
+local notation "S" => T.toUHomSeq
+local notation "L" => T.lowerPair
+local notation "E" => T.embedding
+local notation "V" => FibrantDisplay.model (T.level 1)
+local notation "ok₀" => Nat.zero_lt_succ (UHomSeq.length T.toUHomSeq)
+local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
+local notation "h₃" => T.length_ok
+local notation "Γ₂" => FamilySyntax.pairCtx T.toUHomSeq T.length_ok
+local notation "ρ" => KanLevelPair.readPair T.lowerPair T.embedding
 
 -- Checks the types of assigned metavariables at default transparency, as Lean did before this
 -- option.
 set_option backward.isDefEq.respectTransparency.types false in
+/-- In the context `(A B : U₀)` of two codes, the upper identity type of the two code variables
+interprets `paths`, that is, `Id(A, B)`. -/
 theorem paths_mem :
     (ρ) ≫ (L).sourceCode (E) ∈ I.ofType (Γ₂) 1 paths ok₁ := by
   have ha := FamilySyntax.first_mem (S) h₃ I
   have hb := FamilySyntax.second_mem (S) h₃ I
-  rw [← Univalence.first_code K D] at ha
-  rw [← Univalence.second_code K D] at hb
+  rw [← Univalence.first_code T] at ha
+  rw [← Univalence.second_code T] at hb
   refine I.mem_ofType_Id.mpr ⟨_, FamilySyntax.low_mem (S) h₃ I _, _, ha, _, hb,
     (S).code_tp .., (S).code_tp .., ?_⟩
-  unfold Levels.sourceCode
-  rw [Classifier.higherId_subst]
+  unfold KanLevelPair.sourceCode
+  rw [FibrantDisplay.higherId_subst]
   simp only [UHomSeq.code, Category.assoc]
   rfl
+
+variable (b : Bridge (T.ops 0))
+
+/-- In the context `(A B : U₀)` of two codes, the J-defined comparison
+`KanLevelPair.comparisonTerm` at the two code variables interprets `body`, the abstraction of the
+path `p : Id(A, B)` over the pair `Expanded.pair A B p`. -/
+theorem body_mem :
+    (ρ) ≫ ((L).comparisonTerm (E) b).val ∈ I.ofTerm (Γ₂) 1 body ok₁ := by
+  refine reindexed_mem (J := I) (Δ := Γ₂) (i := 1) (j := 0) (hi := ok₁) (hj := ok₀)
+    (A := paths) (t := Expanded.pair (.bvar 2) (.bvar 1) (.bvar 0))
+    (ρ) ((L).sourceCode (E)) ((V).disp ((L).sourceCode (E)) ≫ (L).targetCode (E))
+    _ ((L).comparisonTerm (E) b).property (paths_mem T I) ?_
+  have eq := (L).comparison_body (E) (ρ) b
+  exact eq.symm ▸ (bound_inputs T I).pair_mem
+
+/-- The closed J-defined comparison `KanUniverseTower.Univalence.closedComparison` interprets the
+normal form `normal` of `Identity.toEquiv₀₀`. -/
+theorem normal_mem :
+    Univalence.closedComparison T b ∈ I.ofTerm (S).nilCObj 1 normal ok₁ := by
+  let Δ := FamilySyntax.extend (S) h₃ (S).nilCObj
+  have eq : ((ρ) ≫ ((L).comparisonTerm (E) b).val) ≫ (T.level 1).model.tp =
+      (ρ) ≫ Univalence.arrowCode T := by
+    exact (Category.assoc ..).trans (congrArg (fun t => (ρ) ≫ t)
+      ((L).comparisonTerm (E) b).property)
+  have first := abstract_mem (FamilySyntax.low_mem (S) h₃ I Δ) (body_mem T I b) eq
+  exact abstract_mem (FamilySyntax.low_mem (S) h₃ I (S).nilCObj) first
+    (PolymorphicPi.lam_tp ..)
+
+end SimplicialHoTT.KanUniverseTower.Expanded
+
+namespace SimplicialHoTT.Expanded
+universe v
+
+variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
+    {χ : Type*} (I : Model.UnstructuredUniverse.Interpretation χ (K.seq D))
+
+local notation "S" => K.seq D
+local notation "L" => K.lowerPair D
+local notation "E" => K.embedding D
+local notation "ok₁" => Nat.succ_lt_succ (Nat.zero_lt_succ 2)
+local notation "Γ₂" => FamilySyntax.pairCtx (K.seq D) (K.length_ok D)
+local notation "ρ" => Levels.readPair (K.lowerPair D) (K.embedding D)
+
+theorem paths_mem :
+    (ρ) ≫ (L).sourceCode (E) ∈ I.ofType (Γ₂) 1 paths ok₁ :=
+  KanUniverseTower.Expanded.paths_mem ((K.kanUniverseTower D).truncate univMax) I
 
 variable (b : Bridge ((D 0).ops (K.inaccessible 0)))
 
 theorem body_mem :
-    (ρ) ≫ ((L).comparisonTerm (E) b).val ∈ I.ofTerm (Γ₂) 1 body ok₁ := by
-  refine reindexed_mem (J := I) (Δ := Γ₂) (i := 1) (j := 0) (hi := ok₁) (hj := ok₀)
-    (A := paths) (t := pair (.bvar 2) (.bvar 1) (.bvar 0))
-    (ρ) ((L).sourceCode (E)) ((V).disp ((L).sourceCode (E)) ≫ (L).targetCode (E))
-    _ ((L).comparisonTerm (E) b).property (paths_mem K D I) ?_
-  have eq := (L).comparison_body (E) (ρ) b
-  exact eq.symm ▸ (bound_inputs K D I).pair_mem
+    (ρ) ≫ ((L).comparisonTerm (E) b).val ∈ I.ofTerm (Γ₂) 1 body ok₁ :=
+  KanUniverseTower.Expanded.body_mem ((K.kanUniverseTower D).truncate univMax) I b
 
 theorem normal_mem :
-    Univalence.closedComparison K D b ∈ I.ofTerm (S).nilCObj 1 normal ok₁ := by
-  let Δ := FamilySyntax.extend (S) h₃ (S).nilCObj
-  have eq : ((ρ) ≫ ((L).comparisonTerm (E) b).val) ≫ (D 1).model.tp =
-      (ρ) ≫ Univalence.arrowCode K D := by
-    exact (Category.assoc ..).trans (congrArg (fun t => (ρ) ≫ t)
-      ((L).comparisonTerm (E) b).property)
-  have first := abstract_mem (FamilySyntax.low_mem (S) h₃ I Δ) (body_mem K D I b) eq
-  exact abstract_mem (FamilySyntax.low_mem (S) h₃ I (S).nilCObj) first
-    (PolymorphicPi.lam_tp ..)
+    Univalence.closedComparison K D b ∈ I.ofTerm (S).nilCObj 1 normal ok₁ :=
+  KanUniverseTower.Expanded.normal_mem ((K.kanUniverseTower D).truncate univMax) I b
 
 end SimplicialHoTT.Expanded

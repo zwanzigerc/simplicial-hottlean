@@ -83,6 +83,7 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Interpretation.FrontendUnivalence
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.frontend_sound
   SimplicialHoTT.Expanded.frontend_sound
 
 -- SimplicialHoTT.Interpretation.InterpretFunext
@@ -95,6 +96,7 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Interpretation.InterpretedFrontend
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.agreement
   SimplicialHoTT.Expanded.agreement
 
 -- SimplicialHoTT.Interpretation.JApplications

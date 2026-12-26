@@ -9,6 +9,7 @@ import SimplicialHoTTTest.DefEq
 import SimplicialHoTTTest.DiscreteUniverse
 import SimplicialHoTTTest.Formers
 import SimplicialHoTTTest.Frontend
+import SimplicialHoTTTest.FrontendSoundness
 import SimplicialHoTTTest.Interpretation
 import SimplicialHoTTTest.KanLevels
 import SimplicialHoTTTest.PiClan

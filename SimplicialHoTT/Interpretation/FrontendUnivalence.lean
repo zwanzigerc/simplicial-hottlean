@@ -13,28 +13,36 @@ import HoTTLean.Syntax.Axioms
 The signature `signature` has only one axiom, the univalence constant `name`. Its type
 `univalenceType raw` contains the frontend value `raw` of `Identity.toEquiv₀₀` (extracted in
 `RawFrontend`) and all of the code that value uses, in place of a comparison constant. The statement
-is a well-formed closed type in every signature (`statement_wf`), and interpreting the constant by
-the closed univalence term of the simplicial model is sound for this signature
-(`frontend_sound`).
+is a well-formed closed type in every signature (`statement_wf`).
+
+The main theorem, `KanUniverseTower.frontend_sound`, holds for every tower `T` of Kan levels of
+length `univMax` with a bridge `b` for the operations of its level 0: interpreting the constant by
+the closed univalence term `KanUniverseTower.uaTerm` of the tower is sound for this signature. The
+bridge is the univalence criterion for level 0, a witness object for its display
+(`WitnessSemantics`). For a sequence of cutoffs `K` with classifiers `D`, `Expanded.frontend_sound`
+is this theorem for the tower `(K.kanUniverseTower D).truncate univMax`.
 
 ## Main definitions
 
-* `signature`: the signature with univalence for `Identity.toEquiv₀₀` as its only axiom.
-* `witness`: the univalence constant as a term.
+* `Expanded.signature`: the signature with univalence for `Identity.toEquiv₀₀` as its only axiom.
+* `Expanded.witness`: the univalence constant as a term.
 
 ## Main results
 
-* `statement_wf`: the univalence statement is a well-formed closed type in every signature.
-* `signature_wf`, `witness_wf`: the signature is well formed, and the constant has the univalence
-  type.
-* `frontend_sound`: soundness of the simplicial interpretation for this signature.
+* `Expanded.statement_wf`: the univalence statement is a well-formed closed type in every
+  signature.
+* `Expanded.signature_wf`, `Expanded.witness_wf`: the signature is well formed, and the constant has
+  the univalence type.
+* `KanUniverseTower.frontend_sound`, `KanUniverseTower.Expanded.frontend_sound`: soundness of the
+  interpretation for this signature, on a tower of Kan levels with a bridge for the operations of
+  its level 0.
+* `Expanded.frontend_sound`: the same for `Cutoffs`.
 -/
 
 noncomputable section
 open CategoryTheory SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse SynthLean
 open scoped SSet.modelCategoryQuillen
 namespace SimplicialHoTT.Expanded
-universe v
 
 /-- Derive the entire statement without any prior assumption about the comparison. -/
 theorem statement_wf (E : Axioms Lean.Name) : E ∣ [] ⊢[1] univalenceType raw := by
@@ -76,6 +84,51 @@ theorem witness_wf : signature ∣ [] ⊢[1] witness : univalenceType raw :=
   WfTm.ax (c := name) (Al := ⟨(univalenceType raw, 1),
     (statement_wf signature).isClosed, by decide⟩) .nil rfl (statement_wf signature)
 
+end SimplicialHoTT.Expanded
+
+namespace SimplicialHoTT.KanUniverseTower.Expanded
+open SimplicialHoTT.Expanded (name raw signature)
+universe v
+
+variable (T : KanUniverseTower.{v} univMax) (b : Bridge (T.ops 0))
+
+/-- For every tower `T` of Kan levels of length `univMax` with a bridge `b` for the operations of
+its level 0, the interpretation of the univalence constant `name` by the closed univalence term
+`KanUniverseTower.uaTerm` is sound for `signature`: the statement of
+`KanUniverseTower.frontend_sound`. -/
+theorem frontend_sound : Sound (interpretation T b name) signature :=
+  sound T b name raw _ (raw_mem T _ b)
+
+end SimplicialHoTT.KanUniverseTower.Expanded
+
+namespace SimplicialHoTT.KanUniverseTower
+universe v
+
+/-- Soundness of HoTTLean's syntax with univalence for `Identity.toEquiv₀₀` as its only axiom, on
+every tower `T` of Kan levels of length `univMax` whose level 0 satisfies the univalence criterion.
+
+The criterion `b` is the only hypothesis besides the tower. It is a witness object for the display
+of level 0 (`Bridge`, `WitnessSemantics`): an object `W` over the pairs of codes that represents
+bi-inverse data. For two codes over a simplicial set `B`, the maps from `B` to `W` over this pair
+of codes correspond, naturally in `B`, to the maps over `B` between the two families that the codes
+classify, together with a left and a right inverse and their homotopies over `B`. The map from `W`
+to the pairs of codes is a Kan fibration, and the reflexivity map from the codes to `W`, which
+corresponds to the identity maps, is a weak equivalence. The criterion depends only on the display:
+it mentions neither J nor the interpreted univalence statement.
+
+The univalence constant `Expanded.name` is interpreted by the closed univalence term `T.uaTerm b`
+(`KanUniverseTower.uaTerm`). Every context, type and term derivable over `Expanded.signature` is
+interpreted on the levels 0 through 3 of `T`, each term with its interpreted type, and
+judgmentally equal types and terms are interpreted equally (`Sound`). -/
+theorem frontend_sound (T : KanUniverseTower.{v} univMax) (b : Bridge (T.ops 0)) :
+    Sound (T.interpretation b Expanded.name) Expanded.signature :=
+  Expanded.frontend_sound T b
+
+end SimplicialHoTT.KanUniverseTower
+
+namespace SimplicialHoTT.Expanded
+universe v
+
 variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
     (b : Bridge ((D 0).ops (K.inaccessible 0)))
 
@@ -87,6 +140,6 @@ classifier `D 0`. With the constant `name` interpreted by the closed univalence 
 simplicial tower `K.seq D`, each term with its interpreted type, and judgmentally equal types and
 terms are interpreted equally (`Sound`). -/
 theorem frontend_sound : Sound (interpretation K D b name) signature :=
-  sound K D b name raw _ (raw_mem K D _ b)
+  KanUniverseTower.Expanded.frontend_sound ((K.kanUniverseTower D).truncate univMax) b
 
 end SimplicialHoTT.Expanded
