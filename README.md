@@ -55,6 +55,8 @@ import SimplicialHoTT
 
 `SimplicialHoTTTest` holds the axiom allowlist, named axiom checks of the main results, tests that instantiate their hypotheses, the check of the interpreter’s size patch (`SameUniverse`), definitional checks of the universe levels and towers of levels in Kan complexes at the classifiers (`KanLevels`, with the commands of `DefEq`), of the two-level constructions over them (`TwoLevel`), of the interpretation of the univalence statement over towers of levels (`Frontend`) and of agreement and soundness for the frontend comparison over them (`FrontendSoundness`), and a negative control: the display of the discrete universe of small sets fails the univalence criterion (`DiscreteUniverse`). It is not imported by `SimplicialHoTT`.
 
+A second negative control shows that the criterion does not follow from the interface of universe towers. The universes of sets of cardinality below inaccessible cutoffs, regarded as constant simplicial sets, form a tower of universe levels with Π-, Σ- and identity types and successors, and no level of this tower satisfies the criterion (`DiscreteTower`; `DiscreteSets` has the lemmas on discrete simplicial sets).
+
 ## Dependencies
 
 * Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`, pinned in [lake-manifest.json](lake-manifest.json), and Lean `v4.34.1`, pinned in [lean-toolchain](lean-toolchain). All other Lean sources needed for the model are in this repository.

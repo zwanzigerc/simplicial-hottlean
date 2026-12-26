@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Colin Zwanziger
 -/
 import SimplicialHoTT
+import SimplicialHoTTTest.DiscreteTower
 import SimplicialHoTTTest.DiscreteUniverse
 import SimplicialHoTTTest.SameUniverse
 import SimplicialHoTTTest.StandardAxioms
@@ -329,15 +330,22 @@ assert_standard_axioms
 -- SimplicialHoTT.Univalence.SimplicialUnivalence
 assert_standard_axioms
   SimplicialHoTT.Bridge.univalence
+  SimplicialHoTT.Operations.weakEquivalence_refl_iff_comparison
   SimplicialHoTT.Operations.weakEquivalence_refl_iff
   SimplicialHoTT.Bridge.weakEquivalence_refl
   SimplicialHoTT.Bridge.ofFibrant
+  SimplicialHoTT.Operations.nonempty_bridge_iff
 
 -- SimplicialHoTT.Univalence.TermEquations
 assert_standard_axioms
   SimplicialHoTT.Operations.sectionValue_apply
   SimplicialHoTT.Operations.transportTerm_lam
   SimplicialHoTT.Operations.toEquiv_components
+
+-- SimplicialHoTT.Univalence.UniverseCutoffs
+assert_standard_axioms
+  SimplicialHoTT.univCutoff_inaccessible
+  SimplicialHoTT.univCutoff_strictMonoOn
 
 -- SimplicialHoTT.Univalence.WitnessComparison
 assert_standard_axioms
@@ -352,8 +360,31 @@ assert_standard_axioms
   SimplicialHoTT.Interpretation.genericIso
   SimplicialHoTT.Interpretation.classify_witness
 
+-- SimplicialHoTTTest.DiscreteSets
+assert_standard_axioms
+  SimplicialHoTT.IsDiscreteSSet.of_adjunction
+  SimplicialHoTT.IsDiscreteSSet.paths
+  SimplicialHoTT.IsDiscreteSSet.fibration
+  SimplicialHoTT.IsDiscreteSSet.isPullback_toVertices
+
+-- SimplicialHoTTTest.DiscreteTower
+assert_standard_axioms
+  SimplicialHoTT.DiscreteTower.exists_isPullback
+  SimplicialHoTT.DiscreteTower.level
+  SimplicialHoTT.DiscreteTower.kanFormers
+  SimplicialHoTT.DiscreteTower.kanSuccessor
+  SimplicialHoTT.DiscreteTower.tower
+  SimplicialHoTT.DiscreteTower.infiniteTower
+  SimplicialHoTT.DiscreteTower.isEmpty_bridge
+  SimplicialHoTT.DiscreteTower.isEmpty_bridge_infinite
+  SimplicialHoTT.DiscreteTower.isEmpty_univalence
+  SimplicialHoTT.DiscreteTower.exists_isEmpty_bridge
+  SimplicialHoTT.DiscreteTower.bridge_independent
+  SimplicialHoTT.DiscreteTower.univTower_sound
+
 -- SimplicialHoTTTest.DiscreteUniverse
 assert_standard_axioms
+  SimplicialHoTT.DiscreteUniverse.isEmpty_witnessSemantics_of_not_injective
   SimplicialHoTT.DiscreteUniverse.isEmpty_witnessSemantics
 
 -- SimplicialHoTTTest.SameUniverse

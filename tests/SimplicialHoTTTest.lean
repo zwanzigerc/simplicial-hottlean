@@ -6,6 +6,8 @@ Authors: Colin Zwanziger
 import SimplicialHoTTTest.Axioms
 import SimplicialHoTTTest.Classification
 import SimplicialHoTTTest.DefEq
+import SimplicialHoTTTest.DiscreteSets
+import SimplicialHoTTTest.DiscreteTower
 import SimplicialHoTTTest.DiscreteUniverse
 import SimplicialHoTTTest.Formers
 import SimplicialHoTTTest.Frontend
