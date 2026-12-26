@@ -64,17 +64,19 @@ def main():
     missing = expected.difference(audited)
     if missing:
         raise SystemExit(f"Missing from the bridge audit: {sorted(missing)}")
-    # The sequences of towers at the classifiers. The tests print nothing unless one fails.
-    run("lake", "env", "lean", "tests/Tower.lean")
-    print("Tower tests passed.", flush=True)
+    # The results over towers of Kan levels, at the classifiers and at the closed tower. The tests
+    # print nothing unless one fails.
+    for test in ("tests/Tower.lean", "tests/FrontendSoundness.lean"):
+        run("lake", "env", "lean", test)
+    print("Tower and frontend tests passed.", flush=True)
     if args.replay:
         env["CHECK_MODULES"] = " ".join(audited)
         print(f"Replaying {len(audited)} modules.", flush=True)
         run("lake", "env", "lean", root / "tests/Replay.lean")
 
-    # #178 moved the example. Keep the project's two independent tests unchanged
+    # #178 moved the example. Keep the project's three independent tests unchanged
     # apart from the import, and keep its frontend record out of the proof.
-    for name in ("ExactFrontend.lean", "PinnedBridge.lean"):
+    for name in ("ExactFrontend.lean", "ExactFunext.lean", "PinnedBridge.lean"):
         lines = (root / "tests/frontend" / name).read_text().splitlines(keepends=True)
         hits = [i for i, line in enumerate(lines) if line == "import test.hott0\n"]
         if len(hits) != 1:

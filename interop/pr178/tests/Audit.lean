@@ -17,7 +17,8 @@ run_cmd do
   let env ← getEnv
   for mod in [`Bridge, `HoTTLean.Model.Structured.Interpretation,
       `HoTTLean.Model.Unstructured.Hurewicz, `HoTTLean.ForMathlib.CategoryTheory.Clan,
-      `SimplicialHoTT.Direct.Agreement, `Bridge.GenericFrontend] do
+      `SimplicialHoTT.Direct.Agreement, `SimplicialHoTT.Direct.Funext,
+      `SimplicialHoTT.Direct.Closed, `Bridge.GenericFrontend, `Bridge.Funext, `Bridge.Closed] do
     unless (env.getModuleIdx? mod).isSome do throwError "Missing import {mod}"
   unless (env.getModuleIdx? `HoTTLeanTest.hott0).isNone do
     throwError "The independent proof must not import the frontend record"
@@ -55,16 +56,64 @@ assert_standard_axioms
   SimplicialHoTT.PR178.nativePiClan
   SimplicialHoTT.PR178.kanPiClan
   SimplicialHoTT.PR178.kanBeckChevalley
+-- Bridge.Closed
+assert_standard_axioms
+  SimplicialHoTT.PR178.univ_core_sound
+  SimplicialHoTT.PR178.univFrontend
+  SimplicialHoTT.PR178.univ_frontend_sound
+  SimplicialHoTT.PR178.univ_toEquiv_agreement
+  SimplicialHoTT.PR178.univ_univalence_value
+  SimplicialHoTT.PR178.univFunext₀₀
+  SimplicialHoTT.PR178.univFunext₀₀_mem
+  SimplicialHoTT.PR178.univFunext₀₀_tp
+  SimplicialHoTT.PR178.univFunext₀₀_agreement
 -- Bridge.Frontend
 assert_standard_axioms
   SimplicialHoTT.PR178.frontend_wf
   SimplicialHoTT.PR178.frontend_sound
+  SimplicialHoTT.PR178.frontend_type
   SimplicialHoTT.PR178.toEquiv_agreement
   SimplicialHoTT.PR178.univalence_value
+-- Bridge.Funext
+assert_standard_axioms
+  SimplicialHoTT.PR178.towerSequence.funextTypeValue
+  SimplicialHoTT.PR178.towerSequence.funextTypeValue_mem
+  SimplicialHoTT.PR178.towerSequence.funextType_agreement
+  SimplicialHoTT.PR178.towerSequence.funextOf
+  SimplicialHoTT.PR178.towerSequence.funextOf_mem
+  SimplicialHoTT.PR178.towerSequence.funextOf_tp
+  SimplicialHoTT.PR178.towerSequence.funextOf_agreement
+  SimplicialHoTT.PR178.towerSequence.funext₀₀
+  SimplicialHoTT.PR178.towerSequence.funext₀₀_mem
+  SimplicialHoTT.PR178.towerSequence.funext₀₀_tp
+  SimplicialHoTT.PR178.towerSequence.funext₀₀_agreement
+  SimplicialHoTT.PR178.Generic.funextTypeValue_mem
+  SimplicialHoTT.PR178.Generic.funextType_agreement
+  SimplicialHoTT.PR178.Generic.funextOf_mem
+  SimplicialHoTT.PR178.Generic.funextOf_tp
+  SimplicialHoTT.PR178.Generic.funextOf_agreement
+  SimplicialHoTT.PR178.Generic.funext₀₀_mem
+  SimplicialHoTT.PR178.Generic.funext₀₀_tp
+  SimplicialHoTT.PR178.Generic.funext₀₀_agreement
+  SimplicialHoTT.PR178.funextTypeValue_mem
+  SimplicialHoTT.PR178.funextType_agreement
+  SimplicialHoTT.PR178.funextOf_mem
+  SimplicialHoTT.PR178.funextOf_tp
+  SimplicialHoTT.PR178.funextOf_agreement
+  SimplicialHoTT.PR178.funext₀₀_mem
+  SimplicialHoTT.PR178.funext₀₀_tp
+  SimplicialHoTT.PR178.funext₀₀_agreement
 -- Bridge.GenericFrontend
 assert_standard_axioms
+  SimplicialHoTT.PR178.towerSequence.frontend_wf
+  SimplicialHoTT.PR178.towerSequence.frontend_sound
+  SimplicialHoTT.PR178.towerSequence.frontend_type
+  SimplicialHoTT.PR178.towerSequence.frontend_term
+  SimplicialHoTT.PR178.towerSequence.toEquiv_agreement
+  SimplicialHoTT.PR178.towerSequence.univalence_value
   SimplicialHoTT.PR178.Generic.frontend_wf
   SimplicialHoTT.PR178.Generic.frontend_sound
+  SimplicialHoTT.PR178.Generic.frontend_type
   SimplicialHoTT.PR178.Generic.toEquiv_agreement
   SimplicialHoTT.PR178.Generic.univalence_value
 -- Bridge.Identity
@@ -124,6 +173,10 @@ example {n : ℕ} (T : KanUniverseTower.{v} n) : (towerSequence T).IdSeq := infe
 example (T : KanUniverseTower.{v} SynthLean.univMax) (χ : Type) :
     Sound (Model.StructuredUniverse.Interpretation.empty χ (towerSequence T)) (fun _ => none) :=
   towerSequence.core_sound T χ le_rfl
+example (T : KanUniverseTower.{v} SynthLean.univMax) (b : Bridge (T.ops 0)) :
+    Sound (towerSequence.frontend T b) Expanded.signature :=
+  towerSequence.frontend_sound T b
+example : Sound univFrontend Expanded.signature := univ_frontend_sound
 example (K : Cutoffs.{v}) : Sound (frontend K) Expanded.signature := frontend_sound K
 example (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
     (b : Bridge ((D 0).ops (K.inaccessible 0))) :

@@ -49,27 +49,48 @@ The entry point is [Bridge.lean](Bridge.lean). The declarations below are in
   and transports well-formed interpretations. [Interpretation](Bridge/Interpretation.lean)
   proves soundness for all five judgments of the empty signature for every
   tower of Kan levels of length `n ≥ univMax` (`towerSequence.core_sound`).
-  [Frontend](Bridge/Frontend.lean) proves `frontend_sound` for the existing
-  signature with one bottom-level univalence axiom.
-  The total structured interpreter sends the expanded `Identity.toEquiv₀₀`
-  to the J-defined comparison (`toEquiv_agreement`) and the witness to the
-  original semantic term (`univalence_value`).
+* [GenericFrontend](Bridge/GenericFrontend.lean) treats the existing
+  signature with one bottom-level univalence axiom, on every tower of Kan
+  levels of length `univMax`. The only hypothesis besides the tower is a
+  bridge at level 0, the univalence criterion. The structured
+  interpretation is sound (`towerSequence.frontend_sound`). The total
+  structured interpreter sends the expanded `Identity.toEquiv₀₀` to the
+  J-defined comparison (`towerSequence.toEquiv_agreement`) and the witness to
+  the closed univalence term of the tower (`towerSequence.univalence_value`).
+* [Funext](Bridge/Funext.lean) gives function extensionality under the same
+  hypotheses. From the univalence axiom alone, the syntax derives a term of
+  the elaborated type of HoTTLean's `HoTT0.funext₀₀`.
+  `towerSequence.funext₀₀` is the value of this term under the total
+  structured interpreter. It lies over the interpreted type
+  (`towerSequence.funext₀₀_tp`), and the unstructured interpreter gives the
+  same value (`towerSequence.funext₀₀_agreement`). `towerSequence.funextOf`
+  is the value of any other term derived with this type in the signature.
+  Function extensionality of the model is not a hypothesis.
 * The soundness of the empty signature holds in particular for the prefixes
   `sequence K D n`, `n ≥ univMax`, of the tower of any family `D` of
-  classifiers at the cutoffs `K` (`Generic.core_sound`). The frontend results
-  hold for every such family with a bridge `b` at level 0, on
-  `sequence K D univMax`. They are stated once in `SimplicialHoTT.PR178.Generic`
-  ([GenericFrontend](Bridge/GenericFrontend.lean)). The results for
-  `direct K n` are the instances at the direct classifiers; `direct K n` is
-  `sequence K D n` for these.
+  classifiers at the cutoffs `K` (`Generic.core_sound`). The results for the
+  univalence signature and function extensionality hold for every such family
+  with a bridge at level 0, on `sequence K D univMax`. In
+  `SimplicialHoTT.PR178.Generic` they are the results for the tower
+  `(K.kanUniverseTower D).truncate univMax`. The results for `direct K n`
+  (`frontend_sound`, `toEquiv_agreement` and `univalence_value` in
+  [Frontend](Bridge/Frontend.lean), `funext₀₀` in Funext) are the instances
+  at the direct classifiers; `direct K n` is `sequence K D n` for these.
+* [Closed](Bridge/Closed.lean) states the results without hypotheses
+  (`univ_core_sound`, `univ_frontend_sound`, `univ_toEquiv_agreement`,
+  `univ_univalence_value`, `univFunext₀₀`). They are the results for the
+  tower of the direct classifiers at the four cardinals
+  `Cardinal.univ.{i, 4}`, i < 4, and its bridge at level 0.
 
 [square]: https://github.com/sinhp/HoTTLean/blob/6d952d67be45b20aba6e4dfecdcbc6e520dc7178/HoTTLean/Model/Structured/StructuredUniverse.lean#L1130-L1155
 
-The hierarchy at the cutoffs `K` takes a strictly increasing sequence of
-inaccessible cardinals in one Lean universe as an input. The syntax uses
-levels 0 through 3.
-The frontend theorem covers the specified signature. The separate test
-compares the relevant definitions with the PR's `HoTTLeanTest.hott0`.
+The hierarchy at the cutoffs `K` takes an infinite strictly increasing
+sequence of inaccessible cardinals in one Lean universe as an input. The
+syntax uses levels 0 through 3, so four inaccessible cardinals are enough to
+interpret it. Lean provides these in `Cardinal.{4}`, and the closed instance
+in `SSet.{4}` has no input.
+The frontend theorem covers the specified signature. The separate tests
+compare the relevant definitions with the PR's `HoTTLeanTest.hott0`.
 
 The algebraic universe and type-former conditions follow
 [Hua and Xu, §§4–5](https://arxiv.org/pdf/2602.05689#page=15).
@@ -124,6 +145,10 @@ open SimplicialHoTT.PR178
 #print axioms frontend_sound
 #print axioms univalence_value
 #check Generic.frontend_sound
+#check towerSequence.frontend_sound
+#check towerSequence.funext₀₀_tp
+#print axioms univ_frontend_sound
+#print axioms univFunext₀₀_tp
 ```
 
 The driver regenerates the conversion certificate for byte comparison. The
@@ -131,9 +156,9 @@ The driver regenerates the conversion certificate for byte comparison. The
 model and the loaded vendored modules, including auxiliary declarations. It
 permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks
 that the frontend example is absent from the proof's imports. At the pinned
-revisions it covers 42,563 declarations in 285 modules: 204 declarations in
-the 10 bridge modules, the 141 staged modules of the model, and 134 vendored
-PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 285.
+revisions it covers 42,702 declarations in 289 modules: 279 declarations in
+the 12 bridge modules, the 143 staged modules of the model, and 134 vendored
+PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 289.
 The audit takes its allowlist from the test library
 ([StandardAxioms](../../tests/SimplicialHoTTTest/StandardAxioms.lean)).
 
@@ -144,18 +169,23 @@ those for classifiers: the structured universe, the comparison of polynomials,
 and the structured sequence with its Π, Σ and identity instances. They derive
 the statements for classifiers from the general ones, and check that instance
 search on `sequence K D n` finds its own instances and not those of a tower.
-Their commands come from the test library
-([DefEq](../../tests/SimplicialHoTTTest/DefEq.lean)). `StandardAxioms` and
-`DefEq` are the only test modules the bridge builds; the other tests are not
-staged.
+The [frontend soundness tests](tests/FrontendSoundness.lean) make the same
+comparisons for the univalence signature and function extensionality. They
+also state the main theorems for a variable tower, and every result of the
+closed instance without hypotheses. The commands of both files come from the
+test library ([DefEq](../../tests/SimplicialHoTTTest/DefEq.lean)).
+`StandardAxioms` and `DefEq` are the only test modules the bridge builds; the
+other tests are not staged.
 
 In separate Lean runs, [ExactFrontend](../../tests/frontend/ExactFrontend.lean)
-compares the extracted values and types by definitional equality and
-[PinnedBridge](../../tests/frontend/PinnedBridge.lean) checks their independent
-conversion and typing proofs. The driver updates only the example's import
-path for these tests. Direct references to the PR's stored frontend record
-also depend on `EqTp.inv_Id` and `EqTp.inv_pi`. Neither enters the independent
-typing derivation or the structured soundness theorem.
+compares the extracted values and types of the frontend comparison by
+definitional equality, [ExactFunext](../../tests/frontend/ExactFunext.lean)
+does so for `happly` and `funext₀₀`, and
+[PinnedBridge](../../tests/frontend/PinnedBridge.lean) checks the independent
+conversion and typing proofs of the comparison. The driver updates only the
+example's import path for these tests. Direct references to the PR's stored
+frontend record also depend on `EqTp.inv_Id` and `EqTp.inv_pi`. Neither enters
+the independent typing derivation or the structured soundness theorem.
 
 ## Dependency boundary
 

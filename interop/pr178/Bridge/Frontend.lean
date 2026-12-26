@@ -14,11 +14,11 @@ import Bridge.GenericFrontend
 There is one named axiom, the univalence witness. The comparison in its type is HoTTLean's
 elaborated definition `Identity.toEquiv₀₀`. We identify the values of both expressions using the
 native total interpreter. The structured interpretation `frontend K`, obtained from
-`Direct.frontend K`, is sound for `Expanded.signature` and returns the same partial terms as the
-unstructured interpretation. It sends the elaborated comparison to the comparison defined by
+`Direct.frontend K`, is sound for `Expanded.signature` and returns the same partial types and terms
+as the unstructured interpretation. It sends the elaborated comparison to the comparison defined by
 identity elimination, and the univalence constant to the semantic univalence term. Each result is
-the instance of `Bridge.GenericFrontend` at the direct classifiers; the definitions here unfold to
-the generic ones.
+the instance of `Bridge.GenericFrontend` at the direct classifiers, and the definitions here are
+definitionally equal to the generic ones.
 
 ## Main definitions
 
@@ -29,7 +29,8 @@ the generic ones.
 ## Main results
 
 * `PR178.frontend_sound`: soundness for `Expanded.signature`.
-* `PR178.frontend_term`: the structured and unstructured interpreters agree on terms.
+* `PR178.frontend_type`, `PR178.frontend_term`: the structured and unstructured interpreters agree
+  on types and terms.
 * `PR178.toEquiv_agreement`: the elaborated comparison denotes `Univalence.closedComparison`.
 * `PR178.univalence_value`: the univalence constant denotes `Cutoffs.uaTerm`.
 -/
@@ -61,6 +62,11 @@ theorem frontend_wf : (frontend K).Wf (length_ok K) Expanded.signature :=
 /-- Soundness of the structured interpretation for the univalence signature. -/
 theorem frontend_sound : Sound (frontend K) Expanded.signature :=
   Generic.frontend_sound K D b
+
+/-- The two interpreters return the same partial type at every context. -/
+theorem frontend_type (Γ : (S).CObj) (l : ℕ) (A : Expr Lean.Name) (hl : l < univMax + 1) :
+    (frontend K).ofType Γ l A hl = (Direct.frontend K).ofType Γ l A hl :=
+  Generic.frontend_type K D b Γ l A hl
 
 /-- The two interpreters return the same partial term at every context. -/
 theorem frontend_term (Γ : (S).CObj) (l : ℕ) (t : Expr Lean.Name) (hl : l < univMax + 1) :
