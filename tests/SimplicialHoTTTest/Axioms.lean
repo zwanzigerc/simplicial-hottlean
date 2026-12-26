@@ -112,6 +112,9 @@ assert_standard_axioms
 -- SimplicialHoTT.Interpretation.ModelFunext
 assert_standard_axioms
   SimplicialHoTT.Funext.derived_wf
+  SimplicialHoTT.KanUniverseTower.funext
+  SimplicialHoTT.KanUniverseTower.funext_mem
+  SimplicialHoTT.KanUniverseTower.funext_tp
   SimplicialHoTT.Funext.derived
   SimplicialHoTT.Funext.derived_tp
 
@@ -126,6 +129,7 @@ assert_standard_axioms
   SimplicialHoTT.Expanded.raw_wf
   SimplicialHoTT.Expanded.signature_wf
   SimplicialHoTT.Expanded.witness_wf
+  SimplicialHoTT.KanUniverseTower.witness_eq
   SimplicialHoTT.Expanded.agreement_at
 
 -- SimplicialHoTT.NaturalModel.FromSquares

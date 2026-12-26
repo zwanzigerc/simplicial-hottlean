@@ -7,17 +7,18 @@ import SimplicialHoTT
 import SimplicialHoTTTest.DefEq
 
 /-!
-# Soundness for the frontend comparison over towers of levels
+# Soundness for the frontend comparison and function extensionality over towers of levels
 
-Tests for the interpretation of the elaborated value of `Identity.toEquiv₀₀` and of univalence for
-it, in the modules `PathArgument`, `PathInputs`, `PathEvaluation`, `AbstractPath`,
-`AppliedAgreement`, `InterpretedFrontend` and `FrontendUnivalence` of
+Tests for the interpretation of the elaborated value of `Identity.toEquiv₀₀`, of univalence for
+it and of function extensionality derived from univalence, in the modules `PathArgument`,
+`PathInputs`, `PathEvaluation`, `AbstractPath`, `AppliedAgreement`, `InterpretedFrontend`,
+`FrontendUnivalence`, `SimplicialAgreement`, `InterpretFunext` and `ModelFunext` of
 `SimplicialHoTT.Interpretation`. The construction of `PathArgument` is made for any pair of Kan
 levels (`KanLevelPair.pathArgument`), and those of the other modules for any tower
 `T : KanUniverseTower univMax` of Kan levels (`KanUniverseTower.interpretation`,
-`KanUniverseTower.frontend_sound`, …). The library states the first for a pair of classifiers `L`
-at `L.toKanLevelPair`, and the others for a sequence of cutoffs `K` with classifiers `D` at the
-tower `(K.kanUniverseTower D).truncate univMax`.
+`KanUniverseTower.frontend_sound`, `KanUniverseTower.funext`, …). The library states the first for
+a pair of classifiers `L` at `L.toKanLevelPair`, and the others for a sequence of cutoffs `K` with
+classifiers `D` at the tower `(K.kanUniverseTower D).truncate univMax`.
 
 Each `check_defeq` (`SimplicialHoTTTest.DefEq`) states, as a theorem proved by `rfl`, that two
 terms are definitionally equal. Each `check_corollary` states the statement of a theorem of the
@@ -29,13 +30,17 @@ library, proved by the theorem for a pair of levels or for a tower at the instan
 3. The evaluation of the normal form under its three binders.
 4. The interpretation of univalence for an expression, and its soundness.
 5. The elaborated value of `Identity.toEquiv₀₀`: agreement and soundness.
-6. Any tower: the statements of the main theorems for a variable tower, the values of the
-   interpretation, and the univalence criterion as a witness object for the display of level 0.
+6. The interpreted comparison at a pair of codes, and the value of the univalence constant.
+7. Function extensionality derived from univalence.
+8. Any tower: the statements of the main theorems for a variable tower, the values of the
+   interpretation and of the function extensionality term, and the univalence criterion as a
+   witness object for the display of level 0.
 -/
 
 open CategoryTheory SimplicialHoTT SimplicialHoTT.ClanPresentation Model.UnstructuredUniverse
+open ChosenTerminal
 open SynthLean (univMax Expr)
-open scoped SSet.modelCategoryQuillen
+open scoped SynthLean
 
 noncomputable section
 
@@ -175,7 +180,74 @@ check_corollary raw_mem : Expanded.raw_mem K D :=
 check_corollary frontend_sound : Expanded.frontend_sound K D :=
   ((K.kanUniverseTower D).truncate univMax).frontend_sound
 
-/-! ## 6. Any tower -/
+/-! ## 6. The interpreted comparison at a pair of codes, and the univalence constant -/
+
+section
+variable (b : Bridge ((D 0).ops (K.inaccessible 0)))
+
+/-- The interpretation of the univalence constant is well formed for its signature: the hypothesis
+of HoTTLean's total interpreter. -/
+theorem interpretation_wf :
+    Fact ((Expanded.interpretation K D b Expanded.name).Wf (K.length_ok D) Expanded.signature) :=
+  ⟨Expanded.wf K D b Expanded.name Expanded.raw _ (Expanded.raw_mem K D _ b)⟩
+
+attribute [local instance] interpretation_wf
+
+check_corollary interpret_tp : Expanded.interpret_tp K D :=
+  KanUniverseTower.Expanded.interpret_tp ((K.kanUniverseTower D).truncate univMax)
+check_corollary agreement_at : @Expanded.agreement_at K D :=
+  @KanUniverseTower.Expanded.agreement_at ((K.kanUniverseTower D).truncate univMax)
+check_defeq witnessValue :
+  KanUniverseTower.Expanded.witnessValue ((K.kanUniverseTower D).truncate univMax) b ≟
+    Expanded.witnessValue K D b
+check_defeq witnessValue_value :
+  Expanded.witnessValue K D b ≟
+    (Expanded.interpretation K D b Expanded.name).interpTm (slen := K.length_ok D)
+      (E := Expanded.signature) Expanded.witness_wf
+check_corollary witness_eq : Expanded.witness_eq K D :=
+  ((K.kanUniverseTower D).truncate univMax).witness_eq
+
+/-! ## 7. Function extensionality derived from univalence -/
+
+variable {t : Expr Lean.Name} (ht : Expanded.signature ∣ [] ⊢[1] t : Funext.funextType)
+
+check_defeq interpretedType :
+  KanUniverseTower.Funext.interpretedType ((K.kanUniverseTower D).truncate univMax) b ≟
+    Funext.interpretedType K D b
+check_defeq interpretedType_value :
+  Funext.interpretedType K D b ≟
+    (Expanded.interpretation K D b Expanded.name).interpTy (slen := K.length_ok D)
+      (E := Expanded.signature)
+      (Funext.funext_type_wf.of_axioms_le (SynthLean.Axioms.empty_le Expanded.signature))
+check_corollary interpretedType_mem : Funext.interpretedType_mem K D :=
+  KanUniverseTower.Funext.interpretedType_mem ((K.kanUniverseTower D).truncate univMax)
+check_defeq interpret :
+  KanUniverseTower.Funext.interpret ((K.kanUniverseTower D).truncate univMax) b ht ≟
+    Funext.interpret K D b ht
+check_defeq interpret_value :
+  (Funext.interpret K D b ht).val ≟
+    (Expanded.interpretation K D b Expanded.name).interpTm (slen := K.length_ok D) ht
+check_corollary interpret_mem : @Funext.interpret_mem K D :=
+  @KanUniverseTower.Funext.interpret_mem ((K.kanUniverseTower D).truncate univMax)
+check_corollary funext_interpret_tp : @Funext.interpret_tp K D :=
+  @KanUniverseTower.Funext.interpret_tp ((K.kanUniverseTower D).truncate univMax)
+check_defeq derived :
+  ((K.kanUniverseTower D).truncate univMax).funext b ≟ Funext.derived K D b
+check_defeq derived_value : Funext.derived K D b ≟ Funext.interpret K D b Funext.derived_wf
+check_corollary derived_tp : Funext.derived_tp K D :=
+  ((K.kanUniverseTower D).truncate univMax).funext_tp
+
+end
+
+check_defeq funext₀₀ :
+  ((K.kanUniverseTower (Direct.classifiers K)).truncate univMax).funext
+      (Direct.bridgeAt (K.inaccessible 0)) ≟
+    Direct.funext₀₀ K
+check_corollary funext₀₀_mem : Direct.funext₀₀_mem K :=
+  ((K.kanUniverseTower (Direct.classifiers K)).truncate univMax).funext_mem
+    (Direct.bridgeAt (K.inaccessible 0))
+
+/-! ## 8. Any tower -/
 
 /-- The statement of `KanUniverseTower.frontend_sound`, for a variable tower: its only hypothesis
 besides the tower is the univalence criterion for the level 0. -/
@@ -198,6 +270,48 @@ theorem tower_agreement (T : KanUniverseTower.{v} univMax)
 #guard_msgs in
 #same_type KanUniverseTower.agreement tower_agreement
 
+/-- The statement of `KanUniverseTower.witness_eq`, for a variable tower: the univalence constant
+has the value `T.uaTerm b`. -/
+theorem tower_witness_eq (T : KanUniverseTower.{v} univMax) (b : Bridge (T.ops 0)) :
+    KanUniverseTower.Expanded.witnessValue T b = T.uaTerm b :=
+  T.witness_eq b
+
+/-- info: same type -/
+#guard_msgs in
+#same_type KanUniverseTower.witness_eq tower_witness_eq
+
+/-- The type of `KanUniverseTower.funext`, for a variable tower: a closed term of level 1 of the
+interpreted function extensionality type, with no hypothesis besides the tower and the univalence
+criterion for the level 0. -/
+def towerFunext (T : KanUniverseTower.{v} univMax) (b : Bridge (T.ops 0)) :
+    (T.level 1).Tm (KanUniverseTower.Funext.interpretedType T b) :=
+  T.funext b
+
+/-- info: same type -/
+#guard_msgs in
+#same_type KanUniverseTower.funext towerFunext
+
+/-- The statement of `KanUniverseTower.funext_mem`, for a variable tower: the value of `T.funext b`
+is HoTTLean's interpretation of the term derived from univalence, in the empty context. -/
+theorem tower_funext_mem (T : KanUniverseTower.{v} univMax) (b : Bridge (T.ops 0)) :
+    (T.funext b).val ∈ (T.interpretation b Expanded.name).ofTerm T.toUHomSeq.nilCObj 1
+      Funext.Derivation.value (Funext.derived_wf.lt_slen T.length_ok) :=
+  T.funext_mem b
+
+/-- info: same type -/
+#guard_msgs in
+#same_type KanUniverseTower.funext_mem tower_funext_mem
+
+/-- The statement of `KanUniverseTower.funext_tp`, for a variable tower: the value of `T.funext b`
+lies over the interpreted function extensionality type. -/
+theorem tower_funext_tp (T : KanUniverseTower.{v} univMax) (b : Bridge (T.ops 0)) :
+    (T.funext b).val ≫ (T.level 1).model.tp = KanUniverseTower.Funext.interpretedType T b :=
+  T.funext_tp b
+
+/-- info: same type -/
+#guard_msgs in
+#same_type KanUniverseTower.funext_tp tower_funext_tp
+
 section
 variable (T : KanUniverseTower.{v} univMax) (b : Bridge (T.ops 0))
 
@@ -219,8 +333,40 @@ example (c : Lean.Name) (l : ℕ) (hl : l < univMax + 1) (hc : c ≠ Expanded.na
     (T.interpretation b Expanded.name).ax c l hl = none :=
   dite_eq_right fun h ↦ hc h.1.symm
 
+/-- The signature has no constant for function extensionality: its only constant is univalence. -/
+example (c : Lean.Name) (hc : c ≠ Expanded.name) : Expanded.signature c = none :=
+  ite_eq_right fun h ↦ hc h.symm
+
+check_defeq funext_value :
+  T.funext b ≟ KanUniverseTower.Funext.interpret T b Funext.derived_wf
+
+/-- HoTTLean's interpreter is a partial function, so `T.funext b` is its only value on the term
+derived from univalence. -/
+example (t : 𝟭_ Kan.{v} ⟶ (T.level 1).model.Tm)
+    (ht : t ∈ (T.interpretation b Expanded.name).ofTerm T.toUHomSeq.nilCObj 1
+      Funext.Derivation.value (Funext.derived_wf.lt_slen T.length_ok)) :
+    t = (T.funext b).val :=
+  Part.mem_unique ht (T.funext_mem b)
+
+/-- The type of `T.funext b` is HoTTLean's interpretation of the function extensionality type. -/
+example :
+    (T.funext b).val ≫ (T.level 1).model.tp ∈
+      (T.interpretation b Expanded.name).ofType T.toUHomSeq.nilCObj 1 Funext.funextType
+        (Funext.derived_wf.wf_tp.lt_slen T.length_ok) := by
+  rw [T.funext_tp b]
+  exact KanUniverseTower.Funext.interpretedType_mem T b
+
 end
 
 end SimplicialHoTTTest.FrontendSoundness
+
+namespace SimplicialHoTT.KanUniverseTower
+
+/-- `KanUniverseTower.funext` is protected: inside the namespace, `funext` is Lean's function
+extensionality. -/
+example {α : Type*} {β : α → Type*} {f g : ∀ a, β a} (h : ∀ a, f a = g a) : f = g :=
+  funext h
+
+end SimplicialHoTT.KanUniverseTower
 
 end

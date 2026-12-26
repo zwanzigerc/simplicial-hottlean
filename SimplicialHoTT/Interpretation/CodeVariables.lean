@@ -52,10 +52,9 @@ local notation "h₃" => T.length_ok
 local notation "Γ₂" => FamilySyntax.pairCtx T.toUHomSeq T.length_ok
 local notation "ρ" => KanLevelPair.readPair T.lowerPair T.embedding
 
--- Unifies implicit arguments at default transparency, as Lean did before this option. Most
--- declarations of this namespace need it, so it is set for the whole namespace.
-set_option backward.isDefEq.respectTransparency false
-
+-- Unifies implicit arguments at default transparency, as Lean did before this option: the rewrites
+-- identify the levels of the pair `T.lowerPair` with the levels 0 and 1 of `T`.
+set_option backward.isDefEq.respectTransparency false in
 /-- The code of the first component of `readPair` is the first variable of the context of two
 codes. -/
 theorem first_code :
@@ -65,6 +64,9 @@ theorem first_code :
   rw [KanLevelPair.readPair_first, Category.assoc, KanLevelPair.codeVar_asTm]
   rfl
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option: the rewrites
+-- identify the levels of the pair `T.lowerPair` with the levels 0 and 1 of `T`.
+set_option backward.isDefEq.respectTransparency false in
 /-- The code of the second component of `readPair` is the second variable of the context of two
 codes. -/
 theorem second_code :
@@ -89,6 +91,9 @@ theorem second_el :
   rw [← second_code T] at hb
   exact I.mem_ofType_el.mpr ⟨by change 0 < 3; decide, _, hb, (S).code_tp .., ((S).el_code ..).symm⟩
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option: the rewrites
+-- identify the levels of the pair `T.lowerPair` with the levels 0 and 1 of `T`.
+set_option backward.isDefEq.respectTransparency false in
 /-- The upper identity type of the two lower codes, reindexed along `readPair`, interprets the
 identity type `source` of the two variables in `U₀`. -/
 theorem source_mem :

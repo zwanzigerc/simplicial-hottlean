@@ -46,10 +46,10 @@ variable (T : KanUniverseTower.{v} univMax)
 
 local notation "M" => KanLevelPair.operations T.lowerPair T.embedding
 local notation "U" => FibrantDisplay.model (T.level 0)
--- Unifies implicit arguments at default transparency, as Lean did before this option. Most
--- declarations of this namespace need it, so it is set for the whole namespace.
-set_option backward.isDefEq.respectTransparency false
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option: the rewrites
+-- identify the universe of the operations with the universe of the level 0 of `T`.
+set_option backward.isDefEq.respectTransparency false in
 /-- The bound element of the source type is a reflexivity branch for transport, with the target
 type as motive. -/
 theorem transport_branch :
@@ -66,6 +66,9 @@ theorem transport_tp :
   exact ObjectProperty.hom_ext _ ((M).recursor.tp _ _ _
     (congrArg (fun f => f.hom) (transport_branch T z)))
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option: the rewrites
+-- identify the universe of the operations with the universe of the level 0 of `T`.
+set_option backward.isDefEq.respectTransparency false in
 /-- Transport reindexed along `z` is the λ-abstraction of J at `z`, with the target type as motive
 and the bound element as reflexivity branch. -/
 theorem transport_eq :
@@ -94,6 +97,9 @@ theorem proof_branch :
   rw [Category.assoc, ((M).identityProof (𝟙 (M).U.Ty)).property,
     Operations.transportMotive_refl, Category.assoc]
 
+-- Unifies implicit arguments at default transparency, as Lean did before this option: the rewrites
+-- identify the universe of the operations with the universe of the level 0 of `T`.
+set_option backward.isDefEq.respectTransparency false in
 /-- The proof for transport reindexed along `z` is J at `z`, with the equivalence predicate of
 transport as motive and the proof that the identity is an equivalence as reflexivity branch. -/
 theorem transportProof_eq :
