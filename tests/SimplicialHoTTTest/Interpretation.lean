@@ -45,6 +45,9 @@ so `K` cannot be discharged at any level. Per theorem:
 * `Funext.derived_wf`: none; the judgment has no hypotheses.
 * `Funext.derived`, `Funext.derived_tp`: `K`. Discharged: `D`, `b`.
 * `Direct.funext₀₀`, `Direct.funext₀₀_mem`: `K`, their only hypothesis.
+
+The interpreter uses only the first four cutoffs. `SimplicialHoTTTest.Closed` has the results with
+no hypotheses, at four inaccessible cardinals of `Cardinal.{4}`.
 -/
 
 open CategoryTheory SynthLean SimplicialHoTT

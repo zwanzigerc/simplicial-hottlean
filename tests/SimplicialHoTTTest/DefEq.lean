@@ -23,6 +23,8 @@ error, so it stops the build of the test library.
 * `#same_type a b` reports whether the constants `a` and `b` have syntactically equal types, after
   renaming the universe parameters of `b` to those of `a`. Under `#guard_msgs` it checks whether a
   statement is written with the same constants as another.
+* `assert_no_hypotheses c₁ … cₙ` fails if one of the constants `cᵢ` has a universe parameter or an
+  argument.
 
 The module imports only Lean.
 -/
@@ -85,5 +87,16 @@ elab "#same_type " a:ident b:ident : command => do
   let cb ← getConstInfo (← liftCoreM (realizeGlobalConstNoOverloadWithInfo b))
   let tb := cb.type.instantiateLevelParams cb.levelParams (ca.levelParams.map Level.param)
   logInfo m!"{if ca.type == tb then "same type" else "different types"}"
+
+/-- `assert_no_hypotheses c₁ … cₙ` fails if one of the named constants has a universe parameter, or
+a type that begins with an argument, be it explicit, implicit or instance-implicit. -/
+elab "assert_no_hypotheses " ids:(ppSpace ident)+ : command => do
+  for id in ids do
+    let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+    let info ← getConstInfo name
+    unless info.levelParams.isEmpty do
+      throwErrorAt id "{name} has the universe parameters {info.levelParams}"
+    if info.type.consumeMData.isForall then
+      throwErrorAt id "{name} has an argument: its type is {info.type}"
 
 end SimplicialHoTTTest

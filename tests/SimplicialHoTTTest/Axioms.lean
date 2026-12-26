@@ -45,6 +45,21 @@ assert_standard_axioms
   SimplicialHoTT.Direct.frontend_sound
   SimplicialHoTT.Direct.univalence_value
 
+-- SimplicialHoTT.Direct.Closed
+assert_standard_axioms
+  SimplicialHoTT.Direct.univTower
+  SimplicialHoTT.Direct.univBridge
+  SimplicialHoTT.Direct.univ_core_sound
+  SimplicialHoTT.Direct.univUaTerm
+  SimplicialHoTT.Direct.univUaTerm_tp
+  SimplicialHoTT.Direct.univFrontend
+  SimplicialHoTT.Direct.univ_toEquiv_agreement
+  SimplicialHoTT.Direct.univ_frontend_sound
+  SimplicialHoTT.Direct.univ_univalence_value
+  SimplicialHoTT.Direct.univFunext₀₀
+  SimplicialHoTT.Direct.univFunext₀₀_mem
+  SimplicialHoTT.Direct.univFunext₀₀_tp
+
 -- SimplicialHoTT.Direct.Funext
 assert_standard_axioms
   SimplicialHoTT.Direct.funextOf
@@ -73,8 +88,22 @@ assert_standard_axioms
   SimplicialHoTT.Direct.bridgeAt
   SimplicialHoTT.Direct.univalence
 
+-- SimplicialHoTT.Interpretation.AbstractPath
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Expanded.paths_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.body_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.normal_mem
+
 -- SimplicialHoTT.Interpretation.AppliedAgreement
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Expanded.target_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.applied_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.claim_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.univalenceType_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.interpretation
+  SimplicialHoTT.KanUniverseTower.Expanded.wf
+  SimplicialHoTT.KanUniverseTower.Expanded.sound
+  SimplicialHoTT.KanUniverseTower.interpretation
   SimplicialHoTT.Expanded.sound
 
 -- SimplicialHoTT.Interpretation.ClosedUnivalence
@@ -84,11 +113,17 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Interpretation.FrontendUnivalence
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Expanded.frontend_sound
   SimplicialHoTT.KanUniverseTower.frontend_sound
   SimplicialHoTT.Expanded.frontend_sound
 
 -- SimplicialHoTT.Interpretation.InterpretFunext
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Funext.interpretedType
+  SimplicialHoTT.KanUniverseTower.Funext.interpretedType_mem
+  SimplicialHoTT.KanUniverseTower.Funext.interpret
+  SimplicialHoTT.KanUniverseTower.Funext.interpret_mem
+  SimplicialHoTT.KanUniverseTower.Funext.interpret_tp
   SimplicialHoTT.Funext.interpretedType
   SimplicialHoTT.Funext.interpretedType_mem
   SimplicialHoTT.Funext.interpret
@@ -97,6 +132,8 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Interpretation.InterpretedFrontend
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Expanded.agreement
+  SimplicialHoTT.KanUniverseTower.Expanded.raw_mem
   SimplicialHoTT.KanUniverseTower.agreement
   SimplicialHoTT.Expanded.agreement
 
@@ -112,11 +149,38 @@ assert_standard_axioms
 -- SimplicialHoTT.Interpretation.ModelFunext
 assert_standard_axioms
   SimplicialHoTT.Funext.derived_wf
+  SimplicialHoTT.KanUniverseTower.Funext.derived
+  SimplicialHoTT.KanUniverseTower.Funext.derived_tp
   SimplicialHoTT.KanUniverseTower.funext
   SimplicialHoTT.KanUniverseTower.funext_mem
   SimplicialHoTT.KanUniverseTower.funext_tp
   SimplicialHoTT.Funext.derived
   SimplicialHoTT.Funext.derived_tp
+
+-- SimplicialHoTT.Interpretation.PathArgument
+assert_standard_axioms
+  SimplicialHoTT.KanLevelPair.pathDomain
+  SimplicialHoTT.KanLevelPair.pathArgument
+  SimplicialHoTT.KanLevelPair.pathArgument_over
+  SimplicialHoTT.KanLevelPair.pathArgument_src
+  SimplicialHoTT.KanLevelPair.pathArgument_tgt
+  SimplicialHoTT.KanLevelPair.pathArgument_var
+  SimplicialHoTT.KanLevelPair.comparison_body
+
+-- SimplicialHoTT.Interpretation.PathEvaluation
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.transport_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.isEquiv_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.proof_mem
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.pair_mem
+
+-- SimplicialHoTT.Interpretation.PathInputs
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.src
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.tgt
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.wk
+  SimplicialHoTT.KanUniverseTower.Expanded.Inputs.underJ
+  SimplicialHoTT.KanUniverseTower.Expanded.bound_inputs
 
 -- SimplicialHoTT.Interpretation.PredicateTyping
 assert_standard_axioms
@@ -129,6 +193,10 @@ assert_standard_axioms
   SimplicialHoTT.Expanded.raw_wf
   SimplicialHoTT.Expanded.signature_wf
   SimplicialHoTT.Expanded.witness_wf
+  SimplicialHoTT.KanUniverseTower.Expanded.interpret_tp
+  SimplicialHoTT.KanUniverseTower.Expanded.agreement_at
+  SimplicialHoTT.KanUniverseTower.Expanded.witnessValue
+  SimplicialHoTT.KanUniverseTower.Expanded.witness_eq
   SimplicialHoTT.KanUniverseTower.witness_eq
   SimplicialHoTT.Expanded.agreement_at
 

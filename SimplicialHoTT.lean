@@ -6,6 +6,7 @@ Authors: Colin Zwanziger
 import SimplicialHoTT.Clan.ClanUniverses
 import SimplicialHoTT.Clan.PiClan
 import SimplicialHoTT.Direct.Agreement
+import SimplicialHoTT.Direct.Closed
 import SimplicialHoTT.Direct.Funext
 import SimplicialHoTT.Direct.Hierarchy
 import SimplicialHoTT.Direct.Soundness
@@ -160,8 +161,14 @@ denotes a witness obtained by proving that the comparison, defined by identity e
 left and a right inverse up to homotopy over pairs of codes. Function extensionality, derived in
 the syntax from this constant, is interpreted as well.
 
-The results are quantified over the sequence of cardinals; the existence of such a sequence is
-not asserted. Module and declaration names below are relative to `SimplicialHoTT`.
+The results for this tower are quantified over the sequence of cardinals; the existence of such a
+sequence is not asserted, and Lean does not provide one. The interpreter needs only four of the
+cardinals, and Lean provides four inaccessible cardinals in `Cardinal.{4}`: the results for the
+tower at these cutoffs have no hypotheses (`Direct.Closed`). Both are cases of theorems over towers
+of universe levels in Kan complexes (`KanUniverseTower`), whose explicit hypothesis is a univalence
+criterion for the bottom level (`Bridge`).
+
+Module and declaration names are relative to `SimplicialHoTT`.
 
 ## Organization
 
@@ -173,12 +180,14 @@ not asserted. Module and declaration names below are relative to `SimplicialHoTT
   Hurewicz data.
 * `Univalence`: universe levels and towers of levels in Kan complexes, without size conditions;
   classifiers at variable cutoffs as instances of them, the tower and its type formers, and the
-  comparison defined by identity elimination with its inverses.
+  comparison defined by identity elimination with its inverses; four inaccessible cutoffs in one
+  universe, which need no hypothesis.
 * `Syntax`: HoTTLean expressions for the frontend comparison and for function extensionality,
   their judgmental normal forms, and the statement of soundness.
 * `Interpretation`: HoTTLean's interpretation on the tower and its agreement with the semantic
   constructions.
-* `Direct`: the results for the classifiers given by the labelled universes themselves.
+* `Direct`: the results for the classifiers given by the labelled universes themselves, at any
+  sequence of cutoffs and, with no hypotheses, at the four cutoffs that Lean provides.
 * `Proposals`: discrete lifting data against the Kan–Quillen generators, part of a proposal; no
   module outside `Proposals` uses them.
 
@@ -194,11 +203,19 @@ not asserted. Module and declaration names below are relative to `SimplicialHoTT
   pairs of codes is a Kan fibration over them, and its reflexivity section is a weak equivalence.
 * `Direct.univalence`: the comparison defined by identity elimination is bi-invertible over pairs
   of codes.
-* `Direct.toEquiv_agreement`, `Direct.frontend_sound`, `Direct.univalence_value`: the interpreted
-  frontend comparison is the semantic one, the interpretation is sound for the univalence
-  signature, and the univalence constant denotes the semantic witness.
-* `Direct.funext₀₀`: the interpretation of the function extensionality term derived from
-  univalence.
+* `KanUniverseTower.frontend_sound`: soundness for the univalence signature over any tower of
+  universe levels in Kan complexes of the length that the syntax needs. The explicit hypothesis is
+  the univalence criterion at level 0 (`Bridge`): the object of bi-inverse data over the pairs of
+  codes exists, is a Kan fibration over them, and its reflexivity section is a weak equivalence.
+* `Direct.toEquiv_agreement`, `Direct.frontend_sound`, `Direct.univalence_value`: for the labelled
+  universes at any sequence of cutoffs, the interpreted frontend comparison is the semantic one,
+  the interpretation is sound for the univalence signature, and the univalence constant denotes the
+  semantic witness.
+* `Direct.funext₀₀`: for the same universes, the interpretation of the function extensionality term
+  derived from univalence.
+* `Direct.univ_toEquiv_agreement`, `Direct.univ_frontend_sound`, `Direct.univ_univalence_value`,
+  `Direct.univFunext₀₀`: the results of the two preceding items with no hypotheses, for the labelled
+  universes at the inaccessible cardinals `Cardinal.univ.{i, 4}`, `i < 4`.
 
 ## References
 

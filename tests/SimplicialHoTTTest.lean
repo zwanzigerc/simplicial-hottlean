@@ -5,6 +5,7 @@ Authors: Colin Zwanziger
 -/
 import SimplicialHoTTTest.Axioms
 import SimplicialHoTTTest.Classification
+import SimplicialHoTTTest.Closed
 import SimplicialHoTTTest.DefEq
 import SimplicialHoTTTest.DiscreteSets
 import SimplicialHoTTTest.DiscreteTower
