@@ -156,7 +156,7 @@ The driver regenerates the conversion certificate for byte comparison. The
 model and the loaded vendored modules, including auxiliary declarations. It
 permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks
 that the frontend example is absent from the proof's imports. At the pinned
-revisions it covers 42,702 declarations in 289 modules: 279 declarations in
+revisions it covers 42,698 declarations in 289 modules: 279 declarations in
 the 12 bridge modules, the 143 staged modules of the model, and 134 vendored
 PaperLib, Tau Ceti and KanQuillenCompat modules. The kernel replays all 289.
 The audit takes its allowlist from the test library

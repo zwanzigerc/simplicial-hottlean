@@ -108,8 +108,27 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Interpretation.ClosedUnivalence
 assert_standard_axioms
+  SimplicialHoTT.KanLevelPair.codeVar_asTm
+  SimplicialHoTT.KanLevelPair.readPair_first
+  SimplicialHoTT.KanLevelPair.readPair_second
+  SimplicialHoTT.KanLevelPair.extendCode_disp
+  SimplicialHoTT.KanLevelPair.extendCode_var
+  SimplicialHoTT.KanLevelPair.instantiatePair_readPair
+  SimplicialHoTT.KanLevelPair.openTerm_closeTerm
+  SimplicialHoTT.KanLevelPair.closeTerm_apply
+  SimplicialHoTT.KanLevelPair.closedUnivalence
+  SimplicialHoTT.KanLevelPair.closedUnivalence_tp
+  SimplicialHoTT.KanLevelPair.closedUnivalence_apply
   SimplicialHoTT.Levels.closedUnivalence_tp
   SimplicialHoTT.Levels.closedUnivalence_apply
+
+-- SimplicialHoTT.Interpretation.CodeVariables
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Univalence.first_code
+  SimplicialHoTT.KanUniverseTower.Univalence.second_code
+  SimplicialHoTT.KanUniverseTower.Univalence.first_el
+  SimplicialHoTT.KanUniverseTower.Univalence.second_el
+  SimplicialHoTT.KanUniverseTower.Univalence.source_mem
 
 -- SimplicialHoTT.Interpretation.FrontendUnivalence
 assert_standard_axioms
@@ -130,6 +149,27 @@ assert_standard_axioms
   SimplicialHoTT.Funext.interpret_mem
   SimplicialHoTT.Funext.interpret_tp
 
+-- SimplicialHoTT.Interpretation.InterpretUnivalence
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.Univalence.target_eq
+  SimplicialHoTT.KanUniverseTower.Univalence.target_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.function_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.closedComparison
+  SimplicialHoTT.KanUniverseTower.Univalence.closedComparison_tp
+  SimplicialHoTT.KanUniverseTower.Univalence.comparison_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.applied_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.claim_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.comparisonType_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.univalenceType_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.wf
+  SimplicialHoTT.KanUniverseTower.Univalence.sound
+  SimplicialHoTT.KanUniverseTower.Univalence.witness_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.witnessAtPair_mem
+  SimplicialHoTT.KanUniverseTower.Univalence.evaluated_eq
+  SimplicialHoTT.KanUniverseTower.Univalence.evaluated_tp
+  SimplicialHoTT.KanUniverseTower.Univalence.evaluated_apply
+  SimplicialHoTT.KanUniverseTower.Univalence.eta_mem
+
 -- SimplicialHoTT.Interpretation.InterpretedFrontend
 assert_standard_axioms
   SimplicialHoTT.KanUniverseTower.Expanded.agreement
@@ -139,11 +179,52 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Interpretation.JApplications
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.FrontJ.transport_branch
+  SimplicialHoTT.KanUniverseTower.FrontJ.transport_tp
+  SimplicialHoTT.KanUniverseTower.FrontJ.transport_eq
+  SimplicialHoTT.KanUniverseTower.FrontJ.proof_branch
+  SimplicialHoTT.KanUniverseTower.FrontJ.transportProof_eq
   SimplicialHoTT.FrontJ.transport_eq
   SimplicialHoTT.FrontJ.transportProof_eq
 
+-- SimplicialHoTT.Interpretation.JBridge
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.FrontJ.left_tp
+  SimplicialHoTT.KanUniverseTower.FrontJ.right_tp
+  SimplicialHoTT.KanUniverseTower.FrontJ.decode_pathTerm
+  SimplicialHoTT.KanUniverseTower.FrontJ.decode_src
+  SimplicialHoTT.KanUniverseTower.FrontJ.decode_tgt
+  SimplicialHoTT.KanUniverseTower.FrontJ.path_tp
+  SimplicialHoTT.KanUniverseTower.FrontJ.decode_refl
+  SimplicialHoTT.KanUniverseTower.FrontJ.branch_tp
+  SimplicialHoTT.KanUniverseTower.FrontJ.mem
+
+-- SimplicialHoTT.Interpretation.JSubstitution
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.FrontJ.run_subst
+
+-- SimplicialHoTT.Interpretation.LowerEquiv
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.LowerEquiv.arrow_mem
+  SimplicialHoTT.KanUniverseTower.LowerEquiv.section_mem
+  SimplicialHoTT.KanUniverseTower.LowerEquiv.laws_mem
+  SimplicialHoTT.KanUniverseTower.LowerEquiv.second_mem
+  SimplicialHoTT.KanUniverseTower.LowerEquiv.isEquiv_mem
+  SimplicialHoTT.KanUniverseTower.LowerEquiv.mem
+
 -- SimplicialHoTT.Interpretation.MixedPredicate
 assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.var_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.applyAt_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.composite_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.sectionBody_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.arrow_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.back_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.leftLaw_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.rightLaw_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.laws_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.secondInverse_mem
+  SimplicialHoTT.KanUniverseTower.MixedPredicate.mem
   SimplicialHoTT.MixedPredicate.mem
 
 -- SimplicialHoTT.Interpretation.ModelFunext
@@ -188,6 +269,14 @@ assert_standard_axioms
   SimplicialHoTT.MixedPredicate.wf
   SimplicialHoTT.LowerEquiv.wf
 
+-- SimplicialHoTT.Interpretation.ReflBranch
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.ReflBranch.ident_mem
+  SimplicialHoTT.KanUniverseTower.ReflBranch.refl_mem
+  SimplicialHoTT.KanUniverseTower.ReflBranch.pair_mem
+  SimplicialHoTT.KanUniverseTower.ReflBranch.equiv_mem
+  SimplicialHoTT.KanUniverseTower.ReflBranch.proof_mem
+
 -- SimplicialHoTT.Interpretation.SimplicialAgreement
 assert_standard_axioms
   SimplicialHoTT.Expanded.raw_wf
@@ -199,6 +288,13 @@ assert_standard_axioms
   SimplicialHoTT.KanUniverseTower.Expanded.witness_eq
   SimplicialHoTT.KanUniverseTower.witness_eq
   SimplicialHoTT.Expanded.agreement_at
+
+-- SimplicialHoTT.Interpretation.SimplicialInterpretation
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.length_ok
+  SimplicialHoTT.KanUniverseTower.core_sound
+  SimplicialHoTT.KanUniverseTower.uaTerm
+  SimplicialHoTT.KanUniverseTower.uaTerm_tp
 
 -- SimplicialHoTT.NaturalModel.FromSquares
 assert_standard_axioms
@@ -339,11 +435,13 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Univalence.CardinalFormers
 assert_standard_axioms
+  SimplicialHoTT.Classifier.kanFormers
   SimplicialHoTT.Classifier.pi_square
   SimplicialHoTT.Classifier.sigma_square
 
 -- SimplicialHoTT.Univalence.CardinalIdentity
 assert_standard_axioms
+  SimplicialHoTT.Classifier.toKanLevel
   SimplicialHoTT.Classifier.small_endpoints
 
 -- SimplicialHoTT.Univalence.EquivContract
@@ -377,8 +475,26 @@ assert_standard_axioms
 assert_standard_axioms
   SimplicialHoTT.Operations.interpretation
 
+-- SimplicialHoTT.Univalence.HierarchyContract
+assert_standard_axioms
+  SimplicialHoTT.KanLevel.j_subst
+  SimplicialHoTT.KanLevel.j_refl
+
+-- SimplicialHoTT.Univalence.HigherCodePaths
+assert_standard_axioms
+  SimplicialHoTT.FibrantDisplay.ambient_codes
+  SimplicialHoTT.FibrantDisplay.asTerm_tp
+  SimplicialHoTT.FibrantDisplay.higherId_square
+  SimplicialHoTT.FibrantDisplay.pathTerm_refl
+  SimplicialHoTT.FibrantDisplay.higherId_subst
+
 -- SimplicialHoTT.Univalence.HigherComparison
 assert_standard_axioms
+  SimplicialHoTT.FibrantDisplay.identityIso
+  SimplicialHoTT.FibrantDisplay.identityIso_over
+  SimplicialHoTT.FibrantDisplay.identityIso_refl
+  SimplicialHoTT.KanLevelPair.bridge
+  SimplicialHoTT.KanLevelPair.higherUnivalence
   SimplicialHoTT.Classifier.witnesses_small
   SimplicialHoTT.Levels.higherUnivalence
 
@@ -395,18 +511,69 @@ assert_standard_axioms
   SimplicialHoTT.Operations.read_transport
   SimplicialHoTT.Operations.transportTerm_refl
 
+-- SimplicialHoTT.Univalence.KanLevel
+assert_standard_axioms
+  SimplicialHoTT.FibrantDisplay.closed
+  SimplicialHoTT.FibrantDisplay.instIsUniformSSetLiftTp
+  SimplicialHoTT.FibrantDisplay.instIsNormalSSetLiftTp
+  SimplicialHoTT.KanLevel.ops
+
+-- SimplicialHoTT.Univalence.KanTower
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.toUHomSeq_length
+  SimplicialHoTT.KanUniverseTower.Infinite.formers_self
+  SimplicialHoTT.KanUniverseTower.formers_self
+
+-- SimplicialHoTT.Univalence.MixedApplication
+assert_standard_axioms
+  SimplicialHoTT.FibrantDisplay.applyAt_eq
+  SimplicialHoTT.FibrantDisplay.sectionValue_apply
+
+-- SimplicialHoTT.Univalence.MixedEquivalence
+assert_standard_axioms
+  SimplicialHoTT.FibrantDisplay.composite_subst
+  SimplicialHoTT.KanLevelPair.isEquivCode_subst
+
+-- SimplicialHoTT.Univalence.MixedMaps
+assert_standard_axioms
+  SimplicialHoTT.FibrantDisplay.square
+  SimplicialHoTT.FibrantDisplay.wk_x
+  SimplicialHoTT.FibrantDisplay.wk_p
+  SimplicialHoTT.FibrantDisplay.arr_subst
+  SimplicialHoTT.FibrantDisplay.bodies_subst
+  SimplicialHoTT.FibrantDisplay.readMap_x
+  SimplicialHoTT.FibrantDisplay.readMap_subst
+
+-- SimplicialHoTT.Univalence.MixedSections
+assert_standard_axioms
+  SimplicialHoTT.KanLevel.sectionCode_subst
+
 -- SimplicialHoTT.Univalence.MixedUnivalence
 assert_standard_axioms
+  SimplicialHoTT.KanLevelPair.decode_terms
+  SimplicialHoTT.KanLevelPair.univalenceTerm
+  SimplicialHoTT.KanLevelPair.univalenceTerm_decode
+  SimplicialHoTT.KanUniverseTower.Infinite.univalenceAt
   SimplicialHoTT.Levels.univalenceTerm_decode
+
+-- SimplicialHoTT.Univalence.SimplicialTower
+assert_standard_axioms
+  SimplicialHoTT.KanUniverseTower.ofClassifiers
+  SimplicialHoTT.Cutoffs.kanUniverseTower
 
 -- SimplicialHoTT.Univalence.SimplicialUnivalence
 assert_standard_axioms
+  SimplicialHoTT.Bridge.ofFibrant_toWitnessObject
   SimplicialHoTT.Bridge.univalence
   SimplicialHoTT.Operations.weakEquivalence_refl_iff_comparison
   SimplicialHoTT.Operations.weakEquivalence_refl_iff
   SimplicialHoTT.Bridge.weakEquivalence_refl
   SimplicialHoTT.Bridge.ofFibrant
   SimplicialHoTT.Operations.nonempty_bridge_iff
+
+-- SimplicialHoTT.Univalence.Successor
+assert_standard_axioms
+  SimplicialHoTT.Classifier.kanSuccessor
 
 -- SimplicialHoTT.Univalence.TermEquations
 assert_standard_axioms
@@ -421,6 +588,9 @@ assert_standard_axioms
 
 -- SimplicialHoTT.Univalence.WitnessComparison
 assert_standard_axioms
+  SimplicialHoTT.Interpretation.compare'_decode
+  SimplicialHoTT.Interpretation.toWitness'_over
+  SimplicialHoTT.Interpretation.toWitness'_apply
   SimplicialHoTT.Interpretation.compare_natural
   SimplicialHoTT.Interpretation.compare'_natural
   SimplicialHoTT.Interpretation.compare_refl

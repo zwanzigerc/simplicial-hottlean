@@ -166,14 +166,6 @@ def toEquiv : M.codePaths.P ⟶ W.W :=
 theorem toEquiv_over : M.toEquiv W ≫ W.pair = M.codePaths.p :=
   (M.interpretation.compare W M.src M.tgt M.toEquivTerm).property
 
-private lemma compare_at {Γ Δ : Kan.{v}} (σ : Δ ⟶ Γ)
-    (A B : M.Ty Γ) (A' B' : M.Ty Δ) (ha : σ ≫ A = A') (hb : σ ≫ B = B')
-    (t : M.Tm (M.equivCode A B)) (t' : M.Tm (M.equivCode A' B'))
-    (ht : σ ≫ t.val = t'.val) :
-    σ.hom ≫ (M.interpretation.compare W A B t).val =
-      (M.interpretation.compare W A' B' t').val :=
-  M.compare'_at W.toWitnessObject σ A B A' B' ha hb t t' ht
-
 /-- Equality with the original identity witness, including both constant homotopies. -/
 theorem toEquiv_refl : M.codePaths.ι ≫ M.toEquiv W = W.refl :=
   M.toEquiv'_refl W.toWitnessObject

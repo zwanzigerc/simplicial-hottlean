@@ -364,11 +364,6 @@ theorem toWitness_natural (σ : Δ ⟶ Γ) :
     (M.U.substWk_var ..)).trans
     (I.compare_congr W _ _ (Category.assoc _ _ _) (Category.assoc _ _ _) t s rfl)
 
-private theorem witness_ext {r s : Δ ⟶ M.U.ext (I.code A B)}
-    (hw : r.hom ≫ I.toWitness W A B = s.hom ≫ I.toWitness W A B)
-    (hp : r ≫ M.U.disp (I.code A B) = s ≫ M.U.disp (I.code A B)) : r = s :=
-  I.witness_ext' W.toWitnessObject A B hw hp
-
 /-- The comparison is a pullback square in ordinary simplicial sets.
 A priori the comparison is tested only on Kan contexts. Its proposed
 pullback is itself Kan, so the inverse exists on that very context. -/

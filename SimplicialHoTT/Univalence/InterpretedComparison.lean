@@ -110,15 +110,6 @@ end WitnessObject
 
 variable (W : WitnessSemantics M.D.ambient.tp)
 
-private theorem apply_at {Γ Δ : Kan.{v}}
-    (A B : M.Ty Γ) (σ : Δ ⟶ Γ) (A' B' : M.Ty Δ)
-    (ha : σ ≫ A = A') (hb : σ ≫ B = B')
-    (r : Δ ⟶ M.U.ext (M.equivCode A B)) (hr : r ≫ M.U.disp _ = σ)
-    (t : M.Tm (M.equivCode A' B')) (ht : r ≫ M.U.var _ = t.val) :
-    r.hom ≫ M.interpretation.toWitness W A B =
-      (M.interpretation.compare W A' B' t).val :=
-  M.apply_at' W.toWitnessObject A B σ A' B' ha hb r hr t ht
-
 /-- The comparison to the actual sum agrees after changing codomain to `W`. -/
 theorem comparison_commutes :
     M.comparison.hom ≫ (M.interpretation.genericIso W).hom = M.toEquiv W :=

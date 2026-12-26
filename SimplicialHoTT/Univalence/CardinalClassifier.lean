@@ -15,8 +15,10 @@ with `base` a Kan complex, whose pullbacks are exactly the Kan fibrations with f
 simplices over each simplex of their base (`KanBelow κ`), together with an isomorphism of
 `base` with the simplicial set `Labelled.universeSet κ κ.ord.ToType` of κ-small labelled Kan
 fibrations over standard simplices. `Direct.classifier` constructs one at each inaccessible
-cardinal from the labelled universe; the type formers, the identity types and the hierarchy of
-universes are built from classifiers.
+cardinal from the labelled universe. At an inaccessible cardinal, a classifier is a Kan level
+(`Classifier.toKanLevel`) with squares for Π, Σ and the next universe (`Classifier.kanFormers`,
+`Classifier.kanSuccessor`), and its type formers, identity types and hierarchy of universes are
+those defined for Kan levels.
 
 A classifier gives HoTTLean's unstructured universe on all simplicial sets with display `p` and
 the chosen pullbacks as context extensions (`Classifier.ambient`). It restricts to Kan contexts

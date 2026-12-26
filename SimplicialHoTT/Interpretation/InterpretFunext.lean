@@ -97,9 +97,6 @@ variable (K : Cutoffs.{v}) (D : ∀ i, Classifier (K.κ i))
 local notation "J" => Expanded.interpretation K D b Expanded.name
 local notation "len" => K.length_ok D
 
-private theorem model_wf : (J).Wf len Expanded.signature :=
-  KanUniverseTower.Funext.model_wf ((K.kanUniverseTower D).truncate univMax) b
-
 /-- Interpret the exact type of the frontend's function extensionality axiom. -/
 def interpretedType : (𝟭_ Kan.{v}) ⟶ (D 1).model.Ty :=
   KanUniverseTower.Funext.interpretedType ((K.kanUniverseTower D).truncate univMax) b

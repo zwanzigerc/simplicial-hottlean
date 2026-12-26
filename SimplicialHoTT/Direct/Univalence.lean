@@ -11,17 +11,18 @@ import SimplicialHoTT.Univalence.HigherComparison
 /-!
 # The direct presentation: classifiers, witnesses and univalence at an inaccessible
 
-The tower and its type formers are defined for any family of classifiers at the cutoffs
-(`Classifier`), whose code spaces need only be isomorphic to the labelled universe; the
-interpretation of HoTTLean also takes a `Bridge` at level 0. The direct presentation takes the
-labelled universe itself. For an inaccessible cardinal κ, the classifier `Direct.classifier κ` has
-as code space the labelled universe `Labelled.universeSet κ κ.ord.ToType`, whose n-simplices are
-κ-small Kan fibrations over `Δ[n]` presented as families of labels, the labels being the elements
-of the initial ordinal of κ, and as display its universal family. The object of bi-inverse data
-between the families classified by two codes is a Kan fibration over the pairs of codes, and its
-reflexivity section is a weak equivalence (`Direct.witnesses`). By the univalence criterion of
-`Bridge`, the comparison defined by identity elimination is then bi-invertible over the pairs of
-codes (`Direct.univalence`).
+The type formers and the interpretation of HoTTLean are defined for any tower of Kan levels
+(`KanUniverseTower`), the interpretation of the univalence constant with a `Bridge` at level 0.
+Classifiers at the cutoffs (`Classifier`), whose code spaces need only be isomorphic to the labelled
+universe, give such towers (`Cutoffs.kanUniverseTower` and its truncations). The direct presentation
+takes the labelled universe itself. For an inaccessible cardinal κ, the classifier
+`Direct.classifier κ` has as code space the labelled universe `Labelled.universeSet κ κ.ord.ToType`,
+whose n-simplices are κ-small Kan fibrations over `Δ[n]` presented as families of labels, the labels
+being the elements of the initial ordinal of κ, and as display its universal family. The object of
+bi-inverse data between the families classified by two codes is a Kan fibration over the pairs of
+codes, and its reflexivity section is a weak equivalence (`Direct.witnesses`). By the univalence
+criterion of `Bridge`, the comparison defined by identity elimination is then bi-invertible over the
+pairs of codes (`Direct.univalence`).
 
 ## Main definitions
 
