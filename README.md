@@ -2,7 +2,11 @@
 
 A Lean formalization of the univalent simplicial set model for HoTTLean. Contexts are Kan complexes, display maps are Kan fibrations, and a labelled universe classifies fibrations whose fibres in every simplicial degree have cardinality below a chosen cutoff.
 
-The main theorem `SimplicialHoTT.Direct.frontend_sound` interprets the syntax with one univalence declaration. Its comparison map is HoTTLean’s expanded `Identity.toEquiv₀₀`. The construction supplies the univalence witness by proving that the comparison defined by identity elimination has two inverses up to homotopy. The theorem takes a sequence of inaccessible cardinals as input. `SimplicialHoTT.Direct.univ_frontend_sound` states the same soundness with no hypotheses, at four inaccessible cardinals that Lean provides.
+The [main theorem](SimplicialHoTT/Direct/Closed.lean), `SimplicialHoTT.Direct.univ_frontend_sound`, proves soundness for HoTTLean’s four universe levels with a single declaration asserting univalence at level 0. The model lives in `SSet.{4}` and the theorem has no hypotheses. Lean supplies the four inaccessible cardinals used in the construction.
+
+The proof identifies HoTTLean’s expanded `Identity.toEquiv₀₀` with the comparison from paths of codes to equivalences defined by identity elimination. It constructs a left and a right inverse up to homotopy for this comparison. Function extensionality follows from univalence by a derivation in HoTTLean’s syntax.
+
+For a variable sequence of inaccessible cardinals, see [`Direct.frontend_sound`](SimplicialHoTT/Direct/Agreement.lean). The [structured interpreter](interop/pr178/README.md) gives the corresponding results for HoTTLean PR #178. The [migration tables](docs/README.md) track renamed modules and declarations.
 
 ## Main results
 
@@ -28,7 +32,11 @@ import SimplicialHoTT
 #check SimplicialHoTT.Direct.universe_kan
 #check SimplicialHoTT.Direct.univalence
 #check SimplicialHoTT.Direct.toEquiv_agreement
+#check SimplicialHoTT.KanUniverseTower.core_sound
 #check SimplicialHoTT.KanUniverseTower.frontend_sound
+#check SimplicialHoTT.Operations.nonempty_bridge_iff
+#check SimplicialHoTT.Direct.univ_frontend_sound
+#check SimplicialHoTT.Direct.univFunext₀₀_tp
 #print axioms SimplicialHoTT.Direct.frontend_sound
 #print axioms SimplicialHoTT.Direct.univ_frontend_sound
 ```
@@ -38,7 +46,8 @@ import SimplicialHoTT
 * The geometric construction works at a single inaccessible cardinal. The [universe hierarchy](SimplicialHoTT/Univalence/SimplicialTower.lean) takes a strictly increasing sequence of inaccessible cardinals in one Lean universe (`Cutoffs`) as input. The results for this hierarchy, among them `Direct.toEquiv_agreement`, `Direct.frontend_sound`, `Direct.univalence_value` and `Direct.funext₀₀`, are quantified over this input. They do not assert that the sequence exists, and Lean does not provide one.
 * The tower is indexed by the natural numbers. The [interpreter](SimplicialHoTT/Interpretation/SimplicialInterpretation.lean) uses its first four levels, following the pinned syntax. The interpreter port separates the universe of objects from that of morphisms. The [upstream patch](tests/frontend/size-only.patch) isolates this size change.
 * Four inaccessible cardinals are enough for these levels, and [Lean provides four](SimplicialHoTT/Univalence/UniverseCutoffs.lean) in `Cardinal.{4}`: `Cardinal.univ.{i, 4}` for `i < 4`. The results of [Direct/Closed](SimplicialHoTT/Direct/Closed.lean), among them `Direct.univ_frontend_sound` and `Direct.univFunext₀₀`, are for the tower at these cutoffs and need no hypothesis. The model lives in `SSet.{4}`. Its level `i` classifies the Kan fibrations whose fibres in every simplicial degree are in bijection with types in `Type i`.
-* The theorem over [towers of universe levels](SimplicialHoTT/Univalence/KanTower.lean) has the univalence criterion at level 0 as an explicit hypothesis. The [direct presentation](SimplicialHoTT/Direct/Univalence.lean) proves it for the labelled universe at every inaccessible cardinal (`Direct.bridgeAt`). It is not automatic: the [discrete tower](tests/SimplicialHoTTTest/DiscreteTower.lean) also has Π, Σ and identity types and successors, and none of its levels satisfies it.
+* Every [tower](SimplicialHoTT/Univalence/KanTower.lean) `T : KanUniverseTower univMax` interprets the syntax without constants (`KanUniverseTower.core_sound`). For the univalence signature, `KanUniverseTower.frontend_sound` also takes `b : Bridge (T.ops 0)`. By [`Operations.nonempty_bridge_iff`](SimplicialHoTT/Univalence/SimplicialUnivalence.lean), such a bridge exists exactly when the comparison at level 0 has bi-inverse data over pairs of codes. The [direct presentation](SimplicialHoTT/Direct/Univalence.lean) provides a bridge at every inaccessible cutoff.
+* The [discrete tower](tests/SimplicialHoTTTest/DiscreteTower.lean) has Π, Σ, identity types and successor embeddings. Its comparison lacks bi-inverse data at every level (`DiscreteTower.isEmpty_univalence`). This proves that the tower axioms alone do not imply the bridge criterion. Whether the interpreted univalence type in this tower has a closed term is a separate question.
 * The [signature](SimplicialHoTT/Interpretation/FrontendUnivalence.lean) asserts univalence at the bottom level. It has no function extensionality constant. The [mixed-level construction](SimplicialHoTT/Univalence/MixedUnivalence.lean) gives a semantic univalence term for each pair of levels `i < j`.
 * The agreement proof checks the extracted expression and its typing independently. Direct references to the original frontend record retain its stored typing derivation and the associated injectivity axioms. The [upstream test](tests/frontend/PinnedBridge.lean) makes that distinction explicit.
 
@@ -82,7 +91,9 @@ Install [elan](https://github.com/leanprover/elan), Git and Python 3. From the r
 python3 scripts/check.py --cache
 ```
 
-This downloads the cache for the Mathlib imports, builds the library, regenerates the frontend conversion proof and the function extensionality certificates for byte comparison and audits the axioms of every declaration in the library and the vendored modules. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`, listed once in [StandardAxioms](tests/SimplicialHoTTTest/StandardAxioms.lean); `lake test` builds the test library, which checks the main results against that list. Use `python3 scripts/check.py --replay` for additional kernel replay with each module’s imports loaded. For subsequent builds, use `lake build`. A [separate check](tests/frontend/README.md) compares the syntax with the original HoTTLean frontend on Lean 4.25.0-rc2.
+This downloads the Mathlib cache, builds the library and tests, and regenerates the frontend conversion proof and function extensionality certificates for byte comparison. The script audits every declaration in the library, tests and vendored modules against the [three permitted axioms](tests/SimplicialHoTTTest/StandardAxioms.lean) `propext`, `Classical.choice` and `Quot.sound`.
+
+Use `lake build` for subsequent builds and `lake test` for the test library. To replay each module in the kernel with its imports loaded, run `python3 scripts/check.py --replay`. The [pinned frontend](tests/frontend/README.md) and the [PR #178 bridge](interop/pr178/README.md#reproduce-the-check) have separate checks.
 
 Both libraries are compiled with Mathlib’s standard linter set (`weak.linter.mathlibStandardSet` in `lakefile.toml`).
 

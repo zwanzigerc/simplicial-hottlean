@@ -23,9 +23,9 @@ The entry point is [Bridge.lean](Bridge.lean). The declarations below are in
   `classified_iff` identifies the classified maps with degreewise κ-small
   Kan fibrations. `direct K n` supplies levels 0 through n. Forgetting the
   structure recovers the existing tower, including its composite Russell
-  embeddings. The construction needs no classifier: `displayLevel L` is the
-  structured universe of any fibrant display `L` (a Kan fibration onto a Kan
-  complex), and `towerSequence T` the structured sequence of any finite tower
+  embeddings. The construction works for any fibrant display `L`,
+  a Kan fibration with a Kan base. Then `displayLevel L` is its structured
+  universe, and `towerSequence T` is the structured sequence of any finite tower
   `T` of Kan levels (`KanUniverseTower n`), with its Π, Σ and identity types.
   For classifiers `D` at the cutoffs `K`, the prefix `sequence K D n` is
   definitionally `towerSequence ((K.kanUniverseTower D).truncate n)`.
@@ -72,7 +72,7 @@ The entry point is [Bridge.lean](Bridge.lean). The declarations below are in
   univalence signature and function extensionality hold for every such family
   with a bridge at level 0, on `sequence K D univMax`. In
   `SimplicialHoTT.PR178.Generic` they are the results for the tower
-  `(K.kanUniverseTower D).truncate univMax`. The results for `direct K n`
+  `(K.kanUniverseTower D).truncate univMax`. The results for `direct K univMax`
   (`frontend_sound`, `toEquiv_agreement` and `univalence_value` in
   [Frontend](Bridge/Frontend.lean), `funext₀₀` in Funext) are the instances
   at the direct classifiers; `direct K n` is `sequence K D n` for these.

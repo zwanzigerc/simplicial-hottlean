@@ -4,8 +4,8 @@
 which the bridge in `interop/pr178` checks in Lean. The rest of this folder records changes.
 
 These tables record how the cleanup of December 2026 renamed and moved the modules and declarations
-of the published version (9438be0, with the dependent product of 16 December) and of the function
-extensionality modules added during the cleanup. Declarations that Lean generates (auxiliary proofs,
+of the [16 December version](https://github.com/zwanzigerc/simplicial-hottlean/tree/508898a844cf3e1de7ff25a4c04add9a239493e4)
+and of the function extensionality modules added during the cleanup. Declarations that Lean generates (auxiliary proofs,
 `match_N`, equation lemmas, `congr_simp` lemmas, notation and macro declarations) are not listed.
 
 * `RENAMES-MODULES.tsv`: every module with its old and new name, except the root `SimplicialHoTT`,
